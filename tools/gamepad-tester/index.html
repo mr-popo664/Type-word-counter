@@ -1910,6 +1910,60 @@
       requestAnimationFrame(tick);
     })();
   </script>
-</body>
+
+    <!-- Cookie Consent Banner (Matches assets/js/layout.js) -->
+    <script>
+      (function () {
+        var CONSENT_STORAGE_KEY = 'mt_cookie_consent';
+        try {
+          if (localStorage.getItem(CONSENT_STORAGE_KEY)) return;
+        } catch (_) {
+          return;
+        }
+
+        if (document.getElementById('cookie-consent-banner')) return;
+
+        var banner = document.createElement('div');
+        banner.id = 'cookie-consent-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Cookie consent');
+        banner.className =
+          'fixed bottom-2.5 left-2.5 right-2.5 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg p-3 sm:p-4 transition-opacity';
+
+        banner.innerHTML =
+          '<div class="space-y-2.5">' +
+          '  <p class="text-xs leading-snug sm:leading-relaxed text-slate-600 dark:text-zinc-300">' +
+          '    Mohit Tools uses local storage for theme preferences and cookies for anonymized analytics and personalized AdSense ads. ' +
+          '    <a href="/privacy-policy.html" class="underline text-indigo-600 dark:text-indigo-400 hover:text-indigo-500">Privacy Policy</a>.' +
+          '  </p>' +
+          '  <div class="flex items-center justify-end gap-2">' +
+          '    <button id="cookie-essential-btn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-700 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer">' +
+          '      Essential Only' +
+          '    </button>' +
+          '    <button id="cookie-accept-btn" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors whitespace-nowrap cursor-pointer">' +
+          '      Accept' +
+          '    </button>' +
+          '  </div>' +
+          '</div>';
+
+        document.body.appendChild(banner);
+
+        function saveChoice(choice) {
+          try {
+            localStorage.setItem(
+              CONSENT_STORAGE_KEY,
+              JSON.stringify({ choice: choice, updatedAt: new Date().toISOString() })
+            );
+          } catch (_) {}
+          banner.remove();
+        }
+
+        var acceptBtn = document.getElementById('cookie-accept-btn');
+        var essentialBtn = document.getElementById('cookie-essential-btn');
+        if (acceptBtn) acceptBtn.addEventListener('click', function () { saveChoice('accepted'); });
+        if (essentialBtn) essentialBtn.addEventListener('click', function () { saveChoice('essential'); });
+      })();
+    </script>
+  </body>
 </html>
 
