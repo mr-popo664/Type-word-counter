@@ -225,6 +225,28 @@
       iconSvg:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
     },
+    {
+      id: 'gamepad-tester',
+      title: 'Gamepad & Controller Drift Tester',
+      shortTitle: 'Gamepad Tester',
+      category: 'Gaming',
+      description:
+        'Measure analog stick drift, calculate exact in-game deadzones, test 360° Hall Effect & TMR circularity error, monitor polling rate (Hz), and export a Controller Health Card PNG.',
+      url: '/tools/gamepad-tester/',
+      keywords: [
+        'gamepad tester',
+        'controller drift test',
+        'stick drift checker',
+        'circularity error test',
+        'hall effect joystick test',
+        'ps5 dualsense drift',
+        'xbox controller test',
+      ],
+      badge: '60fps+ Lab',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>',
+    },
   ];
 
   const TOOL_CATEGORIES = [
