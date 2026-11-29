@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en-US" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gamepad &amp; Controller Drift Tester – Circularity &amp; Polling Rate Lab</title>
+  <meta name="description" content="Check analog stick drift, get exact in-game deadzone recommendations, measure 360° Hall Effect &amp; TMR circularity error, test polling rate (Hz), and export a timestamped Controller Health Card PNG." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/gamepad-tester/" />
+
+  <!-- OpenGraph & Social Metadata -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gamepad &amp; Controller Drift Tester – Circularity &amp; Polling Rate Lab" />
+  <meta property="og:description" content="Check analog stick drift, get exact in-game deadzone recommendations, measure 360° Hall Effect &amp; TMR circularity error, test polling rate (Hz), and export a timestamped Controller Health Card PNG." />
+  <meta property="og:url" content="https://mohit-tools.com/tools/gamepad-tester/" />
+  <meta property="og:site_name" content="Mohit Tools" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gamepad &amp; Controller Drift Tester – Circularity &amp; Polling Rate Lab" />
+  <meta name="twitter:description" content="Check analog stick drift, get exact in-game deadzone recommendations, measure 360° Hall Effect &amp; TMR circularity error, test polling rate (Hz), and export a timestamped Controller Health Card PNG." />
+
+  <!-- Structured Data: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gamepad & Controller Drift Tester – Circularity & Polling Rate Lab",
+    "url": "https://mohit-tools.com/tools/gamepad-tester/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "inLanguage": "en-US",
+    "description": "Client-side hardware diagnostics lab to test analog stick drift, compute exact in-game deadzone recommendations, measure 360-degree Hall Effect & TMR circularity error, monitor live polling rate (Hz), test triggers and rumble motors, and export a timestamped Controller Health Card PNG.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mohit Tools",
+      "url": "https://mohit-tools.com/"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What percentage of stick drift is considered normal vs. defective?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A healthy analog module typically rests between 0.0% and 3.0% radial offset due to mechanical spring centering tolerances. Values between 3.0% and 7.0% indicate minor potentiometer or spring wear that can usually be masked with a 5% to 9% in-game deadzone. Resting drift above 7.0%—especially erratic jitter—indicates significant sensor wear or debris."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a good 360-degree circularity error score?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Calibrated Hall Effect and TMR magnetic sticks typically achieve 1% to 5% average circularity error. Standard factory Xbox Series and PS5 DualSense potentiometer sticks normally measure between 6% and 15% error because manufacturers slightly over-extend diagonal corners for full sprint responsiveness. Scores above 20% or flat-spotted sectors usually point to physical wear or gate obstruction."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is my controller not showing up right away in the browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Modern browsers enforce a privacy protection inside the W3C Gamepad API that hides connected USB and Bluetooth controllers until you press any physical button or move a stick while the browser tab is active and focused."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate my exact in-game deadzone from resting drift?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Take your measured resting radial drift percentage and add a 2% mechanical safety buffer to account for micro-rebounds when flicking the stick. For example, if your Left Stick rests at 4.1% drift, set your inner deadzone in Call of Duty, Apex Legends, or Fortnite to 6%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the browser polling rate cap at my monitor refresh rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Web browsers synchronize navigator.getGamepads() sampling with the display compositor loop (requestAnimationFrame). On a 60Hz display, browser polling typically reads near 60Hz, while 120Hz, 144Hz, or 240Hz monitors reveal higher intervals. Overclocked 1000Hz USB hardware polling requires a native OS USB bus analyzer to verify beyond display frame timing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the Diagnostic Proof PNG for eBay returns or warranty claims?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Clicking Download Diagnostic Proof (PNG) generates a timestamped 800x420 Controller Health Card summarizing your detected controller model, Left and Right resting drift percentages, 360-degree circularity error scores, and deadzone calculations for marketplace listings or support documentation."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Theme Initialization (Default Dark Mode, Zero FOUC) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mohit_tools_theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .bg-lab-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    html.dark .bg-lab-grid {
+      background-image: radial-gradient(rgba(63, 63, 70, 0.55) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #06b6d4;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    html.dark input[type="range"].lab-slider::-webkit-slider-thumb {
+      border-color: #09090b;
+    }
+    input[type="range"].lab-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #06b6d4;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 bg-lab-grid font-sans antialiased transition-colors duration-200">
+
+  <!-- Top Navigation Bar (3-zone contract) -->
+  <header class="border-b border-slate-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <!-- Zone 1: Brand Wordmark -->
+      <a href="/" class="text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100 whitespace-nowrap shrink-0">
+        Mohit Tools
+      </a>
+
+      <!-- Zone 2: Minimal Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-zinc-400">
+        <a href="/" class="hover:text-slate-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Home</a>
+        <a href="/#tools" class="hover:text-slate-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">All Tools</a>
+        <a href="/about.html" class="hover:text-slate-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">About</a>
+        <a href="/contact.html" class="hover:text-slate-900 dark:hover:text-zinc-100 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Contact</a>
+      </nav>
+
+      <!-- Zone 3: Theme Toggle Button -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to Light Mode"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 whitespace-nowrap shrink-0 min-h-[40px]"
+        >
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs sm:text-sm text-slate-500 dark:text-zinc-400 flex items-center gap-2">
+      <a href="/" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#tools" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Tools</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-slate-900 dark:text-zinc-200 font-medium">Gamepad Tester</span>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="mb-8">
+      <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-tight mb-4" style="text-wrap: balance;">
+        Gamepad &amp; Controller Drift Tester
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+        Check analog stick drift, get exact in-game deadzone recommendations, measure 360° Hall Effect &amp; TMR circularity error, test polling rate (Hz), and export a timestamped Controller Health Card PNG.
+      </p>
+    </section>
+
+    <!-- 1. Controller Connection Bar & Top Telemetry Actions -->
+    <section aria-label="Controller Connection Controls" class="mb-8 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6">
+      <div class="flex flex-col gap-5">
+        <!-- Connection Info -->
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1.5">
+            <span id="connection-status-text" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-600 dark:text-amber-400">
+              <span aria-hidden="true">○</span> Waiting for Controller Input
+            </span>
+            <span class="text-slate-300 dark:text-zinc-700" aria-hidden="true">·</span>
+            <span id="mapping-status-text" class="text-xs font-mono text-slate-500 dark:text-zinc-400">Mapping: none</span>
+            <span class="text-slate-300 dark:text-zinc-700" aria-hidden="true">·</span>
+            <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">100% Client-Side</span>
+          </div>
+          <h2 id="controller-name" class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-zinc-100 break-words">
+            Connect via USB or Bluetooth and press any button
+          </h2>
+        </div>
+
+        <!-- Slot Switcher + Demo Toggle + Export PNG -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-zinc-800">
+          <!-- Player Slot Switcher (1-4) -->
+          <div role="group" aria-label="Controller Player Slot" class="inline-flex items-center p-1 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-950">
+            <button type="button" data-slot="0" class="slot-btn px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[34px] bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-sm" aria-pressed="true">Player 1</button>
+            <button type="button" data-slot="1" class="slot-btn px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[34px] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100" aria-pressed="false">Player 2</button>
+            <button type="button" data-slot="2" class="slot-btn px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[34px] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100" aria-pressed="false">Player 3</button>
+            <button type="button" data-slot="3" class="slot-btn px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[34px] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100" aria-pressed="false">Player 4</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Demo Mode Toggle -->
+            <button
+              id="demo-toggle-btn"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-indigo-500/40 bg-indigo-600 text-white hover:bg-indigo-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 whitespace-nowrap shrink-0 min-h-[42px]"
+            >
+              Simulate Controller (Demo Mode)
+            </button>
+
+            <!-- Download Diagnostic Proof (PNG) -->
+            <button
+              id="export-png-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-cyan-500/40 bg-cyan-600 text-white hover:bg-cyan-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 whitespace-nowrap shrink-0 min-h-[42px]"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3"></path>
+              </svg>
+              Download Diagnostic Proof (PNG)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-blocking Export Feedback -->
+      <div id="export-feedback" class="hidden mt-4 pt-3 border-t border-slate-200 dark:border-zinc-800 text-xs font-mono text-emerald-600 dark:text-emerald-400" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Dual High-DPI Stick Drift, Circularity & Deadzone Analyzers -->
+    <section aria-label="Analog Stick Analyzers" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+      <!-- Left Analog Stick Card -->
+      <article class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-semibold text-slate-900 dark:text-zinc-100">Left Analog Stick (L3)</h2>
+              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">72-sector circularity &amp; center drift monitor</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="left-drift-badge" class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">● Healthy (&lt; 3%)</span>
+              <button
+                id="left-reset-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap shrink-0 min-h-[34px]"
+              >
+                Reset Trace
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas + Telemetry Grid -->
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+            <div class="shrink-0">
+              <canvas
+                id="left-stick-canvas"
+                data-testid="left-stick-canvas"
+                width="260"
+                height="260"
+                class="w-[260px] h-[260px] rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 cursor-crosshair block"
+                aria-label="Left analog stick polar drift and 360 degree circularity canvas"
+              ></canvas>
+            </div>
+
+            <div class="w-full flex-1 space-y-4">
+              <!-- Axes Coordinates -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">X-Axis</div>
+                  <div id="left-x-val" class="text-base font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">+0.0000</div>
+                </div>
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Y-Axis</div>
+                  <div id="left-y-val" class="text-base font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">+0.0000</div>
+                </div>
+              </div>
+
+              <!-- Resting Drift & Live Tilt -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Resting Drift</div>
+                  <div id="left-resting-drift" class="text-lg font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400">0.0%</div>
+                </div>
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Live Radial Tilt</div>
+                  <div id="left-live-tilt" class="text-lg font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0.0%</div>
+                </div>
+              </div>
+
+              <!-- Circularity Error & Benchmark -->
+              <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs text-slate-500 dark:text-zinc-400">Avg Circularity Error</span>
+                  <span id="left-sectors-count" class="text-xs font-mono tabular-nums text-slate-500 dark:text-zinc-400">0/72 sectors</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span id="left-circ-error" class="text-xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0.0%</span>
+                  <span id="left-circ-benchmark" class="text-xs font-mono font-medium text-slate-500 dark:text-zinc-400 text-right">Rotate 360° to measure</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deadzone Reference Slider -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <label for="left-deadzone-slider" class="font-medium text-slate-700 dark:text-zinc-300">Deadzone Reference Ring</label>
+              <span id="left-deadzone-label" class="font-mono font-semibold tabular-nums text-cyan-600 dark:text-cyan-400">5%</span>
+            </div>
+            <input
+              id="left-deadzone-slider"
+              type="range"
+              min="0"
+              max="20"
+              step="1"
+              value="5"
+              class="lab-slider w-full bg-slate-200 dark:bg-zinc-800"
+            />
+          </div>
+        </div>
+
+        <!-- Recommended In-Game Deadzone Card -->
+        <div id="left-deadzone-rec" class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/80 p-4 text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+          Resting Drift: <span class="font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">0.0%</span> → Recommended In-Game Deadzone: <strong class="font-mono text-cyan-600 dark:text-cyan-400 tabular-nums">2%</strong> for Call of Duty, Apex Legends &amp; Fortnite
+        </div>
+      </article>
+
+      <!-- Right Analog Stick Card -->
+      <article class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-semibold text-slate-900 dark:text-zinc-100">Right Analog Stick (R3)</h2>
+              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">72-sector circularity &amp; center drift monitor</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="right-drift-badge" class="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">● Healthy (&lt; 3%)</span>
+              <button
+                id="right-reset-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap shrink-0 min-h-[34px]"
+              >
+                Reset Trace
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas + Telemetry Grid -->
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
+            <div class="shrink-0">
+              <canvas
+                id="right-stick-canvas"
+                data-testid="right-stick-canvas"
+                width="260"
+                height="260"
+                class="w-[260px] h-[260px] rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 cursor-crosshair block"
+                aria-label="Right analog stick polar drift and 360 degree circularity canvas"
+              ></canvas>
+            </div>
+
+            <div class="w-full flex-1 space-y-4">
+              <!-- Axes Coordinates -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">X-Axis</div>
+                  <div id="right-x-val" class="text-base font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">+0.0000</div>
+                </div>
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Y-Axis</div>
+                  <div id="right-y-val" class="text-base font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">+0.0000</div>
+                </div>
+              </div>
+
+              <!-- Resting Drift & Live Tilt -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Resting Drift</div>
+                  <div id="right-resting-drift" class="text-lg font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400">0.0%</div>
+                </div>
+                <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                  <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Live Radial Tilt</div>
+                  <div id="right-live-tilt" class="text-lg font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0.0%</div>
+                </div>
+              </div>
+
+              <!-- Circularity Error & Benchmark -->
+              <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs text-slate-500 dark:text-zinc-400">Avg Circularity Error</span>
+                  <span id="right-sectors-count" class="text-xs font-mono tabular-nums text-slate-500 dark:text-zinc-400">0/72 sectors</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span id="right-circ-error" class="text-xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0.0%</span>
+                  <span id="right-circ-benchmark" class="text-xs font-mono font-medium text-slate-500 dark:text-zinc-400 text-right">Rotate 360° to measure</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deadzone Reference Slider -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <label for="right-deadzone-slider" class="font-medium text-slate-700 dark:text-zinc-300">Deadzone Reference Ring</label>
+              <span id="right-deadzone-label" class="font-mono font-semibold tabular-nums text-cyan-600 dark:text-cyan-400">5%</span>
+            </div>
+            <input
+              id="right-deadzone-slider"
+              type="range"
+              min="0"
+              max="20"
+              step="1"
+              value="5"
+              class="lab-slider w-full bg-slate-200 dark:bg-zinc-800"
+            />
+          </div>
+        </div>
+
+        <!-- Recommended In-Game Deadzone Card -->
+        <div id="right-deadzone-rec" class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/80 p-4 text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+          Resting Drift: <span class="font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">0.0%</span> → Recommended In-Game Deadzone: <strong class="font-mono text-cyan-600 dark:text-cyan-400 tabular-nums">2%</strong> for Call of Duty, Apex Legends &amp; Fortnite
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Polling Rate Monitor, Triggers & Button Matrix -->
+    <section aria-label="Polling Rate, Triggers, and Button Matrix" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+
+      <!-- Polling Rate (Hz) & Sparkline Card -->
+      <article class="lg:col-span-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="text-lg font-semibold text-slate-900 dark:text-zinc-100">Polling Rate &amp; Input Interval</h2>
+              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Live state-change cadence via performance.now()</p>
+            </div>
+            <button
+              id="polling-reset-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap shrink-0 min-h-[34px]"
+            >
+              Reset Peak
+            </button>
+          </div>
+
+          <!-- KPI Row -->
+          <div class="grid grid-cols-3 gap-3 mb-5">
+            <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+              <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Polling Rate</div>
+              <div class="flex items-baseline gap-1">
+                <span id="polling-hz" class="text-xl sm:text-2xl font-mono font-bold tabular-nums text-cyan-600 dark:text-cyan-400">0</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Hz</span>
+              </div>
+            </div>
+            <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+              <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Peak Hz</div>
+              <div class="flex items-baseline gap-1">
+                <span id="polling-peak" class="text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Hz</span>
+              </div>
+            </div>
+            <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+              <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Interval</div>
+              <div class="flex items-baseline gap-1">
+                <span id="polling-interval" class="text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0.0</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sparkline Canvas -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-zinc-400 mb-2">
+            <span>Rolling Input Frequency History</span>
+            <span>Move stick continuously</span>
+          </div>
+          <canvas
+            id="polling-sparkline-canvas"
+            data-testid="polling-sparkline-canvas"
+            width="460"
+            height="130"
+            class="w-full h-[130px] rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 block"
+            aria-label="Rolling polling rate sparkline chart"
+          ></canvas>
+        </div>
+      </article>
+
+      <!-- Analog Triggers, Rumble Test & Button Matrix Card -->
+      <article class="lg:col-span-7 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-zinc-100">Analog Triggers, Haptics &amp; Button Matrix</h2>
+            <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Verify 0–100% trigger travel, dual-rumble motors, and switch actuation</p>
+          </div>
+          <div class="text-xs font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
+            Total Presses: <strong id="total-press-count" class="text-slate-900 dark:text-zinc-100">0</strong>
+          </div>
+        </div>
+
+        <!-- Analog Triggers L2 / R2 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3.5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-medium text-slate-700 dark:text-zinc-300">Left Trigger (L2 / LT)</span>
+              <span id="l2-value-text" class="font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">0% (0.00)</span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+              <div id="l2-bar" class="h-full bg-cyan-500 transition-[width] duration-75" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3.5">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-medium text-slate-700 dark:text-zinc-300">Right Trigger (R2 / RT)</span>
+              <span id="r2-value-text" class="font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">0% (0.00)</span>
+            </div>
+            <div class="h-3 w-full rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+              <div id="r2-bar" class="h-full bg-indigo-500 transition-[width] duration-75" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Button Matrix -->
+        <div id="button-matrix" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 mb-5" aria-label="Controller Button Matrix">
+          <!-- Populated cleanly via JS -->
+        </div>
+
+        <!-- Dual-Rumble Haptics Test -->
+        <div class="pt-4 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <button
+            id="vibration-test-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 dark:border-zinc-700 bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
+          >
+            Test Vibration Motors
+          </button>
+          <p id="vibration-status" data-testid="vibration-status" class="text-xs font-mono text-slate-500 dark:text-zinc-400 leading-relaxed" role="status" aria-live="polite">
+            Connect a supported controller and press a button to test dual-rumble motors.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Honest Lab Notes & Browser Limits Callout -->
+    <section aria-label="Lab Notes and Browser Limits" class="mb-12 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/60 p-6">
+      <h2 class="text-base font-semibold text-slate-900 dark:text-zinc-100 mb-3">Lab Notes &amp; Browser Limits</h2>
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+        <li>
+          <strong class="text-slate-900 dark:text-zinc-200 font-medium block mb-1">1. Activation Privacy Gate</strong>
+          Browsers require a physical button press or stick movement while this tab is focused before exposing connected controllers via the W3C Gamepad API.
+        </li>
+        <li>
+          <strong class="text-slate-900 dark:text-zinc-200 font-medium block mb-1">2. Haptic Motor Support</strong>
+          Dual-rumble vibration (<code class="font-mono text-xs text-slate-800 dark:text-zinc-200">vibrationActuator</code>) varies across Chromium, Firefox, macOS, and mobile OSes; iOS Safari currently restricts web rumble playback.
+        </li>
+        <li>
+          <strong class="text-slate-900 dark:text-zinc-200 font-medium block mb-1">3. Browser Polling vs. USB Bus</strong>
+          Browser polling intervals reflect display <code class="font-mono text-xs text-slate-800 dark:text-zinc-200">requestAnimationFrame</code> timing rather than a dedicated kernel USB bus analyzer, so peak Hz generally aligns with your monitor refresh rate.
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Internal Linking Module: More Gaming Tools on Mohit Tools -->
+    <section aria-label="More Gaming Tools on Mohit Tools" class="mb-14">
+      <div class="flex items-baseline justify-between gap-4 mb-5">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">More Gaming Tools on Mohit Tools</h2>
+        <a href="/#tools" class="text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0">View all tools →</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="/tools/ps5-storage-calculator/" class="group rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 hover:border-cyan-500/60 dark:hover:border-cyan-500/60 transition-colors block">
+          <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mb-2">Console Hardware Utility</div>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors mb-2">
+            PS5 Storage Calculator &amp; Visualizer
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Plan NVMe M.2 SSD expansion upgrades, calculate usable formatted GiB vs. advertised TB, and visualize exact install capacities across your game library.
+          </p>
+        </a>
+
+        <a href="/tools/leonida-tracker/" class="group rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 hover:border-cyan-500/60 dark:hover:border-cyan-500/60 transition-colors block">
+          <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400 mb-2">Interactive Reference</div>
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors mb-2">
+            GTA 6 Cheat Codes &amp; 100% Progress Tracker
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            Browse verified PlayStation, Xbox, and PC button-combo cheat references alongside a persistent client-side 100% story and collectible completion checklist.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Educational Guides & Technical Reference Tables -->
+    <article class="space-y-12 mb-14">
+
+      <!-- Guide 1: PS5 DualSense & Xbox Stick Drift & Circularity Test Guide -->
+      <section class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-4">
+          PS5 DualSense &amp; Xbox Stick Drift &amp; Circularity Test Guide
+        </h2>
+        <p class="text-slate-600 dark:text-zinc-400 leading-relaxed mb-6">
+          Analog stick drift occurs when a worn carbon-film potentiometer track, fatigued centering spring, or dust contamination causes a resting thumbstick to report a non-zero X/Y coordinate. Follow this three-step diagnostic workflow before adjusting your in-game deadzones or filing a warranty claim.
+        </p>
+
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+          <li class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <strong class="block text-slate-900 dark:text-zinc-100 mb-1.5">Step 1: Measure Resting Center</strong>
+            Place the controller on a flat desk, flick each stick lightly in four cardinal directions, and release it completely. Observe the Resting Drift percentage over 5 seconds to capture worst-case centering offset.
+          </li>
+          <li class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <strong class="block text-slate-900 dark:text-zinc-100 mb-1.5">Step 2: Apply Deadzone Buffer</strong>
+            Add a 2% safety margin on top of your measured resting drift. Use the Deadzone Reference Ring slider to confirm the resting crosshair stays comfortably inside the ring after quick stick releases.
+          </li>
+          <li class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <strong class="block text-slate-900 dark:text-zinc-100 mb-1.5">Step 3: Trace the 360° Rim</strong>
+            Slowly rotate each thumbstick twice around its outer plastic housing until all 72 angular sectors turn solid, then inspect the Average Circularity Error (%) and check for flat spots along diagonal corners.
+          </li>
+        </ol>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-zinc-800 text-xs font-mono uppercase text-slate-500 dark:text-zinc-400">
+                <th class="py-3 pr-4">Resting Radial Drift</th>
+                <th class="py-3 pr-4">Condition Rating</th>
+                <th class="py-3 pr-4">Recommended FPS Deadzone</th>
+                <th class="py-3">Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-zinc-800 text-slate-700 dark:text-zinc-300">
+              <tr>
+                <td class="py-3.5 pr-4 font-mono tabular-nums font-medium text-emerald-600 dark:text-emerald-400">0.0% – 2.9%</td>
+                <td class="py-3.5 pr-4 font-medium">Healthy Calibration</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">2% – 5%</td>
+                <td class="py-3.5">Normal spring centering tolerance; ideal for competitive shooters.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-mono tabular-nums font-medium text-amber-600 dark:text-amber-400">3.0% – 7.0%</td>
+                <td class="py-3.5 pr-4 font-medium">Minor Potentiometer Wear</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">5% – 9%</td>
+                <td class="py-3.5">Raise inner deadzone using the 2% buffer rule or clean sensor with contact cleaner.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-mono tabular-nums font-medium text-rose-600 dark:text-rose-400">7.1% – 15.0%+</td>
+                <td class="py-3.5 pr-4 font-medium">Active Stick Drift</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">10% – 17%+</td>
+                <td class="py-3.5">Significant track degradation; export PNG proof for warranty return or Hall/TMR swap.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Guide 2: Hall Effect & TMR Joystick Circularity Error Checker Explained -->
+      <section class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-4">
+          Hall Effect &amp; TMR Joystick Circularity Error Checker Explained
+        </h2>
+        <p class="text-slate-600 dark:text-zinc-400 leading-relaxed mb-6">
+          Our circularity engine divides the full 360° stick perimeter into 72 discrete 5° angular sectors and measures how closely your maximum outer-rim travel matches the ideal unit circle (<span class="font-mono">r = 1.00</span>). Importantly, higher circularity error on a brand-new factory controller does not automatically mean it is broken—stock Sony and Microsoft firmware intentionally over-scales diagonal axes slightly so players hit 100% sprint velocity at any diagonal angle.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-zinc-800 text-xs font-mono uppercase text-slate-500 dark:text-zinc-400">
+                <th class="py-3 pr-4">Module Technology</th>
+                <th class="py-3 pr-4">Typical Circularity Error</th>
+                <th class="py-3 pr-4">Drift Resistance</th>
+                <th class="py-3">Real-World Behavior</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-zinc-800 text-slate-700 dark:text-zinc-300">
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-slate-900 dark:text-zinc-100">Stock Potentiometer (ALPS)</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">6% – 15%</td>
+                <td class="py-3.5 pr-4">Moderate (friction wear)</td>
+                <td class="py-3.5">Standard factory DualSense &amp; Xbox Series tuning; expect square-ish diagonal overshoot.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-slate-900 dark:text-zinc-100">Hall Effect Magnetic</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums text-emerald-600 dark:text-emerald-400">1% – 5%</td>
+                <td class="py-3.5 pr-4">High (contactless sensor)</td>
+                <td class="py-3.5">Zero carbon wiper friction; tight circular mapping when properly firmware-calibrated.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-slate-900 dark:text-zinc-100">TMR (Tunnel Magnetoresistance)</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums text-emerald-600 dark:text-emerald-400">1% – 4%</td>
+                <td class="py-3.5 pr-4">Very High (low power)</td>
+                <td class="py-3.5">Finer micro-aiming resolution and lower battery draw than traditional Hall Effect modules.</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-rose-600 dark:text-rose-400">Worn / Obstructed Module</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums text-rose-600 dark:text-rose-400">20%+ or flat spots</td>
+                <td class="py-3.5 pr-4">Degraded</td>
+                <td class="py-3.5">Fails to reach outer 1.00 rim along one or more quadrants; causes sluggish turning or sprint cutoffs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Guide 3: Trigger Deadzone & Polling Rate Reference -->
+      <section class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-4">
+          Xbox &amp; DualSense Trigger Deadzone Test (0–100%) &amp; Polling Rate Reference
+        </h2>
+        <p class="text-slate-600 dark:text-zinc-400 leading-relaxed mb-6">
+          Linear triggers (<span class="font-mono">L2/LT</span> and <span class="font-mono">R2/RT</span>) should read <span class="font-mono tabular-nums">0% (0.00)</span> at rest and sweep smoothly to <span class="font-mono tabular-nums">100% (1.00)</span> at full bottom-out. If a trigger sticks at 3%–8% after release, racing sims may drag brakes or shooters may misfire. Below is a reference table comparing native hardware polling rates across wired USB and Bluetooth connections.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-zinc-800 text-xs font-mono uppercase text-slate-500 dark:text-zinc-400">
+                <th class="py-3 pr-4">Controller Model</th>
+                <th class="py-3 pr-4">Wired USB Polling</th>
+                <th class="py-3 pr-4">Bluetooth / Wireless</th>
+                <th class="py-3">Typical Input Interval</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-zinc-800 text-slate-700 dark:text-zinc-300">
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-slate-900 dark:text-zinc-100">PS5 DualSense / DualSense Edge</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">250 Hz (1000 Hz Edge)</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">~250 – 800 Hz</td>
+                <td class="py-3.5 font-mono tabular-nums">1.0 ms – 4.0 ms</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-slate-900 dark:text-zinc-100">Xbox Series X|S Wireless Controller</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">125 Hz (Xbox Protocol)</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">~125 Hz (BLE / Adapter)</td>
+                <td class="py-3.5 font-mono tabular-nums">8.0 ms</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-slate-900 dark:text-zinc-100">Nintendo Switch Pro Controller</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">125 Hz</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">~67 – 125 Hz</td>
+                <td class="py-3.5 font-mono tabular-nums">8.0 ms – 15.0 ms</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold text-slate-900 dark:text-zinc-100">Overclocked PC / Esports Gamepad</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums text-cyan-600 dark:text-cyan-400">1000 Hz – 2000 Hz</td>
+                <td class="py-3.5 pr-4 font-mono tabular-nums">250 Hz – 1000 Hz (2.4GHz)</td>
+                <td class="py-3.5 font-mono tabular-nums">0.5 ms – 1.0 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Guide 4: Used Controller Checklist -->
+      <section class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-4">
+          How to Test a Used Controller Before Buying (eBay, GameSale &amp; Warranty Checklist)
+        </h2>
+        <p class="text-slate-600 dark:text-zinc-400 leading-relaxed mb-5">
+          Buying or selling a pre-owned DualSense, Xbox Elite Series 2, or custom Scuf/Battle Beaver pad? Run through this 60-second inspection checklist and click <strong>Download Diagnostic Proof (PNG)</strong> to attach an objective health report to your listing or buyer message.
+        </p>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+          <li class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <strong class="text-slate-900 dark:text-zinc-100">1. Verify Centering After Hard Flicks:</strong> Push both sticks to full deflection and let go abruptly. Healthy springs settle under 3.0% resting drift every time without slow creep.
+          </li>
+          <li class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <strong class="text-slate-900 dark:text-zinc-100">2. Check L3 &amp; R3 Tactile Clicks:</strong> Depress both stick clicks while rotating at the rim to verify the micro-switches actuate cleanly without phantom axis spikes.
+          </li>
+          <li class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <strong class="text-slate-900 dark:text-zinc-100">3. Confirm 100% Trigger Saturation:</strong> Pull L2 and R2 slowly from 0% to 100% to catch worn conductive pads that max out at 85%–92% (common on Elite Series 2 hair-trigger locks).
+          </li>
+          <li class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/60 p-4">
+            <strong class="text-slate-900 dark:text-zinc-100">4. Inspect Dual-Rumble Motors:</strong> Run the vibration motor test over wired USB on a Chromium desktop browser to ensure both heavy low-frequency and light high-frequency weights spin evenly.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6 Detailed FAQs -->
+      <section aria-label="Frequently Asked Questions" class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-6 sm:p-8">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-6">
+          Frequently Asked Questions
+        </h2>
+        <div class="divide-y divide-slate-200 dark:divide-zinc-800">
+          <details class="py-4 group" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 dark:text-zinc-100">
+              <span>1. What percentage of stick drift is considered normal vs. defective?</span>
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              A healthy analog module typically rests between <span class="font-mono">0.0%</span> and <span class="font-mono">3.0%</span> radial offset due to mechanical spring tolerances. Values between <span class="font-mono">3.0%</span> and <span class="font-mono">7.0%</span> represent minor wear that can be safely compensated using a <span class="font-mono">5%–9%</span> inner deadzone. Resting drift above <span class="font-mono">7.0%</span>—especially unstable jitter—indicates worn potentiometer tracks or debris.
+            </p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 dark:text-zinc-100">
+              <span>2. What is a good 360° circularity error score?</span>
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Calibrated Hall Effect and TMR magnetic sticks typically achieve <span class="font-mono">1%–5%</span> average circularity error. Standard factory Xbox Series and PS5 DualSense potentiometer sticks normally measure <span class="font-mono">6%–15%</span> because manufacturers intentionally over-extend diagonals for consistent sprint activation. Scores of <span class="font-mono">20%+</span> or flat-spotted edges indicate physical wear or ring obstruction.
+            </p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 dark:text-zinc-100">
+              <span>3. Why is my controller not showing up right away in the browser?</span>
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Every modern browser implements a fingerprinting safeguard in the Gamepad API: connected controllers remain hidden from web pages until you press any physical button or trigger while this browser tab is focused.
+            </p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 dark:text-zinc-100">
+              <span>4. How do I calculate my exact in-game deadzone from resting drift?</span>
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Take your measured resting drift percentage and add a <span class="font-mono">2%</span> mechanical buffer for snap-back vibrations. For instance, if your stick rests at <span class="font-mono">4.1%</span> drift, set your inner deadzone in Call of Duty, Apex Legends, or Fortnite to <span class="font-mono">6%</span> (or <span class="font-mono">0.06</span>).
+            </p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 dark:text-zinc-100">
+              <span>5. Why does the browser polling rate cap at my monitor refresh rate?</span>
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Web browsers synchronize <span class="font-mono">navigator.getGamepads()</span> polling with <span class="font-mono">requestAnimationFrame</span>, which ticks at your display refresh rate (e.g., 60Hz, 120Hz, 144Hz, or 240Hz). Testing an overclocked 1000Hz USB polling rate beyond display refresh requires a native OS USB packet analyzer.
+            </p>
+          </details>
+
+          <details class="py-4 group">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slate-900 dark:text-zinc-100">
+              <span>6. Can I use the Diagnostic Proof PNG for eBay returns or warranty claims?</span>
+              <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              Yes. Clicking <strong>Download Diagnostic Proof (PNG)</strong> generates a crisp <span class="font-mono">800×420</span> Controller Health Card displaying the detected controller name, UTC &amp; local timestamp, Left and Right resting drift %, 360° circularity error %, and recommended deadzone values.
+            </p>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/90 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-400">
+      <div>© <span id="footer-year">2026</span> Mohit Tools · Client-Side Hardware Diagnostics</div>
+      <nav aria-label="Footer Navigation" class="flex flex-wrap items-center justify-center gap-5">
+        <a href="/" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Home</a>
+        <a href="/#tools" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">All Tools</a>
+        <a href="/about.html" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">About</a>
+        <a href="/privacy-policy.html" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Terms</a>
+        <a href="/contact.html" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Pure Core Diagnostic Math & Rules (Zero DOM Dependencies) -->
+  <script id="gamepad-core">
+    (function (root) {
+      function computeRadialMagnitude(x, y) {
+        return Math.sqrt(x * x + y * y);
+      }
+
+      function classifyDriftStatus(driftPct) {
+        if (driftPct < 3) {
+          return { tier: 'healthy', label: '● Healthy (< 3%)', shortLabel: 'Healthy' };
+        }
+        if (driftPct <= 7) {
+          return { tier: 'wear', label: '▲ Minor Wear (3–7%)', shortLabel: 'Minor Wear' };
+        }
+        return { tier: 'drift', label: '✖ Drift Detected (> 7%)', shortLabel: 'Drift Detected' };
+      }
+
+      function computeRecommendedDeadzone(restingDriftPct) {
+        var safeDrift = Number.isFinite(restingDriftPct) && restingDriftPct > 0 ? restingDriftPct : 0;
+        return Math.min(25, Math.max(2, Math.round(safeDrift + 2)));
+      }
+
+      function getSectorIndex(x, y, numSectors) {
+        var count = numSectors || 72;
+        var angle = Math.atan2(y, x);
+        if (angle < 0) angle += Math.PI * 2;
+        var idx = Math.floor((angle / (Math.PI * 2)) * count) % count;
+        return idx;
+      }
+
+      function computeCircularityStats(sectors) {
+        var sumError = 0;
+        var covered = 0;
+        var minReach = Infinity;
+        for (var i = 0; i < sectors.length; i++) {
+          var r = sectors[i];
+          if (r > 0) {
+            covered++;
+            sumError += Math.abs(r - 1.0) * 100;
+            if (r < minReach) minReach = r;
+          }
+        }
+        if (covered === 0) {
+          return {
+            avgErrorPct: 0,
+            coveredSectors: 0,
+            benchmarkLabel: 'Rotate 360° to measure',
+            benchmarkTier: 'idle'
+          };
+        }
+        var avgErrorPct = sumError / covered;
+        var hasFlatSpot = covered >= 36 && minReach < 0.78;
+        var benchmarkLabel = 'Rotate 360° to measure';
+        var benchmarkTier = 'idle';
+
+        if (covered >= 12) {
+          if (hasFlatSpot || avgErrorPct >= 18) {
+            benchmarkLabel = '20%+ / Flat Spots: Restricted Range';
+            benchmarkTier = 'drift';
+          } else if (avgErrorPct <= 5.5) {
+            benchmarkLabel = '1%–5%: Hall Effect / TMR Range';
+            benchmarkTier = 'healthy';
+          } else {
+            benchmarkLabel = '6%–15%: Normal Factory Potentiometer';
+            benchmarkTier = 'wear';
+          }
+        } else {
+          benchmarkLabel = 'Keep rotating (' + covered + '/72 sectors)';
+        }
+
+        return {
+          avgErrorPct: avgErrorPct,
+          coveredSectors: covered,
+          benchmarkLabel: benchmarkLabel,
+          benchmarkTier: benchmarkTier
+        };
+      }
+
+      function computePollingRateHz(deltaMs) {
+        if (!Number.isFinite(deltaMs) || deltaMs <= 0.25) return 0;
+        return Math.min(2000, Math.round(1000 / deltaMs));
+      }
+
+      function formatAxisValue(val) {
+        var num = Number.isFinite(val) ? val : 0;
+        var sign = num >= 0 ? '+' : '';
+        return sign + num.toFixed(4);
+      }
+
+      root.GamepadLabCore = {
+        computeRadialMagnitude: computeRadialMagnitude,
+        classifyDriftStatus: classifyDriftStatus,
+        computeRecommendedDeadzone: computeRecommendedDeadzone,
+        getSectorIndex: getSectorIndex,
+        computeCircularityStats: computeCircularityStats,
+        computePollingRateHz: computePollingRateHz,
+        formatAxisValue: formatAxisValue
+      };
+    })(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <!-- Main Interactive Hardware Lab Application -->
+  <script>
+    (function () {
+      'use strict';
+
+      var Core = window.GamepadLabCore;
+      var NUM_SECTORS = 72;
+
+      var BUTTON_MAP = [
+        { idx: 0, label: 'A / Cross' },
+        { idx: 1, label: 'B / Circle' },
+        { idx: 2, label: 'X / Square' },
+        { idx: 3, label: 'Y / Triangle' },
+        { idx: 4, label: 'L1 / LB' },
+        { idx: 5, label: 'R1 / RB' },
+        { idx: 8, label: 'Share / View' },
+        { idx: 9, label: 'Options / Menu' },
+        { idx: 10, label: 'L3 Click' },
+        { idx: 11, label: 'R3 Click' },
+        { idx: 12, label: 'D-Pad Up' },
+        { idx: 13, label: 'D-Pad Down' },
+        { idx: 14, label: 'D-Pad Left' },
+        { idx: 15, label: 'D-Pad Right' },
+        { idx: 16, label: 'Guide / Home' }
+      ];
+
+      var state = {
+        activeSlot: 0,
+        demoMode: false,
+        demoStartTime: 0,
+        totalPresses: 0,
+        prevButtonStates: new Array(17).fill(false),
+        lastInputSig: '',
+        lastChangeTime: 0,
+        currentHz: 0,
+        peakHz: 0,
+        currentIntervalMs: 0,
+        hzHistory: new Array(60).fill(0),
+        connectedName: 'Connect via USB or Bluetooth and press any button',
+        mapping: 'none',
+        isConnected: false,
+        triggers: { l2: 0, r2: 0 },
+        sticks: {
+          left: createStickState(5),
+          right: createStickState(5)
+        }
+      };
+
+      function createStickState(defaultDeadzone) {
+        return {
+          x: 0,
+          y: 0,
+          liveTiltPct: 0,
+          restingDriftPct: 0,
+          deadzonePct: defaultDeadzone,
+          sectors: new Float32Array(NUM_SECTORS),
+          trail: []
+        };
+      }
+
+      // DOM References
+      var dom = {
+        footerYear: document.getElementById('footer-year'),
+        themeToggle: document.getElementById('theme-toggle'),
+        themeLabel: document.getElementById('theme-label'),
+        connectionStatusText: document.getElementById('connection-status-text'),
+        mappingStatusText: document.getElementById('mapping-status-text'),
+        controllerName: document.getElementById('controller-name'),
+        slotButtons: document.querySelectorAll('.slot-btn'),
+        demoToggleBtn: document.getElementById('demo-toggle-btn'),
+        exportPngBtn: document.getElementById('export-png-btn'),
+        exportFeedback: document.getElementById('export-feedback'),
+        pollingResetBtn: document.getElementById('polling-reset-btn'),
+        pollingHz: document.getElementById('polling-hz'),
+        pollingPeak: document.getElementById('polling-peak'),
+        pollingInterval: document.getElementById('polling-interval'),
+        pollingCanvas: document.getElementById('polling-sparkline-canvas'),
+        l2Bar: document.getElementById('l2-bar'),
+        l2Text: document.getElementById('l2-value-text'),
+        r2Bar: document.getElementById('r2-bar'),
+        r2Text: document.getElementById('r2-value-text'),
+        buttonMatrix: document.getElementById('button-matrix'),
+        totalPressCount: document.getElementById('total-press-count'),
+        vibrationBtn: document.getElementById('vibration-test-btn'),
+        vibrationStatus: document.getElementById('vibration-status'),
+        left: {
+          canvas: document.getElementById('left-stick-canvas'),
+          xVal: document.getElementById('left-x-val'),
+          yVal: document.getElementById('left-y-val'),
+          restingDrift: document.getElementById('left-resting-drift'),
+          liveTilt: document.getElementById('left-live-tilt'),
+          driftBadge: document.getElementById('left-drift-badge'),
+          circError: document.getElementById('left-circ-error'),
+          sectorsCount: document.getElementById('left-sectors-count'),
+          circBenchmark: document.getElementById('left-circ-benchmark'),
+          deadzoneSlider: document.getElementById('left-deadzone-slider'),
+          deadzoneLabel: document.getElementById('left-deadzone-label'),
+          deadzoneRec: document.getElementById('left-deadzone-rec'),
+          resetBtn: document.getElementById('left-reset-btn')
+        },
+        right: {
+          canvas: document.getElementById('right-stick-canvas'),
+          xVal: document.getElementById('right-x-val'),
+          yVal: document.getElementById('right-y-val'),
+          restingDrift: document.getElementById('right-resting-drift'),
+          liveTilt: document.getElementById('right-live-tilt'),
+          driftBadge: document.getElementById('right-drift-badge'),
+          circError: document.getElementById('right-circ-error'),
+          sectorsCount: document.getElementById('right-sectors-count'),
+          circBenchmark: document.getElementById('right-circ-benchmark'),
+          deadzoneSlider: document.getElementById('right-deadzone-slider'),
+          deadzoneLabel: document.getElementById('right-deadzone-label'),
+          deadzoneRec: document.getElementById('right-deadzone-rec'),
+          resetBtn: document.getElementById('right-reset-btn')
+        }
+      };
+
+      if (dom.footerYear) {
+        dom.footerYear.textContent = String(new Date().getFullYear());
+      }
+
+      // Build Button Matrix DOM
+      var buttonCells = {};
+      BUTTON_MAP.forEach(function (item) {
+        var el = document.createElement('div');
+        el.dataset.btnIndex = String(item.idx);
+        el.className = 'rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 px-2.5 py-2 text-center transition-colors';
+        el.innerHTML =
+          '<div class="text-[11px] font-medium text-slate-600 dark:text-zinc-400 truncate">' + item.label + '</div>' +
+          '<div class="text-[10px] font-mono tabular-nums text-slate-400 dark:text-zinc-500 mt-0.5">B' + item.idx + '</div>';
+        dom.buttonMatrix.appendChild(el);
+        buttonCells[item.idx] = el;
+      });
+
+      // Theme Sync
+      function syncThemeUI() {
+        var isDark = document.documentElement.classList.contains('dark');
+        dom.themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        dom.themeToggle.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+      }
+      syncThemeUI();
+
+      dom.themeToggle.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeUI();
+      });
+
+      // High-DPI Canvas Setup Helper
+      function prepareCanvas(canvas, cssWidth, cssHeight) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var targetW = Math.round(cssWidth * dpr);
+        var targetH = Math.round(cssHeight * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        var ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+      }
+
+      // Slot Switcher
+      dom.slotButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var slot = parseInt(btn.dataset.slot, 10);
+          state.activeSlot = slot;
+          dom.slotButtons.forEach(function (other) {
+            var active = parseInt(other.dataset.slot, 10) === slot;
+            other.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              other.className = 'slot-btn px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[34px] bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-sm';
+            } else {
+              other.className = 'slot-btn px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[34px] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100';
+            }
+          });
+          resetStick('left');
+          resetStick('right');
+          resetPolling();
+        });
+      });
+
+      // Reset Handlers
+      function resetStick(side) {
+        var s = state.sticks[side];
+        s.sectors.fill(0);
+        s.trail = [];
+        s.restingDriftPct = 0;
+        updateStickUI(side);
+      }
+
+      function resetPolling() {
+        state.currentHz = 0;
+        state.peakHz = 0;
+        state.currentIntervalMs = 0;
+        state.hzHistory.fill(0);
+        state.lastChangeTime = 0;
+      }
+
+      dom.left.resetBtn.addEventListener('click', function () { resetStick('left'); });
+      dom.right.resetBtn.addEventListener('click', function () { resetStick('right'); });
+      dom.pollingResetBtn.addEventListener('click', resetPolling);
+
+      // Deadzone Sliders
+      function bindDeadzoneSlider(side) {
+        dom[side].deadzoneSlider.addEventListener('input', function (e) {
+          var val = parseInt(e.target.value, 10);
+          state.sticks[side].deadzonePct = val;
+          dom[side].deadzoneLabel.textContent = val + '%';
+        });
+      }
+      bindDeadzoneSlider('left');
+      bindDeadzoneSlider('right');
+
+      // Demo Mode Toggle
+      dom.demoToggleBtn.addEventListener('click', function () {
+        state.demoMode = !state.demoMode;
+        state.demoStartTime = 0;
+        dom.demoToggleBtn.setAttribute('aria-pressed', state.demoMode ? 'true' : 'false');
+        if (state.demoMode) {
+          dom.demoToggleBtn.textContent = 'Exit Demo Mode';
+          dom.demoToggleBtn.className = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-500/40 bg-emerald-600 text-white hover:bg-emerald-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 whitespace-nowrap shrink-0 min-h-[42px]';
+          resetStick('left');
+          resetStick('right');
+          resetPolling();
+          state.prevButtonStates.fill(false);
+        } else {
+          dom.demoToggleBtn.textContent = 'Simulate Controller (Demo Mode)';
+          dom.demoToggleBtn.className = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-indigo-500/40 bg-indigo-600 text-white hover:bg-indigo-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 whitespace-nowrap shrink-0 min-h-[42px]';
+          resetStick('left');
+          resetStick('right');
+          resetPolling();
+        }
+      });
+
+      // Gamepad Connection Events
+      window.addEventListener('gamepadconnected', function (e) {
+        if (e.gamepad && e.gamepad.index === state.activeSlot) {
+          state.isConnected = true;
+        }
+      });
+
+      window.addEventListener('gamepaddisconnected', function (e) {
+        if (e.gamepad && e.gamepad.index === state.activeSlot) {
+          state.isConnected = false;
+        }
+      });
+
+      // Vibration Test Button
+      dom.vibrationBtn.addEventListener('click', function () {
+        if (state.demoMode) {
+          dom.vibrationStatus.textContent = 'Demo Mode active: physical rumble requires a real connected USB/Bluetooth controller in a supported browser.';
+          dom.vibrationStatus.className = 'text-xs font-mono text-amber-600 dark:text-amber-400 leading-relaxed';
+          return;
+        }
+        var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        var gp = pads[state.activeSlot];
+        if (!gp) {
+          dom.vibrationStatus.textContent = 'No physical controller detected in Player ' + (state.activeSlot + 1) + '. Press a button on your gamepad first.';
+          dom.vibrationStatus.className = 'text-xs font-mono text-amber-600 dark:text-amber-400 leading-relaxed';
+          return;
+        }
+        if (gp.vibrationActuator && typeof gp.vibrationActuator.playEffect === 'function') {
+          gp.vibrationActuator.playEffect('dual-rumble', {
+            startDelay: 0,
+            duration: 600,
+            strongMagnitude: 0.8,
+            weakMagnitude: 0.5
+          }).then(function () {
+            dom.vibrationStatus.textContent = 'Dual-rumble motor pulse triggered (600ms, 80% strong / 50% weak).';
+            dom.vibrationStatus.className = 'text-xs font-mono text-emerald-600 dark:text-emerald-400 leading-relaxed';
+          }).catch(function (err) {
+            dom.vibrationStatus.textContent = 'Browser or driver rejected haptic playback: ' + (err && err.message ? err.message : 'unsupported effect');
+            dom.vibrationStatus.className = 'text-xs font-mono text-rose-600 dark:text-rose-400 leading-relaxed';
+          });
+        } else if (gp.hapticActuators && gp.hapticActuators.length > 0 && typeof gp.hapticActuators[0].pulse === 'function') {
+          gp.hapticActuators[0].pulse(0.8, 600);
+          dom.vibrationStatus.textContent = 'Legacy haptic actuator pulse triggered (600ms).';
+          dom.vibrationStatus.className = 'text-xs font-mono text-emerald-600 dark:text-emerald-400 leading-relaxed';
+        } else {
+          dom.vibrationStatus.textContent = 'Haptics unsupported: this browser or controller driver does not expose Web Gamepad vibrationActuator.';
+          dom.vibrationStatus.className = 'text-xs font-mono text-amber-600 dark:text-amber-400 leading-relaxed';
+        }
+      });
+
+      // Deterministic Realistic Demo Frame Generator
+      function getDemoSample(now) {
+        if (state.demoStartTime === 0) {
+          state.demoStartTime = now;
+        }
+        var elapsed = Math.max(0, (now - state.demoStartTime) / 1000);
+        var cycle = elapsed % 7.0;
+
+        // Left Stick: first 2.0s sits at realistic 4.1% micro-drift (+0.036, -0.020) with micro jitter,
+        // next 3.5s sweeps a smooth 360-degree outer rim (~3.5% Hall Effect / TMR circularity),
+        // remaining 1.5s settles back to 4.1% resting drift.
+        var lx, ly;
+        if (cycle < 2.0 || cycle >= 5.5) {
+          lx = 0.036 + Math.sin(elapsed * 5.2) * 0.0025;
+          ly = -0.020 + Math.cos(elapsed * 4.1) * 0.0025;
+        } else {
+          var tL = (cycle - 2.0) / 3.5;
+          var angL = tL * Math.PI * 2;
+          var rL = 0.99 + 0.032 * Math.sin(angL * 4 + 0.4);
+          lx = Math.cos(angL) * rL;
+          ly = Math.sin(angL) * rL;
+        }
+
+        // Right Stick: first 1.5s rests at healthy ~1.4% (+0.011, +0.009),
+        // next 3.8s sweeps 360-degree rim (~8.5% factory potentiometer diagonal profile),
+        // remaining 1.7s rests at ~1.4%.
+        var rx, ry;
+        if (cycle < 1.5 || cycle >= 5.3) {
+          rx = 0.011 + Math.cos(elapsed * 4.5) * 0.002;
+          ry = 0.009 + Math.sin(elapsed * 3.9) * 0.002;
+        } else {
+          var tR = (cycle - 1.5) / 3.8;
+          var angR = tR * Math.PI * 2;
+          var rR = 1.01 + 0.085 * Math.abs(Math.sin(angR * 2));
+          rx = Math.cos(angR) * rR;
+          ry = Math.sin(angR) * rR;
+        }
+
+        // Analog triggers smooth pulse
+        var l2 = Math.max(0, Math.min(1, 0.5 + 0.5 * Math.sin(elapsed * 1.9 - 1.0)));
+        var r2 = Math.max(0, Math.min(1, 0.5 + 0.5 * Math.sin(elapsed * 2.3)));
+
+        // Cycle a button highlight every 0.45s
+        var activeBtnIdx = Math.floor(elapsed / 0.45) % BUTTON_MAP.length;
+        var targetBtn = BUTTON_MAP[activeBtnIdx] ? BUTTON_MAP[activeBtnIdx].idx : 0;
+        var buttons = new Array(17).fill(null).map(function (_, idx) {
+          var pressed = idx === targetBtn;
+          if (idx === 6) return { pressed: l2 > 0.1, value: l2 };
+          if (idx === 7) return { pressed: r2 > 0.1, value: r2 };
+          return { pressed: pressed, value: pressed ? 1 : 0 };
+        });
+
+        return {
+          id: 'Sony DualSense Wireless Controller (Demo Simulator)',
+          mapping: 'standard',
+          axes: [lx, ly, rx, ry],
+          buttons: buttons
+        };
+      }
+
+      // Process Stick Sample
+      function processStick(side, x, y) {
+        var s = state.sticks[side];
+        s.x = x;
+        s.y = y;
+
+        var r = Core.computeRadialMagnitude(x, y);
+        s.liveTiltPct = r * 100;
+
+        // Resting drift updates when stick is near center (r < 0.25)
+        if (r < 0.25) {
+          var currentPct = r * 100;
+          if (s.restingDriftPct === 0) {
+            s.restingDriftPct = currentPct;
+          } else {
+            s.restingDriftPct = s.restingDriftPct * 0.85 + currentPct * 0.15;
+          }
+        }
+
+        // Record 360-degree circularity sectors when deflected toward outer rim (r > 0.35)
+        if (r > 0.35) {
+          var idx = Core.getSectorIndex(x, y, NUM_SECTORS);
+          var clampedReach = Math.min(r, 1.35);
+          if (clampedReach > s.sectors[idx]) {
+            s.sectors[idx] = clampedReach;
+          }
+        }
+
+        s.trail.push({ x: x, y: y });
+        if (s.trail.length > 42) {
+          s.trail.shift();
+        }
+      }
+
+      // Update Stick DOM Readouts
+      function updateStickUI(side) {
+        var s = state.sticks[side];
+        var refs = dom[side];
+
+        refs.xVal.textContent = Core.formatAxisValue(s.x);
+        refs.yVal.textContent = Core.formatAxisValue(s.y);
+        refs.restingDrift.textContent = s.restingDriftPct.toFixed(1) + '%';
+        refs.liveTilt.textContent = s.liveTiltPct.toFixed(1) + '%';
+
+        var status = Core.classifyDriftStatus(s.restingDriftPct);
+        refs.driftBadge.textContent = status.label;
+        if (status.tier === 'healthy') {
+          refs.driftBadge.className = 'text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap';
+          refs.restingDrift.className = 'text-lg font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400';
+        } else if (status.tier === 'wear') {
+          refs.driftBadge.className = 'text-xs font-mono font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap';
+          refs.restingDrift.className = 'text-lg font-mono font-bold tabular-nums text-amber-600 dark:text-amber-400';
+        } else {
+          refs.driftBadge.className = 'text-xs font-mono font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap';
+          refs.restingDrift.className = 'text-lg font-mono font-bold tabular-nums text-rose-600 dark:text-rose-400';
+        }
+
+        var circ = Core.computeCircularityStats(s.sectors);
+        refs.circError.textContent = circ.coveredSectors > 0 ? circ.avgErrorPct.toFixed(1) + '%' : '0.0%';
+        refs.sectorsCount.textContent = circ.coveredSectors + '/72 sectors';
+        refs.circBenchmark.textContent = circ.benchmarkLabel;
+        if (circ.benchmarkTier === 'healthy') {
+          refs.circBenchmark.className = 'text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 text-right';
+        } else if (circ.benchmarkTier === 'wear') {
+          refs.circBenchmark.className = 'text-xs font-mono font-medium text-cyan-600 dark:text-cyan-400 text-right';
+        } else if (circ.benchmarkTier === 'drift') {
+          refs.circBenchmark.className = 'text-xs font-mono font-medium text-rose-600 dark:text-rose-400 text-right';
+        } else {
+          refs.circBenchmark.className = 'text-xs font-mono font-medium text-slate-500 dark:text-zinc-400 text-right';
+        }
+
+        var recDz = Core.computeRecommendedDeadzone(s.restingDriftPct);
+        refs.deadzoneRec.innerHTML =
+          'Resting Drift: <span class="font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">' +
+          s.restingDriftPct.toFixed(1) +
+          '%</span> → Recommended In-Game Deadzone: <strong class="font-mono text-cyan-600 dark:text-cyan-400 tabular-nums">' +
+          recDz +
+          '%</strong> for Call of Duty, Apex Legends &amp; Fortnite';
+      }
+
+      // Render Polar Stick Canvas
+      function drawStickCanvas(side) {
+        var canvas = dom[side].canvas;
+        var s = state.sticks[side];
+        var size = 260;
+        var ctx = prepareCanvas(canvas, size, size);
+        var isDark = document.documentElement.classList.contains('dark');
+
+        var cx = size / 2;
+        var cy = size / 2;
+        var radius = 98;
+
+        ctx.clearRect(0, 0, size, size);
+
+        // Background
+        ctx.fillStyle = isDark ? '#09090b' : '#f8fafc';
+        ctx.fillRect(0, 0, size, size);
+
+        // Polar concentric rings (0.25, 0.50, 0.75, 1.00)
+        var rings = [0.25, 0.5, 0.75, 1.0];
+        rings.forEach(function (frac) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * frac, 0, Math.PI * 2);
+          ctx.strokeStyle = frac === 1.0
+            ? (isDark ? 'rgba(161, 161, 170, 0.45)' : 'rgba(100, 116, 139, 0.5)')
+            : (isDark ? 'rgba(63, 63, 70, 0.55)' : 'rgba(203, 213, 225, 0.8)');
+          ctx.lineWidth = frac === 1.0 ? 1.5 : 1;
+          ctx.stroke();
+        });
+
+        // Crosshairs
+        ctx.beginPath();
+        ctx.moveTo(cx - radius - 10, cy);
+        ctx.lineTo(cx + radius + 10, cy);
+        ctx.moveTo(cx, cy - radius - 10);
+        ctx.lineTo(cx, cy + radius + 10);
+        ctx.strokeStyle = isDark ? 'rgba(82, 82, 91, 0.6)' : 'rgba(148, 163, 184, 0.65)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Axis edge labels
+        ctx.fillStyle = isDark ? '#71717a' : '#64748b';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('-1.0', cx, cy - radius - 14);
+        ctx.fillText('+1.0', cx, cy + radius + 21);
+        ctx.textAlign = 'left';
+        ctx.fillText('-1.0', 6, cy - 5);
+        ctx.textAlign = 'right';
+        ctx.fillText('+1.0', size - 6, cy - 5);
+
+        // 72-Sector Circularity Trace Polygon
+        var anySector = false;
+        for (var i = 0; i < NUM_SECTORS; i++) {
+          if (s.sectors[i] > 0) {
+            anySector = true;
+            break;
+          }
+        }
+        if (anySector) {
+          ctx.beginPath();
+          var started = false;
+          for (var j = 0; j < NUM_SECTORS; j++) {
+            var sectorR = s.sectors[j];
+            if (sectorR > 0) {
+              var theta = ((j + 0.5) / NUM_SECTORS) * Math.PI * 2;
+              var px = cx + Math.cos(theta) * (sectorR * radius);
+              var py = cy + Math.sin(theta) * (sectorR * radius);
+              if (!started) {
+                ctx.moveTo(px, py);
+                started = true;
+              } else {
+                ctx.lineTo(px, py);
+              }
+            }
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(6, 182, 212, 0.16)';
+          ctx.fill();
+          ctx.strokeStyle = '#06b6d4';
+          ctx.lineWidth = 1.75;
+          ctx.stroke();
+        }
+
+        // Adjustable Deadzone Reference Ring
+        if (s.deadzonePct > 0) {
+          var dzRadius = (s.deadzonePct / 100) * radius;
+          ctx.beginPath();
+          ctx.arc(cx, cy, dzRadius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+          ctx.fill();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Fading Motion Trail
+        if (s.trail.length > 1) {
+          for (var k = 1; k < s.trail.length; k++) {
+            var alpha = (k / s.trail.length) * 0.55;
+            var p0 = s.trail[k - 1];
+            var p1 = s.trail[k];
+            ctx.beginPath();
+            ctx.moveTo(cx + p0.x * radius, cy + p0.y * radius);
+            ctx.lineTo(cx + p1.x * radius, cy + p1.y * radius);
+            ctx.strokeStyle = 'rgba(99, 102, 241, ' + alpha.toFixed(2) + ')';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+
+        // Live Stick Dot + Outer Halo
+        var dotX = cx + Math.max(-1.25, Math.min(1.25, s.x)) * radius;
+        var dotY = cy + Math.max(-1.25, Math.min(1.25, s.y)) * radius;
+        var driftStatus = Core.classifyDriftStatus(s.restingDriftPct);
+        var dotColor = driftStatus.tier === 'drift'
+          ? '#f43f5e'
+          : (driftStatus.tier === 'wear' ? '#f59e0b' : '#10b981');
+
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 8, 0, Math.PI * 2);
+        ctx.strokeStyle = dotColor;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+      }
+
+      // Render Polling Rate Sparkline
+      function drawPollingSparkline() {
+        var canvas = dom.pollingCanvas;
+        var rect = canvas.getBoundingClientRect();
+        var w = Math.max(240, Math.round(rect.width || 460));
+        var h = 130;
+        var ctx = prepareCanvas(canvas, w, h);
+        var isDark = document.documentElement.classList.contains('dark');
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = isDark ? '#09090b' : '#f8fafc';
+        ctx.fillRect(0, 0, w, h);
+
+        // Horizontal grid lines
+        ctx.strokeStyle = isDark ? 'rgba(63, 63, 70, 0.45)' : 'rgba(203, 213, 225, 0.75)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach(function (frac) {
+          var gy = Math.round(h * frac) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        });
+
+        var maxVal = Math.max(120, state.peakHz * 1.15);
+        var len = state.hzHistory.length;
+        var stepX = w / (len - 1);
+
+        ctx.beginPath();
+        for (var i = 0; i < len; i++) {
+          var val = state.hzHistory[i];
+          var px = i * stepX;
+          var py = h - 10 - (Math.min(val, maxVal) / maxVal) * (h - 22);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = '#06b6d4';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Subtle fill underneath
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        var grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(6, 182, 212, 0.24)');
+        grad.addColorStop(1, 'rgba(6, 182, 212, 0.0)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Scale label
+        ctx.fillStyle = isDark ? '#71717a' : '#64748b';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(Math.round(maxVal) + ' Hz max', 8, 14);
+      }
+
+      // Update Triggers & Button Matrix
+      function updateButtonsAndTriggers(buttons) {
+        var l2 = buttons[6] ? buttons[6].value : 0;
+        var r2 = buttons[7] ? buttons[7].value : 0;
+        state.triggers.l2 = l2;
+        state.triggers.r2 = r2;
+
+        dom.l2Bar.style.width = (l2 * 100).toFixed(1) + '%';
+        dom.l2Text.textContent = Math.round(l2 * 100) + '% (' + l2.toFixed(2) + ')';
+        dom.r2Bar.style.width = (r2 * 100).toFixed(1) + '%';
+        dom.r2Text.textContent = Math.round(r2 * 100) + '% (' + r2.toFixed(2) + ')';
+
+        for (var i = 0; i < 17; i++) {
+          var pressed = Boolean(buttons[i] && (buttons[i].pressed || buttons[i].value > 0.5));
+          if (pressed && !state.prevButtonStates[i]) {
+            state.totalPresses++;
+            dom.totalPressCount.textContent = String(state.totalPresses);
+          }
+          state.prevButtonStates[i] = pressed;
+
+          var cell = buttonCells[i];
+          if (cell) {
+            if (pressed) {
+              cell.className = 'rounded-lg border border-cyan-500 bg-cyan-500/15 dark:bg-cyan-500/20 px-2.5 py-2 text-center transition-colors';
+            } else {
+              cell.className = 'rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 px-2.5 py-2 text-center transition-colors';
+            }
+          }
+        }
+      }
+
+      // Main 60fps+ Telemetry Loop
+      function tick(now) {
+        var pad = null;
+
+        if (state.demoMode) {
+          pad = getDemoSample(now);
+          state.isConnected = true;
+        } else if (navigator.getGamepads) {
+          var pads = navigator.getGamepads();
+          var realPad = pads[state.activeSlot];
+          if (realPad && realPad.connected) {
+            pad = realPad;
+            state.isConnected = true;
+          } else {
+            state.isConnected = false;
+          }
+        }
+
+        if (pad) {
+          state.connectedName = pad.id || ('Gamepad Slot ' + (state.activeSlot + 1));
+          state.mapping = pad.mapping || 'raw';
+
+          dom.connectionStatusText.innerHTML = state.demoMode
+            ? '<span aria-hidden="true">●</span> Demo Simulation Active'
+            : '<span aria-hidden="true">●</span> Connected (Player ' + (state.activeSlot + 1) + ')';
+          dom.connectionStatusText.className = 'inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400';
+          dom.mappingStatusText.textContent = 'Mapping: ' + state.mapping;
+          dom.controllerName.textContent = state.connectedName;
+
+          var lx = pad.axes[0] || 0;
+          var ly = pad.axes[1] || 0;
+          var rx = pad.axes[2] || 0;
+          var ry = pad.axes[3] || 0;
+
+          // Polling Rate state-change detection
+          var sig = lx.toFixed(4) + ',' + ly.toFixed(4) + ',' + rx.toFixed(4) + ',' + ry.toFixed(4) + ',' +
+            (pad.buttons[6] ? pad.buttons[6].value.toFixed(3) : '0') + ',' +
+            (pad.buttons[7] ? pad.buttons[7].value.toFixed(3) : '0');
+          for (var b = 0; b < Math.min(17, pad.buttons.length); b++) {
+            sig += pad.buttons[b].pressed ? '1' : '0';
+          }
+
+          if (sig !== state.lastInputSig) {
+            if (state.lastChangeTime > 0) {
+              var dt = now - state.lastChangeTime;
+              var instHz = Core.computePollingRateHz(dt);
+              if (instHz > 0) {
+                state.currentHz = state.currentHz === 0 ? instHz : Math.round(state.currentHz * 0.7 + instHz * 0.3);
+                if (state.currentHz > state.peakHz) state.peakHz = state.currentHz;
+                state.currentIntervalMs = dt;
+                state.hzHistory.push(state.currentHz);
+                if (state.hzHistory.length > 60) state.hzHistory.shift();
+              }
+            }
+            state.lastChangeTime = now;
+            state.lastInputSig = sig;
+          }
+
+          processStick('left', lx, ly);
+          processStick('right', rx, ry);
+          updateStickUI('left');
+          updateStickUI('right');
+          updateButtonsAndTriggers(pad.buttons);
+        } else {
+          state.connectedName = 'Connect via USB or Bluetooth and press any button';
+          state.mapping = 'none';
+          dom.connectionStatusText.innerHTML = '<span aria-hidden="true">○</span> Waiting for Controller Input';
+          dom.connectionStatusText.className = 'inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-600 dark:text-amber-400';
+          dom.mappingStatusText.textContent = 'Mapping: none';
+          dom.controllerName.textContent = 'Connect via USB or Bluetooth and press any button';
+        }
+
+        dom.pollingHz.textContent = String(state.currentHz);
+        dom.pollingPeak.textContent = String(state.peakHz);
+        dom.pollingInterval.textContent = state.currentIntervalMs.toFixed(1);
+
+        drawStickCanvas('left');
+        drawStickCanvas('right');
+        drawPollingSparkline();
+
+        requestAnimationFrame(tick);
+      }
+
+      // One-Click Diagnostic Proof PNG Generator (800x420 Offscreen Canvas)
+      dom.exportPngBtn.addEventListener('click', function () {
+        var exportCanvas = document.createElement('canvas');
+        exportCanvas.width = 800;
+        exportCanvas.height = 420;
+        var ctx = exportCanvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, 800, 420);
+
+        // Subtle technical grid
+        ctx.fillStyle = 'rgba(63, 63, 70, 0.45)';
+        for (var gx = 24; gx < 800; gx += 24) {
+          for (var gy = 24; gy < 420; gy += 24) {
+            ctx.fillRect(gx, gy, 1, 1);
+          }
+        }
+
+        // Outer border
+        ctx.strokeStyle = '#27272a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(16, 16, 768, 388);
+
+        // Header Bar
+        ctx.fillStyle = '#18181b';
+        ctx.fillRect(17, 17, 766, 68);
+        ctx.strokeStyle = '#27272a';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(17, 85);
+        ctx.lineTo(783, 85);
+        ctx.stroke();
+
+        ctx.fillStyle = '#06b6d4';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText('CONTROLLER HEALTH CERTIFICATE', 36, 42);
+
+        ctx.fillStyle = '#f4f4f5';
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        var displayName = state.connectedName.length > 54
+          ? state.connectedName.slice(0, 51) + '...'
+          : state.connectedName;
+        ctx.fillText(displayName, 36, 68);
+
+        // Timestamp Top Right
+        var nowDate = new Date();
+        var utcStr = nowDate.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillText(utcStr, 764, 42);
+        ctx.fillText('Peak Polling: ' + state.peakHz + ' Hz  ·  Slot P' + (state.activeSlot + 1), 764, 66);
+        ctx.textAlign = 'left';
+
+        // Helper to draw Left / Right Stick Diagnostic Card
+        function drawCertPanel(x, y, title, stick) {
+          ctx.fillStyle = '#111114';
+          ctx.fillRect(x, y, 356, 238);
+          ctx.strokeStyle = '#27272a';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x, y, 356, 238);
+
+          var driftStatus = Core.classifyDriftStatus(stick.restingDriftPct);
+          var circ = Core.computeCircularityStats(stick.sectors);
+          var recDz = Core.computeRecommendedDeadzone(stick.restingDriftPct);
+          var statusColor = driftStatus.tier === 'drift'
+            ? '#f43f5e'
+            : (driftStatus.tier === 'wear' ? '#f59e0b' : '#10b981');
+
+          ctx.fillStyle = '#f4f4f5';
+          ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(title, x + 20, y + 30);
+
+          ctx.fillStyle = statusColor;
+          ctx.font = '600 12px "JetBrains Mono", monospace';
+          ctx.fillText(driftStatus.label, x + 20, y + 52);
+
+          // Metrics
+          var rows = [
+            ['Resting Drift:', stick.restingDriftPct.toFixed(1) + '%', statusColor],
+            ['Circularity Error:', (circ.coveredSectors > 0 ? circ.avgErrorPct.toFixed(1) + '%' : 'Not traced') + ' (' + circ.coveredSectors + '/72)', '#e4e4e7'],
+            ['Rec. Deadzone:', recDz + '% (w/ +2% buffer)', '#06b6d4'],
+            ['Benchmark:', circ.benchmarkLabel, '#a1a1aa']
+          ];
+
+          var ry = y + 92;
+          rows.forEach(function (row) {
+            ctx.fillStyle = '#71717a';
+            ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(row[0], x + 20, ry);
+
+            ctx.fillStyle = row[2];
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            ctx.fillText(row[1], x + 132, ry, 208);
+            ry += 34;
+          });
+        }
+
+        drawCertPanel(36, 106, 'Left Analog Stick (L3)', state.sticks.left);
+        drawCertPanel(408, 106, 'Right Analog Stick (R3)', state.sticks.right);
+
+        // Footer Verification Stamp
+        ctx.fillStyle = '#71717a';
+        ctx.font = '500 12px "JetBrains Mono", monospace';
+        ctx.fillText('Triggers Tested: L2 ' + Math.round(state.triggers.l2 * 100) + '% · R2 ' + Math.round(state.triggers.r2 * 100) + '% · Total Inputs: ' + state.totalPresses, 36, 378);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#06b6d4';
+        ctx.font = '600 12px "JetBrains Mono", monospace';
+        ctx.fillText('Verified via mohit-tools.com/tools/gamepad-tester/', 764, 378);
+
+        var fileStamp = nowDate.toISOString().replace(/[:.]/g, '-').slice(0, 19);
+        var link = document.createElement('a');
+        link.download = 'controller-health-proof-' + fileStamp + '.png';
+        link.href = exportCanvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        dom.exportFeedback.textContent = 'Diagnostic Proof PNG generated (' + link.download + ') at ' + utcStr + '.';
+        dom.exportFeedback.classList.remove('hidden');
+      });
+
+      // Start 60fps+ Telemetry Loop
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
+
