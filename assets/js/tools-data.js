@@ -247,6 +247,27 @@
       iconSvg:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>',
     },
+    {
+      id: 'pcb-trace-calculator',
+      title: 'PCB Trace Width & Voltage Drop Calculator (IPC-2221)',
+      shortTitle: 'PCB Trace Calculator',
+      category: 'Electronics',
+      description:
+        'Calculate safe external and internal PCB trace widths in mils and mm, simulate 2× round-trip VCC + GND voltage drop, check JLCPCB/PCBWay DRC limits, and copy KiCad net specs.',
+      url: '/tools/pcb-trace-calculator/',
+      keywords: [
+        'pcb trace width calculator',
+        'ipc 2221 calculator',
+        'pcb voltage drop calculator',
+        '2 oz copper trace current',
+        'kicad trace width',
+        'mils to mm pcb',
+      ],
+      badge: 'IPC-2221 Lab',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17v-5l4-4h6"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="8" r="1.5"/><path d="M13 17h4v-4"/></svg>',
+    },
   ];
 
   const TOOL_CATEGORIES = [

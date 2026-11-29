@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="en-US" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PCB Trace Width &amp; Voltage Drop Calculator (IPC-2221)</title>
+    <meta
+      name="description"
+      content="Calculate safe external &amp; internal PCB trace widths in mils and mm (IPC-2221), check 2x round-trip voltage drop, verify JLCPCB DRC limits, and copy KiCad specs."
+    />
+    <link rel="canonical" href="https://mohit-tools.com/tools/pcb-trace-calculator/" />
+
+    <!-- OpenGraph & Twitter Metadata -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohit Tools" />
+    <meta property="og:url" content="https://mohit-tools.com/tools/pcb-trace-calculator/" />
+    <meta property="og:title" content="PCB Trace Width &amp; Voltage Drop Calculator (IPC-2221)" />
+    <meta
+      property="og:description"
+      content="Calculate safe external &amp; internal PCB trace widths in mils and mm (IPC-2221), check 2x round-trip voltage drop, verify JLCPCB DRC limits, and copy KiCad specs."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PCB Trace Width &amp; Voltage Drop Calculator (IPC-2221)" />
+    <meta
+      name="twitter:description"
+      content="Calculate safe external &amp; internal PCB trace widths in mils and mm (IPC-2221), check 2x round-trip voltage drop, verify JLCPCB DRC limits, and copy KiCad specs."
+    />
+
+    <!-- Zero-FOUC Theme Initialization -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mohit_tools_theme');
+          var root = document.documentElement;
+          if (saved === 'light') {
+            root.classList.remove('dark');
+          } else {
+            root.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PCB Trace Width & Voltage Drop Calculator (IPC-2221)",
+        "url": "https://mohit-tools.com/tools/pcb-trace-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en-US",
+        "description": "Calculate safe external and internal PCB trace widths in mils and mm (IPC-2221), simulate 2x round-trip VCC + GND voltage drop, verify JLCPCB/PCBWay DRC limits, and copy KiCad net specs.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mohit Tools",
+          "url": "https://mohit-tools.com/"
+        }
+      }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": "en-US",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between IPC-2221 and IPC-2152?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IPC-2221 relies on empirical current-carrying charts originally published in 1954 (MIL-STD-275) that assume a single trace in still air without adjacent ground planes. IPC-2152 uses modern finite-element thermal modeling and accounts for board thickness, copper plane proximity, and ambient convection, often permitting narrower traces when thick ground planes act as heat spreaders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do internal PCB traces require roughly 2.6x more width than external traces?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "External traces sit on the surface where heat escapes directly into ambient air via convection and radiation (IPC-2221 constant k = 0.048). Internal traces are encapsulated inside FR-4 fiberglass epoxy, which has much lower thermal conductivity than air (k = 0.024). Because cross-sectional area scales with (I / k)^(1/0.725), halving k increases the required trace width by approximately 2^(1/0.725) ≈ 2.60 times."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I configure calculated trace widths as net classes in KiCad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In KiCad PCB Editor, open Board Setup -> Design Rules -> Net Classes. Create a new net class such as PWR_5V_2A, enter the calculated width in millimeters or mils into the Track Width column, and assign your power nets (e.g., +5V, +12V, GND) to that class. You can paste this calculator's Copy KiCad Net Spec output directly into your schematic or board documentation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is an acceptable voltage drop for 5V USB and 3.3V logic rails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep total round-trip (VCC + GND) PCB trace drop under 2% to 3% of the nominal rail voltage. On a 3.3V logic rail, a 3% budget equals 99 mV, leaving headroom for regulator tolerance and LDO dropout. On a 5V USB rail, keeping trace drop below 100 mV to 150 mV prevents brownouts when host ports already droop to 4.75V under load."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I upgrade from standard 1 oz copper to 2 oz copper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upgrade to 2 oz (70 µm) copper when continuous currents exceed 5A to 8A per trace and 1 oz traces become too wide to route cleanly, or when voltage drop and I²R heating remain excessive across long power buses. Doubling copper weight from 1 oz to 2 oz cuts the required trace width and DC resistance in half for the same temperature rise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I route a wide high-current trace into a narrow 0603 or QFP pad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Route the wide power trace or filled copper polygon as close as possible to the component, then neck down cleanly to match the pad width only for the final 1 mm to 2 mm entry into the pad. Short neck-downs add negligible resistance and let nearby copper act as a heat sink without violating solder-mask clearance or causing tombstoning on 0603 parts."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg-canvas: #fafafa;
+        --dot-color: rgba(24, 24, 27, 0.085);
+        --svg-bg: #f4f4f5;
+        --svg-grid: rgba(24, 24, 27, 0.06);
+        --svg-fr4: #d9e6c3;
+        --svg-fr4-stroke: #a3b888;
+        --svg-mask: #15803d;
+        --svg-mask-text: #166534;
+        --svg-dim: #3f3f46;
+        --svg-label: #18181b;
+        --svg-muted: #52525b;
+        --svg-pad: #cbd5e1;
+        --svg-pad-stroke: #64748b;
+        --svg-body: #334155;
+      }
+
+      html.dark {
+        --bg-canvas: #09090b;
+        --dot-color: rgba(255, 255, 255, 0.06);
+        --svg-bg: #111114;
+        --svg-grid: rgba(255, 255, 255, 0.045);
+        --svg-fr4: #1e2d24;
+        --svg-fr4-stroke: #334e3d;
+        --svg-mask: #064e3b;
+        --svg-mask-text: #6ee7b7;
+        --svg-dim: #a1a1aa;
+        --svg-label: #f4f4f5;
+        --svg-muted: #a1a1aa;
+        --svg-pad: #94a3b8;
+        --svg-pad-stroke: #cbd5e1;
+        --svg-body: #1e293b;
+      }
+
+      body {
+        background-color: var(--bg-canvas);
+        background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+
+      /* Remove native number input spinners for clean monospace alignment */
+      input[type='number']::-webkit-inner-spin-button,
+      input[type='number']::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      input[type='number'] {
+        -moz-appearance: textfield;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen font-sans antialiased text-zinc-900 dark:text-zinc-100 selection:bg-cyan-500/20 selection:text-cyan-700 dark:selection:text-cyan-300">
+    <!-- Minimal 3-Zone Top Navigation Bar -->
+    <header class="border-b border-zinc-200 dark:border-zinc-800 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-sm sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4 sm:gap-8">
+        <!-- Zone 1: Brand Wordmark -->
+        <a
+          href="/"
+          class="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
+        >
+          Mohit Tools
+        </a>
+
+        <!-- Zone 2: Minimal Center Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+          <a href="/" class="hover:text-zinc-950 dark:hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Home</a>
+          <a href="/#tools" class="hover:text-zinc-950 dark:hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">All Tools</a>
+          <a href="/about.html" class="hover:text-zinc-950 dark:hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">About</a>
+          <a href="/contact.html" class="hover:text-zinc-950 dark:hover:text-zinc-50 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Single Light / Dark Mode Toggle Button -->
+        <div class="flex items-center shrink-0">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Switch to light mode"
+            class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+          >
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span id="theme-toggle-label">Light Mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <!-- Breadcrumbs -->
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-2">
+        <a href="/" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#tools" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Tools</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-zinc-900 dark:text-zinc-200 font-medium">PCB Trace Width Calculator</span>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="mb-8 max-w-4xl">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight mb-3" style="text-wrap: balance;">
+          PCB Trace Width &amp; Voltage Drop Calculator (IPC-2221)
+        </h1>
+        <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Calculate safe external and internal copper trace widths in mils and mm, simulate 2&times; round-trip VCC + GND voltage drop, verify JLCPCB/PCBWay DRC limits, and copy KiCad net specs.
+        </p>
+      </section>
+
+      <!-- Quick One-Click Hardware Presets Bar -->
+      <section aria-label="Hardware Quick Presets" class="mb-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-4 sm:p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start lg:items-center">
+          <!-- Copper Weight Chips + Custom oz Input -->
+          <div class="lg:col-span-6 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400">Copper Weight</span>
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums" id="copper-thickness-hint">1.0 oz = 1.38 mil (35 &mu;m)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-copper-preset="0.5" class="copper-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0">
+                0.5 oz <span class="text-zinc-400 dark:text-zinc-500 font-mono">(17.5 &mu;m)</span>
+              </button>
+              <button type="button" data-copper-preset="1" class="copper-chip px-3 py-2 text-xs font-medium rounded-lg border border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 transition-colors whitespace-nowrap shrink-0">
+                1 oz <span class="opacity-75 font-mono">(35 &mu;m &mdash; Standard)</span>
+              </button>
+              <button type="button" data-copper-preset="2" class="copper-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0">
+                2 oz <span class="text-zinc-400 dark:text-zinc-500 font-mono">(70 &mu;m &mdash; High Current)</span>
+              </button>
+              <button type="button" data-copper-preset="3" class="copper-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0">
+                3 oz <span class="text-zinc-400 dark:text-zinc-500 font-mono">(105 &mu;m)</span>
+              </button>
+              <div class="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus-within:ring-2 focus-within:ring-cyan-500 overflow-hidden">
+                <label for="input-copper-oz" class="sr-only">Custom Copper Weight (oz/ft²)</label>
+                <input
+                  id="input-copper-oz"
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  max="20"
+                  value="1"
+                  class="w-16 px-2.5 py-1.5 text-xs font-mono tabular-nums bg-transparent text-zinc-900 dark:text-zinc-100 focus:outline-none text-right"
+                />
+                <span class="pr-2.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 select-none">oz/ft&sup2;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Power Rail Presets -->
+          <div class="lg:col-span-6 space-y-2">
+            <span class="block text-xs font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400">Power Rail Presets</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-rail-v="1.8" data-rail-i="0.5" class="rail-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0">
+                1.8V Core <span class="font-mono text-zinc-400 dark:text-zinc-500">(0.5A)</span>
+              </button>
+              <button type="button" data-rail-v="3.3" data-rail-i="1.0" class="rail-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0">
+                3.3V Logic <span class="font-mono text-zinc-400 dark:text-zinc-500">(1.0A)</span>
+              </button>
+              <button type="button" data-rail-v="5.0" data-rail-i="2.0" class="rail-chip px-3 py-2 text-xs font-medium rounded-lg border border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 transition-colors whitespace-nowrap shrink-0">
+                5V USB <span class="font-mono opacity-75">(2.0A)</span>
+              </button>
+              <button type="button" data-rail-v="12.0" data-rail-i="5.0" class="rail-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0">
+                12V Power <span class="font-mono text-zinc-400 dark:text-zinc-500">(5.0A)</span>
+              </button>
+              <button type="button" data-rail-v="24.0" data-rail-i="8.0" class="rail-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0">
+                24V Industrial <span class="font-mono text-zinc-400 dark:text-zinc-500">(8.0A)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Workspace: Inputs (Left) + Telemetry & Visualizers (Right) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-start">
+        <!-- Left Column: Parameter Inputs -->
+        <div class="lg:col-span-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-5 sm:p-6 space-y-6">
+          <!-- Solver Mode Segmented Toggle -->
+          <div>
+            <span class="block text-xs font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 mb-2">Solver Mode</span>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" role="group" aria-label="Solver Mode">
+              <button
+                id="mode-width-btn"
+                type="button"
+                aria-pressed="true"
+                class="px-3 py-2 text-xs font-semibold rounded-md bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm transition-colors whitespace-nowrap"
+              >
+                Find Width (from A)
+              </button>
+              <button
+                id="mode-current-btn"
+                type="button"
+                aria-pressed="false"
+                class="px-3 py-2 text-xs font-semibold rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap"
+              >
+                Find Max Current
+              </button>
+            </div>
+          </div>
+
+          <!-- Layer Type Toggle -->
+          <div>
+            <span class="block text-xs font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 mb-2">PCB Layer Location</span>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" role="group" aria-label="PCB Layer Location">
+              <button
+                id="layer-ext-btn"
+                type="button"
+                aria-pressed="true"
+                class="px-3 py-2 text-xs font-semibold rounded-md bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm transition-colors whitespace-nowrap"
+              >
+                External (Top / Bot)
+              </button>
+              <button
+                id="layer-int-btn"
+                type="button"
+                aria-pressed="false"
+                class="px-3 py-2 text-xs font-semibold rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap"
+              >
+                Internal (Inner Plane)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Primary Input: Current (Forward) OR Width (Reverse) -->
+          <div id="primary-current-group">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-current" class="text-sm font-medium text-zinc-800 dark:text-zinc-200">Load Current (<span class="font-mono">I</span>)</label>
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">Continuous DC</span>
+            </div>
+            <div class="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus-within:ring-2 focus-within:ring-cyan-500 overflow-hidden">
+              <input
+                id="input-current"
+                type="number"
+                step="0.1"
+                min="0.001"
+                value="2.0"
+                class="w-full px-3.5 py-2.5 text-base font-mono font-semibold tabular-nums bg-transparent text-zinc-950 dark:text-zinc-50 focus:outline-none"
+              />
+              <span class="px-3.5 py-2.5 text-xs font-mono font-medium text-zinc-500 dark:text-zinc-400 border-l border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 select-none whitespace-nowrap shrink-0">Amps (A)</span>
+            </div>
+          </div>
+
+          <div id="primary-width-group" class="hidden">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-width" class="text-sm font-medium text-zinc-800 dark:text-zinc-200">Existing Trace Width (<span class="font-mono">W</span>)</label>
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">Reverse Solver</span>
+            </div>
+            <div class="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus-within:ring-2 focus-within:ring-cyan-500 overflow-hidden">
+              <input
+                id="input-width"
+                type="number"
+                step="0.5"
+                min="0.01"
+                value="30.8"
+                class="w-full px-3.5 py-2.5 text-base font-mono font-semibold tabular-nums bg-transparent text-zinc-950 dark:text-zinc-50 focus:outline-none"
+              />
+              <label for="select-width-unit" class="sr-only">Trace width unit</label>
+              <select
+                id="select-width-unit"
+                class="px-3 py-2.5 text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 border-l border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 focus:outline-none cursor-pointer shrink-0 min-w-[4.75rem]"
+              >
+                <option value="mils">mils</option>
+                <option value="mm">mm</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Allowable Temperature Rise + Quick Chips -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-temp-rise" class="text-sm font-medium text-zinc-800 dark:text-zinc-200">Allowable Temp Rise (<span class="font-mono">&Delta;T</span>)</label>
+              <span class="text-xs font-mono text-zinc-500 dark:text-zinc-400">Above ambient</span>
+            </div>
+            <div class="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus-within:ring-2 focus-within:ring-cyan-500 overflow-hidden mb-2.5">
+              <input
+                id="input-temp-rise"
+                type="number"
+                step="1"
+                min="0.5"
+                max="150"
+                value="10"
+                class="w-full px-3.5 py-2.5 text-base font-mono font-semibold tabular-nums bg-transparent text-zinc-950 dark:text-zinc-50 focus:outline-none"
+              />
+              <span class="px-3.5 py-2.5 text-xs font-mono font-medium text-zinc-500 dark:text-zinc-400 border-l border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 select-none">&deg;C</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-rise-preset="10" class="rise-chip py-1.5 text-xs font-mono font-medium rounded-md border border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 transition-colors">10&deg;C</button>
+              <button type="button" data-rise-preset="20" class="rise-chip py-1.5 text-xs font-mono font-medium rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors">20&deg;C</button>
+              <button type="button" data-rise-preset="30" class="rise-chip py-1.5 text-xs font-mono font-medium rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors">30&deg;C</button>
+              <button type="button" data-rise-preset="45" class="rise-chip py-1.5 text-xs font-mono font-medium rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors">45&deg;C</button>
+            </div>
+          </div>
+
+          <!-- Ambient Temp + Supply Rail Voltage -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-ambient" class="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-1.5">Ambient Temp</label>
+              <div class="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus-within:ring-2 focus-within:ring-cyan-500 overflow-hidden">
+                <input
+                  id="input-ambient"
+                  type="number"
+                  step="1"
+                  min="-55"
+                  max="150"
+                  value="25"
+                  class="w-full px-3 py-2 text-sm font-mono font-semibold tabular-nums bg-transparent text-zinc-950 dark:text-zinc-50 focus:outline-none"
+                />
+                <span class="px-3 py-2 text-xs font-mono text-zinc-500 dark:text-zinc-400 border-l border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 select-none">&deg;C</span>
+              </div>
+            </div>
+            <div>
+              <label for="input-supply-v" class="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-1.5">Supply Rail (<span class="font-mono">V<sub>rail</sub></span>)</label>
+              <div class="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus-within:ring-2 focus-within:ring-cyan-500 overflow-hidden">
+                <input
+                  id="input-supply-v"
+                  type="number"
+                  step="0.1"
+                  min="0.1"
+                  value="5.0"
+                  class="w-full px-3 py-2 text-sm font-mono font-semibold tabular-nums bg-transparent text-zinc-950 dark:text-zinc-50 focus:outline-none"
+                />
+                <span class="px-3 py-2 text-xs font-mono text-zinc-500 dark:text-zinc-400 border-l border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 select-none">V</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trace Length & Path Loop Multiplier -->
+          <div class="space-y-3 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-length" class="text-sm font-medium text-zinc-800 dark:text-zinc-200">One-Way Trace Length (<span class="font-mono">L</span>)</label>
+                <span id="effective-length-hint" class="text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums">Loop: 100.0 mm</span>
+              </div>
+              <div class="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 focus-within:ring-2 focus-within:ring-cyan-500 overflow-hidden">
+                <input
+                  id="input-length"
+                  type="number"
+                  step="1"
+                  min="0.1"
+                  value="50"
+                  class="w-full px-3.5 py-2.5 text-sm font-mono font-semibold tabular-nums bg-transparent text-zinc-950 dark:text-zinc-50 focus:outline-none"
+                />
+                <label for="select-length-unit" class="sr-only">Trace length unit</label>
+                <select
+                  id="select-length-unit"
+                  class="px-3 py-2.5 text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 border-l border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 focus:outline-none cursor-pointer shrink-0 min-w-[4.75rem]"
+                >
+                  <option value="mm">mm</option>
+                  <option value="cm">cm</option>
+                  <option value="in">in</option>
+                  <option value="mils">mils</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 mb-2">Path Loop Multiplier</span>
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" role="group" aria-label="Path Loop Multiplier">
+                <button
+                  id="loop-2x-btn"
+                  type="button"
+                  aria-pressed="true"
+                  class="px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-semibold rounded-md bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm transition-colors whitespace-nowrap truncate"
+                >
+                  2&times; Round-Trip (VCC+GND)
+                </button>
+                <button
+                  id="loop-1x-btn"
+                  type="button"
+                  aria-pressed="false"
+                  class="px-2 sm:px-3 py-2 text-[11px] sm:text-xs font-semibold rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap truncate"
+                >
+                  1&times; Single Trace
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Hero Telemetry + Live Interactive SVGs -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Validation Alert Banner (Hidden unless input invalid) -->
+          <div
+            id="validation-banner"
+            role="alert"
+            class="hidden rounded-xl border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-sm text-rose-800 dark:text-rose-200 font-medium"
+          ></div>
+
+          <!-- Hero Results Telemetry Panel -->
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-zinc-200 dark:border-zinc-800">
+              <div>
+                <div id="hero-result-label" class="text-xs font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  Required Trace Width
+                </div>
+                <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <div class="text-3xl sm:text-4xl font-mono font-bold tracking-tight tabular-nums text-zinc-950 dark:text-zinc-50" id="res-primary-main">
+                    30.8 <span class="text-lg font-medium text-cyan-600 dark:text-cyan-400">mils</span>
+                  </div>
+                  <div class="text-xl sm:text-2xl font-mono font-semibold tabular-nums text-zinc-600 dark:text-zinc-300" id="res-primary-secondary">
+                    0.783 <span class="text-sm font-normal text-zinc-500 dark:text-zinc-400">mm</span>
+                  </div>
+                </div>
+                <p id="res-operating-temp" class="mt-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums">
+                  Operating Copper Temp: 35.0 &deg;C (25.0 &deg;C ambient + 10.0 &deg;C rise)
+                </p>
+              </div>
+
+              <!-- Copy KiCad Net Spec CTA -->
+              <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+                <button
+                  id="copy-kicad-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-zinc-950 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span>Copy KiCad Net Spec</span>
+                </button>
+                <span id="copy-kicad-status" aria-live="polite" class="text-xs font-mono text-emerald-600 dark:text-emerald-400 min-h-[1rem]"></span>
+              </div>
+            </div>
+
+            <!-- 6-Metric Precision Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 py-5 border-b border-zinc-200 dark:border-zinc-800">
+              <div>
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Cross-Section Area</div>
+                <div id="res-area-mils2" class="text-lg font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-100">42.5 mils&sup2;</div>
+                <div id="res-area-mm2" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">0.0274 mm&sup2;</div>
+              </div>
+              <div>
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Total Loop Resistance</div>
+                <div id="res-resistance-mohm" class="text-lg font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-100">66.6 m&Omega;</div>
+                <div id="res-resistance-ohm" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">0.0666 &Omega;</div>
+              </div>
+              <div>
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Voltage Drop (<span id="res-loop-label">2&times; Loop</span>)</div>
+                <div id="res-vdrop-mv" class="text-lg font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-100">133.3 mV</div>
+                <div id="res-vdrop-pct" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">2.67% of 5.0V rail</div>
+              </div>
+              <div>
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Voltage at Load</div>
+                <div id="res-vload" class="text-lg font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-100">4.867 V</div>
+                <div id="res-vdrop-v" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">&minus;0.133 V drop</div>
+              </div>
+              <div>
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Copper Power Loss</div>
+                <div id="res-power-mw" class="text-lg font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-100">266.6 mW</div>
+                <div id="res-power-w" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">0.267 W dissipated</div>
+              </div>
+              <div>
+                <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Copper Thickness</div>
+                <div id="res-thickness-um" class="text-lg font-mono font-semibold tabular-nums text-zinc-950 dark:text-zinc-100">35.0 &mu;m</div>
+                <div id="res-thickness-mils" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">1.378 mils (1.0 oz)</div>
+              </div>
+            </div>
+
+            <!-- Live Engineering Status Badges -->
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/70 px-3.5 py-2.5">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400 mb-1">Rail Drop Health</div>
+                <div id="badge-rail-health" class="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                  ● Healthy (&lt; 3% drop)
+                </div>
+              </div>
+              <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/70 px-3.5 py-2.5">
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400 mb-1">Fab House DRC Check</div>
+                <div id="badge-fab-drc" class="text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                  ● JLCPCB / PCBWay 2-Layer Pass (&ge; 5.0 mil)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Interactive SVG Visualizers -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- SVG 1: PCB Layer Cross-Section -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-4 sm:p-5 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">PCB Layer Cross-Section</h2>
+                <span id="svg-layer-caption" class="text-xs font-mono text-zinc-500 dark:text-zinc-400 whitespace-nowrap">External &middot; FR-4</span>
+              </div>
+              <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+                <svg
+                  id="svg-cross-section"
+                  viewBox="0 0 360 200"
+                  class="w-full h-48 block"
+                  role="img"
+                  aria-label="Dynamic PCB trace cross-section showing copper width, copper thickness, thermal color, and FR-4 dielectric stackup"
+                ></svg>
+              </div>
+              <p class="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                Thermal copper hue: <span class="text-emerald-600 dark:text-emerald-400 font-medium">&le;15&deg;C</span>, <span class="text-amber-600 dark:text-amber-400 font-medium">15&ndash;30&deg;C</span>, <span class="text-rose-600 dark:text-rose-400 font-medium">&gt;30&deg;C</span> rise.
+              </p>
+            </div>
+
+            <!-- SVG 2: Top-Down 0603 & 0805 SMD Pad Scale Comparison -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-4 sm:p-5 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">0603 &amp; 0805 SMD Pad Scale</h2>
+                <span id="svg-pad-caption" class="text-xs font-mono text-zinc-500 dark:text-zinc-400 tabular-nums whitespace-nowrap">Trace: 0.78 mm</span>
+              </div>
+              <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+                <svg
+                  id="svg-smd-scale"
+                  viewBox="0 0 360 200"
+                  class="w-full h-48 block"
+                  role="img"
+                  aria-label="Proportional top-down comparison of calculated PCB trace width against standard 0603 and 0805 SMD pads"
+                ></svg>
+              </div>
+              <p id="svg-pad-note" class="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                Fits comfortably inside 0603 (0.80 mm) &amp; 0805 (1.25 mm) pad widths.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering Notes & IPC-2221 Scope Callout -->
+      <section aria-label="IPC-2221 Scope and Engineering Notes" class="mb-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-6">
+        <h2 class="text-base font-semibold text-zinc-950 dark:text-zinc-50 mb-4">IPC-2221 Design Scope &amp; Thermal Assumptions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <div>
+            <h3 class="font-semibold text-zinc-900 dark:text-zinc-200 mb-1.5">1. Still-Air Conservative Baseline</h3>
+            <p>
+              IPC-2221 equations model continuous DC current in still air without adjacent ground-plane heat sinking. Pulsed loads or heavy thermal vias nearby typically run cooler than predicted.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-zinc-900 dark:text-zinc-200 mb-1.5">2. Internal Layer FR-4 Confinement</h3>
+            <p>
+              Inner-layer copper dissipates heat laterally through fiberglass FR-4 epoxy rather than surface air convection, cutting <span class="font-mono text-zinc-800 dark:text-zinc-200">k</span> in half and requiring ~2.6&times; wider traces.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-zinc-900 dark:text-zinc-200 mb-1.5">3. IPC-2152 Finite-Element Margin</h3>
+            <p>
+              Updated IPC-2152 charts account for board thickness and nearby copper planes, often allowing narrower traces on 4-layer stacks while still requiring voltage-drop verification.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Internal Linking Module: Complete Hardware Engineering Cluster -->
+      <section aria-label="Complete Hardware Engineering Cluster" class="mb-14">
+        <div class="mb-5">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">Complete Hardware Engineering Cluster</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Companion benchtop calculators for component decoding and PCB bring-up.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a
+            href="/tools/resistor-decoder/"
+            class="group block rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-6 hover:border-cyan-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                  Resistor Color Code Calculator (4, 5 &amp; 6-Band)
+                </h3>
+                <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Decode axial through-hole resistor bands, tolerance, and TCR values.
+                </p>
+              </div>
+              <svg class="w-5 h-5 text-zinc-400 group-hover:text-cyan-500 shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+          <a
+            href="/tools/smd-decoder/"
+            class="group block rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 p-6 hover:border-cyan-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                  SMD Resistor &amp; Capacitor Code Calculator (EIA-96 / MLCC)
+                </h3>
+                <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Decode 3-digit, 4-digit, EIA-96 SMD resistors, and MLCC capacitor codes.
+                </p>
+              </div>
+              <svg class="w-5 h-5 text-zinc-400 group-hover:text-cyan-500 shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Long-Tail Educational Guide & Reference Tables -->
+      <article class="space-y-14 border-t border-zinc-200 dark:border-zinc-800 pt-12">
+        <!-- Section 1: Step-by-Step Worked Example -->
+        <section class="space-y-6">
+          <div class="max-w-4xl space-y-2.5">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              01. Step-by-Step Worked Example: Sizing a 5V / 3.0A USB-C Power Trace by Hand
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Follow this complete hand calculation for a <span class="font-mono text-zinc-900 dark:text-zinc-200">5V / 3.0A</span> USB-C VBUS rail routed <span class="font-mono text-zinc-900 dark:text-zinc-200">60 mm</span> from the receptacle to a buck regulator inside a warm plastic enclosure. You can verify every equation directly in the calculator above.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Step 1 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-2">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Step 1</div>
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                Define Load Current, Layer &amp; Enclosure Ambient Temperature
+              </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Select continuous RMS/DC load current <span class="font-mono text-zinc-900 dark:text-zinc-200">I = 3.0 A</span> and route on the <strong>External Top Layer</strong> (<span class="font-mono text-zinc-900 dark:text-zinc-200">k = 0.048</span>). Because the PCB sits inside an unvented enclosure rather than on an open lab bench at <span class="font-mono">25&deg;C</span>, raise ambient temperature to <span class="font-mono text-zinc-900 dark:text-zinc-200">T<sub>amb</sub> = 35&deg;C</span> and budget a conservative temperature rise of <span class="font-mono text-zinc-900 dark:text-zinc-200">&Delta;T = 10&deg;C</span>, keeping peak copper temperature at <span class="font-mono text-zinc-900 dark:text-zinc-200">T<sub>op</sub> = 45&deg;C</span>.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-3">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Step 2</div>
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                Solve for Required Copper Cross-Sectional Area (<span class="font-mono">A<sub>mils&sup2;</sub></span>)
+              </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Plug <span class="font-mono">I = 3.0 A</span> and <span class="font-mono">&Delta;T = 10&deg;C</span> into the IPC-2221 area equation (<span class="font-mono">b = 0.44</span>, <span class="font-mono">c = 0.725</span>). Below we show both the baseline External Top-Layer calculation (<span class="font-mono">k = 0.048</span>) and the <span class="font-mono">2&times;</span> worst-case Internal-Layer / enclosed-surge margin (<span class="font-mono">k = 0.024</span>):
+              </p>
+              <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 font-mono text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 space-y-2 overflow-x-auto tabular-nums">
+                <div>10<sup>0.44</sup> = 2.7542 &nbsp;&rarr;&nbsp; 0.048 &times; 2.7542 = 0.1322</div>
+                <div>External (k = 0.048): &nbsp;A<sub>mils&sup2;</sub> = ( 3.0 / (0.048 &times; 10<sup>0.44</sup>) )<sup>1/0.725</sup> = (22.692)<sup>1.3793</sup> = <strong>74.2 mils&sup2;</strong></div>
+                <div class="text-zinc-600 dark:text-zinc-400">
+                  Internal / 2&times; Margin (k = 0.024): &nbsp;A<sub>mils&sup2;</sub> = ( 3.0 / (0.024 &times; 10<sup>0.44</sup>) )<sup>1/0.725</sup> = (45.385)<sup>1.3793</sup> = <strong class="text-zinc-900 dark:text-zinc-100">192.6 mils&sup2;</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-3">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Step 3</div>
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                Convert Area into Trace Width (<span class="font-mono">mils</span> and <span class="font-mono">mm</span>) for 1 oz vs. 2 oz Copper
+              </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Divide cross-sectional area by copper foil thickness (<span class="font-mono">1 oz = 1.378 mils = 35 &mu;m</span>; <span class="font-mono">2 oz = 2.756 mils = 70 &mu;m</span>). Moving to 2 oz copper cuts the required trace width exactly in half:
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs sm:text-sm tabular-nums">
+                <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 space-y-1.5">
+                  <div class="text-xs font-sans font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">External Baseline (74.2 mils&sup2;)</div>
+                  <div class="text-zinc-900 dark:text-zinc-100">1 oz: 74.2 / 1.378 = <strong>53.8 mils (1.37 mm)</strong></div>
+                  <div class="text-zinc-700 dark:text-zinc-300">2 oz: 74.2 / 2.756 = <strong>26.9 mils (0.68 mm)</strong></div>
+                </div>
+                <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 space-y-1.5">
+                  <div class="text-xs font-sans font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Internal / 2&times; Margin (192.6 mils&sup2;)</div>
+                  <div class="text-zinc-900 dark:text-zinc-100">1 oz: 192.6 / 1.378 = <strong>139.8 mils (3.55 mm)</strong></div>
+                  <div class="text-zinc-700 dark:text-zinc-300">2 oz: 192.6 / 2.756 = <strong>69.9 mils (1.78 mm)</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-3">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Step 4</div>
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                Calculate Temperature-Adjusted Resistance &amp; 2&times; Round-Trip Voltage Drop
+              </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                At operating temperature <span class="font-mono text-zinc-900 dark:text-zinc-200">T<sub>op</sub> = 45&deg;C</span>, copper resistivity rises by <span class="font-mono">+9.83%</span> above <span class="font-mono">20&deg;C</span>. For a <span class="font-mono">60 mm</span> one-way VBUS trace (<span class="font-mono">120 mm</span> total <span class="font-mono">2&times;</span> VCC + GND return loop), both widths keep total drop safely under the <span class="font-mono">250 mV</span> (<span class="font-mono">4.75V</span> USB minimum) brownout threshold:
+              </p>
+              <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 font-mono text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 space-y-2 overflow-x-auto tabular-nums">
+                <div>&rho;(45&deg;C) = 1.724 &times; 10<sup>&minus;8</sup> &times; [1 + 0.00393 &times; (45 &minus; 20)] = <strong>1.893 &times; 10<sup>&minus;8</sup> &Omega;&middot;m</strong></div>
+                <div>External 1.37 mm (74.2 mils&sup2; = 4.785 &times; 10<sup>&minus;8</sup> m&sup2;): &nbsp;R<sub>1x</sub> = 23.7 m&Omega; &nbsp;&rarr;&nbsp; R<sub>2x</sub> = 47.5 m&Omega; &nbsp;&rarr;&nbsp; <strong>V<sub>drop</sub> = 142.5 mV (2.85%)</strong></div>
+                <div>High-Margin 3.55 mm (192.6 mils&sup2; = 1.243 &times; 10<sup>&minus;7</sup> m&sup2;): &nbsp;R<sub>1x</sub> = 9.1 m&Omega; &nbsp;&rarr;&nbsp; R<sub>2x</sub> = 18.3 m&Omega; &nbsp;&rarr;&nbsp; <strong>V<sub>drop</sub> = 54.9 mV (1.10%)</strong></div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-2">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Step 5</div>
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50">
+                Verify Fab House DRC &amp; Pad Neck-Down Rules
+              </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Both <span class="font-mono">53.8 mils</span> and <span class="font-mono">139.8 mils</span> easily clear JLCPCB / PCBWay standard 2-layer minimum trace/space rules (<span class="font-mono">&ge; 5.0 mils / 0.127 mm</span>). Because a <span class="font-mono">3.55 mm</span> trace is wider than USB-C VBUS pins or buck converter <span class="font-mono">QFN/0603</span> pads, keep the full <span class="font-mono">3.55 mm</span> width (or copper zone) up to <span class="font-mono">1&ndash;2 mm</span> from the component, then taper (<em>neck down</em>) cleanly to match the pad width right at pad entry without violating solder-mask clearance.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Step-by-Step KiCad 8 / KiCad 9 Guide -->
+        <section class="space-y-6">
+          <div class="max-w-4xl space-y-2.5">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+              02. Step-by-Step KiCad 8 / KiCad 9 Guide: Applying Your Calculated Width to a Real PCB
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Follow these exact KiCad PCB Editor workflows to enforce your calculated trace widths automatically via Design Rules, copper zones, and parallel via arrays.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- KiCad Step 1 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-2.5">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">KiCad Step 1</div>
+              <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Open Board Setup &amp; Create a High-Current Net Class</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Navigate to <span class="font-mono text-zinc-900 dark:text-zinc-200">File &rarr; Board Setup &rarr; Design Rules &rarr; Net Classes</span>. Click <span class="font-mono text-zinc-900 dark:text-zinc-200">+</span> to create a class named <span class="font-mono text-zinc-900 dark:text-zinc-200">Power_5V_3A</span>, then enter <strong>Track Width</strong> (<span class="font-mono">1.78 mm</span> for 2 oz or <span class="font-mono">3.55 mm</span> for 1 oz), <strong>Clearance</strong> (<span class="font-mono">0.25 mm</span>), and <strong>Via Size</strong> (<span class="font-mono">0.8 mm</span> diameter / <span class="font-mono">0.4 mm</span> drill).
+              </p>
+            </div>
+
+            <!-- KiCad Step 2 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-2.5">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">KiCad Step 2</div>
+              <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Assign Power Nets (<span class="font-mono">+5V, VBUS, GND</span>) to the Net Class</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Use the filter bar in the bottom <strong>Net Assignment</strong> panel to locate <span class="font-mono text-zinc-900 dark:text-zinc-200">+5V</span>, <span class="font-mono text-zinc-900 dark:text-zinc-200">VBUS</span>, and <span class="font-mono text-zinc-900 dark:text-zinc-200">GND</span>, and assign them to <span class="font-mono text-zinc-900 dark:text-zinc-200">Power_5V_3A</span>. When you press <span class="font-mono text-zinc-900 dark:text-zinc-200">X</span> (Route Tracks) in the PCB Editor and click a power pad, KiCad automatically applies your net-class track width.
+              </p>
+            </div>
+
+            <!-- KiCad Step 3 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-2.5">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">KiCad Step 3</div>
+              <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Replace Tracks Wider Than 2.0 mm (<span class="font-mono">80 mils</span>) with Filled Copper Zones</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Polygon pours deliver lower parasitic inductance, lower voltage drop, and superior thermal spreading compared to wide single tracks. Press <span class="font-mono text-zinc-900 dark:text-zinc-200">Ctrl + Shift + Z</span> (<em>Add Filled Zone</em>), select the copper layer and net, choose <strong>Solid</strong> pad connections for high-current MOSFET/inductor pads or <strong>Thermal Relief</strong> (<span class="font-mono">0.5 mm</span> spoke width) for hand-soldered SMD parts, and press <span class="font-mono text-zinc-900 dark:text-zinc-200">B</span> to refill all zones.
+              </p>
+            </div>
+
+            <!-- KiCad Step 4 -->
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80 p-5 sm:p-6 space-y-2.5">
+              <div class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">KiCad Step 4</div>
+              <h3 class="text-base font-semibold text-zinc-950 dark:text-zinc-50">Stitch Multiple Parallel Vias When Changing Layers</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                A single standard <span class="font-mono text-zinc-900 dark:text-zinc-200">0.3 mm</span> drill via (<span class="font-mono">1 oz</span> barrel plating) safely carries only <span class="font-mono text-zinc-900 dark:text-zinc-200">~1.0 A &ndash; 1.5 A</span> at a <span class="font-mono">10&deg;C</span> rise. Whenever a <span class="font-mono">3.0 A</span> rail transitions from Top to Bottom copper, drop a neat cluster of <span class="font-mono text-zinc-900 dark:text-zinc-200">3 to 4</span> parallel stitching vias (<span class="font-mono">0.3 mm</span> or <span class="font-mono">0.4 mm</span> drill) across the overlap island to prevent local via heating and bottlenecking.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Reference Tables & Best Practices -->
+        <section class="space-y-10">
+          <div class="space-y-4">
+            <div class="max-w-4xl space-y-2">
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                03. Copper Weight Capacity &amp; Rail Voltage Drop Reference Tables
+              </h2>
+              <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Fabrication houses specify copper foil by weight per square foot (<span class="font-mono text-zinc-800 dark:text-zinc-200">oz/ft&sup2;</span>). Upgrading from <span class="font-mono">1 oz</span> to <span class="font-mono">2 oz</span> copper doubles conductor thickness, halving both DC voltage drop and required trace width.
+              </p>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/70 text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    <th class="py-3 px-4 font-semibold">Copper Weight</th>
+                    <th class="py-3 px-4 font-semibold">Thickness (mils)</th>
+                    <th class="py-3 px-4 font-semibold">Thickness (mm / <span class="normal-case">&mu;</span>M)</th>
+                    <th class="py-3 px-4 font-semibold">20 mil Ext (&Delta;T 10&deg;C / 20&deg;C)</th>
+                    <th class="py-3 px-4 font-semibold">50 mil Ext (&Delta;T 10&deg;C / 20&deg;C)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800 font-mono tabular-nums text-zinc-800 dark:text-zinc-200">
+                  <tr>
+                    <td class="py-3 px-4 font-sans font-semibold">0.5 oz (Inner default)</td>
+                    <td class="py-3 px-4">0.689 mil</td>
+                    <td class="py-3 px-4">0.0175 mm (17.5 &mu;m)</td>
+                    <td class="py-3 px-4">0.89 A / 1.21 A</td>
+                    <td class="py-3 px-4">1.74 A / 2.36 A</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-sans font-semibold">1.0 oz (Standard outer)</td>
+                    <td class="py-3 px-4">1.378 mil</td>
+                    <td class="py-3 px-4">0.0350 mm (35.0 &mu;m)</td>
+                    <td class="py-3 px-4">1.47 A / 2.00 A</td>
+                    <td class="py-3 px-4">2.87 A / 3.90 A</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-sans font-semibold text-cyan-700 dark:text-cyan-400">2.0 oz (High-current)</td>
+                    <td class="py-3 px-4">2.756 mil</td>
+                    <td class="py-3 px-4">0.0700 mm (70.0 &mu;m)</td>
+                    <td class="py-3 px-4">2.43 A / 3.30 A</td>
+                    <td class="py-3 px-4">4.74 A / 6.43 A</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-sans font-semibold">3.0 oz (Heavy power)</td>
+                    <td class="py-3 px-4">4.134 mil</td>
+                    <td class="py-3 px-4">0.1050 mm (105.0 &mu;m)</td>
+                    <td class="py-3 px-4">3.26 A / 4.43 A</td>
+                    <td class="py-3 px-4">6.37 A / 8.64 A</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="max-w-4xl space-y-2">
+              <h3 class="text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                PCB Voltage Drop Budget: 1.8V, 3.3V, 5V USB, 12V &amp; 24V Rails
+              </h3>
+              <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                A trace that passes IPC-2221 thermal limits can still cause brownout resets if its DC drop starves downstream ICs. Always budget the <strong>2&times; round-trip path</strong> (supply trace + ground return path) because return current flows back through copper impedance.
+              </p>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/80">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/70 text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    <th class="py-3 px-4 font-semibold">Nominal Rail</th>
+                    <th class="py-3 px-4 font-semibold">Recommended Drop (&le; 3%)</th>
+                    <th class="py-3 px-4 font-semibold">Brownout Threshold (&gt; 5%)</th>
+                    <th class="py-3 px-4 font-semibold">Typical Hardware Sensitivity</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800 text-zinc-700 dark:text-zinc-300">
+                  <tr>
+                    <td class="py-3 px-4 font-mono font-semibold tabular-nums">1.8V Core</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-emerald-600 dark:text-emerald-400">&le; 54 mV</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-rose-600 dark:text-rose-400">&gt; 90 mV</td>
+                    <td class="py-3 px-4">FPGA/MCU core PLL jitter &amp; logic threshold loss</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-mono font-semibold tabular-nums">3.3V Logic</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-emerald-600 dark:text-emerald-400">&le; 99 mV</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-rose-600 dark:text-rose-400">&gt; 165 mV</td>
+                    <td class="py-3 px-4">Wi-Fi/BLE TX current spikes &amp; SD card brownout resets</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-mono font-semibold tabular-nums">5.0V USB</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-emerald-600 dark:text-emerald-400">&le; 150 mV</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-rose-600 dark:text-rose-400">&gt; 250 mV</td>
+                    <td class="py-3 px-4">USB VBUS droop (4.75V spec) &amp; addressable RGB LED color shift</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-mono font-semibold tabular-nums">12.0V Power</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-emerald-600 dark:text-emerald-400">&le; 360 mV</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-rose-600 dark:text-rose-400">&gt; 600 mV</td>
+                    <td class="py-3 px-4">BLDC motor stall torque drop &amp; buck converter efficiency</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-mono font-semibold tabular-nums">24.0V Industrial</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-emerald-600 dark:text-emerald-400">&le; 720 mV</td>
+                    <td class="py-3 px-4 font-mono tabular-nums text-rose-600 dark:text-rose-400">&gt; 1.20 V</td>
+                    <td class="py-3 px-4">Solenoid pull-in voltage &amp; PLC I/O bus heating</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-4xl">
+              Note on solder-mask-opened tinning: exposing copper and applying solder paste or hand-tinned bus wire lowers resistance slightly, but lead-free SAC305 solder has ~7&times; higher resistivity than pure copper&mdash;for predictable production performance, size the copper geometry itself or specify 2 oz copper.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 5: 6 Detailed FAQs -->
+        <section class="max-w-4xl space-y-4">
+          <h2 class="text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            Frequently Asked Questions
+          </h2>
+          <div class="divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80">
+            <details class="group p-5" open>
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-zinc-950 dark:text-zinc-100">
+                <span>What is the difference between IPC-2221 and IPC-2152?</span>
+                <span class="font-mono text-zinc-400 group-open:rotate-45 transition-transform select-none">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                IPC-2221 relies on empirical current-carrying charts originally published in 1954 (MIL-STD-275) that assume a single trace in still air without adjacent ground planes. IPC-2152 uses modern finite-element thermal modeling and accounts for board thickness, copper plane proximity, and ambient convection, often permitting narrower traces when thick ground planes act as heat spreaders.
+              </p>
+            </details>
+
+            <details class="group p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-zinc-950 dark:text-zinc-100">
+                <span>Why do internal PCB traces require roughly 2.6x more width than external traces?</span>
+                <span class="font-mono text-zinc-400 group-open:rotate-45 transition-transform select-none">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                External traces sit on the surface where heat escapes directly into ambient air via convection and radiation (IPC-2221 constant k = 0.048). Internal traces are encapsulated inside FR-4 fiberglass epoxy, which has much lower thermal conductivity than air (k = 0.024). Because cross-sectional area scales with (I / k)^(1/0.725), halving k increases the required trace width by approximately 2^(1/0.725) &approx; 2.60 times.
+              </p>
+            </details>
+
+            <details class="group p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-zinc-950 dark:text-zinc-100">
+                <span>How do I configure calculated trace widths as net classes in KiCad?</span>
+                <span class="font-mono text-zinc-400 group-open:rotate-45 transition-transform select-none">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                In KiCad PCB Editor, open Board Setup &rarr; Design Rules &rarr; Net Classes. Create a new net class such as PWR_5V_2A, enter the calculated width in millimeters or mils into the Track Width column, and assign your power nets (e.g., +5V, +12V, GND) to that class. You can paste this calculator's Copy KiCad Net Spec output directly into your schematic or board documentation.
+              </p>
+            </details>
+
+            <details class="group p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-zinc-950 dark:text-zinc-100">
+                <span>What is an acceptable voltage drop for 5V USB and 3.3V logic rails?</span>
+                <span class="font-mono text-zinc-400 group-open:rotate-45 transition-transform select-none">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Keep total round-trip (VCC + GND) PCB trace drop under 2% to 3% of the nominal rail voltage. On a 3.3V logic rail, a 3% budget equals 99 mV, leaving headroom for regulator tolerance and LDO dropout. On a 5V USB rail, keeping trace drop below 100 mV to 150 mV prevents brownouts when host ports already droop to 4.75V under load.
+              </p>
+            </details>
+
+            <details class="group p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-zinc-950 dark:text-zinc-100">
+                <span>When should I upgrade from standard 1 oz copper to 2 oz copper?</span>
+                <span class="font-mono text-zinc-400 group-open:rotate-45 transition-transform select-none">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Upgrade to 2 oz (70 &mu;m) copper when continuous currents exceed 5A to 8A per trace and 1 oz traces become too wide to route cleanly, or when voltage drop and I&sup2;R heating remain excessive across long power buses. Doubling copper weight from 1 oz to 2 oz cuts the required trace width and DC resistance in half for the same temperature rise.
+              </p>
+            </details>
+
+            <details class="group p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-sm sm:text-base text-zinc-950 dark:text-zinc-100">
+                <span>How do I route a wide high-current trace into a narrow 0603 or QFP pad?</span>
+                <span class="font-mono text-zinc-400 group-open:rotate-45 transition-transform select-none">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Route the wide power trace or filled copper polygon as close as possible to the component, then neck down cleanly to match the pad width only for the final 1 mm to 2 mm entry into the pad. Short neck-downs add negligible resistance and let nearby copper act as a heat sink without violating solder-mask clearance or causing tombstoning on 0603 parts.
+              </p>
+            </details>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="mt-16 border-t border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-950/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <div>&copy; <span id="footer-year">2026</span> Mohit Tools &middot; Precision Hardware Calculators</div>
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="/" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Home</a>
+          <a href="/#tools" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">All Tools</a>
+          <a href="/about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">About</a>
+          <a href="/privacy-policy.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Privacy Policy</a>
+          <a href="/terms.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Terms</a>
+          <a href="/contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Pure IPC-2221 Physics & Electrical Formulas (Zero DOM Dependencies) -->
+    <script id="ipc2221-core">
+      (function (globalScope) {
+        'use strict';
+
+        var IPC_CONSTANTS = Object.freeze({
+          MILS_PER_OZ: 1.378,
+          MILS_TO_MM: 0.0254,
+          MM_TO_MILS: 1 / 0.0254,
+          MILS_TO_UM: 25.4,
+          B: 0.44,
+          C: 0.725,
+          K_EXTERNAL: 0.048,
+          K_INTERNAL: 0.024,
+          RHO_20: 1.724e-8,
+          ALPHA_CU: 0.00393,
+          REF_TEMP_C: 20,
+        });
+
+        function lengthToMeters(value, unit) {
+          switch (unit) {
+            case 'mm':
+              return value * 1e-3;
+            case 'cm':
+              return value * 1e-2;
+            case 'in':
+              return value * 0.0254;
+            case 'mils':
+              return value * 2.54e-5;
+            default:
+              return value * 1e-3;
+          }
+        }
+
+        function widthToMils(value, unit) {
+          return unit === 'mm' ? value * IPC_CONSTANTS.MM_TO_MILS : value;
+        }
+
+        function copperThicknessFromOz(oz) {
+          var tMils = oz * IPC_CONSTANTS.MILS_PER_OZ;
+          var tMm = tMils * IPC_CONSTANTS.MILS_TO_MM;
+          var tUm = tMils * IPC_CONSTANTS.MILS_TO_UM;
+          return {
+            mils: tMils,
+            mm: tMm,
+            um: tUm,
+          };
+        }
+
+        function copperResistivityAtTemp(tempC) {
+          return (
+            IPC_CONSTANTS.RHO_20 *
+            (1 + IPC_CONSTANTS.ALPHA_CU * (tempC - IPC_CONSTANTS.REF_TEMP_C))
+          );
+        }
+
+        function classifyRailHealth(dropPct) {
+          if (dropPct < 3) {
+            return {
+              level: 'pass',
+              glyph: '●',
+              label: '● Healthy (< 3% drop)',
+            };
+          }
+          if (dropPct <= 5) {
+            return {
+              level: 'warn',
+              glyph: '▲',
+              label: '▲ Moderate (3%–5% drop)',
+            };
+          }
+          return {
+            level: 'fail',
+            glyph: '✖',
+            label: '✖ Brownout Risk (> 5% drop)',
+          };
+        }
+
+        function classifyFabDrc(widthMils) {
+          if (widthMils >= 5.0) {
+            return {
+              level: 'pass',
+              glyph: '●',
+              label: '● JLCPCB / PCBWay 2-Layer Pass (≥ 5.0 mil)',
+            };
+          }
+          if (widthMils >= 3.5) {
+            return {
+              level: 'warn',
+              glyph: '▲',
+              label: '▲ 4-Layer Precision Process (3.5–4.9 mil)',
+            };
+          }
+          return {
+            level: 'fail',
+            glyph: '✖',
+            label: '✖ Below Standard Fab Minimum (< 3.5 mil)',
+          };
+        }
+
+        function validateParams(params) {
+          if (!Number.isFinite(params.copperOz) || params.copperOz <= 0) {
+            return 'Copper weight must be greater than 0 oz/ft².';
+          }
+          if (!Number.isFinite(params.tempRiseC) || params.tempRiseC <= 0) {
+            return 'Allowable temperature rise (ΔT) must be greater than 0 °C.';
+          }
+          if (!Number.isFinite(params.ambientTempC) || params.ambientTempC < -60 || params.ambientTempC > 180) {
+            return 'Ambient temperature must be between -60 °C and 180 °C.';
+          }
+          if (!Number.isFinite(params.lengthValue) || params.lengthValue <= 0) {
+            return 'Trace length must be greater than 0.';
+          }
+          if (!Number.isFinite(params.supplyVoltageV) || params.supplyVoltageV <= 0) {
+            return 'Supply rail voltage must be greater than 0 V.';
+          }
+          if (params.mode === 'find-width') {
+            if (!Number.isFinite(params.currentA) || params.currentA <= 0) {
+              return 'Load current must be greater than 0 A.';
+            }
+          } else {
+            if (!Number.isFinite(params.traceWidthValue) || params.traceWidthValue <= 0) {
+              return 'Existing trace width must be greater than 0.';
+            }
+          }
+          return null;
+        }
+
+        function solveIpc2221(params) {
+          var error = validateParams(params);
+          if (error) {
+            return { valid: false, error: error };
+          }
+
+          var k = params.layer === 'internal' ? IPC_CONSTANTS.K_INTERNAL : IPC_CONSTANTS.K_EXTERNAL;
+          var thickness = copperThicknessFromOz(params.copperOz);
+          var riseFactor = Math.pow(params.tempRiseC, IPC_CONSTANTS.B);
+
+          var currentA;
+          var areaMils2;
+          var widthMils;
+          var widthMm;
+
+          if (params.mode === 'find-width') {
+            currentA = params.currentA;
+            areaMils2 = Math.pow(currentA / (k * riseFactor), 1 / IPC_CONSTANTS.C);
+            widthMils = areaMils2 / thickness.mils;
+            widthMm = widthMils * IPC_CONSTANTS.MILS_TO_MM;
+          } else {
+            widthMils = widthToMils(params.traceWidthValue, params.traceWidthUnit);
+            widthMm = widthMils * IPC_CONSTANTS.MILS_TO_MM;
+            areaMils2 = widthMils * thickness.mils;
+            currentA = k * riseFactor * Math.pow(areaMils2, IPC_CONSTANTS.C);
+          }
+
+          var areaMm2 = areaMils2 * IPC_CONSTANTS.MILS_TO_MM * IPC_CONSTANTS.MILS_TO_MM;
+          var areaM2 = areaMm2 * 1e-6;
+
+          var operatingTempC = params.ambientTempC + params.tempRiseC;
+          var resistivity = copperResistivityAtTemp(operatingTempC);
+
+          var singleLengthM = lengthToMeters(params.lengthValue, params.lengthUnit);
+          var loopFactor = params.loopMultiplier === 1 ? 1 : 2;
+          var effectiveLengthM = singleLengthM * loopFactor;
+
+          var resistanceOhm = (resistivity * effectiveLengthM) / areaM2;
+          var resistanceMOhm = resistanceOhm * 1000;
+
+          var voltageDropV = currentA * resistanceOhm;
+          var voltageDropMv = voltageDropV * 1000;
+          var railDropPct = (voltageDropV / params.supplyVoltageV) * 100;
+          var loadVoltageV = params.supplyVoltageV - voltageDropV;
+
+          var powerLossW = currentA * currentA * resistanceOhm;
+          var powerLossMw = powerLossW * 1000;
+
+          return {
+            valid: true,
+            mode: params.mode,
+            layer: params.layer,
+            k: k,
+            copperOz: params.copperOz,
+            thickness: thickness,
+            currentA: currentA,
+            widthMils: widthMils,
+            widthMm: widthMm,
+            areaMils2: areaMils2,
+            areaMm2: areaMm2,
+            areaM2: areaM2,
+            tempRiseC: params.tempRiseC,
+            ambientTempC: params.ambientTempC,
+            operatingTempC: operatingTempC,
+            resistivity: resistivity,
+            singleLengthMm: singleLengthM * 1000,
+            effectiveLengthMm: effectiveLengthM * 1000,
+            loopMultiplier: loopFactor,
+            resistanceOhm: resistanceOhm,
+            resistanceMOhm: resistanceMOhm,
+            voltageDropV: voltageDropV,
+            voltageDropMv: voltageDropMv,
+            supplyVoltageV: params.supplyVoltageV,
+            railDropPct: railDropPct,
+            loadVoltageV: loadVoltageV,
+            powerLossW: powerLossW,
+            powerLossMw: powerLossMw,
+            railHealth: classifyRailHealth(railDropPct),
+            fabDrc: classifyFabDrc(widthMils),
+          };
+        }
+
+        function formatKicadNetSpec(res) {
+          var layerLabel = res.layer === 'internal' ? 'Internal' : 'External';
+          var loopLabel = res.loopMultiplier === 2 ? '2x Loop' : '1x Trace';
+          var ozStr = Number.isInteger(res.copperOz) ? String(res.copperOz) : res.copperOz.toFixed(1);
+          var dropStr =
+            res.voltageDropMv >= 1000
+              ? (res.voltageDropV.toFixed(3) + ' V')
+              : (res.voltageDropMv.toFixed(1) + ' mV');
+          return (
+            'KiCad Net Spec: ' +
+            res.currentA.toFixed(2) +
+            'A | Width: ' +
+            res.widthMils.toFixed(1) +
+            ' mil (' +
+            res.widthMm.toFixed(3) +
+            ' mm) | ' +
+            ozStr +
+            ' oz ' +
+            layerLabel +
+            ' | ΔT: ' +
+            res.tempRiseC.toFixed(0) +
+            '°C | ' +
+            loopLabel +
+            ' Drop: ' +
+            dropStr +
+            ' (' +
+            res.railDropPct.toFixed(2) +
+            '%) | Verified via mohit-tools.com/tools/pcb-trace-calculator/'
+          );
+        }
+
+        globalScope.IPC2221Core = Object.freeze({
+          CONSTANTS: IPC_CONSTANTS,
+          lengthToMeters: lengthToMeters,
+          widthToMils: widthToMils,
+          copperThicknessFromOz: copperThicknessFromOz,
+          copperResistivityAtTemp: copperResistivityAtTemp,
+          classifyRailHealth: classifyRailHealth,
+          classifyFabDrc: classifyFabDrc,
+          validateParams: validateParams,
+          solveIpc2221: solveIpc2221,
+          formatKicadNetSpec: formatKicadNetSpec,
+        });
+      })(typeof window !== 'undefined' ? window : globalThis);
+    </script>
+
+    <!-- Interactive UI & SVG Visualizer Controller -->
+    <script>
+      (function () {
+        'use strict';
+
+        var Core = window.IPC2221Core;
+
+        var state = {
+          mode: 'find-width', // 'find-width' | 'find-current'
+          layer: 'external', // 'external' | 'internal'
+          copperOz: 1,
+          currentA: 2.0,
+          traceWidthValue: 30.8,
+          traceWidthUnit: 'mils',
+          tempRiseC: 10,
+          ambientTempC: 25,
+          lengthValue: 50,
+          lengthUnit: 'mm',
+          loopMultiplier: 2,
+          supplyVoltageV: 5.0,
+        };
+
+        var els = {
+          themeToggleBtn: document.getElementById('theme-toggle-btn'),
+          themeToggleLabel: document.getElementById('theme-toggle-label'),
+          copperOzInput: document.getElementById('input-copper-oz'),
+          copperHint: document.getElementById('copper-thickness-hint'),
+          copperChips: document.querySelectorAll('[data-copper-preset]'),
+          railChips: document.querySelectorAll('[data-rail-v]'),
+          modeWidthBtn: document.getElementById('mode-width-btn'),
+          modeCurrentBtn: document.getElementById('mode-current-btn'),
+          layerExtBtn: document.getElementById('layer-ext-btn'),
+          layerIntBtn: document.getElementById('layer-int-btn'),
+          primaryCurrentGroup: document.getElementById('primary-current-group'),
+          primaryWidthGroup: document.getElementById('primary-width-group'),
+          currentInput: document.getElementById('input-current'),
+          widthInput: document.getElementById('input-width'),
+          widthUnitSelect: document.getElementById('select-width-unit'),
+          tempRiseInput: document.getElementById('input-temp-rise'),
+          riseChips: document.querySelectorAll('[data-rise-preset]'),
+          ambientInput: document.getElementById('input-ambient'),
+          supplyVInput: document.getElementById('input-supply-v'),
+          lengthInput: document.getElementById('input-length'),
+          lengthUnitSelect: document.getElementById('select-length-unit'),
+          effectiveLengthHint: document.getElementById('effective-length-hint'),
+          loop2xBtn: document.getElementById('loop-2x-btn'),
+          loop1xBtn: document.getElementById('loop-1x-btn'),
+          validationBanner: document.getElementById('validation-banner'),
+          heroResultLabel: document.getElementById('hero-result-label'),
+          resPrimaryMain: document.getElementById('res-primary-main'),
+          resPrimarySecondary: document.getElementById('res-primary-secondary'),
+          resOperatingTemp: document.getElementById('res-operating-temp'),
+          copyKicadBtn: document.getElementById('copy-kicad-btn'),
+          copyKicadStatus: document.getElementById('copy-kicad-status'),
+          resAreaMils2: document.getElementById('res-area-mils2'),
+          resAreaMm2: document.getElementById('res-area-mm2'),
+          resResistanceMOhm: document.getElementById('res-resistance-mohm'),
+          resResistanceOhm: document.getElementById('res-resistance-ohm'),
+          resLoopLabel: document.getElementById('res-loop-label'),
+          resVdropMv: document.getElementById('res-vdrop-mv'),
+          resVdropPct: document.getElementById('res-vdrop-pct'),
+          resVload: document.getElementById('res-vload'),
+          resVdropV: document.getElementById('res-vdrop-v'),
+          resPowerMw: document.getElementById('res-power-mw'),
+          resPowerW: document.getElementById('res-power-w'),
+          resThicknessUm: document.getElementById('res-thickness-um'),
+          resThicknessMils: document.getElementById('res-thickness-mils'),
+          badgeRailHealth: document.getElementById('badge-rail-health'),
+          badgeFabDrc: document.getElementById('badge-fab-drc'),
+          svgCrossSection: document.getElementById('svg-cross-section'),
+          svgLayerCaption: document.getElementById('svg-layer-caption'),
+          svgSmdScale: document.getElementById('svg-smd-scale'),
+          svgPadCaption: document.getElementById('svg-pad-caption'),
+          svgPadNote: document.getElementById('svg-pad-note'),
+          footerYear: document.getElementById('footer-year'),
+        };
+
+        var lastValidResult = null;
+        var copyResetTimer = null;
+
+        function syncThemeButtonLabel() {
+          var isDark = document.documentElement.classList.contains('dark');
+          els.themeToggleLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+          els.themeToggleBtn.setAttribute(
+            'aria-label',
+            isDark ? 'Switch to light mode' : 'Switch to dark mode'
+          );
+        }
+
+        function setSegmentedActive(activeBtn, inactiveBtn) {
+          var isLoop = activeBtn === els.loop2xBtn || activeBtn === els.loop1xBtn;
+          var basePad = isLoop ? 'px-2 sm:px-3 py-2 text-[11px] sm:text-xs' : 'px-3 py-2 text-xs';
+          activeBtn.setAttribute('aria-pressed', 'true');
+          activeBtn.className =
+            basePad + ' font-semibold rounded-md bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-sm transition-colors whitespace-nowrap truncate';
+          inactiveBtn.setAttribute('aria-pressed', 'false');
+          inactiveBtn.className =
+            basePad + ' font-semibold rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors whitespace-nowrap truncate';
+        }
+
+        function updateChipStates() {
+          els.copperChips.forEach(function (chip) {
+            var val = parseFloat(chip.getAttribute('data-copper-preset'));
+            var active = Math.abs(val - state.copperOz) < 1e-6;
+            chip.className = active
+              ? 'copper-chip px-3 py-2 text-xs font-medium rounded-lg border border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 transition-colors whitespace-nowrap shrink-0'
+              : 'copper-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0';
+          });
+
+          els.railChips.forEach(function (chip) {
+            var v = parseFloat(chip.getAttribute('data-rail-v'));
+            var i = parseFloat(chip.getAttribute('data-rail-i'));
+            var active =
+              Math.abs(v - state.supplyVoltageV) < 1e-6 &&
+              state.mode === 'find-width' &&
+              Math.abs(i - state.currentA) < 1e-6;
+            chip.className = active
+              ? 'rail-chip px-3 py-2 text-xs font-medium rounded-lg border border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 transition-colors whitespace-nowrap shrink-0'
+              : 'rail-chip px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors whitespace-nowrap shrink-0';
+          });
+
+          els.riseChips.forEach(function (chip) {
+            var val = parseFloat(chip.getAttribute('data-rise-preset'));
+            var active = Math.abs(val - state.tempRiseC) < 1e-6;
+            chip.className = active
+              ? 'rise-chip py-1.5 text-xs font-mono font-medium rounded-md border border-cyan-500 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 transition-colors'
+              : 'rise-chip py-1.5 text-xs font-mono font-medium rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500/60 transition-colors';
+          });
+        }
+
+        function badgeColorClass(level) {
+          if (level === 'pass') return 'text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400';
+          if (level === 'warn') return 'text-xs sm:text-sm font-semibold text-amber-600 dark:text-amber-400';
+          return 'text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400';
+        }
+
+        function thermalCopperColors(tempRiseC) {
+          if (tempRiseC <= 15) {
+            return { fill: '#10b981', stroke: '#047857', glow: 'rgba(16,185,129,0.22)' };
+          }
+          if (tempRiseC <= 30) {
+            return { fill: '#f59e0b', stroke: '#b45309', glow: 'rgba(245,158,11,0.22)' };
+          }
+          return { fill: '#f43f5e', stroke: '#be123c', glow: 'rgba(244,63,94,0.24)' };
+        }
+
+        function renderCrossSectionSvg(res) {
+          var cu = thermalCopperColors(res.tempRiseC);
+          var isInternal = res.layer === 'internal';
+          els.svgLayerCaption.textContent = isInternal
+            ? 'Internal · FR-4 Stack'
+            : 'External · FR-4 + Mask';
+
+          // Smooth visual scaling clamped to SVG bounds
+          var traceW = Math.max(26, Math.min(220, 24 + Math.log10(1 + res.widthMils) * 86));
+          var traceH = Math.max(8, Math.min(28, 7 + res.copperOz * 6.5));
+          var centerX = 180;
+          var xLeft = centerX - traceW / 2;
+          var xRight = centerX + traceW / 2;
+
+          var widthLabel = res.widthMm.toFixed(2) + ' mm (' + res.widthMils.toFixed(1) + ' mil)';
+          var thickLabel = res.thickness.um.toFixed(0) + ' µm (' + res.copperOz.toFixed(1) + ' oz)';
+
+          var svgParts = [];
+          svgParts.push(
+            '<defs>' +
+              '<pattern id="cross-grid" width="18" height="18" patternUnits="userSpaceOnUse">' +
+              '<path d="M 18 0 L 0 0 0 18" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>' +
+              '</pattern>' +
+              '</defs>' +
+              '<rect width="360" height="200" fill="var(--svg-bg)"/>' +
+              '<rect width="360" height="200" fill="url(#cross-grid)"/>'
+          );
+
+          if (!isInternal) {
+            // External Layer: FR-4 core below, solder mask shoulders, copper sitting on top
+            var fr4Top = 122;
+            var cuTop = fr4Top - traceH;
+
+            svgParts.push(
+              '<rect x="20" y="' + fr4Top + '" width="320" height="58" rx="3" fill="var(--svg-fr4)" stroke="var(--svg-fr4-stroke)" stroke-width="1.2"/>' +
+                '<text x="32" y="156" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-muted)">FR-4 Substrate Core</text>'
+            );
+
+            // Solder mask shoulders left and right
+            var maskTop = fr4Top - 6;
+            svgParts.push(
+              '<rect x="20" y="' + maskTop + '" width="' + Math.max(4, xLeft - 24) + '" height="6" fill="var(--svg-mask)" opacity="0.85"/>' +
+                '<rect x="' + (xRight + 4) + '" y="' + maskTop + '" width="' + Math.max(4, 336 - xRight) + '" height="6" fill="var(--svg-mask)" opacity="0.85"/>' +
+                '<text x="28" y="' + (maskTop - 6) + '" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--svg-mask-text)">Solder Mask</text>'
+            );
+
+            // Thermal aura & copper trace
+            svgParts.push(
+              '<rect x="' + (xLeft - 4) + '" y="' + (cuTop - 4) + '" width="' + (traceW + 8) + '" height="' + (traceH + 6) + '" rx="3" fill="' + cu.glow + '"/>' +
+                '<rect x="' + xLeft + '" y="' + cuTop + '" width="' + traceW + '" height="' + traceH + '" rx="1.5" fill="' + cu.fill + '" stroke="' + cu.stroke + '" stroke-width="1.5"/>'
+            );
+
+            // Width dimension line above trace
+            var dimY = Math.max(30, cuTop - 22);
+            svgParts.push(
+              '<line x1="' + xLeft + '" y1="' + (cuTop - 4) + '" x2="' + xLeft + '" y2="' + (dimY - 4) + '" stroke="var(--svg-dim)" stroke-width="1" stroke-dasharray="2,2"/>' +
+                '<line x1="' + xRight + '" y1="' + (cuTop - 4) + '" x2="' + xRight + '" y2="' + (dimY - 4) + '" stroke="var(--svg-dim)" stroke-width="1" stroke-dasharray="2,2"/>' +
+                '<line x1="' + xLeft + '" y1="' + dimY + '" x2="' + xRight + '" y2="' + dimY + '" stroke="var(--svg-label)" stroke-width="1.2"/>' +
+                '<polygon points="' + xLeft + ',' + dimY + ' ' + (xLeft + 5) + ',' + (dimY - 3) + ' ' + (xLeft + 5) + ',' + (dimY + 3) + '" fill="var(--svg-label)"/>' +
+                '<polygon points="' + xRight + ',' + dimY + ' ' + (xRight - 5) + ',' + (dimY - 3) + ' ' + (xRight - 5) + ',' + (dimY + 3) + '" fill="var(--svg-label)"/>' +
+                '<text x="' + centerX + '" y="' + (dimY - 8) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--svg-label)">W = ' + widthLabel + '</text>'
+            );
+
+            // Thickness annotation on right
+            var thickX = Math.min(342, xRight + 14);
+            svgParts.push(
+              '<line x1="' + (xRight + 3) + '" y1="' + cuTop + '" x2="' + thickX + '" y2="' + cuTop + '" stroke="var(--svg-dim)" stroke-width="1"/>' +
+                '<line x1="' + (xRight + 3) + '" y1="' + fr4Top + '" x2="' + thickX + '" y2="' + fr4Top + '" stroke="var(--svg-dim)" stroke-width="1"/>' +
+                '<line x1="' + (thickX - 4) + '" y1="' + cuTop + '" x2="' + (thickX - 4) + '" y2="' + fr4Top + '" stroke="var(--svg-label)" stroke-width="1.2"/>' +
+                '<text x="' + Math.min(348, thickX + 4) + '" y="' + (cuTop + traceH / 2 + 3) + '" text-anchor="' + (xRight > 240 ? 'end' : 'start') + '" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-label)">T = ' + thickLabel + '</text>'
+            );
+          } else {
+            // Internal Layer: Sandwiched between Top Prepreg FR-4 and Bottom Core FR-4
+            var cuCenterY = 104;
+            var cuTopInt = cuCenterY - traceH / 2;
+            var cuBotInt = cuCenterY + traceH / 2;
+
+            svgParts.push(
+              '<rect x="20" y="52" width="320" height="' + (cuCenterY - 52) + '" fill="var(--svg-fr4)" stroke="var(--svg-fr4-stroke)" stroke-width="1.2"/>' +
+                '<rect x="20" y="' + cuCenterY + '" width="320" height="' + (176 - cuCenterY) + '" fill="var(--svg-fr4)" stroke="var(--svg-fr4-stroke)" stroke-width="1.2"/>' +
+                '<text x="32" y="70" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-muted)">FR-4 Prepreg (Upper Dielectric)</text>' +
+                '<text x="32" y="162" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-muted)">FR-4 Core (Lower Dielectric)</text>'
+            );
+
+            svgParts.push(
+              '<rect x="' + (xLeft - 5) + '" y="' + (cuTopInt - 5) + '" width="' + (traceW + 10) + '" height="' + (traceH + 10) + '" rx="3" fill="' + cu.glow + '"/>' +
+                '<rect x="' + xLeft + '" y="' + cuTopInt + '" width="' + traceW + '" height="' + traceH + '" rx="1.5" fill="' + cu.fill + '" stroke="' + cu.stroke + '" stroke-width="1.5"/>'
+            );
+
+            // Width dimension line at top above upper FR-4
+            var dimYInt = 28;
+            svgParts.push(
+              '<line x1="' + xLeft + '" y1="' + cuTopInt + '" x2="' + xLeft + '" y2="' + (dimYInt - 2) + '" stroke="var(--svg-dim)" stroke-width="1" stroke-dasharray="2,2"/>' +
+                '<line x1="' + xRight + '" y1="' + cuTopInt + '" x2="' + xRight + '" y2="' + (dimYInt - 2) + '" stroke="var(--svg-dim)" stroke-width="1" stroke-dasharray="2,2"/>' +
+                '<line x1="' + xLeft + '" y1="' + dimYInt + '" x2="' + xRight + '" y2="' + dimYInt + '" stroke="var(--svg-label)" stroke-width="1.2"/>' +
+                '<polygon points="' + xLeft + ',' + dimYInt + ' ' + (xLeft + 5) + ',' + (dimYInt - 3) + ' ' + (xLeft + 5) + ',' + (dimYInt + 3) + '" fill="var(--svg-label)"/>' +
+                '<polygon points="' + xRight + ',' + dimYInt + ' ' + (xRight - 5) + ',' + (dimYInt - 3) + ' ' + (xRight - 5) + ',' + (dimYInt + 3) + '" fill="var(--svg-label)"/>' +
+                '<text x="' + centerX + '" y="' + (dimYInt - 8) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--svg-label)">W = ' + widthLabel + '</text>' +
+                '<text x="' + centerX + '" y="' + (cuBotInt + 16) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-label)">T = ' + thickLabel + '</text>'
+            );
+          }
+
+          els.svgCrossSection.innerHTML = svgParts.join('');
+        }
+
+        function renderSmdScaleSvg(res) {
+          var cu = thermalCopperColors(res.tempRiseC);
+          var wMm = res.widthMm;
+          els.svgPadCaption.textContent = 'Trace: ' + wMm.toFixed(2) + ' mm';
+
+          // Proportional scale bounded inside Row 1 (max trace height 38px so Row 2 never overlaps)
+          var maxDimMm = Math.max(1.8, wMm);
+          var pxPerMm = Math.min(26, 38 / maxDimMm);
+
+          var traceH = Math.max(3, Math.min(38, wMm * pxPerMm));
+          var pad0603W = Math.max(18, 1.6 * pxPerMm);
+          var pad0603H = Math.max(4, 0.8 * pxPerMm);
+          var pad0805W = Math.max(22, 2.0 * pxPerMm);
+          var pad0805H = Math.max(6, 1.25 * pxPerMm);
+
+          var parts = [];
+          parts.push(
+            '<defs>' +
+              '<pattern id="smd-grid" width="18" height="18" patternUnits="userSpaceOnUse">' +
+              '<path d="M 18 0 L 0 0 0 18" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>' +
+              '</pattern>' +
+              '</defs>' +
+              '<rect width="360" height="200" fill="var(--svg-bg)"/>' +
+              '<rect width="360" height="200" fill="url(#smd-grid)"/>'
+          );
+
+          // Row 1 (y=46): Calculated Trace entering view (bounds: y = 27..65)
+          var y1 = 46;
+          parts.push(
+            '<text x="16" y="20" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="var(--svg-muted)">CALCULATED TRACE (' + wMm.toFixed(3) + ' mm)</text>' +
+              '<rect x="16" y="' + (y1 - traceH / 2) + '" width="216" height="' + traceH + '" rx="1.5" fill="' + cu.fill + '" stroke="' + cu.stroke + '" stroke-width="1.2"/>' +
+              '<text x="244" y="' + (y1 + 4) + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--svg-label)">' + res.widthMils.toFixed(1) + ' mil</text>'
+          );
+
+          // Row 2 (label y=92, pad center y=114): 0603 SMD Component & Pad (1.6 x 0.8 mm)
+          var y2 = 114;
+          var xPad2 = 16;
+          parts.push(
+            '<text x="16" y="92" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-muted)">0603 SMD (1.6 &times; 0.8 mm)</text>' +
+              '<rect x="' + xPad2 + '" y="' + (y2 - pad0603H / 2) + '" width="' + (pad0603W * 0.34) + '" height="' + pad0603H + '" rx="1" fill="var(--svg-pad)" stroke="var(--svg-pad-stroke)" stroke-width="1"/>' +
+              '<rect x="' + (xPad2 + pad0603W * 0.25) + '" y="' + (y2 - pad0603H / 2) + '" width="' + (pad0603W * 0.5) + '" height="' + pad0603H + '" fill="var(--svg-body)"/>' +
+              '<rect x="' + (xPad2 + pad0603W * 0.66) + '" y="' + (y2 - pad0603H / 2) + '" width="' + (pad0603W * 0.34) + '" height="' + pad0603H + '" rx="1" fill="var(--svg-pad)" stroke="var(--svg-pad-stroke)" stroke-width="1"/>' +
+              '<line x1="' + (xPad2 + pad0603W + 12) + '" y1="' + y2 + '" x2="232" y2="' + y2 + '" stroke="var(--svg-dim)" stroke-width="1" stroke-dasharray="2,3"/>' +
+              '<text x="244" y="' + (y2 + 4) + '" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-label)">0.80 mm pad</text>'
+          );
+
+          // Row 3 (label y=148, pad center y=170): 0805 SMD Component & Pad (2.0 x 1.25 mm)
+          var y3 = 170;
+          parts.push(
+            '<text x="16" y="148" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--svg-muted)">0805 SMD (2.0 &times; 1.25 mm)</text>' +
+              '<rect x="' + xPad2 + '" y="' + (y3 - pad0805H / 2) + '" width="' + (pad0805W * 0.34) + '" height="' + pad0805H + '" rx="1" fill="var(--svg-pad)" stroke="var(--svg-pad-stroke)" stroke-width="1"/>' +
+              '<rect x="' + (xPad2 + pad0805W * 0.25) + '" y="' + (y3 - pad0805H / 2) + '" width="' + (pad0805W * 0.5) + '" height="' + pad0805H + '" fill="var(--svg-body)"/>' +
+              '<rect x="' + (xPad2 + pad0805W * 0.66) + '" y="' + (y3 - pad0805H / 2) + '" width="' + (pad0805W * 0.34) + '" height="' + pad0805H + '" rx="1" fill="var(--svg-pad)" stroke="var(--svg-pad-stroke)" stroke-width="1"/>' +
+              '<line x1="' + (xPad2 + pad0805W + 12) + '" y1="' + y3 + '" x2="232" y2="' + y3 + '" stroke="var(--svg-dim)" stroke-width="1" stroke-dasharray="2,3"/>' +
+              '<text x="244" y="' + (y3 + 4) + '" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--svg-label)">1.25 mm pad</text>'
+          );
+
+          els.svgSmdScale.innerHTML = parts.join('');
+
+          if (wMm > 1.25) {
+            els.svgPadNote.textContent =
+              'Trace (' + wMm.toFixed(2) + ' mm) is wider than both 0603 (0.80 mm) and 0805 (1.25 mm) pads — neck down before pad entry.';
+          } else if (wMm > 0.8) {
+            els.svgPadNote.textContent =
+              'Trace (' + wMm.toFixed(2) + ' mm) exceeds 0603 pad width (0.80 mm) — fits 0805 pads directly, neck down for 0603.';
+          } else {
+            els.svgPadNote.textContent =
+              'Fits comfortably inside 0603 (0.80 mm) & 0805 (1.25 mm) SMD pad widths.';
+          }
+        }
+
+        function render() {
+          updateChipStates();
+
+          var thickPreview = Core.copperThicknessFromOz(Math.max(0.01, state.copperOz || 0));
+          if (Number.isFinite(state.copperOz) && state.copperOz > 0) {
+            els.copperHint.textContent =
+              state.copperOz.toFixed(1) +
+              ' oz = ' +
+              thickPreview.mils.toFixed(2) +
+              ' mil (' +
+              thickPreview.um.toFixed(1) +
+              ' µm)';
+          } else {
+            els.copperHint.textContent = 'Enter > 0 oz/ft²';
+          }
+
+          var res = Core.solveIpc2221(state);
+          if (!res.valid) {
+            els.validationBanner.textContent = res.error;
+            els.validationBanner.classList.remove('hidden');
+            return;
+          }
+
+          els.validationBanner.classList.add('hidden');
+          lastValidResult = res;
+
+          els.effectiveLengthHint.textContent =
+            (res.loopMultiplier === 2 ? '2× Loop: ' : '1× Path: ') +
+            res.effectiveLengthMm.toFixed(1) +
+            ' mm';
+
+          if (res.mode === 'find-width') {
+            els.heroResultLabel.textContent = 'Required Trace Width';
+            els.resPrimaryMain.innerHTML =
+              res.widthMils.toFixed(1) +
+              ' <span class="text-lg font-medium text-cyan-600 dark:text-cyan-400">mils</span>';
+            els.resPrimarySecondary.innerHTML =
+              res.widthMm.toFixed(3) +
+              ' <span class="text-sm font-normal text-zinc-500 dark:text-zinc-400">mm</span>';
+          } else {
+            els.heroResultLabel.textContent = 'Max Safe Current';
+            els.resPrimaryMain.innerHTML =
+              res.currentA.toFixed(2) +
+              ' <span class="text-lg font-medium text-cyan-600 dark:text-cyan-400">A</span>';
+            els.resPrimarySecondary.innerHTML =
+              res.widthMils.toFixed(1) +
+              ' mil (' +
+              res.widthMm.toFixed(3) +
+              ' mm)';
+          }
+
+          els.resOperatingTemp.textContent =
+            'Operating Copper Temp: ' +
+            res.operatingTempC.toFixed(1) +
+            ' °C (' +
+            res.ambientTempC.toFixed(1) +
+            ' °C ambient + ' +
+            res.tempRiseC.toFixed(1) +
+            ' °C rise)';
+
+          els.resAreaMils2.textContent = res.areaMils2.toFixed(1) + ' mils²';
+          els.resAreaMm2.textContent = res.areaMm2.toFixed(4) + ' mm²';
+
+          els.resResistanceMOhm.textContent = res.resistanceMOhm.toFixed(1) + ' mΩ';
+          els.resResistanceOhm.textContent = res.resistanceOhm.toFixed(4) + ' Ω';
+
+          els.resLoopLabel.textContent = res.loopMultiplier === 2 ? '2× Loop' : '1× Trace';
+          els.resVdropMv.textContent =
+            res.voltageDropMv >= 1000
+              ? res.voltageDropV.toFixed(3) + ' V'
+              : res.voltageDropMv.toFixed(1) + ' mV';
+          els.resVdropPct.textContent =
+            res.railDropPct.toFixed(2) + '% of ' + res.supplyVoltageV.toFixed(1) + 'V rail';
+
+          els.resVload.textContent = res.loadVoltageV.toFixed(3) + ' V';
+          els.resVdropV.textContent = '−' + res.voltageDropV.toFixed(3) + ' V drop';
+
+          els.resPowerMw.textContent =
+            res.powerLossMw >= 1000
+              ? res.powerLossW.toFixed(3) + ' W'
+              : res.powerLossMw.toFixed(1) + ' mW';
+          els.resPowerW.textContent = res.powerLossW.toFixed(3) + ' W dissipated';
+
+          els.resThicknessUm.textContent = res.thickness.um.toFixed(1) + ' µm';
+          els.resThicknessMils.textContent =
+            res.thickness.mils.toFixed(3) + ' mils (' + res.copperOz.toFixed(1) + ' oz)';
+
+          els.badgeRailHealth.textContent = res.railHealth.label;
+          els.badgeRailHealth.className = badgeColorClass(res.railHealth.level);
+
+          els.badgeFabDrc.textContent = res.fabDrc.label;
+          els.badgeFabDrc.className = badgeColorClass(res.fabDrc.level);
+
+          renderCrossSectionSvg(res);
+          renderSmdScaleSvg(res);
+        }
+
+        // Event Listeners
+        els.themeToggleBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeButtonLabel();
+        });
+
+        els.copperChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var val = parseFloat(chip.getAttribute('data-copper-preset'));
+            state.copperOz = val;
+            els.copperOzInput.value = String(val);
+            render();
+          });
+        });
+
+        els.copperOzInput.addEventListener('input', function () {
+          state.copperOz = parseFloat(els.copperOzInput.value);
+          render();
+        });
+
+        els.railChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var v = parseFloat(chip.getAttribute('data-rail-v'));
+            var i = parseFloat(chip.getAttribute('data-rail-i'));
+            state.supplyVoltageV = v;
+            state.currentA = i;
+            els.supplyVInput.value = String(v);
+            els.currentInput.value = String(i);
+            if (state.mode !== 'find-width') {
+              state.mode = 'find-width';
+              setSegmentedActive(els.modeWidthBtn, els.modeCurrentBtn);
+              els.primaryCurrentGroup.classList.remove('hidden');
+              els.primaryWidthGroup.classList.add('hidden');
+            }
+            render();
+          });
+        });
+
+        els.modeWidthBtn.addEventListener('click', function () {
+          state.mode = 'find-width';
+          setSegmentedActive(els.modeWidthBtn, els.modeCurrentBtn);
+          els.primaryCurrentGroup.classList.remove('hidden');
+          els.primaryWidthGroup.classList.add('hidden');
+          render();
+        });
+
+        els.modeCurrentBtn.addEventListener('click', function () {
+          state.mode = 'find-current';
+          setSegmentedActive(els.modeCurrentBtn, els.modeWidthBtn);
+          els.primaryWidthGroup.classList.remove('hidden');
+          els.primaryCurrentGroup.classList.add('hidden');
+          if (lastValidResult) {
+            var syncedVal =
+              state.traceWidthUnit === 'mm'
+                ? Number(lastValidResult.widthMm.toFixed(3))
+                : Number(lastValidResult.widthMils.toFixed(1));
+            state.traceWidthValue = syncedVal;
+            els.widthInput.value = String(syncedVal);
+          }
+          render();
+        });
+
+        els.layerExtBtn.addEventListener('click', function () {
+          state.layer = 'external';
+          setSegmentedActive(els.layerExtBtn, els.layerIntBtn);
+          render();
+        });
+
+        els.layerIntBtn.addEventListener('click', function () {
+          state.layer = 'internal';
+          setSegmentedActive(els.layerIntBtn, els.layerExtBtn);
+          render();
+        });
+
+        els.currentInput.addEventListener('input', function () {
+          state.currentA = parseFloat(els.currentInput.value);
+          render();
+        });
+
+        els.widthInput.addEventListener('input', function () {
+          state.traceWidthValue = parseFloat(els.widthInput.value);
+          render();
+        });
+
+        els.widthUnitSelect.addEventListener('change', function () {
+          var prevUnit = state.traceWidthUnit;
+          var nextUnit = els.widthUnitSelect.value;
+          if (prevUnit !== nextUnit && Number.isFinite(state.traceWidthValue) && state.traceWidthValue > 0) {
+            var converted =
+              nextUnit === 'mm'
+                ? state.traceWidthValue * Core.CONSTANTS.MILS_TO_MM
+                : state.traceWidthValue * Core.CONSTANTS.MM_TO_MILS;
+            state.traceWidthValue = Number(converted.toFixed(nextUnit === 'mm' ? 3 : 1));
+            els.widthInput.value = String(state.traceWidthValue);
+          }
+          state.traceWidthUnit = nextUnit;
+          render();
+        });
+
+        els.tempRiseInput.addEventListener('input', function () {
+          state.tempRiseC = parseFloat(els.tempRiseInput.value);
+          render();
+        });
+
+        els.riseChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var val = parseFloat(chip.getAttribute('data-rise-preset'));
+            state.tempRiseC = val;
+            els.tempRiseInput.value = String(val);
+            render();
+          });
+        });
+
+        els.ambientInput.addEventListener('input', function () {
+          state.ambientTempC = parseFloat(els.ambientInput.value);
+          render();
+        });
+
+        els.supplyVInput.addEventListener('input', function () {
+          state.supplyVoltageV = parseFloat(els.supplyVInput.value);
+          render();
+        });
+
+        els.lengthInput.addEventListener('input', function () {
+          state.lengthValue = parseFloat(els.lengthInput.value);
+          render();
+        });
+
+        els.lengthUnitSelect.addEventListener('change', function () {
+          state.lengthUnit = els.lengthUnitSelect.value;
+          render();
+        });
+
+        els.loop2xBtn.addEventListener('click', function () {
+          state.loopMultiplier = 2;
+          setSegmentedActive(els.loop2xBtn, els.loop1xBtn);
+          render();
+        });
+
+        els.loop1xBtn.addEventListener('click', function () {
+          state.loopMultiplier = 1;
+          setSegmentedActive(els.loop1xBtn, els.loop2xBtn);
+          render();
+        });
+
+        els.copyKicadBtn.addEventListener('click', function () {
+          if (!lastValidResult) return;
+          var specText = Core.formatKicadNetSpec(lastValidResult);
+          var showSuccess = function () {
+            els.copyKicadStatus.textContent = 'Copied KiCad net spec to clipboard';
+            if (copyResetTimer) clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(function () {
+              els.copyKicadStatus.textContent = '';
+            }, 3000);
+          };
+
+          fallbackCopy(specText);
+          showSuccess();
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(specText).catch(function () {});
+          }
+        });
+
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+          } catch (e) {}
+          document.body.removeChild(ta);
+        }
+
+        // Initialize
+        if (els.footerYear) {
+          els.footerYear.textContent = String(new Date().getFullYear());
+        }
+        syncThemeButtonLabel();
+        render();
+      })();
+    </script>
+  </body>
+</html>
+
