@@ -281,6 +281,7 @@
       '    <div class="md:col-span-2 space-y-3">' +
       '      <h3 class="text-sm font-semibold text-slate-900 dark:text-zinc-100">Platform</h3>' +
       '      <ul class="space-y-2.5">' +
+      '        <li><a href="/guides/" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Technical Guides</a></li>' +
       '        <li><a href="/about.html" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a></li>' +
       '        <li><a href="/contact.html" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a></li>' +
       '        <li><a href="/privacy-policy.html" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy Policy</a></li>' +
