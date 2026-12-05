@@ -248,13 +248,13 @@
 
       <!-- Tools Directory: Search, Category Filters & Bento Grid -->
       <section id="tools-directory" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-12 sm:pb-16">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
           <div class="space-y-1.5">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
               Utility Directory
             </h2>
             <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400">
-              Select a category or filter by keyword to launch a specialized workspace.
+              Grouped by discipline—click any tile to launch or press <kbd class="px-1.5 py-0.5 text-xs font-mono rounded border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-900">/</kbd> to filter across all 16 tools.
             </p>
           </div>
 
@@ -280,24 +280,24 @@
                 id="tool-search-input"
                 type="search"
                 autocomplete="off"
-                placeholder="Search tools (e.g. CIDR, resistor, 9:16)..."
+                placeholder="Search CIDR, resistor, SSC, PDF..."
                 class="w-full h-11 pl-10 pr-4 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-indigo-600 dark:focus:border-indigo-500 focus:outline-none transition-colors"
               />
             </div>
           </div>
         </div>
 
-        <!-- Category Filter Buttons -->
+        <!-- Category Filter Buttons (Exam & Student Kit last) -->
         <div
           id="category-filter-bar"
           role="group"
           aria-label="Filter tools by category"
-          class="flex flex-wrap items-center gap-2 mb-10"
+          class="flex flex-wrap items-center gap-2 mb-7"
         ></div>
 
         <!-- Results Status Count -->
-        <div class="flex items-center justify-between mb-5 text-xs font-mono text-slate-500 dark:text-zinc-400">
-          <span id="tools-count-label" class="tabular-nums">Showing 7 of 7 utilities</span>
+        <div class="flex items-center justify-between mb-6 text-xs font-mono text-slate-500 dark:text-zinc-400">
+          <span id="tools-count-label" class="tabular-nums">Showing 16 of 16 utilities</span>
           <button
             id="reset-filters-btn"
             type="button"
@@ -307,10 +307,10 @@
           </button>
         </div>
 
-        <!-- Responsive 3-Column Bento Grid -->
-        <div id="tools-bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <!-- Grouped Horizontal Tiles Container -->
+        <div id="tools-bento-grid" class="mt-group-stack"></div>
 
-        <!-- Empty State (Shown when search yields 0 results) -->
+        <!-- Empty State -->
         <div
           id="tools-empty-state"
           class="hidden rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-10 text-center space-y-4"
@@ -319,7 +319,7 @@
             No matching tools found
           </p>
           <p class="text-sm text-slate-600 dark:text-zinc-400 max-w-md mx-auto">
-            Try searching for another term like subnet, word, resistor, carousel, safe zone, or PS5.
+            Try searching for another term like subnet, resistor, carousel, PS5, SSC, or UPSC.
           </p>
           <button
             id="empty-reset-btn"
@@ -458,10 +458,28 @@
         var resetBtn = document.getElementById('reset-filters-btn');
         var emptyResetBtn = document.getElementById('empty-reset-btn');
 
+        var CATEGORY_META = {
+          'Writing & SEO': { accent: '#4F46E5', tileClass: '' },
+          'Networking': { accent: '#0284C7', tileClass: '' },
+          'Creators': { accent: '#C026D3', tileClass: ' mt-cat-creators' },
+          'Electronics': { accent: '#059669', tileClass: ' mt-cat-electronics' },
+          'Gaming': { accent: '#7C3AED', tileClass: ' mt-cat-gaming' },
+          'Exam & Student Kit': { accent: '#2563EB', tileClass: ' mt-cat-students' },
+        };
+
+        function getCategoryCount(cat) {
+          if (!window.TOOLS_REGISTRY) return 0;
+          if (cat === 'All') return window.TOOLS_REGISTRY.length;
+          return window.TOOLS_REGISTRY.filter(function (t) {
+            return t.category === cat;
+          }).length;
+        }
+
         function renderCategoryButtons() {
           if (!filterBar || !window.TOOL_CATEGORIES) return;
           filterBar.innerHTML = window.TOOL_CATEGORIES.map(function (cat) {
             var isActive = cat === activeCategory;
+            var count = getCategoryCount(cat);
             var classes = isActive
               ? 'bg-indigo-600 text-white border-indigo-600'
               : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:text-slate-900 dark:hover:text-zinc-100';
@@ -474,7 +492,9 @@
               classes +
               '">' +
               cat +
-              '</button>'
+              ' <span class="font-mono text-[11px] opacity-75 ml-1">' +
+              count +
+              '</span></button>'
             );
           }).join('');
 
@@ -485,6 +505,37 @@
               renderGrid();
             });
           });
+        }
+
+        function buildTileHtml(tool) {
+          var meta = CATEGORY_META[tool.category] || { tileClass: '' };
+          return (
+            '<a href="' +
+            tool.url +
+            '" class="mt-h-tile' +
+            meta.tileClass +
+            '">' +
+            '  <div class="mt-h-tile-icon">' +
+            tool.iconSvg +
+            '  </div>' +
+            '  <div class="mt-h-tile-body">' +
+            '    <div class="mt-h-tile-head">' +
+            '      <h3 class="mt-h-tile-title">' +
+            tool.title +
+            '</h3>' +
+            '      <span class="mt-h-tile-arrow" aria-hidden="true">&#8599;</span>' +
+            '    </div>' +
+            '    <p class="mt-h-tile-desc">' +
+            tool.description +
+            '</p>' +
+            '    <div class="mt-h-tile-foot">' +
+            '      <span class="mt-h-tile-badge">' +
+            tool.badge +
+            '</span>' +
+            '    </div>' +
+            '  </div>' +
+            '</a>'
+          );
         }
 
         function renderGrid() {
@@ -517,84 +568,71 @@
           gridEl.classList.remove('hidden');
           if (emptyStateEl) emptyStateEl.classList.add('hidden');
 
-          var cardsHtml = filtered
-            .map(function (tool, index) {
-              // On unfiltered desktop view, span the first and last cards across 2 columns for balanced Bento symmetry
-              var spanClass =
-                !isFiltered && (index === 0 || index === filtered.length - 1)
-                  ? ' lg:col-span-2'
-                  : '';
+          var orderedCategories = window.TOOL_CATEGORIES.filter(function (c) {
+            return c !== 'All';
+          });
 
-              var catClass = '';
-              if (tool.category === 'Electronics') {
-                catClass = ' mt-cat-electronics';
-              } else if (tool.category === 'Gaming') {
-                catClass = ' mt-cat-gaming';
+          var sectionsHtml = orderedCategories
+            .map(function (cat) {
+              var items = filtered.filter(function (t) {
+                return t.category === cat;
+              });
+              if (!items.length) return '';
+
+              var meta = CATEGORY_META[cat] || { accent: '#4F46E5' };
+              var tilesHtml = items.map(buildTileHtml).join('');
+
+              // Close the 3-column row symmetrically in the final Exam & Student Kit section
+              if (!isFiltered && cat === 'Exam & Student Kit' && items.length % 3 === 2) {
+                tilesHtml +=
+                  '<a href="/contact.html" class="mt-h-tile mt-h-tile-dashed">' +
+                  '  <div class="mt-h-tile-icon">' +
+                  '    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+                  '  </div>' +
+                  '  <div class="mt-h-tile-body">' +
+                  '    <div class="mt-h-tile-head">' +
+                  '      <h3 class="mt-h-tile-title">Request a New Utility</h3>' +
+                  '      <span class="mt-h-tile-arrow" aria-hidden="true">&#8599;</span>' +
+                  '    </div>' +
+                  '    <p class="mt-h-tile-desc">Need a specialized engineering calculator, exam formatter, or student tool? Send an idea directly.</p>' +
+                  '    <div class="mt-h-tile-foot">' +
+                  '      <span class="mt-h-tile-badge">Roadmap</span>' +
+                  '    </div>' +
+                  '  </div>' +
+                  '</a>';
               }
 
+              var workflowBadge =
+                cat === 'Exam & Student Kit'
+                  ? '<span class="mt-pipeline-strip">1. Clean Signature / DOP &rarr; 2. Resize KB &rarr; 3. Merge PDF</span>'
+                  : '';
+
               return (
-                '<a href="' +
-                tool.url +
-                '" class="mt-tool-card group flex flex-col justify-between p-6 rounded-xl' +
-                catClass +
-                spanClass +
+                '<section aria-label="' +
+                cat +
                 '">' +
-                '  <div>' +
-                '    <div class="flex items-center justify-between gap-4 mb-5">' +
-                '      <div class="mt-icon-box inline-flex items-center justify-center w-10 h-10 rounded-lg shrink-0">' +
-                tool.iconSvg +
-                '      </div>' +
-                '      <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-400 font-medium">' +
-                '        <span>' +
-                tool.category +
+                '  <div class="mt-group-header" style="--cat-accent:' +
+                meta.accent +
+                '">' +
+                '    <span class="mt-group-dot" aria-hidden="true"></span>' +
+                '    <h3 class="mt-group-title">' +
+                cat +
+                '</h3>' +
+                '    <span class="mt-group-count">' +
+                items.length +
                 '</span>' +
-                '        <span class="mt-badge-pill font-mono">' +
-                tool.badge +
-                '</span>' +
-                '      </div>' +
-                '    </div>' +
-                '    <h3 class="mt-card-title text-lg font-semibold text-slate-900 dark:text-zinc-100 transition-colors mb-2">' +
-                tool.title +
-                '    </h3>' +
-                '    <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">' +
-                tool.description +
-                '    </p>' +
+                workflowBadge +
+                '    <div class="mt-group-line" aria-hidden="true"></div>' +
                 '  </div>' +
-                '  <div class="mt-card-cta mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">' +
-                '    <span>Launch Utility</span>' +
-                '    <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>' +
+                '  <div class="mt-group-grid">' +
+                tilesHtml +
                 '  </div>' +
-                '</a>'
+                '</section>'
               );
             })
             .join('');
 
-          // Add a 15th Bento slot on unfiltered view so the 5-row 3-column grid closes symmetrically
-          if (!isFiltered && filtered.length === 12) {
-            cardsHtml +=
-              '<a href="/contact.html" class="mt-tool-card group flex flex-col justify-between p-6 rounded-xl border-dashed bg-slate-50/70 dark:bg-zinc-900/40">' +
-              '  <div>' +
-              '    <div class="flex items-center justify-between gap-4 mb-5">' +
-              '      <div class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-slate-200/70 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 shrink-0">' +
-              '        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
-              '      </div>' +
-              '      <span class="text-xs text-slate-500 dark:text-zinc-400 font-medium">Roadmap</span>' +
-              '    </div>' +
-              '    <h3 class="text-lg font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mb-2">' +
-              '      Request a New Utility' +
-              '    </h3>' +
-              '    <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">' +
-              '      Need a specialized developer calculator, media formatter, or hardware reference tool? Send a request directly to the builder.' +
-              '    </p>' +
-              '  </div>' +
-              '  <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-zinc-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">' +
-              '    <span>Submit Idea</span>' +
-              '    <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>' +
-              '  </div>' +
-              '</a>';
-          }
-
-          gridEl.innerHTML = cardsHtml;
+          gridEl.innerHTML = sectionsHtml;
         }
 
         function resetAllFilters() {
@@ -612,6 +650,19 @@
           });
         }
 
+        // Press '/' anywhere outside an input to focus search
+        document.addEventListener('keydown', function (e) {
+          if (
+            e.key === '/' &&
+            searchInput &&
+            document.activeElement !== searchInput &&
+            !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')
+          ) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+
         if (resetBtn) {
           resetBtn.addEventListener('click', resetAllFilters);
         }
@@ -619,7 +670,6 @@
           emptyResetBtn.addEventListener('click', resetAllFilters);
         }
 
-        // Check ?q= query parameter if navigated via SearchAction
         try {
           var params = new URLSearchParams(window.location.search);
           var initialQ = params.get('q');

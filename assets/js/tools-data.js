@@ -248,12 +248,53 @@
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>',
     },
     {
+      id: 'signature-cleaner',
+      title: 'Signature & Left Thumbprint Cleaner',
+      shortTitle: 'Signature Cleaner',
+      category: 'Exam & Student Kit',
+      description:
+        'Strip ruled notebook lines and camera shadows from raw signature or left-thumbprint photos, sharpen black/blue ink onto pure #FFFFFF white, and send straight to Exam Resizer.',
+      url: '/tools/signature-cleaner/',
+      keywords: [
+        'signature cleaner',
+        'remove notebook lines signature',
+        'left thumb impression cleaner',
+        'ssc signature white background',
+        'upsc signature maker',
+        'ibps thumbprint cleaner',
+      ],
+      badge: 'Pure White Ink',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    },
+    {
+      id: 'photo-name-date',
+      title: 'Passport Photo Name & Date (DOP) Maker',
+      shortTitle: 'Photo Name & DOP',
+      category: 'Exam & Student Kit',
+      description:
+        'Add candidate name and Date of Photo (DOP) on a crisp white strip for SSC, UPSC, NEET, and JEE forms, export a 6-copy 4×6 print sheet, or hand off to Exam Resizer.',
+      url: '/tools/photo-name-date/',
+      keywords: [
+        'passport photo name date maker',
+        'dop photo maker ssc',
+        'date of photo upsc neet',
+        '4x6 passport print sheet',
+        'name and date on photo',
+      ],
+      badge: '4×6 Print Sheet',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 16a4 4 0 0 1 8 0"/><line x1="8" y1="19" x2="16" y2="19"/></svg>',
+    },
+    {
       id: 'exam-photo-resizer',
       title: 'Exam Photo, Signature & Document PDF Resizer',
       shortTitle: 'Exam Photo & PDF',
-      category: 'Creators',
+      category: 'Exam & Student Kit',
       description:
-        'Resize passport photos, signatures (10-20KB, 20-100KB), and multi-page scanned PDFs (under 256KB) with exact pixels and 200/300 DPI for SSC, UPSC, NEET, and college forms.',
+        'Resize passport photos, signatures (10–20KB, 20–100KB), and multi-page scanned PDFs (under 256KB) with exact pixels and 200/300 DPI for SSC, UPSC, NEET, and college forms.',
       url: '/tools/exam-photo-resizer/',
       keywords: [
         'exam photo resizer',
@@ -268,15 +309,56 @@
       iconSvg:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
     },
+    {
+      id: 'pdf-target-kb',
+      title: 'PDF Target KB Compressor & Marksheet Merger',
+      shortTitle: 'PDF Target KB',
+      category: 'Exam & Student Kit',
+      description:
+        'Merge 10th/12th marksheets, caste certificates, and ID proofs into one PDF and compress to exact 100 KB, 200 KB, or 256 KB limits for MahaDBT, NSP, and NTA portals.',
+      url: '/tools/pdf-target-kb/',
+      keywords: [
+        'pdf target kb compressor',
+        'compress pdf under 100kb',
+        'merge marksheet pdf mahadbt',
+        'pdf size reducer exam form',
+        '256kb pdf compressor',
+      ],
+      badge: 'Under 100/256 KB',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>',
+    },
+    {
+      id: 'exam-age-calculator',
+      title: 'Exam Age Eligibility & Cut-Off Calculator',
+      shortTitle: 'Exam Age Calc',
+      category: 'Exam & Student Kit',
+      description:
+        'Calculate exact age in years, months, and days on official notification cut-off dates and verify category-wise age relaxation for UPSC CSE, SSC CGL, IBPS, and Agniveer.',
+      url: '/tools/exam-age-calculator/',
+      keywords: [
+        'exam age calculator',
+        'upsc age limit calculator',
+        'ssc cgl cut off date age',
+        'ibps age eligibility calculator',
+        'obc sc st age relaxation',
+      ],
+      badge: 'UPSC / SSC / IBPS',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>',
+    },
   ];
 
   const TOOL_CATEGORIES = [
     'All',
-    'Networking',
     'Writing & SEO',
+    'Networking',
     'Creators',
     'Electronics',
     'Gaming',
+    'Exam & Student Kit',
   ];
 
   function filterTools(category, query) {
@@ -323,7 +405,6 @@
       return others.slice(0, limit);
     }
 
-    // Prioritize tools in the same category, then remaining tools in deterministic order
     const sameCategory = others.filter(function (t) {
       return t.category === current.category;
     });
