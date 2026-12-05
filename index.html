@@ -248,17 +248,16 @@
 
       <!-- Tools Directory: Search, Category Filters & Bento Grid -->
       <section id="tools-directory" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-12 sm:pb-16">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div class="space-y-1.5">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
-              Utility Directory
+              Browse by Category
             </h2>
             <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400">
-              Grouped by discipline—click any tile to launch or press <kbd class="px-1.5 py-0.5 text-xs font-mono rounded border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-900">/</kbd> to filter across all 16 tools.
+              Click any category card to open its dedicated tool page, or search directly across all 16 utilities.
             </p>
           </div>
 
-          <!-- Live Search Input -->
           <div class="w-full lg:w-80">
             <label for="tool-search-input" class="sr-only">Search utilities</label>
             <div class="relative">
@@ -280,54 +279,194 @@
                 id="tool-search-input"
                 type="search"
                 autocomplete="off"
-                placeholder="Search CIDR, resistor, SSC, PDF..."
+                placeholder="Quick-jump to any tool (CIDR, SSC, PS5)..."
                 class="w-full h-11 pl-10 pr-4 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-indigo-600 dark:focus:border-indigo-500 focus:outline-none transition-colors"
               />
             </div>
           </div>
         </div>
 
-        <!-- Category Filter Buttons (Exam & Student Kit last) -->
-        <div
-          id="category-filter-bar"
-          role="group"
-          aria-label="Filter tools by category"
-          class="flex flex-wrap items-center gap-2 mb-7"
-        ></div>
-
-        <!-- Results Status Count -->
-        <div class="flex items-center justify-between mb-6 text-xs font-mono text-slate-500 dark:text-zinc-400">
-          <span id="tools-count-label" class="tabular-nums">Showing 16 of 16 utilities</span>
-          <button
-            id="reset-filters-btn"
-            type="button"
-            class="hidden text-indigo-600 dark:text-indigo-400 hover:underline font-sans font-medium cursor-pointer"
-          >
-            Clear filters
-          </button>
+        <!-- Instant Quick-Jump Results (appears while typing in search) -->
+        <div id="quick-search-panel" class="hidden mb-8 p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+          <div class="flex items-center justify-between mb-3 text-xs font-mono text-slate-500 dark:text-zinc-400">
+            <span id="quick-search-status">Matching tools</span>
+            <button id="quick-search-clear" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline font-sans font-medium cursor-pointer">
+              Clear search
+            </button>
+          </div>
+          <div id="quick-search-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- Grouped Horizontal Tiles Container -->
-        <div id="tools-bento-grid" class="mt-group-stack"></div>
+        <!-- 6 Category Hub Cards (Exam & Student Kit last) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="/category/writing-seo/" style="--hub-accent:#4f46e5;--hub-accent-dark:#818cf8;--hub-soft:rgba(79, 70, 229, 0.10);--hub-border:rgba(79, 70, 229, 0.28);" class="mt-hub-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="mt-hub-icon inline-flex items-center justify-center w-11 h-11 rounded-lg shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <span class="mt-hub-pill px-2.5 py-1 rounded-full text-xs font-mono font-semibold">
+                  1 Utility
+                </span>
+              </div>
 
-        <!-- Empty State -->
-        <div
-          id="tools-empty-state"
-          class="hidden rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-10 text-center space-y-4"
-        >
-          <p class="text-base font-semibold text-slate-900 dark:text-zinc-100">
-            No matching tools found
-          </p>
-          <p class="text-sm text-slate-600 dark:text-zinc-400 max-w-md mx-auto">
-            Try searching for another term like subnet, resistor, carousel, PS5, SSC, or UPSC.
-          </p>
-          <button
-            id="empty-reset-btn"
-            type="button"
-            class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors cursor-pointer"
-          >
-            Reset Filters
-          </button>
+              <h3 class="mt-hub-title text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 transition-colors mb-2">
+                Writing & SEO
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                Real-time word and character metrics, reading time estimates, keyword density, and social limit tracking.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Word & Character Counter</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Keyword Density</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Reading Time</span>
+              </div>
+            </div>
+
+            <div class="mt-hub-cta mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
+              <span>Explore Writing & SEO</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+          <a href="/category/networking/" style="--hub-accent:#0284c7;--hub-accent-dark:#38bdf8;--hub-soft:rgba(2, 132, 199, 0.10);--hub-border:rgba(2, 132, 199, 0.28);" class="mt-hub-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="mt-hub-icon inline-flex items-center justify-center w-11 h-11 rounded-lg shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M5 8v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+                </div>
+                <span class="mt-hub-pill px-2.5 py-1 rounded-full text-xs font-mono font-semibold">
+                  2 Utilities
+                </span>
+              </div>
+
+              <h3 class="mt-hub-title text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 transition-colors mb-2">
+                Networking
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                IPv4 CIDR subnetting, 32-bit binary octet visualizers, and IPv6 RFC 5952 address compression tools.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">IPv4 Subnet & CIDR</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">IPv6 Compressor</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">EUI-64</span>
+              </div>
+            </div>
+
+            <div class="mt-hub-cta mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
+              <span>Explore Networking</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+          <a href="/category/creators/" style="--hub-accent:#c026d3;--hub-accent-dark:#e879f9;--hub-soft:rgba(192, 38, 211, 0.10);--hub-border:rgba(192, 38, 211, 0.28);" class="mt-hub-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="mt-hub-icon inline-flex items-center justify-center w-11 h-11 rounded-lg shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                </div>
+                <span class="mt-hub-pill px-2.5 py-1 rounded-full text-xs font-mono font-semibold">
+                  2 Utilities
+                </span>
+              </div>
+
+              <h3 class="mt-hub-title text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 transition-colors mb-2">
+                Creators
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                9:16 TikTok/Reels safe-zone overlays and seamless Instagram carousel panorama slide splitters.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">9:16 Safe-Zone Checker</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Carousel Splitter</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">3x3 Grid</span>
+              </div>
+            </div>
+
+            <div class="mt-hub-cta mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
+              <span>Explore Creators</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+          <a href="/category/electronics/" style="--hub-accent:#059669;--hub-accent-dark:#34d399;--hub-soft:rgba(16, 185, 129, 0.10);--hub-border:rgba(16, 185, 129, 0.28);" class="mt-hub-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="mt-hub-icon inline-flex items-center justify-center w-11 h-11 rounded-lg shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><rect x="6" y="7" width="12" height="10" rx="1.5"/><path d="M2 9h4M2 15h4M18 9h4M18 15h4"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                </div>
+                <span class="mt-hub-pill px-2.5 py-1 rounded-full text-xs font-mono font-semibold">
+                  3 Utilities
+                </span>
+              </div>
+
+              <h3 class="mt-hub-title text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 transition-colors mb-2">
+                Electronics
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                Axial resistor color bands, SMD EIA-96 & MLCC decoders, and IPC-2221 PCB trace width labs.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Resistor Decoder</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">SMD & EIA-96</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">IPC-2221 PCB Trace</span>
+              </div>
+            </div>
+
+            <div class="mt-hub-cta mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
+              <span>Explore Electronics</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+          <a href="/category/gaming/" style="--hub-accent:#7c3aed;--hub-accent-dark:#a78bfa;--hub-soft:rgba(124, 58, 237, 0.10);--hub-border:rgba(124, 58, 237, 0.28);" class="mt-hub-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="mt-hub-icon inline-flex items-center justify-center w-11 h-11 rounded-lg shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>
+                </div>
+                <span class="mt-hub-pill px-2.5 py-1 rounded-full text-xs font-mono font-semibold">
+                  3 Utilities
+                </span>
+              </div>
+
+              <h3 class="mt-hub-title text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 transition-colors mb-2">
+                Gaming
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                PS5 SSD capacity planners, GTA 6 Leonida 100% progress trackers, and 60fps+ controller drift labs.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">PS5 SSD Visualizer</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">GTA 6 Leonida Tracker</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Controller Drift Lab</span>
+              </div>
+            </div>
+
+            <div class="mt-hub-cta mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
+              <span>Explore Gaming</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
+          <a href="/category/exam-student-kit/" style="--hub-accent:#2563eb;--hub-accent-dark:#60a5fa;--hub-soft:rgba(37, 99, 235, 0.10);--hub-border:rgba(37, 99, 235, 0.28);" class="mt-hub-card group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="mt-hub-icon inline-flex items-center justify-center w-11 h-11 rounded-lg shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <span class="mt-hub-pill px-2.5 py-1 rounded-full text-xs font-mono font-semibold">
+                  5 Utilities
+                </span>
+              </div>
+
+              <h3 class="mt-hub-title text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 transition-colors mb-2">
+                Exam & Student Kit
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                Signature cleaners, Photo Name & DOP makers, exact KB resizers, PDF mergers, and age cut-off calculators.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Signature Cleaner</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Photo Name & DOP</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">Exam Resizer</span><span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800/80 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/80">+2 more</span>
+              </div>
+            </div>
+
+            <div class="mt-hub-cta mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs font-semibold">
+              <span>Explore Exam & Student Kit</span>
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -447,240 +586,75 @@
       (function () {
         'use strict';
 
-        var activeCategory = 'All';
-        var searchQuery = '';
-
-        var filterBar = document.getElementById('category-filter-bar');
         var searchInput = document.getElementById('tool-search-input');
-        var gridEl = document.getElementById('tools-bento-grid');
-        var emptyStateEl = document.getElementById('tools-empty-state');
-        var countLabelEl = document.getElementById('tools-count-label');
-        var resetBtn = document.getElementById('reset-filters-btn');
-        var emptyResetBtn = document.getElementById('empty-reset-btn');
+        var panel = document.getElementById('quick-search-panel');
+        var resultsEl = document.getElementById('quick-search-results');
+        var statusEl = document.getElementById('quick-search-status');
+        var clearBtn = document.getElementById('quick-search-clear');
 
-        var CATEGORY_META = {
-          'Writing & SEO': { accent: '#4F46E5', tileClass: '' },
-          'Networking': { accent: '#0284C7', tileClass: '' },
-          'Creators': { accent: '#C026D3', tileClass: ' mt-cat-creators' },
-          'Electronics': { accent: '#059669', tileClass: ' mt-cat-electronics' },
-          'Gaming': { accent: '#7C3AED', tileClass: ' mt-cat-gaming' },
-          'Exam & Student Kit': { accent: '#2563EB', tileClass: ' mt-cat-students' },
-        };
-
-        function getCategoryCount(cat) {
-          if (!window.TOOLS_REGISTRY) return 0;
-          if (cat === 'All') return window.TOOLS_REGISTRY.length;
-          return window.TOOLS_REGISTRY.filter(function (t) {
-            return t.category === cat;
-          }).length;
-        }
-
-        function renderCategoryButtons() {
-          if (!filterBar || !window.TOOL_CATEGORIES) return;
-          filterBar.innerHTML = window.TOOL_CATEGORIES.map(function (cat) {
-            var isActive = cat === activeCategory;
-            var count = getCategoryCount(cat);
-            var classes = isActive
-              ? 'bg-indigo-600 text-white border-indigo-600'
-              : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:text-slate-900 dark:hover:text-zinc-100';
-            return (
-              '<button type="button" data-category="' +
-              cat +
-              '" aria-pressed="' +
-              (isActive ? 'true' : 'false') +
-              '" class="px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ' +
-              classes +
-              '">' +
-              cat +
-              ' <span class="font-mono text-[11px] opacity-75 ml-1">' +
-              count +
-              '</span></button>'
-            );
-          }).join('');
-
-          filterBar.querySelectorAll('button[data-category]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              activeCategory = btn.getAttribute('data-category') || 'All';
-              renderCategoryButtons();
-              renderGrid();
-            });
-          });
-        }
-
-        function buildTileHtml(tool) {
-          var meta = CATEGORY_META[tool.category] || { tileClass: '' };
-          return (
-            '<a href="' +
-            tool.url +
-            '" class="mt-h-tile' +
-            meta.tileClass +
-            '">' +
-            '  <div class="mt-h-tile-icon">' +
-            tool.iconSvg +
-            '  </div>' +
-            '  <div class="mt-h-tile-body">' +
-            '    <div class="mt-h-tile-head">' +
-            '      <h3 class="mt-h-tile-title">' +
-            tool.title +
-            '</h3>' +
-            '      <span class="mt-h-tile-arrow" aria-hidden="true">&#8599;</span>' +
-            '    </div>' +
-            '    <p class="mt-h-tile-desc">' +
-            tool.description +
-            '</p>' +
-            '    <div class="mt-h-tile-foot">' +
-            '      <span class="mt-h-tile-badge">' +
-            tool.badge +
-            '</span>' +
-            '    </div>' +
-            '  </div>' +
-            '</a>'
-          );
-        }
-
-        function renderGrid() {
-          if (!gridEl || !window.MohitToolsData) return;
-
-          var total = window.TOOLS_REGISTRY.length;
-          var filtered = window.MohitToolsData.filterTools(activeCategory, searchQuery);
-          var isFiltered = activeCategory !== 'All' || searchQuery.trim() !== '';
-
-          if (countLabelEl) {
-            countLabelEl.textContent =
-              'Showing ' + filtered.length + ' of ' + total + ' utilities';
-          }
-
-          if (resetBtn) {
-            if (isFiltered) {
-              resetBtn.classList.remove('hidden');
-            } else {
-              resetBtn.classList.add('hidden');
-            }
-          }
-
-          if (filtered.length === 0) {
-            gridEl.innerHTML = '';
-            gridEl.classList.add('hidden');
-            if (emptyStateEl) emptyStateEl.classList.remove('hidden');
+        function renderQuickSearch(q) {
+          var query = (q || '').trim();
+          if (!query || !window.MohitToolsData) {
+            if (panel) panel.classList.add('hidden');
             return;
           }
 
-          gridEl.classList.remove('hidden');
-          if (emptyStateEl) emptyStateEl.classList.add('hidden');
+          var matches = window.MohitToolsData.filterTools('All', query);
+          panel.classList.remove('hidden');
 
-          var orderedCategories = window.TOOL_CATEGORIES.filter(function (c) {
-            return c !== 'All';
-          });
+          if (matches.length === 0) {
+            statusEl.textContent = '0 tools matched "' + query + '"';
+            resultsEl.innerHTML =
+              '<p class="text-sm text-slate-600 dark:text-zinc-400 col-span-full py-1">No matching tool found. Try CIDR, resistor, GTA, or SSC.</p>';
+            return;
+          }
 
-          var sectionsHtml = orderedCategories
-            .map(function (cat) {
-              var items = filtered.filter(function (t) {
-                return t.category === cat;
-              });
-              if (!items.length) return '';
+          statusEl.textContent =
+            matches.length + (matches.length === 1 ? ' matching tool' : ' matching tools');
 
-              var meta = CATEGORY_META[cat] || { accent: '#4F46E5' };
-              var tilesHtml = items.map(buildTileHtml).join('');
-
-              // Close the 3-column row symmetrically in the final Exam & Student Kit section
-              if (!isFiltered && cat === 'Exam & Student Kit' && items.length % 3 === 2) {
-                tilesHtml +=
-                  '<a href="/contact.html" class="mt-h-tile mt-h-tile-dashed">' +
-                  '  <div class="mt-h-tile-icon">' +
-                  '    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
-                  '  </div>' +
-                  '  <div class="mt-h-tile-body">' +
-                  '    <div class="mt-h-tile-head">' +
-                  '      <h3 class="mt-h-tile-title">Request a New Utility</h3>' +
-                  '      <span class="mt-h-tile-arrow" aria-hidden="true">&#8599;</span>' +
-                  '    </div>' +
-                  '    <p class="mt-h-tile-desc">Need a specialized engineering calculator, exam formatter, or student tool? Send an idea directly.</p>' +
-                  '    <div class="mt-h-tile-foot">' +
-                  '      <span class="mt-h-tile-badge">Roadmap</span>' +
-                  '    </div>' +
-                  '  </div>' +
-                  '</a>';
-              }
-
-              var workflowBadge =
-                cat === 'Exam & Student Kit'
-                  ? '<span class="mt-pipeline-strip">1. Clean Signature / DOP &rarr; 2. Resize KB &rarr; 3. Merge PDF</span>'
-                  : '';
-
+          resultsEl.innerHTML = matches
+            .map(function (t) {
               return (
-                '<section aria-label="' +
-                cat +
-                '">' +
-                '  <div class="mt-group-header" style="--cat-accent:' +
-                meta.accent +
-                '">' +
-                '    <span class="mt-group-dot" aria-hidden="true"></span>' +
-                '    <h3 class="mt-group-title">' +
-                cat +
-                '</h3>' +
-                '    <span class="mt-group-count">' +
-                items.length +
-                '</span>' +
-                workflowBadge +
-                '    <div class="mt-group-line" aria-hidden="true"></div>' +
+                '<a href="' +
+                t.url +
+                '" class="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 hover:border-indigo-500 transition-colors">' +
+                '  <div class="min-w-0">' +
+                '    <div class="text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate">' +
+                t.title +
+                '</div>' +
+                '    <div class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">' +
+                t.category +
+                ' &middot; ' +
+                t.badge +
+                '</div>' +
                 '  </div>' +
-                '  <div class="mt-group-grid">' +
-                tilesHtml +
-                '  </div>' +
-                '</section>'
+                '  <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 shrink-0">&rarr;</span>' +
+                '</a>'
               );
             })
             .join('');
-
-          gridEl.innerHTML = sectionsHtml;
-        }
-
-        function resetAllFilters() {
-          activeCategory = 'All';
-          searchQuery = '';
-          if (searchInput) searchInput.value = '';
-          renderCategoryButtons();
-          renderGrid();
         }
 
         if (searchInput) {
           searchInput.addEventListener('input', function (e) {
-            searchQuery = e.target.value || '';
-            renderGrid();
+            renderQuickSearch(e.target.value);
           });
         }
 
-        // Press '/' anywhere outside an input to focus search
-        document.addEventListener('keydown', function (e) {
-          if (
-            e.key === '/' &&
-            searchInput &&
-            document.activeElement !== searchInput &&
-            !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')
-          ) {
-            e.preventDefault();
-            searchInput.focus();
-          }
-        });
-
-        if (resetBtn) {
-          resetBtn.addEventListener('click', resetAllFilters);
-        }
-        if (emptyResetBtn) {
-          emptyResetBtn.addEventListener('click', resetAllFilters);
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            if (searchInput) searchInput.value = '';
+            renderQuickSearch('');
+          });
         }
 
         try {
-          var params = new URLSearchParams(window.location.search);
-          var initialQ = params.get('q');
+          var initialQ = new URLSearchParams(window.location.search).get('q');
           if (initialQ && searchInput) {
-            searchQuery = initialQ;
             searchInput.value = initialQ;
+            renderQuickSearch(initialQ);
           }
         } catch (_) {}
-
-        renderCategoryButtons();
-        renderGrid();
       })();
     </script>
   </body>
