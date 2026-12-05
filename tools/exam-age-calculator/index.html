@@ -1,0 +1,1840 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Age &amp; Indian Army Eligibility Calculator (2026–27) | mohit-tools</title>
+  <meta name="description" content="Calculate exact age in years, months &amp; days on any cutoff date. Check Indian Army Agniveer, NDA, CDS, TES, TGC, SSC Tech, JAG, NCC, UPSC &amp; SSC eligibility offline." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/exam-age-calculator/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="mohit-tools" />
+  <meta property="og:title" content="Exam Age &amp; Indian Army Eligibility Calculator (2026–27) | mohit-tools" />
+  <meta property="og:description" content="Calculate exact age in years, months &amp; days on any cutoff date. Check Indian Army Agniveer, NDA, CDS, TES, TGC, SSC Tech, JAG, NCC, UPSC &amp; SSC eligibility offline." />
+  <meta property="og:url" content="https://mohit-tools.com/tools/exam-age-calculator/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Exam Age &amp; Indian Army Eligibility Calculator (2026–27) | mohit-tools" />
+  <meta name="twitter:description" content="Calculate exact age in years, months &amp; days on any cutoff date. Check Indian Army Agniveer, NDA, CDS, TES, TGC, SSC Tech, JAG, NCC, UPSC &amp; SSC eligibility offline." />
+
+  <!-- Theme flash prevention before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mohit_tools_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            studio: {
+              canvas: '#F4F5F8',
+              canvasDark: '#08090C',
+              card: '#FFFFFF',
+              cardDark: '#101218',
+              well: '#F8F9FB',
+              wellDark: '#0B0D12',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Structured Data (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Exam Age & Indian Army Eligibility Calculator",
+        "url": "https://mohit-tools.com/tools/exam-age-calculator/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "description": "Calculate exact age in years, months & days on any cutoff date. Check Indian Army Agniveer, NDA, CDS, TES, TGC, SSC Tech, JAG, NCC, UPSC & SSC eligibility offline.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "mohit-tools",
+          "url": "https://mohit-tools.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is the exact age cutoff calculated for Indian Army Agniveer and officer entries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Indian Army notifications specify a fixed reference date (often 01 October for Agniveer rallies or 01 January / 01 July for officer courses like NDA, TES, CDS, TGC, and SSC Tech) along with an inclusive Born Between date range. Your exact calendar years, months, and days on that reference date must fall between the minimum and maximum age limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there any OBC, SC, or ST age relaxation in Indian Army recruitment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Indian Army recruitment for Agniveer, Soldier NA, NDA, CDS, TES, TGC, SSC Tech, JAG, and NCC follows uniform age criteria across all categories with zero caste-based upper age relaxation. Age relaxation of +3 years (OBC-NCL), +5 years (SC/ST), and +10 years (PwBD) applies only to civilian central exams like UPSC CSE, SSC CGL, SSC CHSL, IBPS, and RRB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does 16.5, 17.5, or 19.5 years mean in Army age notifications?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Indian Defence notifications, .5 years always equals 6 exact calendar months. For example, 17.5 years means 17 years and 6 months, 16.5 years means 16 years and 6 months, and 19.5 years means 19 years and 6 months as of the prescribed cutoff date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Date of Birth document is accepted during Indian Army & UPSC/SSC verification?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the Date of Birth recorded on your Class 10th / Matriculation Passing Certificate or Marksheet is accepted as final proof across Join Indian Army, UPSC, SSC, and IBPS portals. Aadhaar cards, PAN cards, or municipal birth certificates cannot override a mismatch on your 10th certificate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my Date of Birth saved or uploaded anywhere when using this calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All date math, DOB window checks, and CGPA conversions execute 100% locally inside your browser using client-side JavaScript. Zero personal dates or inputs are transmitted to any server or stored in cookies."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F4F5F8;
+      background-image: radial-gradient(#D4D4D8 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html.dark body {
+      background-color: #08090C;
+      background-image: radial-gradient(#1F232E 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #F4F4F5;
+    }
+
+    .studio-card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(228, 228, 231, 0.92);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 1px 3px rgba(15, 23, 42, 0.04),
+        0 8px 24px -12px rgba(15, 23, 42, 0.06);
+    }
+
+    html.dark .studio-card {
+      background-color: #101218;
+      border: 1px solid rgba(39, 39, 42, 0.92);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 2px 6px rgba(0, 0, 0, 0.35),
+        0 14px 32px -16px rgba(0, 0, 0, 0.6);
+    }
+
+    .studio-well {
+      background-color: #F8F9FB;
+      border: 1px solid rgba(228, 228, 231, 0.92);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    html.dark .studio-well {
+      background-color: #0B0D12;
+      border: 1px solid rgba(39, 39, 42, 0.88);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .hardware-meter {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F7 100%);
+      border: 1px solid rgba(212, 212, 216, 0.95);
+      box-shadow:
+        inset 0 2px 4px rgba(15, 23, 42, 0.05),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    html.dark .hardware-meter {
+      background: linear-gradient(180deg, #141821 0%, #0C0F16 100%);
+      border: 1px solid rgba(51, 56, 70, 0.85);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    /* Native date picker icon adjustment in dark mode */
+    html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+    }
+
+    .preset-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .preset-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .preset-scroll::-webkit-scrollbar-thumb {
+      background: rgba(161, 161, 170, 0.45);
+      border-radius: 9999px;
+    }
+    html.dark .preset-scroll::-webkit-scrollbar-thumb {
+      background: rgba(82, 82, 91, 0.65);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-600/15 selection:text-blue-700 dark:selection:bg-blue-500/25 dark:selection:text-blue-200">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 h-14 border-b border-zinc-200/90 dark:border-zinc-800/90 bg-white/85 dark:bg-[#0B0D12]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+      <!-- Left Breadcrumb -->
+      <div class="flex items-center gap-2 min-w-0 overflow-hidden">
+        <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-md px-1 py-0.5">
+          <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>mohit-tools.com</span>
+        </a>
+        <span class="hidden sm:inline text-zinc-300 dark:text-zinc-700 select-none shrink-0" aria-hidden="true">/</span>
+        <span class="hidden sm:inline text-sm font-medium text-zinc-600 dark:text-zinc-400 truncate">Exam Age &amp; Army Eligibility</span>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="/tools/pdf-target-kb/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/90 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200/90 dark:border-zinc-700/80 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <span>PDF Merger</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark theme" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace & Editorial Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-12">
+
+    <!-- Page Intro -->
+    <section class="max-w-3xl space-y-2">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+        <span>2026–27 Notification Cycles</span>
+        <span aria-hidden="true">·</span>
+        <span>Exact UTC Calendar Math</span>
+        <span aria-hidden="true">·</span>
+        <span>100% Offline Verification</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 text-balance">
+        Exam Age &amp; Indian Army Eligibility Calculator
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        Check your exact age in years, months, and days on any recruitment cutoff date, verify your inclusive &ldquo;Born Between&rdquo; date window, and test eligibility across 18 Indian Army entries plus UPSC, SSC, Banking, Railways, and NEET UG.
+      </p>
+    </section>
+
+    <!-- 2-Column Studio Workbench -->
+    <section id="calculator-workbench" aria-label="Age and Eligibility Calculator Workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT PANEL (7 cols): Date Inputs, Category Relaxation & Exam Presets -->
+      <div class="lg:col-span-7 studio-card rounded-2xl p-4 sm:p-6 space-y-6">
+
+        <!-- 1. Date Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Date of Birth -->
+          <div class="studio-well rounded-xl p-4 space-y-2">
+            <label for="dobInput" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+              Your Date of Birth (As per 10th Marksheet)
+            </label>
+            <input
+              id="dobInput"
+              type="date"
+              value="2006-12-12"
+              min="1950-01-01"
+              max="2026-12-31"
+              class="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#13161F] px-3 py-2.5 text-sm font-mono tabular-nums font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-500"
+            />
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 flex items-center justify-between gap-2">
+              <span>Formatted DOB</span>
+              <span id="dobFormatted" class="font-mono tabular-nums font-semibold text-zinc-700 dark:text-zinc-300">12 Dec 2006</span>
+            </p>
+          </div>
+
+          <!-- Age Cutoff / Reference Date -->
+          <div class="studio-well rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="cutoffInput" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+                Age Cutoff / Reference Date
+              </label>
+              <button
+                id="setTodayBtn"
+                type="button"
+                class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1"
+              >
+                Set Cutoff = Today
+              </button>
+            </div>
+            <input
+              id="cutoffInput"
+              type="date"
+              value="2027-01-01"
+              min="1990-01-01"
+              max="2050-12-31"
+              class="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#13161F] px-3 py-2.5 text-sm font-mono tabular-nums font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-500"
+            />
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 flex items-center justify-between gap-2">
+              <span>Formatted Cutoff</span>
+              <span id="cutoffFormatted" class="font-mono tabular-nums font-semibold text-zinc-700 dark:text-zinc-300">01 Jan 2027</span>
+            </p>
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+              <button type="button" data-cutoff-chip="2027-01-01" class="cutoff-chip px-2 py-1 rounded-md text-[11px] font-mono tabular-nums font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap text-center">01 Jan 2027</button>
+              <button type="button" data-cutoff-chip="2027-07-01" class="cutoff-chip px-2 py-1 rounded-md text-[11px] font-mono tabular-nums font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap text-center">01 Jul 2027</button>
+              <button type="button" data-cutoff-chip="2026-10-01" class="cutoff-chip px-2 py-1 rounded-md text-[11px] font-mono tabular-nums font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap text-center">01 Oct 2026</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Reservation / Age Relaxation Selector -->
+        <div class="studio-well rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+              Reservation / Upper Age Relaxation
+            </span>
+            <span id="relaxationLockBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/90 dark:border-amber-800/70">
+              Indian Army: Uniform age (no caste relaxation)
+            </span>
+          </div>
+
+          <div id="relaxationGroup" role="radiogroup" aria-label="Reservation category age relaxation" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <label class="relax-option relative flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#13161F] px-3 py-2.5 cursor-pointer transition-colors">
+              <input type="radio" name="relaxation" value="0" checked class="accent-blue-600 shrink-0" />
+              <span class="text-xs font-medium text-zinc-800 dark:text-zinc-200 leading-tight">General / UR (+0 Yrs)</span>
+            </label>
+            <label class="relax-option relative flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#13161F] px-3 py-2.5 cursor-pointer transition-colors">
+              <input type="radio" name="relaxation" value="3" class="accent-blue-600 shrink-0" />
+              <span class="text-xs font-medium text-zinc-800 dark:text-zinc-200 leading-tight">OBC (NCL) (+3 Yrs Civil)</span>
+            </label>
+            <label class="relax-option relative flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#13161F] px-3 py-2.5 cursor-pointer transition-colors">
+              <input type="radio" name="relaxation" value="5" class="accent-blue-600 shrink-0" />
+              <span class="text-xs font-medium text-zinc-800 dark:text-zinc-200 leading-tight">SC / ST (+5 Yrs Civil)</span>
+            </label>
+            <label class="relax-option relative flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#13161F] px-3 py-2.5 cursor-pointer transition-colors">
+              <input type="radio" name="relaxation" value="10" class="accent-blue-600 shrink-0" />
+              <span class="text-xs font-medium text-zinc-800 dark:text-zinc-200 leading-tight">PwBD (UR) (+10 Yrs Civil)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. Tabbed Exam Preset Selector -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div role="tablist" aria-label="Exam preset categories" class="inline-flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+              <button
+                id="tabArmy"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-tab="army"
+                class="preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm"
+              >
+                Indian Army (18)
+              </button>
+              <button
+                id="tabCivilian"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-tab="civilian"
+                class="preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+              >
+                UPSC / SSC / Bank
+              </button>
+              <button
+                id="tabAll"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-tab="all"
+                class="preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+              >
+                All Exams
+              </button>
+            </div>
+
+            <div class="relative w-full sm:w-52">
+              <label for="presetSearch" class="sr-only">Filter exam presets</label>
+              <input
+                id="presetSearch"
+                type="search"
+                placeholder="Search exam or entry..."
+                class="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#0B0D12] px-3 py-1.5 text-xs text-zinc-800 dark:text-zinc-200 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+          </div>
+
+          <!-- Preset Grid -->
+          <div
+            id="presetGrid"
+            class="preset-scroll grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[300px] lg:max-h-[432px] overflow-y-auto pr-1"
+          >
+            <!-- Rendered by JS -->
+          </div>
+          <p id="presetEmptyState" class="hidden text-xs text-zinc-500 dark:text-zinc-400 py-4 text-center studio-well rounded-xl">
+            No exam preset matches your search. Clear the filter or enter custom bounds on the right.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL (5 cols): Hardware Readout, Custom Bounds, Copy & CGPA -->
+      <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-20">
+
+        <!-- Hardware Readout Card -->
+        <div class="studio-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="hardware-meter rounded-xl p-4 sm:p-5 space-y-4">
+            <!-- Status + Cutoff Label -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span
+                id="statusBadge"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80"
+              >
+                ELIGIBLE
+              </span>
+              <span id="readoutCategoryTag" class="text-[11px] font-mono tabular-nums font-medium text-zinc-500 dark:text-zinc-400">
+                Indian Army · +0 Yrs
+              </span>
+            </div>
+
+            <!-- Primary Age Display -->
+            <div class="space-y-1">
+              <p class="text-[11px] font-semibold tracking-wider text-zinc-500 dark:text-zinc-400 uppercase">
+                Exact Age on Cutoff Date
+              </p>
+              <div
+                id="exactAgeOutput"
+                class="text-2xl sm:text-[26px] font-bold font-mono tabular-nums tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug"
+              >
+                20 Years, 0 Months, 20 Days
+              </div>
+              <p id="selectedExamSubtitle" class="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                Agniveer General Duty (GD) · 17.5 – 21 Yrs
+              </p>
+            </div>
+
+            <!-- 3-Column Mini Stat Grid -->
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-200/80 dark:border-zinc-800/80">
+              <div class="rounded-lg bg-white/75 dark:bg-black/25 border border-zinc-200/70 dark:border-zinc-800/80 px-2.5 py-2">
+                <span class="block text-[10px] font-semibold tracking-wide text-zinc-500 dark:text-zinc-400">TOTAL MONTHS</span>
+                <span id="statMonths" class="block text-sm sm:text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100 mt-0.5">240</span>
+              </div>
+              <div class="rounded-lg bg-white/75 dark:bg-black/25 border border-zinc-200/70 dark:border-zinc-800/80 px-2.5 py-2">
+                <span class="block text-[10px] font-semibold tracking-wide text-zinc-500 dark:text-zinc-400">TOTAL WEEKS</span>
+                <span id="statWeeks" class="block text-sm sm:text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100 mt-0.5">1,046</span>
+              </div>
+              <div class="rounded-lg bg-white/75 dark:bg-black/25 border border-zinc-200/70 dark:border-zinc-800/80 px-2.5 py-2">
+                <span class="block text-[10px] font-semibold tracking-wide text-zinc-500 dark:text-zinc-400">TOTAL DAYS</span>
+                <span id="statDays" class="block text-sm sm:text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100 mt-0.5">7,325</span>
+              </div>
+            </div>
+
+            <!-- Inclusive Born Between Valid DOB Window -->
+            <div class="rounded-lg bg-white/90 dark:bg-[#0A0C12] border border-zinc-200 dark:border-zinc-800 p-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+                  Inclusive &ldquo;Born Between&rdquo; Valid DOB Window
+                </span>
+                <span id="effectiveMaxLabel" class="text-[11px] font-mono tabular-nums font-semibold text-blue-600 dark:text-blue-400">
+                  Limit: 17.5 – 21 Yrs
+                </span>
+              </div>
+              <div id="dobWindowOutput" class="text-sm sm:text-base font-bold font-mono tabular-nums text-zinc-900 dark:text-zinc-100">
+                01 Jan 2006 – 01 Jul 2009
+              </div>
+              <p id="verdictDetail" class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Eligible: your DOB falls inside the window with 345 days remaining before the upper cutoff.
+              </p>
+            </div>
+          </div>
+
+          <!-- Custom Min/Max Age Inputs -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="minAgeInput" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                Min Age (Years)
+              </label>
+              <input
+                id="minAgeInput"
+                type="number"
+                step="0.5"
+                min="0"
+                max="80"
+                value="17.5"
+                class="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0B0D12] px-3 py-2 text-sm font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+            <div>
+              <label for="maxAgeInput" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                Max Age (Years)
+              </label>
+              <input
+                id="maxAgeInput"
+                type="number"
+                step="0.5"
+                min="0"
+                max="99"
+                value="21"
+                placeholder="No limit"
+                class="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0B0D12] px-3 py-2 text-sm font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+          </div>
+
+          <!-- Copy Summary Action -->
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold py-2.5 px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#101218]"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copySummaryLabel">Copy Summary</span>
+          </button>
+        </div>
+
+        <!-- Quick CGPA to Percentage Converter Card -->
+        <div class="studio-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              Quick CGPA &rarr; Percentage Converter
+            </h2>
+            <span class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Form Filling Helper</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-4">
+              <label for="cgpaInput" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                CGPA (0–10)
+              </label>
+              <input
+                id="cgpaInput"
+                type="number"
+                step="0.01"
+                min="0"
+                max="10"
+                value="8.50"
+                class="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0B0D12] px-3 py-2 text-sm font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+
+            <div class="sm:col-span-8">
+              <label for="cgpaFormula" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
+                University / Board Formula
+              </label>
+              <select
+                id="cgpaFormula"
+                class="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0B0D12] px-3 py-2 text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              >
+                <option value="cbse">CBSE / Standard (&times; 9.5)</option>
+                <option value="direct10">Direct 10-Point (&times; 10)</option>
+                <option value="aicte">AICTE / VTU ((CGPA &minus; 0.75) &times; 10)</option>
+                <option value="mumbai">Mumbai University (7.1 &times; CGPA + 11)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="studio-well rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+            <span id="cgpaFormulaNote" class="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
+              8.50 &times; 9.5
+            </span>
+            <span id="cgpaOutput" class="text-xl font-bold font-mono tabular-nums text-blue-600 dark:text-blue-400">
+              80.75%
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Section 1: 3-Step Quick Guide -->
+    <section aria-labelledby="guide-heading" class="space-y-4">
+      <div class="space-y-1">
+        <h2 id="guide-heading" class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          How to Verify Your Form Eligibility in Three Steps
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">
+          Follow the official document verification order used by Indian Army Recruiting Offices, UPSC, and SSC.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="studio-card rounded-2xl p-5 space-y-2">
+          <p class="text-xs font-mono tabular-nums font-bold text-blue-600 dark:text-blue-400">
+            01 &middot; CLASS 10TH DOB
+          </p>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Match Your Matriculation Certificate</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Always enter the exact Date of Birth printed on your Class 10th marksheet or passing certificate. During physical rallies, SSB interviews, and document verification, Aadhaar or birth certificate variations are not accepted over your 10th board record.
+          </p>
+        </article>
+
+        <article class="studio-card rounded-2xl p-5 space-y-2">
+          <p class="text-xs font-mono tabular-nums font-bold text-blue-600 dark:text-blue-400">
+            02 &middot; OFFICIAL CUTOFF
+          </p>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Select the Notification Reference Date</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Do not calculate your age against today&rsquo;s date or the online registration deadline. Defence notifications fix a future or batch-commencement cutoff date such as 01 October for Agniveer cycles or 01 January / 01 July for IMA, OTA, TES, TGC, and SSC Tech.
+          </p>
+        </article>
+
+        <article class="studio-card rounded-2xl p-5 space-y-2">
+          <p class="text-xs font-mono tabular-nums font-bold text-blue-600 dark:text-blue-400">
+            03 &middot; DOB WINDOW
+          </p>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Cross-Check the Born Between Range</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Every official advertisement publishes an inclusive &ldquo;Both Dates Inclusive&rdquo; birth window. Use the readout box above to compare your birth date directly against the calculated earliest and latest valid dates before paying any application fee.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Editorial Section 2: Complete Indian Army Age Limit Reference Table -->
+    <section aria-labelledby="army-table-heading" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div class="space-y-1">
+          <h2 id="army-table-heading" class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+            Indian Army All Entries — Age Limit, Gender &amp; Qualification Table (2026–27)
+          </h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">
+            Click &ldquo;Load &rarr;&rdquo; on any row to populate the calculator with that entry&rsquo;s official age rule and uniform zero-relaxation setting.
+          </p>
+        </div>
+      </div>
+
+      <div class="studio-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#0B0D12] text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                <th scope="col" class="py-3 px-4">Indian Army Entry</th>
+                <th scope="col" class="py-3 px-4 whitespace-nowrap">Age Limit</th>
+                <th scope="col" class="py-3 px-4">Gender &amp; Marital Status</th>
+                <th scope="col" class="py-3 px-4">Minimum Qualification</th>
+                <th scope="col" class="py-3 px-4 text-right">Calculator</th>
+              </tr>
+            </thead>
+            <tbody id="armyTableBody" class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80 text-xs sm:text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Two Practical Rule Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <article class="studio-card rounded-2xl p-5 space-y-2">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">
+            Why Army Cutoff Dates Differ from Application Dates
+          </h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            In the Indian Army, training academies like IMA Dehradun, OTA Chennai, and NDA Khadakwasla run two structured courses every year starting in January and July. Therefore, UPSC and Join Indian Army calculate age as of the first day of the month in which training commences (01 January or 01 July), which is often 9 to 12 months after the online form closes. Similarly, Agniveer Common Entrance Exam (CEE) rallies verify candidate age against 01 October of the recruiting year so batches align across all Zonal Recruiting Offices.
+          </p>
+        </article>
+
+        <article class="studio-card rounded-2xl p-5 space-y-2">
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">
+            Civilian Exam Category Age Relaxations
+          </h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Unlike Armed Forces recruitment—which strictly maintains uniform physical and age benchmarks without caste relaxation—central civilian services grant upper age relaxation under Government of India rules. For UPSC CSE, SSC CGL, SSC CHSL, SSC GD, IBPS, and RRB examinations, OBC (Non-Creamy Layer) candidates receive +3 years, SC/ST candidates receive +5 years, and Persons with Benchmark Disabilities (PwBD-UR) receive +10 years above the unreserved maximum limit, provided valid category certificates are produced in the prescribed format.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Editorial Section 3: FAQ Accordion (5 Questions matching JSON-LD) -->
+    <section aria-labelledby="faq-heading" class="space-y-4">
+      <div class="space-y-1">
+        <h2 id="faq-heading" class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">
+          Clear answers on Army age rules, decimal half-year cutoffs, and document checks.
+        </p>
+      </div>
+
+      <div class="studio-card rounded-2xl divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden" id="faqAccordion">
+        <div class="faq-item">
+          <button type="button" aria-expanded="true" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
+            <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              How is the exact age cutoff calculated for Indian Army Agniveer and officer entries?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Indian Army notifications specify a fixed reference date (often 01 October for Agniveer rallies or 01 January / 01 July for officer courses like NDA, TES, CDS, TGC, and SSC Tech) along with an inclusive &ldquo;Born Between&rdquo; date range. Your exact calendar years, months, and days on that reference date must fall between the minimum and maximum age limits.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
+            <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Is there any OBC, SC, or ST age relaxation in Indian Army recruitment?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            No. Indian Army recruitment for Agniveer, Soldier NA, NDA, CDS, TES, TGC, SSC Tech, JAG, and NCC follows uniform age criteria across all categories with zero caste-based upper age relaxation. Age relaxation of +3 years (OBC-NCL), +5 years (SC/ST), and +10 years (PwBD) applies only to civilian central exams like UPSC CSE, SSC CGL, SSC CHSL, IBPS, and RRB.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
+            <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              What does 16.5, 17.5, or 19.5 years mean in Army age notifications?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            In Indian Defence notifications, .5 years always equals 6 exact calendar months. For example, 17.5 years means 17 years and 6 months, 16.5 years means 16 years and 6 months, and 19.5 years means 19 years and 6 months as of the prescribed cutoff date.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
+            <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Which Date of Birth document is accepted during Indian Army &amp; UPSC/SSC verification?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Only the Date of Birth recorded on your Class 10th / Matriculation Passing Certificate or Marksheet is accepted as final proof across Join Indian Army, UPSC, SSC, and IBPS portals. Aadhaar cards, PAN cards, or municipal birth certificates cannot override a mismatch on your 10th certificate.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
+            <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Is my Date of Birth saved or uploaded anywhere when using this calculator?
+            </span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            No. All date math, DOB window checks, and CGPA conversions execute 100% locally inside your browser using client-side JavaScript. Zero personal dates or inputs are transmitted to any server or stored in cookies.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Section 4: Related Student Exam Form Tools Bento Grid -->
+    <section aria-labelledby="related-tools-heading" class="space-y-4">
+      <div class="space-y-1">
+        <h2 id="related-tools-heading" class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Related Student Exam Form Tools
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400">
+          Prepare compliant photos, signatures, and compressed documents offline before submitting your portal form.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/tools/exam-photo-resizer/" class="group studio-card rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-blue-500/60 dark:hover:border-blue-500/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              <span>IMAGE UTILITY</span>
+              <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+            </div>
+            <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              Exam Photo &amp; Doc Resizer
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Resize passport photos to exact pixel dimensions and target KB limits for Agniveer, UPSC, and SSC portals.
+            </p>
+          </div>
+        </a>
+
+        <a href="/tools/signature-cleaner/" class="group studio-card rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-blue-500/60 dark:hover:border-blue-500/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              <span>SCAN CLEANUP</span>
+              <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+            </div>
+            <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              Signature Cleaner
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Remove grey paper shadows and convert pen-on-paper signatures into crisp white-background uploads.
+            </p>
+          </div>
+        </a>
+
+        <a href="/tools/photo-name-date/" class="group studio-card rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-blue-500/60 dark:hover:border-blue-500/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              <span>PHOTO STAMP</span>
+              <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+            </div>
+            <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              Photo Name &amp; Date Stamp
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Add clean candidate name and DOP (Date of Photo) slate strips required by SSC and defence application forms.
+            </p>
+          </div>
+        </a>
+
+        <a href="/tools/pdf-target-kb/" class="group studio-card rounded-2xl p-5 flex flex-col justify-between gap-3 hover:border-blue-500/60 dark:hover:border-blue-500/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+              <span>PDF TOOLKIT</span>
+              <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">&rarr;</span>
+            </div>
+            <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              PDF Merger &amp; Target KB
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Merge 10th/12th marksheets and compress PDFs under 200 KB or 300 KB upload limits directly in your browser.
+            </p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200/90 dark:border-zinc-800/90 bg-white/70 dark:bg-[#0B0D12]/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-600 dark:text-zinc-400">
+      <p class="font-medium">
+        mohit-tools.com &middot; 100% browser-side student utilities
+      </p>
+      <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-5">
+        <a href="/about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">About</a>
+        <a href="/contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
+        <a href="/privacy-policy.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Zero-Dependency Vanilla JS Application (ES5/ES6 inside IIFE) -->
+  <script>
+    (function () {
+      'use strict';
+
+      var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      var EXAM_PRESETS = [
+        // 18 Indian Army Presets (from all 17 Indian Army entries)
+        {
+          id: 'agniveer-gd',
+          group: 'army',
+          name: 'Agniveer General Duty (GD)',
+          minAge: 17.5,
+          maxAge: 21,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Unmarried Male',
+          qualification: '10th Pass (45% agg / 33% each subject)',
+          badge: '17.5 – 21 Yrs'
+        },
+        {
+          id: 'agniveer-tech',
+          group: 'army',
+          name: 'Agniveer Technical (All Arms)',
+          minAge: 17.5,
+          maxAge: 21,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Unmarried Male',
+          qualification: '10+2 PCM + Eng (50% agg / 40% each) or ITI / Diploma',
+          badge: '17.5 – 21 Yrs'
+        },
+        {
+          id: 'agniveer-clerk',
+          group: 'army',
+          name: 'Agniveer Clerk / Office Asst / SKT',
+          minAge: 17.5,
+          maxAge: 21,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Unmarried Male',
+          qualification: '10+2 any stream (60% agg / 50% each, Eng & Maths/Acc)',
+          badge: '17.5 – 21 Yrs'
+        },
+        {
+          id: 'agniveer-tradesman',
+          group: 'army',
+          name: 'Agniveer Tradesman (10th & 8th Pass)',
+          minAge: 17.5,
+          maxAge: 21,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Unmarried Male',
+          qualification: '10th Pass or 8th Pass (33% in each subject)',
+          badge: '17.5 – 21 Yrs'
+        },
+        {
+          id: 'agniveer-women-cmp',
+          group: 'army',
+          name: 'Agniveer Women (CMP)',
+          minAge: 17.5,
+          maxAge: 21,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Unmarried Female',
+          qualification: '10th Pass (45% agg / 33% each), min height 162 cm',
+          badge: '17.5 – 21 Yrs'
+        },
+        {
+          id: 'soldier-tech-na',
+          group: 'army',
+          name: 'Soldier Technical Nursing Assistant (NA)',
+          minAge: 17.5,
+          maxAge: 23,
+          defaultCutoff: '2026-10-01',
+          genderMarital: 'Unmarried Male (Permanent Cadre)',
+          qualification: '10+2 PCB + Eng (50% agg / 40% each) or B.Sc.',
+          badge: '17.5 – 23 Yrs'
+        },
+        {
+          id: 'sepoy-pharma',
+          group: 'army',
+          name: 'Sepoy Pharma (AMC)',
+          minAge: 19,
+          maxAge: 25,
+          defaultCutoff: '2026-10-01',
+          genderMarital: 'Unmarried Male',
+          qualification: '10+2 with D.Pharma (55%) or B.Pharma (50%)',
+          badge: '19 – 25 Yrs'
+        },
+        {
+          id: 'havildar-sac-edu',
+          group: 'army',
+          name: 'Havildar (SAC / Education)',
+          minAge: 20,
+          maxAge: 25,
+          defaultCutoff: '2026-10-01',
+          genderMarital: 'Male',
+          qualification: 'B.A./B.Sc. Maths or Graduate + B.Ed. (Group X/Y)',
+          badge: '20 – 25 Yrs'
+        },
+        {
+          id: 'jco-rt',
+          group: 'army',
+          name: 'JCO Religious Teacher (RT)',
+          minAge: 25,
+          maxAge: 34,
+          defaultCutoff: '2026-10-01',
+          genderMarital: 'Male',
+          qualification: 'Graduate + prescribed religious denomination qualification',
+          badge: '25 – 34 Yrs'
+        },
+        {
+          id: 'nda-na',
+          group: 'army',
+          name: 'NDA & NA (UPSC — Army Wing)',
+          minAge: 16.5,
+          maxAge: 19.5,
+          defaultCutoff: '2027-07-01',
+          genderMarital: 'Unmarried Male & Female',
+          qualification: 'Class 12th pass or appearing (any stream for Army)',
+          badge: '16.5 – 19.5 Yrs'
+        },
+        {
+          id: 'tes-10-plus-2',
+          group: 'army',
+          name: '10+2 TES (Technical Entry Scheme)',
+          minAge: 16.5,
+          maxAge: 19.5,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Unmarried Male',
+          qualification: '10+2 PCM (60% min) + JEE Main, Direct SSB',
+          badge: '16.5 – 19.5 Yrs'
+        },
+        {
+          id: 'cds-ima',
+          group: 'army',
+          name: 'CDS — IMA (Indian Military Academy)',
+          minAge: 19,
+          maxAge: 24,
+          defaultCutoff: '2027-07-01',
+          genderMarital: 'Unmarried Male',
+          qualification: "Bachelor's degree from a recognised university",
+          badge: '19 – 24 Yrs'
+        },
+        {
+          id: 'cds-ota',
+          group: 'army',
+          name: 'CDS — OTA (Officers Training Academy)',
+          minAge: 19,
+          maxAge: 25,
+          defaultCutoff: '2027-07-01',
+          genderMarital: 'Unmarried Male & Female',
+          qualification: "Bachelor's degree (Short Service Commission Non-Tech)",
+          badge: '19 – 25 Yrs'
+        },
+        {
+          id: 'tgc-army',
+          group: 'army',
+          name: 'TGC (Technical Graduate Course)',
+          minAge: 20,
+          maxAge: 27,
+          defaultCutoff: '2027-07-01',
+          genderMarital: 'Unmarried Male',
+          qualification: 'B.E. / B.Tech (Permanent Commission, Direct SSB)',
+          badge: '20 – 27 Yrs'
+        },
+        {
+          id: 'ssc-tech',
+          group: 'army',
+          name: 'SSC Tech / SSCW Tech',
+          minAge: 20,
+          maxAge: 27,
+          defaultCutoff: '2027-04-01',
+          genderMarital: 'Unmarried Men & Women',
+          qualification: 'B.E. / B.Tech (Short Service Commission, Direct SSB)',
+          badge: '20 – 27 Yrs'
+        },
+        {
+          id: 'ncc-special',
+          group: 'army',
+          name: 'NCC Special Entry (Men & Women)',
+          minAge: 19,
+          maxAge: 25,
+          defaultCutoff: '2027-07-01',
+          genderMarital: 'Unmarried Male & Female',
+          qualification: "Graduate (50% min) + NCC 'C' Certificate (B grade min)",
+          badge: '19 – 25 Yrs'
+        },
+        {
+          id: 'jag-entry',
+          group: 'army',
+          name: 'JAG Entry Scheme',
+          minAge: 21,
+          maxAge: 27,
+          defaultCutoff: '2027-07-01',
+          genderMarital: 'Unmarried Male & Female',
+          qualification: 'LLB (55% min) + CLAT PG score, Direct SSB',
+          badge: '21 – 27 Yrs'
+        },
+        {
+          id: 'territorial-army',
+          group: 'army',
+          name: 'Territorial Army Officer',
+          minAge: 18,
+          maxAge: 42,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Male & Female (Gainfully Employed)',
+          qualification: 'Graduate + gainfully employed civilian / self-employed',
+          badge: '18 – 42 Yrs'
+        },
+
+        // Civilian Exam Presets
+        {
+          id: 'upsc-cse',
+          group: 'civilian',
+          name: 'UPSC CSE (IAS / IPS / IFS)',
+          minAge: 21,
+          maxAge: 32,
+          defaultCutoff: '2027-08-01',
+          genderMarital: 'All Citizens',
+          qualification: "Bachelor's degree · Civil relaxation applicable",
+          badge: '21 – 32 Yrs'
+        },
+        {
+          id: 'ssc-cgl',
+          group: 'civilian',
+          name: 'SSC CGL (Group B / C)',
+          minAge: 18,
+          maxAge: 30,
+          defaultCutoff: '2027-08-01',
+          genderMarital: 'All Citizens',
+          qualification: "Bachelor's degree · Post-wise 27 / 30 / 32 Yrs",
+          badge: '18 – 30 Yrs'
+        },
+        {
+          id: 'ssc-chsl',
+          group: 'civilian',
+          name: 'SSC CHSL (10+2)',
+          minAge: 18,
+          maxAge: 27,
+          defaultCutoff: '2027-08-01',
+          genderMarital: 'All Citizens',
+          qualification: '10+2 / Higher Secondary · LDC, JSA, DEO',
+          badge: '18 – 27 Yrs'
+        },
+        {
+          id: 'ssc-gd',
+          group: 'civilian',
+          name: 'SSC GD Constable',
+          minAge: 18,
+          maxAge: 23,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'Male & Female',
+          qualification: '10th Pass · CAPFs, SSF, Assam Rifles',
+          badge: '18 – 23 Yrs'
+        },
+        {
+          id: 'ibps-sbi-po',
+          group: 'civilian',
+          name: 'IBPS PO / SBI PO',
+          minAge: 20,
+          maxAge: 30,
+          defaultCutoff: '2027-04-01',
+          genderMarital: 'All Citizens',
+          qualification: 'Graduate in any discipline · Probationary Officer',
+          badge: '20 – 30 Yrs'
+        },
+        {
+          id: 'ibps-clerk',
+          group: 'civilian',
+          name: 'IBPS Clerk',
+          minAge: 20,
+          maxAge: 28,
+          defaultCutoff: '2027-07-01',
+          genderMarital: 'All Citizens',
+          qualification: 'Graduate + local state language proficiency',
+          badge: '20 – 28 Yrs'
+        },
+        {
+          id: 'rrb-ntpc',
+          group: 'civilian',
+          name: 'RRB NTPC (Graduate)',
+          minAge: 18,
+          maxAge: 33,
+          defaultCutoff: '2027-01-01',
+          genderMarital: 'All Citizens',
+          qualification: 'Graduate · Indian Railways Non-Technical Popular Categories',
+          badge: '18 – 33 Yrs'
+        },
+        {
+          id: 'neet-ug',
+          group: 'civilian',
+          name: 'NEET UG',
+          minAge: 17,
+          maxAge: null,
+          defaultCutoff: '2027-12-31',
+          genderMarital: 'All Eligible Candidates',
+          qualification: '10+2 PCB + Eng · Min 17 Yrs, No Upper Limit',
+          badge: 'Min 17 Yrs'
+        }
+      ];
+
+      // Pure UTC Calendar Helpers
+      function daysInMonthUTC(year, monthIndexZeroBased) {
+        return new Date(Date.UTC(year, monthIndexZeroBased + 1, 0)).getUTCDate();
+      }
+
+      function parseUTCDate(str) {
+        if (!str || typeof str !== 'string') return null;
+        var parts = str.split('-');
+        if (parts.length !== 3) return null;
+        var y = parseInt(parts[0], 10);
+        var m = parseInt(parts[1], 10);
+        var d = parseInt(parts[2], 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+        if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1) return null;
+        var maxD = daysInMonthUTC(y, m - 1);
+        if (d > maxD) return null;
+        return new Date(Date.UTC(y, m - 1, d));
+      }
+
+      function formatUTCDate(dateObj) {
+        if (!dateObj) return '—';
+        var dd = dateObj.getUTCDate();
+        var dStr = dd < 10 ? '0' + dd : String(dd);
+        var mStr = MONTHS_SHORT[dateObj.getUTCMonth()];
+        var yStr = dateObj.getUTCFullYear();
+        return dStr + ' ' + mStr + ' ' + yStr;
+      }
+
+      function toISODateUTC(dateObj) {
+        var y = dateObj.getUTCFullYear();
+        var m = dateObj.getUTCMonth() + 1;
+        var d = dateObj.getUTCDate();
+        return y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+      }
+
+      function calculateExactAge(dobUTC, cutoffUTC) {
+        var years = cutoffUTC.getUTCFullYear() - dobUTC.getUTCFullYear();
+        var months = cutoffUTC.getUTCMonth() - dobUTC.getUTCMonth();
+        var days = cutoffUTC.getUTCDate() - dobUTC.getUTCDate();
+
+        if (days < 0) {
+          months -= 1;
+          var prevMonthIndex = cutoffUTC.getUTCMonth() - 1;
+          var prevMonthYear = cutoffUTC.getUTCFullYear();
+          if (prevMonthIndex < 0) {
+            prevMonthIndex = 11;
+            prevMonthYear -= 1;
+          }
+          days += daysInMonthUTC(prevMonthYear, prevMonthIndex);
+        }
+
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        var totalMonths = years * 12 + months;
+        var totalDays = Math.round((cutoffUTC.getTime() - dobUTC.getTime()) / 86400000);
+        var totalWeeks = Math.floor(totalDays / 7);
+
+        return {
+          years: years,
+          months: months,
+          days: days,
+          totalMonths: totalMonths,
+          totalWeeks: totalWeeks,
+          totalDays: totalDays
+        };
+      }
+
+      function subtractAgeYearsMonths(cutoffUTC, ageFloat) {
+        var wholeYears = Math.floor(ageFloat);
+        var extraMonths = Math.round((ageFloat - wholeYears) * 12);
+        if (extraMonths >= 12) {
+          wholeYears += Math.floor(extraMonths / 12);
+          extraMonths = extraMonths % 12;
+        }
+        var targetYear = cutoffUTC.getUTCFullYear() - wholeYears;
+        var targetMonth = cutoffUTC.getUTCMonth() - extraMonths;
+        if (targetMonth < 0) {
+          targetYear -= 1;
+          targetMonth += 12;
+        }
+        var maxDay = daysInMonthUTC(targetYear, targetMonth);
+        var targetDay = Math.min(cutoffUTC.getUTCDate(), maxDay);
+        return new Date(Date.UTC(targetYear, targetMonth, targetDay));
+      }
+
+      function formatAgeYearsLabel(val) {
+        if (val === null || val === undefined || val === '' || isNaN(val)) return 'No Limit';
+        return Number.isInteger(val) ? String(val) : String(Number(val.toFixed(2)));
+      }
+
+      function convertCgpaValue(cgpa, formula) {
+        var val = parseFloat(cgpa);
+        if (isNaN(val)) val = 0;
+        if (val < 0) val = 0;
+        if (val > 10) val = 10;
+
+        var pct = 0;
+        var note = '';
+        if (formula === 'cbse') {
+          pct = val * 9.5;
+          note = val.toFixed(2) + ' × 9.5';
+        } else if (formula === 'direct10') {
+          pct = val * 10;
+          note = val.toFixed(2) + ' × 10';
+        } else if (formula === 'aicte') {
+          pct = (val - 0.75) * 10;
+          note = '(' + val.toFixed(2) + ' − 0.75) × 10';
+        } else if (formula === 'mumbai') {
+          pct = 7.1 * val + 11;
+          note = '7.1 × ' + val.toFixed(2) + ' + 11';
+        }
+
+        if (pct < 0) pct = 0;
+        if (pct > 100) pct = 100;
+        return { pct: pct.toFixed(2), note: note };
+      }
+
+      // Application State
+      var state = {
+        activePresetId: 'agniveer-gd',
+        activeTab: 'army',
+        searchQuery: '',
+        isCustomMode: false,
+        selectedRelaxation: 0,
+        lastSummaryText: ''
+      };
+
+      // DOM References
+      var dobInput = document.getElementById('dobInput');
+      var cutoffInput = document.getElementById('cutoffInput');
+      var dobFormatted = document.getElementById('dobFormatted');
+      var cutoffFormatted = document.getElementById('cutoffFormatted');
+      var setTodayBtn = document.getElementById('setTodayBtn');
+      var cutoffChips = document.querySelectorAll('.cutoff-chip');
+
+      var relaxationRadios = document.querySelectorAll('input[name="relaxation"]');
+      var relaxationLockBadge = document.getElementById('relaxationLockBadge');
+
+      var presetTabs = document.querySelectorAll('.preset-tab');
+      var presetSearch = document.getElementById('presetSearch');
+      var presetGrid = document.getElementById('presetGrid');
+      var presetEmptyState = document.getElementById('presetEmptyState');
+
+      var minAgeInput = document.getElementById('minAgeInput');
+      var maxAgeInput = document.getElementById('maxAgeInput');
+
+      var statusBadge = document.getElementById('statusBadge');
+      var readoutCategoryTag = document.getElementById('readoutCategoryTag');
+      var exactAgeOutput = document.getElementById('exactAgeOutput');
+      var selectedExamSubtitle = document.getElementById('selectedExamSubtitle');
+      var statMonths = document.getElementById('statMonths');
+      var statWeeks = document.getElementById('statWeeks');
+      var statDays = document.getElementById('statDays');
+      var effectiveMaxLabel = document.getElementById('effectiveMaxLabel');
+      var dobWindowOutput = document.getElementById('dobWindowOutput');
+      var verdictDetail = document.getElementById('verdictDetail');
+
+      var copySummaryBtn = document.getElementById('copySummaryBtn');
+      var copySummaryLabel = document.getElementById('copySummaryLabel');
+
+      var cgpaInput = document.getElementById('cgpaInput');
+      var cgpaFormula = document.getElementById('cgpaFormula');
+      var cgpaFormulaNote = document.getElementById('cgpaFormulaNote');
+      var cgpaOutput = document.getElementById('cgpaOutput');
+
+      var armyTableBody = document.getElementById('armyTableBody');
+      var themeToggleBtn = document.getElementById('themeToggleBtn');
+
+      function getActivePreset() {
+        if (state.isCustomMode) return null;
+        for (var i = 0; i < EXAM_PRESETS.length; i++) {
+          if (EXAM_PRESETS[i].id === state.activePresetId) return EXAM_PRESETS[i];
+        }
+        return EXAM_PRESETS[0];
+      }
+
+      function isArmyLocked() {
+        var preset = getActivePreset();
+        return !state.isCustomMode && preset && preset.group === 'army';
+      }
+
+      function syncRelaxationUI() {
+        var locked = isArmyLocked();
+        for (var i = 0; i < relaxationRadios.length; i++) {
+          var radio = relaxationRadios[i];
+          var labelEl = radio.parentElement;
+          if (locked) {
+            radio.disabled = true;
+            if (radio.value === '0') {
+              radio.checked = true;
+            } else {
+              radio.checked = false;
+            }
+            labelEl.classList.add('opacity-55', 'cursor-not-allowed');
+            labelEl.classList.remove('cursor-pointer', 'hover:border-blue-400');
+          } else {
+            radio.disabled = false;
+            radio.checked = parseInt(radio.value, 10) === state.selectedRelaxation;
+            labelEl.classList.remove('opacity-55', 'cursor-not-allowed');
+            labelEl.classList.add('cursor-pointer', 'hover:border-blue-400');
+          }
+        }
+
+        if (locked) {
+          relaxationLockBadge.textContent = 'Indian Army: Uniform age (no caste relaxation)';
+          relaxationLockBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/90 dark:border-amber-800/70';
+        } else {
+          var appliedYrs = state.selectedRelaxation;
+          relaxationLockBadge.textContent = appliedYrs > 0
+            ? 'Civilian Rule: +' + appliedYrs + ' Yrs upper relaxation applied'
+            : 'Civilian Rule: Standard Unreserved (+0 Yrs)';
+          relaxationLockBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-800 dark:text-blue-300 border border-blue-200/90 dark:border-blue-800/70';
+        }
+      }
+
+      function highlightCutoffChips() {
+        var currentVal = cutoffInput.value;
+        for (var i = 0; i < cutoffChips.length; i++) {
+          var chip = cutoffChips[i];
+          var chipDate = chip.getAttribute('data-cutoff-chip');
+          if (chipDate === currentVal) {
+            chip.className = 'cutoff-chip px-2 py-1 rounded-md text-[11px] font-mono tabular-nums font-semibold border border-blue-600 bg-blue-600 text-white transition-colors whitespace-nowrap text-center';
+          } else {
+            chip.className = 'cutoff-chip px-2 py-1 rounded-md text-[11px] font-mono tabular-nums font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap text-center';
+          }
+        }
+      }
+
+      function renderPresets() {
+        var query = state.searchQuery.trim().toLowerCase();
+        var filtered = [];
+        for (var i = 0; i < EXAM_PRESETS.length; i++) {
+          var p = EXAM_PRESETS[i];
+          if (state.activeTab !== 'all' && p.group !== state.activeTab) continue;
+          if (query) {
+            var haystack = (p.name + ' ' + p.qualification + ' ' + p.genderMarital + ' ' + p.badge).toLowerCase();
+            if (haystack.indexOf(query) === -1) continue;
+          }
+          filtered.push(p);
+        }
+
+        presetGrid.innerHTML = '';
+        if (filtered.length === 0) {
+          presetEmptyState.classList.remove('hidden');
+          return;
+        }
+        presetEmptyState.classList.add('hidden');
+
+        for (var j = 0; j < filtered.length; j++) {
+          var item = filtered[j];
+          var isSelected = !state.isCustomMode && state.activePresetId === item.id;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-preset-id', item.id);
+          btn.className = isSelected
+            ? 'text-left rounded-xl p-3 border-2 border-blue-600 dark:border-blue-500 bg-blue-50/70 dark:bg-blue-950/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600'
+            : 'text-left rounded-xl p-3 border border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0B0D12] hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-white dark:hover:bg-zinc-900/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600';
+
+          var topRow = document.createElement('div');
+          topRow.className = 'flex items-start justify-between gap-2';
+
+          var titleEl = document.createElement('span');
+          titleEl.className = isSelected
+            ? 'text-xs font-bold text-blue-700 dark:text-blue-300 leading-snug'
+            : 'text-xs font-bold text-zinc-900 dark:text-zinc-100 leading-snug';
+          titleEl.textContent = item.name;
+
+          var rangeEl = document.createElement('span');
+          rangeEl.className = 'text-[11px] font-mono tabular-nums font-semibold text-zinc-600 dark:text-zinc-400 whitespace-nowrap shrink-0';
+          rangeEl.textContent = item.badge;
+
+          topRow.appendChild(titleEl);
+          topRow.appendChild(rangeEl);
+
+          var metaEl = document.createElement('p');
+          metaEl.className = 'text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 truncate';
+          metaEl.textContent = item.genderMarital + ' · ' + item.qualification;
+
+          btn.appendChild(topRow);
+          btn.appendChild(metaEl);
+
+          (function (presetObj) {
+            btn.addEventListener('click', function () {
+              selectPreset(presetObj.id, true);
+            });
+          })(item);
+
+          presetGrid.appendChild(btn);
+        }
+      }
+
+      function renderArmyTable() {
+        armyTableBody.innerHTML = '';
+        for (var i = 0; i < EXAM_PRESETS.length; i++) {
+          var item = EXAM_PRESETS[i];
+          if (item.group !== 'army') continue;
+
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40 transition-colors';
+
+          var tdName = document.createElement('td');
+          tdName.className = 'py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100';
+          tdName.textContent = item.name;
+
+          var tdAge = document.createElement('td');
+          tdAge.className = 'py-3 px-4 font-mono tabular-nums font-semibold text-zinc-700 dark:text-zinc-300 whitespace-nowrap';
+          tdAge.textContent = item.badge;
+
+          var tdGender = document.createElement('td');
+          tdGender.className = 'py-3 px-4 text-zinc-600 dark:text-zinc-400';
+          tdGender.textContent = item.genderMarital;
+
+          var tdQual = document.createElement('td');
+          tdQual.className = 'py-3 px-4 text-zinc-600 dark:text-zinc-400';
+          tdQual.textContent = item.qualification;
+
+          var tdAction = document.createElement('td');
+          tdAction.className = 'py-3 px-4 text-right whitespace-nowrap';
+
+          var loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.setAttribute('aria-label', 'Load ' + item.name + ' into calculator');
+          loadBtn.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/80 dark:border-blue-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600';
+          loadBtn.textContent = 'Load →';
+
+          (function (presetId) {
+            loadBtn.addEventListener('click', function () {
+              switchTab('army');
+              selectPreset(presetId, true);
+              var workbench = document.getElementById('calculator-workbench');
+              if (workbench && workbench.scrollIntoView) {
+                workbench.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            });
+          })(item.id);
+
+          tdAction.appendChild(loadBtn);
+          tr.appendChild(tdName);
+          tr.appendChild(tdAge);
+          tr.appendChild(tdGender);
+          tr.appendChild(tdQual);
+          tr.appendChild(tdAction);
+          armyTableBody.appendChild(tr);
+        }
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        for (var i = 0; i < presetTabs.length; i++) {
+          var t = presetTabs[i];
+          var isSelected = t.getAttribute('data-tab') === tabName;
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            t.className = 'preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm';
+          } else {
+            t.className = 'preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100';
+          }
+        }
+        renderPresets();
+      }
+
+      function selectPreset(presetId, applyCutoff) {
+        state.activePresetId = presetId;
+        state.isCustomMode = false;
+        var preset = getActivePreset();
+        if (!preset) return;
+
+        minAgeInput.value = String(preset.minAge);
+        maxAgeInput.value = preset.maxAge === null ? '' : String(preset.maxAge);
+
+        if (applyCutoff && preset.defaultCutoff) {
+          cutoffInput.value = preset.defaultCutoff;
+        }
+
+        syncRelaxationUI();
+        renderPresets();
+        highlightCutoffChips();
+        recalculate();
+      }
+
+      function setStatusBadge(variant, text) {
+        statusBadge.textContent = text;
+        if (variant === 'eligible') {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80';
+        } else if (variant === 'underage') {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold tracking-wide bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800/80';
+        } else {
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold tracking-wide bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-800/80';
+        }
+      }
+
+      function recalculate() {
+        var dobUTC = parseUTCDate(dobInput.value);
+        var cutoffUTC = parseUTCDate(cutoffInput.value);
+
+        dobFormatted.textContent = formatUTCDate(dobUTC);
+        cutoffFormatted.textContent = formatUTCDate(cutoffUTC);
+        highlightCutoffChips();
+
+        var preset = getActivePreset();
+        var lockedArmy = isArmyLocked();
+        var relaxationYears = lockedArmy ? 0 : state.selectedRelaxation;
+
+        var examTitle = state.isCustomMode ? 'Custom Age Rule' : preset.name;
+        var minAgeVal = parseFloat(minAgeInput.value);
+        if (isNaN(minAgeVal) || minAgeVal < 0) minAgeVal = 0;
+
+        var maxAgeRaw = maxAgeInput.value.trim();
+        var maxAgeVal = maxAgeRaw === '' ? null : parseFloat(maxAgeRaw);
+        if (maxAgeVal !== null && (isNaN(maxAgeVal) || maxAgeVal < 0)) maxAgeVal = null;
+
+        var effectiveMaxAge = maxAgeVal === null ? null : maxAgeVal + relaxationYears;
+
+        readoutCategoryTag.textContent = lockedArmy
+          ? 'Indian Army · +0 Yrs'
+          : (state.isCustomMode ? 'Custom Rule' : 'Civilian') + ' · +' + relaxationYears + ' Yrs';
+
+        var limitDisplay = effectiveMaxAge === null
+          ? 'Min ' + formatAgeYearsLabel(minAgeVal) + ' Yrs (No Upper Limit)'
+          : formatAgeYearsLabel(minAgeVal) + ' – ' + formatAgeYearsLabel(effectiveMaxAge) + ' Yrs';
+
+        selectedExamSubtitle.textContent = examTitle + ' · ' + limitDisplay;
+        effectiveMaxLabel.textContent = 'Limit: ' + limitDisplay;
+
+        if (!dobUTC || !cutoffUTC) {
+          setStatusBadge('overage', 'ENTER VALID DATES');
+          exactAgeOutput.textContent = '—';
+          statMonths.textContent = '—';
+          statWeeks.textContent = '—';
+          statDays.textContent = '—';
+          dobWindowOutput.textContent = '—';
+          verdictDetail.textContent = 'Please enter both a valid Date of Birth and a valid Cutoff Date.';
+          state.lastSummaryText = '';
+          return;
+        }
+
+        if (dobUTC.getTime() > cutoffUTC.getTime()) {
+          setStatusBadge('overage', 'INVALID DATE RANGE');
+          exactAgeOutput.textContent = 'DOB After Cutoff';
+          statMonths.textContent = '0';
+          statWeeks.textContent = '0';
+          statDays.textContent = '0';
+          dobWindowOutput.textContent = '—';
+          verdictDetail.textContent = 'Date of Birth (' + formatUTCDate(dobUTC) + ') cannot be later than Cutoff Date (' + formatUTCDate(cutoffUTC) + ').';
+          state.lastSummaryText = '';
+          return;
+        }
+
+        var age = calculateExactAge(dobUTC, cutoffUTC);
+        exactAgeOutput.textContent =
+          age.years + (age.years === 1 ? ' Year, ' : ' Years, ') +
+          age.months + (age.months === 1 ? ' Month, ' : ' Months, ') +
+          age.days + (age.days === 1 ? ' Day' : ' Days');
+
+        statMonths.textContent = age.totalMonths.toLocaleString('en-US');
+        statWeeks.textContent = age.totalWeeks.toLocaleString('en-US');
+        statDays.textContent = age.totalDays.toLocaleString('en-US');
+
+        var latestAllowedDOB = subtractAgeYearsMonths(cutoffUTC, minAgeVal);
+        var earliestAllowedDOB = effectiveMaxAge === null ? null : subtractAgeYearsMonths(cutoffUTC, effectiveMaxAge);
+
+        var windowText = earliestAllowedDOB
+          ? formatUTCDate(earliestAllowedDOB) + ' – ' + formatUTCDate(latestAllowedDOB)
+          : 'On or before ' + formatUTCDate(latestAllowedDOB);
+        dobWindowOutput.textContent = windowText;
+
+        var statusLabel = 'ELIGIBLE';
+        var verdictText = '';
+
+        if (earliestAllowedDOB && latestAllowedDOB.getTime() < earliestAllowedDOB.getTime()) {
+          setStatusBadge('overage', 'INVALID AGE BOUNDS');
+          verdictDetail.textContent = 'Minimum age (' + minAgeVal + ' Yrs) exceeds maximum age (' + effectiveMaxAge + ' Yrs). Adjust the custom age bounds.';
+          statusLabel = 'INVALID BOUNDS';
+        } else if (dobUTC.getTime() > latestAllowedDOB.getTime()) {
+          var daysShort = Math.round((dobUTC.getTime() - latestAllowedDOB.getTime()) / 86400000);
+          statusLabel = 'UNDERAGE (TOO YOUNG)';
+          setStatusBadge('underage', statusLabel);
+          verdictText = 'Too young by ' + daysShort.toLocaleString('en-US') + (daysShort === 1 ? ' day' : ' days') + ' to meet the minimum age on ' + formatUTCDate(cutoffUTC) + '.';
+          verdictDetail.textContent = verdictText;
+        } else if (earliestAllowedDOB && dobUTC.getTime() < earliestAllowedDOB.getTime()) {
+          var daysOver = Math.round((earliestAllowedDOB.getTime() - dobUTC.getTime()) / 86400000);
+          statusLabel = 'OVERAGE (EXCEEDS LIMIT)';
+          setStatusBadge('overage', statusLabel);
+          verdictText = 'Missed upper age limit by ' + daysOver.toLocaleString('en-US') + (daysOver === 1 ? ' day' : ' days') + ' (earliest eligible DOB is ' + formatUTCDate(earliestAllowedDOB) + ').';
+          verdictDetail.textContent = verdictText;
+        } else {
+          setStatusBadge('eligible', 'ELIGIBLE');
+          if (earliestAllowedDOB) {
+            var daysMargin = Math.round((dobUTC.getTime() - earliestAllowedDOB.getTime()) / 86400000);
+            verdictText = daysMargin === 0
+              ? 'Eligible on the exact earliest allowed birth date (' + formatUTCDate(earliestAllowedDOB) + ').'
+              : 'Eligible: ' + daysMargin.toLocaleString('en-US') + (daysMargin === 1 ? ' day' : ' days') + ' of margin remaining before the upper age cutoff.';
+          } else {
+            var daysAboveMin = Math.round((latestAllowedDOB.getTime() - dobUTC.getTime()) / 86400000);
+            verdictText = 'Eligible: meets the minimum age requirement with ' + daysAboveMin.toLocaleString('en-US') + ' days above the lower cutoff (no upper limit).';
+          }
+          verdictDetail.textContent = verdictText;
+        }
+
+        state.lastSummaryText = [
+          'Exam: ' + examTitle + ' (' + limitDisplay + ')',
+          'Date of Birth: ' + formatUTCDate(dobUTC),
+          'Cutoff Date: ' + formatUTCDate(cutoffUTC),
+          'Exact Age: ' + exactAgeOutput.textContent + ' (' + age.totalDays.toLocaleString('en-US') + ' days)',
+          'Relaxation: ' + (lockedArmy ? 'Uniform Army Rule (+0 Yrs)' : '+' + relaxationYears + ' Yrs'),
+          'Valid DOB Window: ' + windowText,
+          'Verdict: ' + statusLabel + ' — ' + verdictText,
+          'Checked via mohit-tools.com/tools/exam-age-calculator/'
+        ].join('\n');
+      }
+
+      function updateCgpa() {
+        var res = convertCgpaValue(cgpaInput.value, cgpaFormula.value);
+        cgpaFormulaNote.textContent = res.note;
+        cgpaOutput.textContent = res.pct + '%';
+      }
+
+      // Event Bindings
+      dobInput.addEventListener('input', recalculate);
+      dobInput.addEventListener('change', recalculate);
+      cutoffInput.addEventListener('input', recalculate);
+      cutoffInput.addEventListener('change', recalculate);
+
+      setTodayBtn.addEventListener('click', function () {
+        var now = new Date();
+        var todayUTC = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+        cutoffInput.value = toISODateUTC(todayUTC);
+        recalculate();
+      });
+
+      for (var c = 0; c < cutoffChips.length; c++) {
+        cutoffChips[c].addEventListener('click', function () {
+          cutoffInput.value = this.getAttribute('data-cutoff-chip');
+          recalculate();
+        });
+      }
+
+      for (var r = 0; r < relaxationRadios.length; r++) {
+        relaxationRadios[r].addEventListener('change', function () {
+          if (this.disabled) return;
+          state.selectedRelaxation = parseInt(this.value, 10) || 0;
+          syncRelaxationUI();
+          recalculate();
+        });
+      }
+
+      for (var t = 0; t < presetTabs.length; t++) {
+        presetTabs[t].addEventListener('click', function () {
+          switchTab(this.getAttribute('data-tab'));
+        });
+      }
+
+      presetSearch.addEventListener('input', function () {
+        state.searchQuery = this.value || '';
+        renderPresets();
+      });
+
+      function onCustomAgeInput() {
+        state.isCustomMode = true;
+        syncRelaxationUI();
+        renderPresets();
+        recalculate();
+      }
+      minAgeInput.addEventListener('input', onCustomAgeInput);
+      maxAgeInput.addEventListener('input', onCustomAgeInput);
+
+      copySummaryBtn.addEventListener('click', function () {
+        var text = state.lastSummaryText;
+        if (!text) return;
+
+        function showCopied() {
+          copySummaryLabel.textContent = 'Copied!';
+          setTimeout(function () {
+            copySummaryLabel.textContent = 'Copy Summary';
+          }, 1800);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopied, function () {
+            fallbackCopy(text);
+            showCopied();
+          });
+        } else {
+          fallbackCopy(text);
+          showCopied();
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      cgpaInput.addEventListener('input', updateCgpa);
+      cgpaFormula.addEventListener('change', updateCgpa);
+
+      // FAQ Accordion
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      for (var f = 0; f < faqTriggers.length; f++) {
+        faqTriggers[f].addEventListener('click', function () {
+          var expanded = this.getAttribute('aria-expanded') === 'true';
+          var panel = this.nextElementSibling;
+          var chevron = this.querySelector('.faq-chevron');
+          this.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (expanded) {
+            panel.classList.add('hidden');
+            if (chevron) chevron.classList.remove('rotate-180');
+          } else {
+            panel.classList.remove('hidden');
+            if (chevron) chevron.classList.add('rotate-180');
+          }
+        });
+      }
+
+      // Theme Toggle
+      themeToggleBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // Initialize
+      renderArmyTable();
+      selectPreset('agniveer-gd', true);
+      updateCgpa();
+    })();
+  </script>
+</body>
+</html>
+

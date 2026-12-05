@@ -1,0 +1,2312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merge &amp; Compress PDF to Exact KB (100KB–500KB) | mohit-tools</title>
+  <meta name="description" content="Combine 10th, 12th marksheets &amp; certificates into one PDF under 100KB, 200KB, or 300KB. Auto-tunes sharpness to hit your exact KB limit—100% offline." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/pdf-target-kb/" />
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="mohit-tools" />
+  <meta property="og:url" content="https://mohit-tools.com/tools/pdf-target-kb/" />
+  <meta property="og:title" content="Merge &amp; Compress PDF to Exact KB (100KB–500KB) | mohit-tools" />
+  <meta property="og:description" content="Combine 10th, 12th marksheets &amp; certificates into one PDF under 100KB, 200KB, or 300KB. Auto-tunes sharpness to hit your exact KB limit—100% offline." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merge &amp; Compress PDF to Exact KB (100KB–500KB) | mohit-tools" />
+  <meta name="twitter:description" content="Combine 10th, 12th marksheets &amp; certificates into one PDF under 100KB, 200KB, or 300KB. Auto-tunes sharpness to hit your exact KB limit—100% offline." />
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mohit_tools_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN with darkMode: 'class' -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- UMD PDF Libraries (No ES module CORS issues) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Structured Data (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Target-KB Smart Marksheet PDF Merger",
+        "url": "https://mohit-tools.com/tools/pdf-target-kb/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "description": "Combine 10th, 12th marksheets & certificates into one PDF under 100KB, 200KB, or 300KB. Auto-tunes sharpness to hit your exact KB limit—100% offline.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "Merge multiple PDFs, JPG, PNG, and WEBP files into one A4 PDF",
+          "Binary-search DPI and JPEG quality auto-tuning for exact KB limits",
+          "Text Crisp Grayscale Boost mode for multi-page marksheets under 150 KB",
+          "100% offline browser processing with zero file uploads"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I mix mobile camera JPG photos with downloaded PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can drop or paste JPG, PNG, and WEBP photos from your phone right alongside DigiLocker or board PDFs. Every page is automatically scaled, rotated if needed, and centered to uniform A4 portrait proportions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the binary-search engine hit my exact KB limit without ruining text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of guessing one blind compression slider, the engine builds your merged PDF and runs up to 8 rapid binary-search passes across resolution and JPEG quality—finding the sharpest possible setting that stays strictly under your target KB limit (usually landing between 88% and 99% of your limit)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I turn on Text Crisp (Grayscale Boost)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flip on Grayscale Boost whenever you need to squeeze 3 or more marksheets and certificates under 100 KB–200 KB (such as scholarship or NTA portals) or when phone photos have yellowish/gray paper shadows. It cleans paper backgrounds to pure white and sharpens dark text ink."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why won't a 15-page PDF compress below 50 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every PDF page carries structural overhead and minimum legible pixel data. If you try to pack 10–15 dense scanned pages into 50 KB, the engine hits the physical floor where shrinking further would make marks unreadable. Switching to Grayscale Boost or raising the limit slightly resolves this."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my marksheets and certificates uploaded to any server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. Everything runs 100% locally inside your browser using client-side JavaScript and HTML5 Canvas. Your roll numbers, marksheets, and caste or domicile certificates never leave your device—even if you turn off Wi-Fi after loading the page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --canvas-bg: #F4F5F8;
+      --dot-color: #D4D4D8;
+      --card-bg: #FFFFFF;
+      --card-border: rgba(228, 228, 231, 0.92);
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+      --well-bg: #F8F9FB;
+      --well-border: rgba(228, 228, 231, 0.9);
+    }
+
+    html.dark {
+      --canvas-bg: #08090C;
+      --dot-color: #1F232E;
+      --card-bg: #101218;
+      --card-border: rgba(39, 39, 42, 0.92);
+      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      --well-bg: #0B0D12;
+      --well-border: rgba(39, 39, 42, 0.9);
+    }
+
+    body {
+      background-color: var(--canvas-bg);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .studio-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+    }
+
+    .studio-well {
+      background-color: var(--well-bg);
+      border: 1px solid var(--well-border);
+    }
+
+    .hardware-meter {
+      background: linear-gradient(180deg, #F9FAFC 0%, #F1F3F8 100%);
+      border: 1px solid rgba(212, 212, 216, 0.9);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    html.dark .hardware-meter {
+      background: linear-gradient(180deg, #131620 0%, #0C0E14 100%);
+      border: 1px solid rgba(39, 39, 42, 0.95);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Tactile range slider */
+    input[type="range"].tactile-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].tactile-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4F46E5;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.dark input[type="range"].tactile-slider::-webkit-slider-thumb {
+      background: #6366F1;
+      border-color: #18181B;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.45);
+    }
+
+    input[type="range"].tactile-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"].tactile-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #4F46E5;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+      cursor: pointer;
+    }
+
+    .queue-card-dragging {
+      opacity: 0.45;
+      transform: scale(0.98);
+    }
+
+    .queue-card-drop-target {
+      border-color: #4F46E5 !important;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.22) !important;
+    }
+
+    .meter-fill-emerald {
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.38);
+    }
+
+    .meter-fill-amber {
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-200">
+  <!-- Minimal Top Navbar -->
+  <header class="sticky top-0 z-30 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-[#08090C]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 min-w-0">
+        <a href="/" class="inline-flex items-center gap-2 font-bold tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors whitespace-nowrap shrink-0">
+          <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="4" y="3" width="12" height="15" rx="2" />
+            <path d="M8 21h10a2 2 0 0 0 2-2V7" />
+            <path d="M8 8h4M8 12h4" />
+          </svg>
+          <span>mohit-tools.com</span>
+        </a>
+        <span class="hidden sm:inline text-zinc-300 dark:text-zinc-700 shrink-0" aria-hidden="true">/</span>
+        <span class="hidden sm:inline text-sm font-medium text-zinc-600 dark:text-zinc-400 truncate">Target-KB PDF Merger</span>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="/tools/exam-photo-resizer/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/90 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/80 transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0">
+          <span>Exam Resizer</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button id="themeToggleBtn" type="button" aria-label="Toggle dark mode" class="w-9 h-9 inline-flex items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#101218] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 transition-all duration-150 active:scale-[0.97] shadow-xs cursor-pointer">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+    <!-- Hero Header -->
+    <section class="max-w-3xl mb-6">
+      <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5 tracking-wide">
+        100% Client-Side PDF Studio · Zero Uploads · Auto-Fit A4 Portrait
+      </p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.15]" style="text-wrap: balance;">
+        Merge &amp; Compress Marksheets to Any Exact KB Limit
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl">
+        Portal says &lsquo;Upload 10th + 12th + Certificate in one PDF under 300 KB&rsquo;? Drop your files, pick your KB limit, and let our smart engine auto-tune sharpness&mdash;100% offline.
+      </p>
+    </section>
+
+    <!-- 2-Column Tactile Studio Workbench -->
+    <section aria-label="PDF Merger Workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT STUDIO PANEL: Document Queue -->
+      <div class="lg:col-span-7 studio-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Document Queue</h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5 font-mono tabular-nums" id="queueSummaryText">
+              0 files · 0 pages queued
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="samplePackBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/30 transition-all duration-150 active:scale-[0.97] whitespace-nowrap cursor-pointer">
+              Try Sample Marksheet Pack
+            </button>
+            <button id="addFilesTopBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 transition-all duration-150 active:scale-[0.97] whitespace-nowrap cursor-pointer">
+              + Add Files
+            </button>
+            <button id="clearQueueBtn" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-all duration-150 active:scale-[0.97] whitespace-nowrap cursor-pointer">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <input id="fileInput" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp" class="sr-only" aria-label="Select PDF or image files to merge" />
+
+        <!-- Drop Bay -->
+        <div id="dropZone" tabindex="0" role="button" aria-label="Drop PDFs, JPG, PNG, or WEBP files here, or click to browse" class="studio-well rounded-xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors p-5 text-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+          <div class="mx-auto w-10 h-10 rounded-xl bg-white dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-2.5 shadow-xs">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 16V4m0 0-4 4m4-4 4 4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </div>
+          <p class="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+            Drop PDFs or Marksheet Photos here, or click to browse
+          </p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+            Supports PDF, JPG, PNG, WEBP · Paste screenshot with <kbd class="px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 font-mono text-[11px]">Ctrl+V</kbd> · Auto-fits A4
+          </p>
+        </div>
+
+        <!-- Empty State Hint vs Queue List -->
+        <div id="emptyQueueHint" class="mt-4 rounded-xl bg-zinc-50/80 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <span class="font-semibold text-zinc-800 dark:text-zinc-200">No files loaded yet.</span> Want to see how binary-search KB compression works first? Load 3 realistic sample documents in one click.
+          </div>
+          <button id="samplePackEmptyBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-150 active:scale-[0.97] whitespace-nowrap shrink-0 cursor-pointer">
+            Load Sample Pack
+          </button>
+        </div>
+
+        <!-- Dynamic Queue Cards Container -->
+        <ul id="queueList" class="mt-4 space-y-2.5" aria-label="Queued documents in merge order" data-testid="queue-list"></ul>
+
+        <!-- Error Banner (for unreadable/encrypted PDFs or invalid files) -->
+        <div id="queueErrorBanner" class="hidden mt-4 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 px-4 py-3 text-xs text-red-700 dark:text-red-300 flex items-start justify-between gap-3" role="alert">
+          <span id="queueErrorText"></span>
+          <button id="dismissErrorBtn" type="button" aria-label="Dismiss error" class="font-semibold underline shrink-0 cursor-pointer">Dismiss</button>
+        </div>
+      </div>
+
+      <!-- RIGHT STUDIO PANEL: Target-KB Control Deck & Precision Meter -->
+      <div class="lg:col-span-5 studio-card rounded-2xl p-5 space-y-4">
+        <!-- Jellykit Target-KB Precision Meter -->
+        <div class="hardware-meter rounded-xl p-3.5" data-testid="precision-meter">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Output Footprint</span>
+            <span id="meterStatusText" class="text-xs font-semibold font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+              Waiting for files
+            </span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-3">
+            <div class="font-mono tabular-nums tracking-tight">
+              <span id="meterSizeValue" class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-50">-- KB</span>
+              <span class="text-sm font-medium text-zinc-500 dark:text-zinc-400"> / <span id="meterTargetValue">300 KB</span></span>
+            </div>
+            <span id="meterPageCount" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">0 pages · A4</span>
+          </div>
+
+          <!-- Animated Segmented / Gradient Progress Bar -->
+          <div class="mt-2.5 relative h-3 rounded-full bg-zinc-200/90 dark:bg-zinc-800 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meterProgressTrack">
+            <div id="meterProgressFill" class="h-full w-0 rounded-full bg-indigo-500 transition-[width,background-color] duration-300 ease-out"></div>
+            <!-- Subtle segmented tick overlays -->
+            <div class="pointer-events-none absolute inset-0 grid grid-cols-10 opacity-25 dark:opacity-35">
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div class="border-r border-white/60 dark:border-black/60"></div>
+              <div></div>
+            </div>
+          </div>
+
+          <p id="meterDiagnosticText" class="mt-2 text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums min-h-[1rem]">
+            Add PDFs or images to calculate optimal sharpness.
+          </p>
+
+          <!-- Physical floor amber hint -->
+          <div id="floorWarningBox" class="hidden mt-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 px-3 py-2 text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+            <span id="floorWarningMsg"></span>
+          </div>
+        </div>
+
+        <!-- Portal Presets -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-zinc-700 dark:text-zinc-300">Portal Target Presets</label>
+            <span class="text-xs text-zinc-500 dark:text-zinc-400">One-click limits</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" role="group" aria-label="Portal KB Target Presets">
+            <button type="button" data-preset-kb="100" class="preset-btn text-left px-3 py-1.5 rounded-xl border text-xs transition-all duration-150 active:scale-[0.97] cursor-pointer">
+              <div class="font-mono font-bold tabular-nums text-sm">100 KB</div>
+              <div class="text-[11px] opacity-75 truncate">Scholarship / DL</div>
+            </button>
+            <button type="button" data-preset-kb="200" class="preset-btn text-left px-3 py-1.5 rounded-xl border text-xs transition-all duration-150 active:scale-[0.97] cursor-pointer">
+              <div class="font-mono font-bold tabular-nums text-sm">200 KB</div>
+              <div class="text-[11px] opacity-75 truncate">NTA / JEE / NEET</div>
+            </button>
+            <button type="button" data-preset-kb="256" class="preset-btn text-left px-3 py-1.5 rounded-xl border text-xs transition-all duration-150 active:scale-[0.97] cursor-pointer">
+              <div class="font-mono font-bold tabular-nums text-sm">256 KB</div>
+              <div class="text-[11px] opacity-75 truncate">MahaDBT / CET</div>
+            </button>
+            <button type="button" data-preset-kb="300" class="preset-btn text-left px-3 py-1.5 rounded-xl border text-xs transition-all duration-150 active:scale-[0.97] cursor-pointer">
+              <div class="font-mono font-bold tabular-nums text-sm">300 KB</div>
+              <div class="text-[11px] opacity-75 truncate">UPSC / SSC Docs</div>
+            </button>
+            <button type="button" data-preset-kb="500" class="preset-btn text-left px-3 py-1.5 rounded-xl border text-xs transition-all duration-150 active:scale-[0.97] cursor-pointer col-span-2 sm:col-span-2">
+              <div class="font-mono font-bold tabular-nums text-sm">500 KB</div>
+              <div class="text-[11px] opacity-75 truncate">IBPS / State Forms</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Target KB Input + Slider -->
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-1.5">
+            <label for="customKbInput" class="text-xs font-bold text-zinc-700 dark:text-zinc-300">Custom Target Limit (KB)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="customKbInput" type="number" min="50" max="5000" step="10" value="300" class="w-24 px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-sm font-bold tabular-nums text-right text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <span class="text-xs font-mono font-semibold text-zinc-500 dark:text-zinc-400">KB</span>
+            </div>
+          </div>
+          <input id="customKbSlider" type="range" min="50" max="5000" step="10" value="300" aria-label="Target KB slider" class="tactile-slider w-full bg-zinc-200 dark:bg-zinc-800" />
+          <div class="flex justify-between text-[11px] font-mono tabular-nums text-zinc-400 dark:text-zinc-500 mt-1">
+            <span>50 KB</span>
+            <span>1000 KB</span>
+            <span>5000 KB</span>
+          </div>
+        </div>
+
+        <!-- Readability Mode Selector -->
+        <div>
+          <span class="block text-xs font-bold text-zinc-700 dark:text-zinc-300 mb-1.5">Readability Mode</span>
+          <div class="grid grid-cols-1 gap-2" role="radiogroup" aria-label="Readability Mode">
+            <button type="button" data-mode="balanced" role="radio" aria-checked="true" class="mode-btn text-left px-3.5 py-2 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold">Balanced Sharpness (Recommended)</span>
+                <span class="mode-dot w-3.5 h-3.5 rounded-full border-4 border-indigo-600 dark:border-indigo-400 bg-white dark:bg-zinc-900 shrink-0"></span>
+              </div>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
+                Keeps original colors &amp; stamps intact via binary-search DPI + JPEG tuning.
+              </p>
+            </button>
+            <button type="button" data-mode="grayscale" role="radio" aria-checked="false" class="mode-btn text-left px-3.5 py-2 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold">Text Crisp (Grayscale Boost)</span>
+                <span class="mode-dot w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-600 shrink-0"></span>
+              </div>
+              <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-snug">
+                Converts paper to clean white &amp; boosts ink contrast—fits 3–4 sheets under 150 KB.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="pt-0.5 space-y-2">
+          <button id="downloadBtn" type="button" disabled class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 disabled:bg-zinc-200 dark:disabled:bg-zinc-800 text-white disabled:text-zinc-400 dark:disabled:text-zinc-500 shadow-sm hover:shadow-md disabled:shadow-none transition-all duration-150 active:scale-[0.97] disabled:active:scale-100 flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span id="downloadBtnLabel">Download Merged PDF</span>
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="previewOutputBtn" type="button" disabled class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 disabled:opacity-45 transition-all duration-150 active:scale-[0.97] disabled:active:scale-100 whitespace-nowrap cursor-pointer disabled:cursor-not-allowed">
+              Preview Output Pages
+            </button>
+            <button id="sendBridgeBtn" type="button" disabled class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 disabled:opacity-45 transition-all duration-150 active:scale-[0.97] disabled:active:scale-100 whitespace-nowrap cursor-pointer disabled:cursor-not-allowed">
+              Send to Exam Resizer →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 3-Step Quick Guide -->
+    <section class="mt-14" aria-labelledby="guideHeading">
+      <div class="mb-5">
+        <h2 id="guideHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          How to Merge &amp; Hit Your Exact Portal Limit
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+          Three quick steps before your admission or scholarship deadline closes.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="studio-card rounded-2xl p-5">
+          <div class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-2">01 · INPUT</div>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Drop PDFs or Photos</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Mix DigiLocker PDFs with camera JPG/PNG shots of your 10th, 12th, and caste/domicile certificates. Drag cards to set the exact order and rotate sideways scans.
+          </p>
+        </article>
+        <article class="studio-card rounded-2xl p-5">
+          <div class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-2">02 · TARGET</div>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Pick Your Target KB</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Tap a portal preset like 200 KB (NTA), 256 KB (MahaDBT), or 300 KB (UPSC), or dial in any custom limit. Binary search tunes DPI and JPEG quality automatically.
+          </p>
+        </article>
+        <article class="studio-card rounded-2xl p-5">
+          <div class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-2">03 · VERIFY</div>
+          <h3 class="text-base font-bold text-zinc-900 dark:text-zinc-100">Check Sharpness &amp; Download</h3>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Click &ldquo;Preview Output Pages&rdquo; to inspect every single mark and roll number on the compressed PDF before saving. No blurry surprises at upload time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Exam Portal PDF Size Cheat-Sheet -->
+    <section class="mt-14" aria-labelledby="cheatSheetHeading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <h2 id="cheatSheetHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Exam Portal PDF Size Cheat-Sheet
+          </h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+            Common document upload ceilings across Indian scholarship &amp; entrance portals.
+          </p>
+        </div>
+        <p class="text-xs text-zinc-600 dark:text-zinc-400 max-w-md">
+          <span class="font-semibold text-zinc-800 dark:text-zinc-200">Pro tip:</span> Flip on <span class="font-semibold">Text Crisp (Grayscale Boost)</span> whenever combining 3+ pages under 200 KB.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="studio-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-zinc-900 dark:text-zinc-100">MahaDBT / MHT-CET</span>
+              <span class="font-mono font-bold tabular-nums text-sm text-indigo-600 dark:text-indigo-400">256 KB</span>
+            </div>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+              Strict 256 KB ceiling for combined income, domicile, caste validity &amp; marksheet PDFs.
+            </p>
+          </div>
+          <button type="button" data-apply-preset="256" class="mt-3 text-left text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+            Set 256 KB preset →
+          </button>
+        </div>
+
+        <div class="studio-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-zinc-900 dark:text-zinc-100">UPSC DAF / OTR</span>
+              <span class="font-mono font-bold tabular-nums text-sm text-indigo-600 dark:text-indigo-400">300 KB</span>
+            </div>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+              Standard 300 KB limit for 10th matriculation, degree certificate, and category proof.
+            </p>
+          </div>
+          <button type="button" data-apply-preset="300" class="mt-3 text-left text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+            Set 300 KB preset →
+          </button>
+        </div>
+
+        <div class="studio-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-zinc-900 dark:text-zinc-100">NTA / JEE / NEET</span>
+              <span class="font-mono font-bold tabular-nums text-sm text-indigo-600 dark:text-indigo-400">200 KB</span>
+            </div>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+              Category / PwD / 10th certificate PDFs typically range from 50 KB to 200 KB or 300 KB.
+            </p>
+          </div>
+          <button type="button" data-apply-preset="200" class="mt-3 text-left text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+            Set 200 KB preset →
+          </button>
+        </div>
+
+        <div class="studio-card rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-zinc-900 dark:text-zinc-100">SSC / IBPS Forms</span>
+              <span class="font-mono font-bold tabular-nums text-sm text-indigo-600 dark:text-indigo-400">500 KB</span>
+            </div>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+              Comfortable 500 KB budget for multi-semester marksheets and experience letters.
+            </p>
+          </div>
+          <button type="button" data-apply-preset="500" class="mt-3 text-left text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+            Set 500 KB preset →
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    
+    <!-- 2B. Complete Exam Portal PDF Specification Table & Troubleshooting -->
+    <section class="mt-14" aria-labelledby="specTableHeading">
+      <div class="mb-5">
+        <h2 id="specTableHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          Indian Exam &amp; Scholarship PDF Upload Specifications
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+          Reference limits, recommended color modes, and common multi-document combinations required during online verification.
+        </p>
+      </div>
+
+      <div class="studio-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 font-semibold">
+                <th class="py-3.5 px-4">Portal / Exam</th>
+                <th class="py-3.5 px-4">Max PDF Limit</th>
+                <th class="py-3.5 px-4">Typical Documents Merged</th>
+                <th class="py-3.5 px-4">Recommended Setting</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70 text-zinc-600 dark:text-zinc-400">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">MahaDBT Scholarship</td>
+                <td class="py-3 px-4 font-mono tabular-nums text-indigo-600 dark:text-indigo-400 font-semibold">256 KB</td>
+                <td class="py-3 px-4">Income + Domicile + Caste Validity + Previous Year Marksheet</td>
+                <td class="py-3 px-4">256 KB · Grayscale Boost (for 3+ pages)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">MHT-CET / CAP Round</td>
+                <td class="py-3 px-4 font-mono tabular-nums text-indigo-600 dark:text-indigo-400 font-semibold">256 KB – 500 KB</td>
+                <td class="py-3 px-4">SSC &amp; HSC Marksheets, Leaving Certificate (LC), Nationality Proof</td>
+                <td class="py-3 px-4">256 KB · Balanced Sharpness</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">UPSC OTR / DAF</td>
+                <td class="py-3 px-4 font-mono tabular-nums text-indigo-600 dark:text-indigo-400 font-semibold">300 KB</td>
+                <td class="py-3 px-4">10th Certificate (DOB Proof), Degree Marksheets, OBC/EWS Annexure</td>
+                <td class="py-3 px-4">300 KB · Balanced Sharpness</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">NTA (JEE / NEET / CUET)</td>
+                <td class="py-3 px-4 font-mono tabular-nums text-indigo-600 dark:text-indigo-400 font-semibold">50 KB – 300 KB</td>
+                <td class="py-3 px-4">Category Certificate, PwD Certificate, Class 10th Passing Certificate</td>
+                <td class="py-3 px-4">200 KB · Grayscale Boost</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100">SSC &amp; IBPS Recruitment</td>
+                <td class="py-3 px-4 font-mono tabular-nums text-indigo-600 dark:text-indigo-400 font-semibold">500 KB</td>
+                <td class="py-3 px-4">All-Semester Diploma/Degree Marksheets &amp; Provisional Certificate</td>
+                <td class="py-3 px-4">500 KB · Balanced Sharpness</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Common Portal Rejection Fixes -->
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="studio-card rounded-2xl p-5">
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Fixing &ldquo;Password-Protected PDF Not Allowed&rdquo;</h3>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            DigiLocker and e-District certificates often carry hidden owner permissions or digital signature locks that cause government uploaders to reject the file. Running your PDF through this merger rebuilds clean, unlocked A4 pages that pass strict portal validators on the first try.
+          </p>
+        </div>
+        <div class="studio-card rounded-2xl p-5">
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Avoiding Blurry Marks During Document Scrutiny</h3>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Verification officers manually read your seat number, mother&rsquo;s name, and subject totals. If you capture marksheets with a phone camera, crop out dark table edges first and switch on <strong>Text Crisp (Grayscale Boost)</strong> so small print stays sharp even at 150 KB.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Casual FAQ Accordion (5 Questions) -->
+    <section class="mt-14" aria-labelledby="faqHeading">
+      <div class="mb-5">
+        <h2 id="faqHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          Quick Answers
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+          Everything students usually ask before hitting submit on an exam portal.
+        </p>
+      </div>
+
+      <div class="studio-card rounded-2xl divide-y divide-zinc-200/80 dark:divide-zinc-800/80 overflow-hidden" id="faqAccordion">
+        <div class="faq-item">
+          <button type="button" aria-expanded="true" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors cursor-pointer">
+            <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Can I mix mobile camera JPG photos with downloaded PDFs?</span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-150 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="faq-panel px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Yes! Drop or paste phone camera photos (JPG, PNG, WEBP) right next to DigiLocker or university PDFs. Every page is automatically scaled, rotated if needed, and centered onto uniform A4 portrait sheets so nothing looks crooked in the merged file.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors cursor-pointer">
+            <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">How does the binary-search engine hit my exact KB limit without ruining text?</span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Instead of making you guess a random compression slider over and over, the engine checks your natural merged size first. If it is over your limit, it runs up to 8 rapid binary-search passes across resolution and JPEG quality—dialing in the sharpest possible setting that lands right under your target (usually 88%–99% of the limit).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors cursor-pointer">
+            <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">When should I flip on &ldquo;Text Crisp (Grayscale Boost)&rdquo;?</span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Turn on Grayscale Boost whenever you need to squeeze 3 or 4 documents under 100 KB–150 KB, or if your phone photos have dim yellow/gray paper shadows. Turning paper background pure white eliminates color noise and lets you keep way sharper digits inside the same KB budget.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors cursor-pointer">
+            <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Why does a 15-page file have a minimum physical size floor?</span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Every PDF page carries structural metadata and a baseline pixel density needed so numbers remain legible to verification officers. Packing 10–15 dense pages under a tiny 50 KB cap is physically impossible without turning text into unreadable mush, so the meter warns you clearly and suggests Grayscale Boost or a slightly higher limit.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50/70 dark:hover:bg-zinc-900/50 transition-colors cursor-pointer">
+            <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Are my marksheets and certificates uploaded to any server?</span>
+            <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Never. All PDF rendering, canvas compression, and merging happen 100% locally in your browser memory. Nothing is sent to a backend, and you can even disconnect from Wi-Fi after loading this page.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Related Exam Tools Bento Grid -->
+    <section class="mt-14" aria-labelledby="relatedHeading">
+      <div class="mb-5">
+        <h2 id="relatedHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+          More Student Exam Form Tools
+        </h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+          Finish the rest of your form uploads in the same offline studio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="/tools/exam-photo-resizer/" class="studio-card rounded-2xl p-4 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-150 active:scale-[0.98] group">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-400 dark:text-zinc-500 mb-2">
+            <span>IMAGE UTILITY</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+          </div>
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Exam Photo &amp; Signature Resizer</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Hit exact 20 KB–50 KB dimensions for SSC, UPSC, and NTA uploads.
+          </p>
+        </a>
+
+        <a href="/tools/signature-cleaner/" class="studio-card rounded-2xl p-4 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-150 active:scale-[0.98] group">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-400 dark:text-zinc-500 mb-2">
+            <span>INK CLEANUP</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+          </div>
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Signature Background Cleaner</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Turn dim notebook signature snaps into crisp pure-white ink cutouts.
+          </p>
+        </a>
+
+        <a href="/tools/photo-name-date/" class="studio-card rounded-2xl p-4 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-150 active:scale-[0.98] group">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-400 dark:text-zinc-500 mb-2">
+            <span>PASSPORT PHOTO</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+          </div>
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Photo Name &amp; Date Stamp</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Add clean white slate Name &amp; Date of Photo strips required by portals.
+          </p>
+        </a>
+
+        <a href="/tools/exam-age-calculator/" class="studio-card rounded-2xl p-4 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-150 active:scale-[0.98] group">
+          <div class="flex items-center justify-between text-xs font-mono text-zinc-400 dark:text-zinc-500 mb-2">
+            <span>ELIGIBILITY</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+          </div>
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-zinc-100">Exam Age Calculator</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5 leading-relaxed">
+            Check exact years, months, and days against cutoff dates in seconds.
+          </p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p>mohit-tools.com · 100% browser-side student utilities</p>
+      <nav aria-label="Footer navigation" class="flex items-center gap-5">
+        <a href="/about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">About</a>
+        <a href="/contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
+        <a href="/privacy-policy.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Quick Page Preview Modal / Lightbox -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="studio-card rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="previewModalTitle" class="text-base font-bold text-zinc-900 dark:text-zinc-100">Compressed Output Preview</h2>
+          <p id="previewModalMeta" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400 mt-0.5">-- KB · 0 pages</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalDownloadBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-all duration-150 active:scale-[0.97] cursor-pointer">
+            Download PDF
+          </button>
+          <button id="closePreviewModalBtn" type="button" aria-label="Close preview modal" class="px-3 py-2 rounded-xl text-xs font-semibold border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 transition-all duration-150 active:scale-[0.97] cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+      <div id="previewPagesContainer" class="flex-1 overflow-y-auto p-5 sm:p-6 bg-zinc-100 dark:bg-zinc-950/80 space-y-6">
+        <!-- Rendered compressed PDF canvases injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure Engine Math (extracted cleanly so unit tests can also import/verify it directly) -->
+  <script id="pure-engine-math">
+    var A4_WIDTH = 595.28;
+    var A4_HEIGHT = 841.89;
+    var A4_MARGIN = 18;
+
+    function getEffectiveDimensions(width, height, rotation) {
+      var normalized = ((rotation % 360) + 360) % 360;
+      if (normalized === 90 || normalized === 270) {
+        return { width: height, height: width };
+      }
+      return { width: width, height: height };
+    }
+
+    function computeA4Placement(srcWidth, srcHeight, pageWidth, pageHeight, margin) {
+      var pw = Number.isFinite(pageWidth) ? pageWidth : A4_WIDTH;
+      var ph = Number.isFinite(pageHeight) ? pageHeight : A4_HEIGHT;
+      var m = Number.isFinite(margin) ? margin : A4_MARGIN;
+      var availW = Math.max(1, pw - m * 2);
+      var availH = Math.max(1, ph - m * 2);
+      var safeW = Math.max(1, srcWidth);
+      var safeH = Math.max(1, srcHeight);
+      var ratio = Math.min(availW / safeW, availH / safeH);
+      var drawW = safeW * ratio;
+      var drawH = safeH * ratio;
+      var x = (pw - drawW) / 2;
+      var y = (ph - drawH) / 2;
+      return { x: x, y: y, width: drawW, height: drawH, ratio: ratio };
+    }
+
+    function getCompressionParams(t) {
+      var clamped = Math.max(0, Math.min(1, t));
+      var scale = 0.56 + (1.85 - 0.56) * Math.pow(clamped, 0.92);
+      var quality = 0.30 + (0.90 - 0.30) * Math.pow(clamped, 0.85);
+      return {
+        scale: Math.round(scale * 1000) / 1000,
+        quality: Math.round(quality * 1000) / 1000
+      };
+    }
+
+    function formatKB(bytes) {
+      if (!bytes || bytes <= 0) return '0 KB';
+      var kb = bytes / 1024;
+      if (kb < 10) return kb.toFixed(1) + ' KB';
+      return Math.round(kb) + ' KB';
+    }
+
+    async function runBinarySearchPasses(measureFn, targetBytes, onProgress, isCancelledFn) {
+      var maxSearchPasses = 7;
+      var passesRun = 0;
+
+      // Pass 1: peak quality on curve (t = 1.0)
+      passesRun += 1;
+      if (onProgress) onProgress(passesRun, 8, 1.0);
+      var peak = await measureFn(1.0, passesRun);
+      if (isCancelledFn && isCancelledFn()) return null;
+
+      if (peak.size <= targetBytes) {
+        return {
+          best: peak,
+          hit: true,
+          passes: passesRun,
+          t: 1.0
+        };
+      }
+
+      var lo = 0.0;
+      var hi = 1.0;
+      var best = null;
+      var bestT = 0.0;
+      var smallestSeen = peak;
+
+      for (var i = 0; i < maxSearchPasses; i++) {
+        if (isCancelledFn && isCancelledFn()) return null;
+        var mid = (lo + hi) / 2;
+        passesRun += 1;
+        if (onProgress) onProgress(passesRun, 8, mid);
+
+        var attempt = await measureFn(mid, passesRun);
+        if (isCancelledFn && isCancelledFn()) return null;
+
+        if (!smallestSeen || attempt.size < smallestSeen.size) {
+          smallestSeen = attempt;
+        }
+
+        if (attempt.size <= targetBytes) {
+          best = attempt;
+          bestT = mid;
+          lo = mid;
+          if (attempt.size >= targetBytes * 0.93) {
+            break;
+          }
+        } else {
+          hi = mid;
+        }
+      }
+
+      // If binary search never landed under targetBytes, test the t=0 floor and emergency ultra-compact floor
+      if (!best) {
+        var floorAttempt = await measureFn(0.0, passesRun + 1);
+        if (isCancelledFn && isCancelledFn()) return null;
+        if (floorAttempt.size < smallestSeen.size) smallestSeen = floorAttempt;
+
+        if (floorAttempt.size <= targetBytes) {
+          return { best: floorAttempt, hit: true, passes: passesRun + 1, t: 0.0 };
+        }
+
+        var emergencyAttempt = await measureFn(-1, passesRun + 2);
+        if (isCancelledFn && isCancelledFn()) return null;
+        if (emergencyAttempt.size < smallestSeen.size) smallestSeen = emergencyAttempt;
+
+        if (emergencyAttempt.size <= targetBytes) {
+          return { best: emergencyAttempt, hit: true, passes: passesRun + 2, t: -1 };
+        }
+
+        return {
+          best: smallestSeen,
+          hit: false,
+          passes: passesRun + 2,
+          t: -1
+        };
+      }
+
+      return {
+        best: best,
+        hit: true,
+        passes: passesRun,
+        t: bestT
+      };
+    }
+
+    if (typeof globalThis !== 'undefined') {
+      globalThis.__TargetKbEngineMath = {
+        A4_WIDTH: A4_WIDTH,
+        A4_HEIGHT: A4_HEIGHT,
+        A4_MARGIN: A4_MARGIN,
+        getEffectiveDimensions: getEffectiveDimensions,
+        computeA4Placement: computeA4Placement,
+        getCompressionParams: getCompressionParams,
+        formatKB: formatKB,
+        runBinarySearchPasses: runBinarySearchPasses
+      };
+    }
+  </script>
+
+  <!-- Main Application Controller -->
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      var math = window.__TargetKbEngineMath;
+
+      // App State
+      var state = {
+        queue: [], // Array<{ id, name, type: 'image'|'pdf', pageCount, rotation, thumbUrl, rawBytes?, pdfDoc?, imageCanvas?, pageCache: {} }>
+        targetKb: 300,
+        mode: 'balanced', // 'balanced' | 'grayscale'
+        isOptimizing: false,
+        jobCounter: 0,
+        dragSourceId: null,
+        output: null // { pdfBytes, size, filename, hit, passes, scale, quality, mode, pageCount }
+      };
+
+      // DOM References
+      var els = {
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        fileInput: document.getElementById('fileInput'),
+        dropZone: document.getElementById('dropZone'),
+        addFilesTopBtn: document.getElementById('addFilesTopBtn'),
+        samplePackBtn: document.getElementById('samplePackBtn'),
+        samplePackEmptyBtn: document.getElementById('samplePackEmptyBtn'),
+        clearQueueBtn: document.getElementById('clearQueueBtn'),
+        emptyQueueHint: document.getElementById('emptyQueueHint'),
+        queueList: document.getElementById('queueList'),
+        queueSummaryText: document.getElementById('queueSummaryText'),
+        queueErrorBanner: document.getElementById('queueErrorBanner'),
+        queueErrorText: document.getElementById('queueErrorText'),
+        dismissErrorBtn: document.getElementById('dismissErrorBtn'),
+        meterStatusText: document.getElementById('meterStatusText'),
+        meterSizeValue: document.getElementById('meterSizeValue'),
+        meterTargetValue: document.getElementById('meterTargetValue'),
+        meterPageCount: document.getElementById('meterPageCount'),
+        meterProgressTrack: document.getElementById('meterProgressTrack'),
+        meterProgressFill: document.getElementById('meterProgressFill'),
+        meterDiagnosticText: document.getElementById('meterDiagnosticText'),
+        floorWarningBox: document.getElementById('floorWarningBox'),
+        floorWarningMsg: document.getElementById('floorWarningMsg'),
+        customKbInput: document.getElementById('customKbInput'),
+        customKbSlider: document.getElementById('customKbSlider'),
+        downloadBtn: document.getElementById('downloadBtn'),
+        downloadBtnLabel: document.getElementById('downloadBtnLabel'),
+        previewOutputBtn: document.getElementById('previewOutputBtn'),
+        sendBridgeBtn: document.getElementById('sendBridgeBtn'),
+        previewModal: document.getElementById('previewModal'),
+        previewModalMeta: document.getElementById('previewModalMeta'),
+        previewPagesContainer: document.getElementById('previewPagesContainer'),
+        closePreviewModalBtn: document.getElementById('closePreviewModalBtn'),
+        modalDownloadBtn: document.getElementById('modalDownloadBtn')
+      };
+
+      function nextFrame() {
+        return new Promise(function (resolve) {
+          requestAnimationFrame(function () { setTimeout(resolve, 0); });
+        });
+      }
+
+      function makeId() {
+        return 'doc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function showError(message) {
+        els.queueErrorText.textContent = message;
+        els.queueErrorBanner.classList.remove('hidden');
+      }
+
+      function clearError() {
+        els.queueErrorBanner.classList.add('hidden');
+        els.queueErrorText.textContent = '';
+      }
+
+      // Theme Persistence ('mohit_tools_theme')
+      els.themeToggleBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // Helper: Draw source canvas with rotation onto white A4-fitted target canvas
+      function renderRotatedFittedCanvas(srcCanvas, rotation, targetScale, grayscale) {
+        var dims = math.getEffectiveDimensions(srcCanvas.width, srcCanvas.height, rotation);
+        var outW = Math.max(120, Math.round(math.A4_WIDTH * targetScale));
+        var outH = Math.max(170, Math.round(math.A4_HEIGHT * targetScale));
+        var marginPx = math.A4_MARGIN * targetScale;
+
+        var placement = math.computeA4Placement(dims.width, dims.height, outW, outH, marginPx);
+
+        var outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        var ctx = outCanvas.getContext('2d', { willReadFrequently: grayscale });
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, outW, outH);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        ctx.save();
+        var centerX = placement.x + placement.width / 2;
+        var centerY = placement.y + placement.height / 2;
+        ctx.translate(centerX, centerY);
+
+        var rad = (((rotation % 360) + 360) % 360) * Math.PI / 180;
+        ctx.rotate(rad);
+
+        var isSideways = (((rotation % 180) + 180) % 180) !== 0;
+        var drawW = isSideways ? placement.height : placement.width;
+        var drawH = isSideways ? placement.width : placement.height;
+
+        ctx.drawImage(srcCanvas, -drawW / 2, -drawH / 2, drawW, drawH);
+        ctx.restore();
+
+        if (grayscale) {
+          var imgData = ctx.getImageData(0, 0, outW, outH);
+          var data = imgData.data;
+          for (var i = 0; i < data.length; i += 4) {
+            var lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+            // Paper white cleanup + crisp ink contrast boost
+            if (lum > 214) {
+              lum = 255;
+            } else if (lum < 150) {
+              lum = Math.max(0, lum * 0.78);
+            } else {
+              // Smooth stretch between 150..214 -> 117..255
+              lum = 117 + ((lum - 150) / 64) * 138;
+            }
+            var v = lum < 0 ? 0 : (lum > 255 ? 255 : lum);
+            data[i] = v;
+            data[i + 1] = v;
+            data[i + 2] = v;
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+
+        return outCanvas;
+      }
+
+      function canvasToJpegUint8(canvas, quality) {
+        return new Promise(function (resolve, reject) {
+          if (canvas.toBlob) {
+            canvas.toBlob(function (blob) {
+              if (!blob) {
+                reject(new Error('Canvas JPEG encoding failed'));
+                return;
+              }
+              blob.arrayBuffer().then(function (buf) {
+                resolve(new Uint8Array(buf));
+              }).catch(reject);
+            }, 'image/jpeg', quality);
+          } else {
+            var dataUrl = canvas.toDataURL('image/jpeg', quality);
+            var base64 = dataUrl.split(',')[1];
+            var bin = atob(base64);
+            var arr = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            resolve(arr);
+          }
+        });
+      }
+
+      function createThumbnailFromCanvas(canvas, rotation) {
+        var thumb = renderRotatedFittedCanvas(canvas, rotation || 0, 0.34, false);
+        return thumb.toDataURL('image/jpeg', 0.82);
+      }
+
+      // Render a PDF page at high resolution (2.0x A4) and cache it
+      async function getHighResPdfPageCanvas(item, pageNum) {
+        if (item.pageCache[pageNum]) {
+          return item.pageCache[pageNum];
+        }
+        var page = await item.pdfDoc.getPage(pageNum);
+        var unscaled = page.getViewport({ scale: 1 });
+        var targetLongEdge = 1754; // ~150+ DPI A4
+        var scale = Math.min(3.0, Math.max(1.2, targetLongEdge / Math.max(unscaled.width, unscaled.height)));
+        var viewport = page.getViewport({ scale: scale });
+
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        item.pageCache[pageNum] = canvas;
+        return canvas;
+      }
+
+      // Build Natural (Uncompressed / Direct-Embed) Merged PDF using pdf-lib
+      async function buildNaturalMergedPdf() {
+        var PDFLib = window.PDFLib;
+        var outPdf = await PDFLib.PDFDocument.create();
+
+        for (var i = 0; i < state.queue.length; i++) {
+          var item = state.queue[i];
+          if (item.type === 'pdf') {
+            var srcPdf = await PDFLib.PDFDocument.load(item.rawBytes, { ignoreEncryption: true });
+            var indices = srcPdf.getPageIndices();
+            var embeddedPages = await outPdf.embedPages(srcPdf.getPages());
+
+            for (var p = 0; p < embeddedPages.length; p++) {
+              var ep = embeddedPages[p];
+              var page = outPdf.addPage([math.A4_WIDTH, math.A4_HEIGHT]);
+              var eff = math.getEffectiveDimensions(ep.width, ep.height, item.rotation);
+              var fit = math.computeA4Placement(eff.width, eff.height, math.A4_WIDTH, math.A4_HEIGHT, math.A4_MARGIN);
+
+              var rot = ((item.rotation % 360) + 360) % 360;
+              var drawOpts = {
+                width: (rot === 90 || rot === 270) ? fit.height : fit.width,
+                height: (rot === 90 || rot === 270) ? fit.width : fit.height,
+                rotate: PDFLib.degrees(-rot)
+              };
+
+              if (rot === 0) {
+                drawOpts.x = fit.x;
+                drawOpts.y = fit.y;
+              } else if (rot === 90) {
+                drawOpts.x = fit.x;
+                drawOpts.y = fit.y + fit.height;
+              } else if (rot === 180) {
+                drawOpts.x = fit.x + fit.width;
+                drawOpts.y = fit.y + fit.height;
+              } else if (rot === 270) {
+                drawOpts.x = fit.x + fit.width;
+                drawOpts.y = fit.y;
+              }
+
+              page.drawPage(ep, drawOpts);
+            }
+          } else {
+            // Image item: embed PNG or JPEG cleanly on A4
+            var imgBytes;
+            var embeddedImg;
+            if (item.mime === 'image/jpeg' && item.rawBytes && item.rotation === 0) {
+              embeddedImg = await outPdf.embedJpg(item.rawBytes);
+            } else {
+              var rendered = renderRotatedFittedCanvas(item.imageCanvas, item.rotation, 1.85, false);
+              imgBytes = await canvasToJpegUint8(rendered, 0.92);
+              embeddedImg = await outPdf.embedJpg(imgBytes);
+            }
+
+            var imgPage = outPdf.addPage([math.A4_WIDTH, math.A4_HEIGHT]);
+            var effImg = math.getEffectiveDimensions(embeddedImg.width, embeddedImg.height, item.rotation === 0 || !item.rawBytes || item.mime !== 'image/jpeg' ? 0 : item.rotation);
+            var fitImg = math.computeA4Placement(effImg.width, effImg.height, math.A4_WIDTH, math.A4_HEIGHT, math.A4_MARGIN);
+            imgPage.drawImage(embeddedImg, {
+              x: fitImg.x,
+              y: fitImg.y,
+              width: fitImg.width,
+              height: fitImg.height
+            });
+          }
+        }
+
+        var bytes = await outPdf.save({ useObjectStreams: true });
+        return {
+          pdfBytes: bytes,
+          size: bytes.byteLength,
+          scale: null,
+          quality: null,
+          native: true
+        };
+      }
+
+      // Build Compressed Rasterized Merged PDF at specific (scale, quality, grayscale)
+      async function buildRasterMergedPdf(scale, quality, grayscale) {
+        var PDFLib = window.PDFLib;
+        var outPdf = await PDFLib.PDFDocument.create();
+
+        for (var i = 0; i < state.queue.length; i++) {
+          var item = state.queue[i];
+          if (item.type === 'pdf') {
+            for (var p = 1; p <= item.pageCount; p++) {
+              var srcPageCanvas = await getHighResPdfPageCanvas(item, p);
+              var fitted = renderRotatedFittedCanvas(srcPageCanvas, item.rotation, scale, grayscale);
+              var jpgBytes = await canvasToJpegUint8(fitted, quality);
+              var jpg = await outPdf.embedJpg(jpgBytes);
+              var pdfPage = outPdf.addPage([math.A4_WIDTH, math.A4_HEIGHT]);
+              pdfPage.drawImage(jpg, { x: 0, y: 0, width: math.A4_WIDTH, height: math.A4_HEIGHT });
+            }
+          } else {
+            var fittedImg = renderRotatedFittedCanvas(item.imageCanvas, item.rotation, scale, grayscale);
+            var imgJpgBytes = await canvasToJpegUint8(fittedImg, quality);
+            var imgJpg = await outPdf.embedJpg(imgJpgBytes);
+            var imgPdfPage = outPdf.addPage([math.A4_WIDTH, math.A4_HEIGHT]);
+            imgPdfPage.drawImage(imgJpg, { x: 0, y: 0, width: math.A4_WIDTH, height: math.A4_HEIGHT });
+          }
+        }
+
+        var bytes = await outPdf.save({ useObjectStreams: true });
+        return {
+          pdfBytes: bytes,
+          size: bytes.byteLength,
+          scale: scale,
+          quality: quality,
+          native: false
+        };
+      }
+
+      // Main Binary-Search Optimization Runner
+      var optimizeDebounceTimer = null;
+
+      function scheduleOptimize(immediate) {
+        if (optimizeDebounceTimer) {
+          clearTimeout(optimizeDebounceTimer);
+          optimizeDebounceTimer = null;
+        }
+        if (immediate) {
+          runOptimization();
+        } else {
+          optimizeDebounceTimer = setTimeout(runOptimization, 180);
+        }
+      }
+
+      async function runOptimization() {
+        var jobId = ++state.jobCounter;
+        var totalPages = state.queue.reduce(function (acc, item) { return acc + item.pageCount; }, 0);
+
+        if (state.queue.length === 0) {
+          state.isOptimizing = false;
+          state.output = null;
+          renderMeter();
+          updateActionButtons();
+          return;
+        }
+
+        var targetKb = Math.max(50, Math.min(5000, Number(state.targetKb) || 300));
+        var targetBytes = targetKb * 1024;
+        var grayscale = state.mode === 'grayscale';
+
+        state.isOptimizing = true;
+        updateActionButtons();
+        setOptimizingMeterUI(1, 8, targetKb, totalPages);
+        await nextFrame();
+
+        try {
+          if (jobId !== state.jobCounter) return;
+
+          // Step 1: In balanced mode, check if natural direct-embed PDF already fits <= targetBytes
+          if (!grayscale) {
+            var naturalResult = await buildNaturalMergedPdf();
+            if (jobId !== state.jobCounter) return;
+
+            if (naturalResult.size <= targetBytes) {
+              state.isOptimizing = false;
+              state.output = {
+                pdfBytes: naturalResult.pdfBytes,
+                size: naturalResult.size,
+                filename: 'merged-marksheets-' + targetKb + 'kb.pdf',
+                hit: true,
+                passes: 1,
+                scale: null,
+                quality: null,
+                native: true,
+                mode: state.mode,
+                pageCount: totalPages,
+                targetKb: targetKb,
+                targetBytes: targetBytes
+              };
+              renderMeter();
+              updateActionButtons();
+              return;
+            }
+          }
+
+          // Step 2: Run binary search across (scale, jpegQuality)
+          var searchRes = await math.runBinarySearchPasses(
+            async function (t) {
+              var params = t === -1
+                ? { scale: 0.44, quality: 0.22 }
+                : math.getCompressionParams(t);
+              var res = await buildRasterMergedPdf(params.scale, params.quality, grayscale);
+              await nextFrame();
+              return res;
+            },
+            targetBytes,
+            function (pass, totalPasses) {
+              if (jobId === state.jobCounter) {
+                setOptimizingMeterUI(pass, totalPasses, targetKb, totalPages);
+              }
+            },
+            function () {
+              return jobId !== state.jobCounter;
+            }
+          );
+
+          if (!searchRes || jobId !== state.jobCounter) return;
+
+          state.isOptimizing = false;
+          state.output = {
+            pdfBytes: searchRes.best.pdfBytes,
+            size: searchRes.best.size,
+            filename: 'merged-marksheets-' + targetKb + 'kb.pdf',
+            hit: searchRes.hit,
+            passes: searchRes.passes,
+            scale: searchRes.best.scale,
+            quality: searchRes.best.quality,
+            native: false,
+            mode: state.mode,
+            pageCount: totalPages,
+            targetKb: targetKb,
+            targetBytes: targetBytes
+          };
+          renderMeter();
+          updateActionButtons();
+        } catch (err) {
+          if (jobId !== state.jobCounter) return;
+          state.isOptimizing = false;
+          showError('Could not process one of the files: ' + (err && err.message ? err.message : 'Unknown error'));
+          renderMeter();
+          updateActionButtons();
+        }
+      }
+
+      function setOptimizingMeterUI(pass, totalPasses, targetKb, totalPages) {
+        els.meterStatusText.textContent = 'Optimizing pass ' + pass + '/' + totalPasses + '...';
+        els.meterStatusText.className = 'text-xs font-semibold font-mono tabular-nums text-indigo-600 dark:text-indigo-400';
+        els.meterTargetValue.textContent = targetKb + ' KB';
+        els.meterPageCount.textContent = totalPages + (totalPages === 1 ? ' page' : ' pages') + ' · A4';
+        els.meterDiagnosticText.textContent = 'Running binary-search DPI & JPEG sharpness pass ' + pass + ' of ' + totalPasses + '...';
+        els.floorWarningBox.classList.add('hidden');
+        var pct = Math.min(92, Math.round((pass / totalPasses) * 88));
+        els.meterProgressFill.style.width = pct + '%';
+        els.meterProgressFill.className = 'h-full rounded-full bg-indigo-500 transition-[width,background-color] duration-200 ease-out';
+        els.meterProgressTrack.setAttribute('aria-valuenow', String(pct));
+      }
+
+      function renderMeter() {
+        var totalPages = state.queue.reduce(function (acc, item) { return acc + item.pageCount; }, 0);
+        els.meterTargetValue.textContent = state.targetKb + ' KB';
+        els.meterPageCount.textContent = totalPages + (totalPages === 1 ? ' page' : ' pages') + ' · A4';
+
+        if (!state.output || state.queue.length === 0) {
+          els.meterSizeValue.textContent = '-- KB';
+          els.meterStatusText.textContent = 'Waiting for files';
+          els.meterStatusText.className = 'text-xs font-semibold font-mono tabular-nums text-zinc-500 dark:text-zinc-400';
+          els.meterProgressFill.style.width = '0%';
+          els.meterProgressFill.className = 'h-full rounded-full bg-indigo-500 transition-[width,background-color] duration-300 ease-out';
+          els.meterProgressTrack.setAttribute('aria-valuenow', '0');
+          els.meterDiagnosticText.textContent = 'Add PDFs or images to calculate optimal sharpness.';
+          els.floorWarningBox.classList.add('hidden');
+          return;
+        }
+
+        var out = state.output;
+        var ratioPct = Math.round((out.size / out.targetBytes) * 1000) / 10;
+        els.meterSizeValue.textContent = math.formatKB(out.size);
+
+        if (out.hit) {
+          var clampedPct = Math.max(4, Math.min(100, ratioPct));
+          els.meterStatusText.textContent = 'Target Hit · ' + ratioPct.toFixed(1) + '% Optimal';
+          els.meterStatusText.className = 'text-xs font-semibold font-mono tabular-nums text-emerald-600 dark:text-emerald-400';
+          els.meterProgressFill.style.width = clampedPct + '%';
+          els.meterProgressFill.className = 'h-full rounded-full bg-emerald-500 meter-fill-emerald transition-[width,background-color] duration-300 ease-out';
+          els.meterProgressTrack.setAttribute('aria-valuenow', String(Math.round(clampedPct)));
+          els.floorWarningBox.classList.add('hidden');
+
+          if (out.native) {
+            els.meterDiagnosticText.textContent = 'Peak native quality kept · Natural size already fits under ' + out.targetKb + ' KB.';
+          } else {
+            var qPct = Math.round(out.quality * 100);
+            var modeLabel = out.mode === 'grayscale' ? 'Grayscale Boost' : 'Balanced Sharpness';
+            els.meterDiagnosticText.textContent = 'Tuned in ' + out.passes + ' passes · ' + out.scale.toFixed(2) + 'x scale · ' + qPct + '% JPEG · ' + modeLabel;
+          }
+        } else {
+          els.meterStatusText.textContent = 'Floor Reached · Over Limit';
+          els.meterStatusText.className = 'text-xs font-semibold font-mono tabular-nums text-amber-600 dark:text-amber-400';
+          els.meterProgressFill.style.width = '100%';
+          els.meterProgressFill.className = 'h-full rounded-full bg-amber-500 meter-fill-amber transition-[width,background-color] duration-300 ease-out';
+          els.meterProgressTrack.setAttribute('aria-valuenow', '100');
+          els.meterDiagnosticText.textContent = 'Minimum readable floor hit after ' + out.passes + ' passes (' + math.formatKB(out.size) + ').';
+          els.floorWarningMsg.textContent = state.mode === 'balanced'
+            ? out.pageCount + ' pages hit a physical size floor of ' + math.formatKB(out.size) + '. Switch to "Text Crisp (Grayscale Boost)" below or raise the limit slightly for sharp readable marks.'
+            : 'At ' + out.pageCount + ' pages, ' + math.formatKB(out.size) + ' is the smallest readable floor even with Grayscale Boost. Consider raising the target KB or splitting into fewer pages.';
+          els.floorWarningBox.classList.remove('hidden');
+        }
+      }
+
+      function updateActionButtons() {
+        var ready = !state.isOptimizing && state.output && state.output.pdfBytes && state.queue.length > 0;
+        els.downloadBtn.disabled = !ready;
+        els.previewOutputBtn.disabled = !ready;
+        els.sendBridgeBtn.disabled = !ready;
+
+        if (state.isOptimizing) {
+          els.downloadBtnLabel.textContent = 'Optimizing PDF...';
+        } else if (ready) {
+          els.downloadBtnLabel.textContent = 'Download Merged PDF (' + math.formatKB(state.output.size) + ')';
+        } else {
+          els.downloadBtnLabel.textContent = 'Download Merged PDF';
+        }
+      }
+
+      // Render Queue List
+      function renderQueue() {
+        var count = state.queue.length;
+        var totalPages = state.queue.reduce(function (acc, item) { return acc + item.pageCount; }, 0);
+        els.queueSummaryText.textContent = count + (count === 1 ? ' file' : ' files') + ' · ' + totalPages + (totalPages === 1 ? ' page' : ' pages') + ' queued';
+
+        els.clearQueueBtn.classList.toggle('hidden', count === 0);
+        els.emptyQueueHint.classList.toggle('hidden', count > 0);
+        els.queueList.innerHTML = '';
+
+        state.queue.forEach(function (item, index) {
+          var li = document.createElement('li');
+          li.className = 'studio-well rounded-xl p-3 flex flex-wrap sm:flex-nowrap items-center gap-3 transition-all duration-150';
+          li.setAttribute('draggable', 'true');
+          li.dataset.itemId = item.id;
+
+          // Drag-and-Drop Reordering Handlers
+          li.addEventListener('dragstart', function (e) {
+            state.dragSourceId = item.id;
+            li.classList.add('queue-card-dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', item.id);
+            }
+          });
+          li.addEventListener('dragend', function () {
+            state.dragSourceId = null;
+            li.classList.remove('queue-card-dragging');
+            var allCards = els.queueList.querySelectorAll('li');
+            allCards.forEach(function (c) { c.classList.remove('queue-card-drop-target'); });
+          });
+          li.addEventListener('dragover', function (e) {
+            if (!state.dragSourceId || state.dragSourceId === item.id) return;
+            e.preventDefault();
+            li.classList.add('queue-card-drop-target');
+          });
+          li.addEventListener('dragleave', function () {
+            li.classList.remove('queue-card-drop-target');
+          });
+          li.addEventListener('drop', function (e) {
+            e.preventDefault();
+            li.classList.remove('queue-card-drop-target');
+            var srcId = state.dragSourceId;
+            if (!srcId || srcId === item.id) return;
+            var fromIdx = state.queue.findIndex(function (x) { return x.id === srcId; });
+            var toIdx = state.queue.findIndex(function (x) { return x.id === item.id; });
+            if (fromIdx !== -1 && toIdx !== -1) {
+              var moved = state.queue.splice(fromIdx, 1)[0];
+              state.queue.splice(toIdx, 0, moved);
+              renderQueue();
+              scheduleOptimize(true);
+            }
+          });
+
+          // Drag Handle Grip
+          var grip = document.createElement('div');
+          grip.className = 'text-zinc-400 dark:text-zinc-600 cursor-grab active:cursor-grabbing shrink-0 hidden sm:flex items-center';
+          grip.setAttribute('aria-hidden', 'true');
+          grip.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>';
+          li.appendChild(grip);
+
+          // Real Rendered Canvas Thumbnail Preview
+          var thumbWrap = document.createElement('div');
+          thumbWrap.className = 'w-12 h-16 rounded-lg bg-white border border-zinc-200 dark:border-zinc-700 overflow-hidden shrink-0 flex items-center justify-center shadow-2xs';
+          var thumbImg = document.createElement('img');
+          thumbImg.src = item.thumbUrl;
+          thumbImg.alt = 'Preview of ' + item.name;
+          thumbImg.className = 'w-full h-full object-contain';
+          thumbWrap.appendChild(thumbImg);
+          li.appendChild(thumbWrap);
+
+          // Filename + Unboxed Metadata
+          var metaCol = document.createElement('div');
+          metaCol.className = 'min-w-[160px] flex-1';
+          var titleEl = document.createElement('p');
+          titleEl.className = 'text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate';
+          titleEl.textContent = (index + 1) + '. ' + item.name;
+
+          var subEl = document.createElement('p');
+          subEl.className = 'text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums mt-0.5 truncate';
+          var typeDesc = item.type === 'pdf'
+            ? (item.pageCount + (item.pageCount === 1 ? ' page PDF' : ' pages PDF'))
+            : 'Image';
+          var rotText = item.rotation ? (' · Rotated ' + item.rotation + '°') : '';
+          subEl.textContent = typeDesc + ' · A4 Fit' + rotText;
+
+          metaCol.appendChild(titleEl);
+          metaCol.appendChild(subEl);
+          li.appendChild(metaCol);
+
+          // Tactile Controls (Rotate 90°, Move Up, Move Down, Remove)
+          var actions = document.createElement('div');
+          actions.className = 'flex items-center gap-1 shrink-0 ml-auto';
+
+          var rotateBtn = document.createElement('button');
+          rotateBtn.type = 'button';
+          rotateBtn.setAttribute('aria-label', 'Rotate ' + item.name + ' 90 degrees');
+          rotateBtn.title = 'Rotate 90°';
+          rotateBtn.className = 'w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all duration-150 active:scale-[0.95] cursor-pointer';
+          rotateBtn.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';
+          rotateBtn.addEventListener('click', function () {
+            rotateItem(item.id);
+          });
+
+          var upBtn = document.createElement('button');
+          upBtn.type = 'button';
+          upBtn.disabled = index === 0;
+          upBtn.setAttribute('aria-label', 'Move ' + item.name + ' up');
+          upBtn.title = 'Move Up';
+          upBtn.className = 'w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white disabled:opacity-35 transition-all duration-150 active:scale-[0.95] cursor-pointer disabled:cursor-not-allowed';
+          upBtn.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+          upBtn.addEventListener('click', function () {
+            moveItem(index, index - 1);
+          });
+
+          var downBtn = document.createElement('button');
+          downBtn.type = 'button';
+          downBtn.disabled = index === count - 1;
+          downBtn.setAttribute('aria-label', 'Move ' + item.name + ' down');
+          downBtn.title = 'Move Down';
+          downBtn.className = 'w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white disabled:opacity-35 transition-all duration-150 active:scale-[0.95] cursor-pointer disabled:cursor-not-allowed';
+          downBtn.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+          downBtn.addEventListener('click', function () {
+            moveItem(index, index + 1);
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Remove ' + item.name);
+          delBtn.title = 'Remove';
+          delBtn.className = 'w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-red-600 dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-700 transition-all duration-150 active:scale-[0.95] cursor-pointer';
+          delBtn.innerHTML = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+          delBtn.addEventListener('click', function () {
+            removeItem(item.id);
+          });
+
+          actions.appendChild(rotateBtn);
+          actions.appendChild(upBtn);
+          actions.appendChild(downBtn);
+          actions.appendChild(delBtn);
+          li.appendChild(actions);
+
+          els.queueList.appendChild(li);
+        });
+      }
+
+      async function rotateItem(id) {
+        var item = state.queue.find(function (x) { return x.id === id; });
+        if (!item) return;
+        item.rotation = (item.rotation + 90) % 360;
+        if (item.type === 'image') {
+          item.thumbUrl = createThumbnailFromCanvas(item.imageCanvas, item.rotation);
+        } else {
+          var firstPageCanvas = await getHighResPdfPageCanvas(item, 1);
+          item.thumbUrl = createThumbnailFromCanvas(firstPageCanvas, item.rotation);
+        }
+        renderQueue();
+        scheduleOptimize(true);
+      }
+
+      function moveItem(fromIndex, toIndex) {
+        if (toIndex < 0 || toIndex >= state.queue.length) return;
+        var moved = state.queue.splice(fromIndex, 1)[0];
+        state.queue.splice(toIndex, 0, moved);
+        renderQueue();
+        scheduleOptimize(true);
+      }
+
+      function removeItem(id) {
+        state.queue = state.queue.filter(function (x) { return x.id !== id; });
+        renderQueue();
+        scheduleOptimize(true);
+      }
+
+      // Load Files (PDF, JPG, PNG, WEBP)
+      async function handleIncomingFiles(fileList) {
+        if (!fileList || fileList.length === 0) return;
+        clearError();
+        var added = 0;
+
+        for (var i = 0; i < fileList.length; i++) {
+          var file = fileList[i];
+          var name = file.name || ('Pasted_Image_' + (i + 1) + '.png');
+          var lower = name.toLowerCase();
+          var type = file.type || '';
+
+          try {
+            if (type === 'application/pdf' || lower.endsWith('.pdf')) {
+              var buffer = await file.arrayBuffer();
+              var rawBytes = new Uint8Array(buffer);
+              var pdfDoc = await window.pdfjsLib.getDocument({ data: rawBytes.slice() }).promise;
+              var item = {
+                id: makeId(),
+                name: name,
+                type: 'pdf',
+                pageCount: pdfDoc.numPages,
+                rotation: 0,
+                rawBytes: rawBytes,
+                pdfDoc: pdfDoc,
+                pageCache: {},
+                thumbUrl: ''
+              };
+              var p1Canvas = await getHighResPdfPageCanvas(item, 1);
+              item.thumbUrl = createThumbnailFromCanvas(p1Canvas, 0);
+              state.queue.push(item);
+              added++;
+            } else if (
+              type.indexOf('image/') === 0 ||
+              lower.endsWith('.jpg') ||
+              lower.endsWith('.jpeg') ||
+              lower.endsWith('.png') ||
+              lower.endsWith('.webp')
+            ) {
+              var imgCanvas = await decodeFileToCanvas(file);
+              var rawImgBytes = type === 'image/jpeg' ? new Uint8Array(await file.arrayBuffer()) : null;
+              state.queue.push({
+                id: makeId(),
+                name: name,
+                type: 'image',
+                mime: type || 'image/png',
+                pageCount: 1,
+                rotation: 0,
+                rawBytes: rawImgBytes,
+                imageCanvas: imgCanvas,
+                pageCache: {},
+                thumbUrl: createThumbnailFromCanvas(imgCanvas, 0)
+              });
+              added++;
+            } else {
+              showError('Skipped "' + name + '". Only PDF, JPG, PNG, and WEBP files are supported.');
+            }
+          } catch (err) {
+            showError('Could not open "' + name + '": ' + (err && err.message ? err.message : 'Corrupted or password-protected file.'));
+          }
+        }
+
+        if (added > 0) {
+          renderQueue();
+          scheduleOptimize(true);
+        }
+      }
+
+      function decodeFileToCanvas(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            URL.revokeObjectURL(url);
+            var maxEdge = 2200;
+            var ratio = Math.min(1, maxEdge / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+            var w = Math.max(1, Math.round((img.naturalWidth || 1) * ratio));
+            var h = Math.max(1, Math.round((img.naturalHeight || 1) * ratio));
+            var canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas);
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error('Image decoding failed'));
+          };
+          img.src = url;
+        });
+      }
+
+      // Procedural "Try Sample Marksheet Pack" Generator
+      function addSamplePaperTexture(ctx, w, h) {
+        // Subtle cream/parchment paper security watermark grid & micro-grain
+        ctx.save();
+        ctx.strokeStyle = 'rgba(79, 70, 229, 0.045)';
+        ctx.lineWidth = 1;
+        for (var y = 60; y < h - 60; y += 28) {
+          ctx.beginPath();
+          ctx.moveTo(50, y);
+          ctx.lineTo(w - 50, y);
+          ctx.stroke();
+        }
+        for (var x = 50; x < w - 50; x += 28) {
+          ctx.beginPath();
+          ctx.moveTo(x, 60);
+          ctx.lineTo(x, h - 60);
+          ctx.stroke();
+        }
+        // Subtle paper grain dots so natural size behaves realistically (~300-450 KB/page before compression)
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.035)';
+        for (var k = 0; k < 2800; k++) {
+          var rx = ((k * 7919) % (w - 80)) + 40;
+          var ry = ((k * 104729) % (h - 80)) + 40;
+          ctx.fillRect(rx, ry, 2, 2);
+        }
+        ctx.restore();
+      }
+
+      function drawOfficialSeal(ctx, cx, cy, label, color) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, cx, cy - 4);
+        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillText('VERIFIED', cx, cy + 14);
+        ctx.restore();
+      }
+
+      function createSampleMarksheetCanvas(kind) {
+        var w = 1190;
+        var h = 1684;
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+
+        // Off-white paper tint
+        ctx.fillStyle = kind === 3 ? '#F9FBFA' : '#FCFBF7';
+        ctx.fillRect(0, 0, w, h);
+        addSamplePaperTexture(ctx, w, h);
+
+        // Outer certificate border
+        ctx.strokeStyle = kind === 1 ? '#1E3A8A' : (kind === 2 ? '#0F766E' : '#334155');
+        ctx.lineWidth = 6;
+        ctx.strokeRect(42, 42, w - 84, h - 84);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(54, 54, w - 108, h - 108);
+
+        if (kind === 1 || kind === 2) {
+          var is10th = kind === 1;
+          // Header Banner
+          ctx.fillStyle = is10th ? '#1E3A8A' : '#0F766E';
+          ctx.fillRect(80, 88, w - 160, 120);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(is10th ? 'STATE BOARD OF SECONDARY EDUCATION' : 'HIGHER SECONDARY CERTIFICATE BOARD', w / 2, 138);
+          ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(is10th ? 'CLASS X (SSC) STATEMENT OF MARKS · MARCH 2023' : 'CLASS XII (HSC) STATEMENT OF MARKS · MARCH 2025', w / 2, 178);
+
+          // Candidate Details Box
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(80, 238, w - 160, 190);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('CANDIDATE NAME:   AARAV RAJESH SHARMA', 110, 282);
+          ctx.fillText("MOTHER'S NAME:    PRIYA SHARMA", 110, 322);
+          ctx.font = '600 18px "JetBrains Mono", monospace';
+          ctx.fillText(is10th ? 'SEAT NO: A1084927       REG NO: MH-23-994012' : 'SEAT NO: H2095514       REG NO: MH-25-441809', 110, 366);
+          ctx.fillText(is10th ? 'SCHOOL CODE: 14082      CENTRE: 0412 PUNE' : 'STREAM: SCIENCE (PCM)   CENTRE: 0412 PUNE', 110, 402);
+
+          // Marks Table Header
+          var ty = 468;
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillRect(80, ty, w - 160, 56);
+          ctx.strokeStyle = '#64748B';
+          ctx.strokeRect(80, ty, w - 160, 56);
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('SUB CODE', 102, ty + 35);
+          ctx.fillText('SUBJECT NAME', 240, ty + 35);
+          ctx.fillText('MAX', 670, ty + 35);
+          ctx.fillText('OBTAINED', 790, ty + 35);
+          ctx.fillText('GRADE', 970, ty + 35);
+
+          var subjects = is10th
+            ? [
+                ['01', 'ENGLISH (FIRST LANG)', '100', '094', 'A1'],
+                ['16', 'MARATHI / HINDI', '100', '089', 'A1'],
+                ['71', 'MATHEMATICS (ALGEBRA & GEOM)', '100', '098', 'A1'],
+                ['72', 'SCIENCE & TECHNOLOGY', '100', '095', 'A1'],
+                ['73', 'SOCIAL SCIENCES', '100', '091', 'A1'],
+                ['90', 'INFORMATION TECHNOLOGY', '100', '096', 'A1']
+              ]
+            : [
+                ['01', 'ENGLISH', '100', '091', 'A1'],
+                ['40', 'MATHEMATICS & STATISTICS', '100', '097', 'A1'],
+                ['54', 'PHYSICS', '100', '093', 'A1'],
+                ['55', 'CHEMISTRY', '100', '092', 'A1'],
+                ['97', 'COMPUTER SCIENCE (PAPER I & II)', '200', '190', 'A1']
+              ];
+
+          for (var s = 0; s < subjects.length; s++) {
+            var ry = ty + 56 + s * 64;
+            ctx.fillStyle = s % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+            ctx.fillRect(80, ry, w - 160, 64);
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.strokeRect(80, ry, w - 160, 64);
+
+            ctx.fillStyle = '#1E293B';
+            ctx.font = '600 18px "JetBrains Mono", monospace';
+            ctx.fillText(subjects[s][0], 112, ry + 40);
+            ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(subjects[s][1], 240, ry + 40);
+            ctx.font = '600 18px "JetBrains Mono", monospace';
+            ctx.fillText(subjects[s][2], 675, ry + 40);
+            ctx.fillText(subjects[s][3], 815, ry + 40);
+            ctx.fillText(subjects[s][4], 985, ry + 40);
+          }
+
+          // Summary Strip
+          var sumY = ty + 56 + subjects.length * 64 + 34;
+          ctx.fillStyle = is10th ? '#EFF6FF' : '#F0FDFA';
+          ctx.fillRect(80, sumY, w - 160, 110);
+          ctx.strokeStyle = is10th ? '#1E3A8A' : '#0F766E';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(80, sumY, w - 160, 110);
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(is10th ? 'TOTAL MARKS: 563 / 600   (93.83%)' : 'TOTAL MARKS: 563 / 600   (93.83% · PCM: 94.0%)', 110, sumY + 46);
+          ctx.font = '700 20px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#15803D';
+          ctx.fillText('RESULT: PASS WITH DISTINCTION', 110, sumY + 84);
+
+          drawOfficialSeal(ctx, 250, 1420, is10th ? 'SSC BOARD' : 'HSC BOARD', is10th ? '#1E3A8A' : '#0F766E');
+
+          // Signature & QR Block
+          ctx.fillStyle = '#0F172A';
+          ctx.textAlign = 'right';
+          ctx.font = 'italic 28px Georgia, serif';
+          ctx.fillText('R. K. Deshmukh', w - 110, 1425);
+          ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('CONTROLLER OF EXAMINATIONS', w - 110, 1460);
+          ctx.font = '500 13px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#64748B';
+          ctx.fillText('Sample preview generated locally for testing', w - 110, 1560);
+        } else {
+          // Sample 3: Caste / Domicile Certificate
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#1E293B';
+          ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('OFFICE OF THE SUB-DIVISIONAL MAGISTRATE', w / 2, 140);
+          ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#334155';
+          ctx.fillText('AGE, NATIONALITY, DOMICILE & CATEGORY CERTIFICATE', w / 2, 185);
+
+          ctx.strokeStyle = '#94A3B8';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(100, 220);
+          ctx.lineTo(w - 100, 220);
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.font = '600 18px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#0F172A';
+          ctx.fillText('CERT NO: REV/DOM/2025/0048192', 100, 275);
+          ctx.fillText('ISSUE DATE: 14-07-2025', w - 380, 275);
+
+          var paragraphs = [
+            'This is to certify that Shri/Kum. AARAV RAJESH SHARMA, son of',
+            'Shri RAJESH SHARMA, residing at Plot 18, Shivajinagar, Pune,',
+            'District Pune, is a bonafide citizen of India and has been ordinarily',
+            'residing in the State for the qualifying statutory period.',
+            '',
+            'Particulars verified against Ration Card, School Leaving Certificate,',
+            'and Tehsildar Revenue Record Extract No. 482/2025:',
+            '',
+            '  1. Full Name        : AARAV RAJESH SHARMA',
+            '  2. Date of Birth    : 12 / 05 / 2007',
+            '  3. Category Status  : VERIFIED (STATE & CENTRAL LIST)',
+            '  4. Domicile State   : MAHARASHTRA (PUNE DIVISION)'
+          ];
+
+          ctx.font = '500 23px "Plus Jakarta Sans", sans-serif';
+          ctx.fillStyle = '#1E293B';
+          for (var p = 0; p < paragraphs.length; p++) {
+            ctx.fillText(paragraphs[p], 100, 360 + p * 48);
+          }
+
+          // Deterministic QR-style verification grid
+          var qx = 110;
+          var qy = 1180;
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(qx - 8, qy - 8, 176, 176);
+          ctx.fillStyle = '#0F172A';
+          for (var r = 0; r < 16; r++) {
+            for (var c = 0; c < 16; c++) {
+              if (((r * 17 + c * 31 + r * c) % 3) === 0) {
+                ctx.fillRect(qx + c * 10, qy + r * 10, 9, 9);
+              }
+            }
+          }
+
+          drawOfficialSeal(ctx, w / 2, 1270, 'TAHSILDAR', '#334155');
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('Digitally Signed by', w - 100, 1245);
+          ctx.font = 'italic 26px Georgia, serif';
+          ctx.fillText('S. V. Kulkarni', w - 100, 1295);
+          ctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('SUB-DIVISIONAL OFFICER · PUNE', w - 100, 1332);
+        }
+
+        return canvas;
+      }
+
+      async function loadSampleMarksheetPack() {
+        clearError();
+        var samples = [
+          { name: '10th_SSC_Marksheet.png', kind: 1 },
+          { name: '12th_HSC_Marksheet.png', kind: 2 },
+          { name: 'Caste_Domicile_Certificate.png', kind: 3 }
+        ];
+
+        for (var i = 0; i < samples.length; i++) {
+          var canvas = createSampleMarksheetCanvas(samples[i].kind);
+          state.queue.push({
+            id: makeId(),
+            name: samples[i].name,
+            type: 'image',
+            mime: 'image/png',
+            pageCount: 1,
+            rotation: 0,
+            rawBytes: null,
+            imageCanvas: canvas,
+            pageCache: {},
+            thumbUrl: createThumbnailFromCanvas(canvas, 0)
+          });
+        }
+
+        renderQueue();
+        scheduleOptimize(true);
+      }
+
+      // Target KB & Mode UI Sync
+      function setTargetKb(val, triggerOptimize) {
+        var clamped = Math.max(50, Math.min(5000, Math.round(Number(val) || 300)));
+        state.targetKb = clamped;
+        els.customKbInput.value = String(clamped);
+        els.customKbSlider.value = String(clamped);
+        els.meterTargetValue.textContent = clamped + ' KB';
+
+        var presetBtns = document.querySelectorAll('.preset-btn');
+        presetBtns.forEach(function (btn) {
+          var presetVal = Number(btn.getAttribute('data-preset-kb'));
+          var active = presetVal === clamped;
+          if (active) {
+            btn.className = 'preset-btn text-left px-3 py-1.5 rounded-xl border text-xs transition-all duration-150 active:scale-[0.97] cursor-pointer bg-indigo-600 text-white border-indigo-600 shadow-xs' + (presetVal === 500 ? ' col-span-2 sm:col-span-2' : '');
+          } else {
+            btn.className = 'preset-btn text-left px-3 py-1.5 rounded-xl border text-xs transition-all duration-150 active:scale-[0.97] cursor-pointer bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700/90 text-zinc-800 dark:text-zinc-200 hover:border-indigo-400 dark:hover:border-indigo-500' + (presetVal === 500 ? ' col-span-2 sm:col-span-2' : '');
+          }
+        });
+
+        if (triggerOptimize && state.queue.length > 0) {
+          scheduleOptimize(false);
+        }
+      }
+
+      function setReadabilityMode(mode) {
+        state.mode = mode;
+        var modeBtns = document.querySelectorAll('.mode-btn');
+        modeBtns.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-mode') === mode;
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          var dot = btn.querySelector('.mode-dot');
+          if (isSelected) {
+            btn.className = 'mode-btn text-left px-3.5 py-2 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer border-indigo-500 bg-indigo-50/70 dark:bg-indigo-500/10 text-zinc-900 dark:text-zinc-100';
+            if (dot) dot.className = 'mode-dot w-3.5 h-3.5 rounded-full border-4 border-indigo-600 dark:border-indigo-400 bg-white dark:bg-zinc-900 shrink-0';
+          } else {
+            btn.className = 'mode-btn text-left px-3.5 py-2 rounded-xl border transition-all duration-150 active:scale-[0.98] cursor-pointer border-zinc-200 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-600';
+            if (dot) dot.className = 'mode-dot w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-600 shrink-0';
+          }
+        });
+
+        if (state.queue.length > 0) {
+          scheduleOptimize(true);
+        }
+      }
+
+      // Download Merged PDF
+      function downloadOutputPdf() {
+        if (!state.output || !state.output.pdfBytes) return;
+        var blob = new Blob([state.output.pdfBytes], { type: 'application/pdf' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = state.output.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      // Preview Output Pages Lightbox Modal
+      async function openPreviewModal() {
+        if (!state.output || !state.output.pdfBytes) return;
+        els.previewModalMeta.textContent =
+          math.formatKB(state.output.size) + ' / ' + state.output.targetKb + ' KB limit · ' +
+          state.output.pageCount + (state.output.pageCount === 1 ? ' page' : ' pages');
+        els.previewPagesContainer.innerHTML =
+          '<p class="text-center text-xs font-mono text-zinc-500 py-8">Rendering compressed output pages...</p>';
+        els.previewModal.classList.remove('hidden');
+
+        try {
+          var pdfDoc = await window.pdfjsLib.getDocument({ data: state.output.pdfBytes.slice() }).promise;
+          els.previewPagesContainer.innerHTML = '';
+
+          for (var p = 1; p <= pdfDoc.numPages; p++) {
+            var page = await pdfDoc.getPage(p);
+            var viewport = page.getViewport({ scale: 1.4 });
+
+            var wrapper = document.createElement('div');
+            wrapper.className = 'mx-auto max-w-2xl bg-white rounded-xl shadow-md border border-zinc-200 dark:border-zinc-800 overflow-hidden';
+
+            var headerBar = document.createElement('div');
+            headerBar.className = 'px-4 py-2 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400';
+            headerBar.textContent = 'Page ' + p + ' of ' + pdfDoc.numPages + ' · Final Compressed Output';
+
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            canvas.className = 'w-full h-auto block bg-white';
+
+            wrapper.appendChild(headerBar);
+            wrapper.appendChild(canvas);
+            els.previewPagesContainer.appendChild(wrapper);
+
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
+          }
+        } catch (err) {
+          els.previewPagesContainer.innerHTML =
+            '<p class="text-center text-xs text-red-600 py-8">Failed to render preview: ' + err.message + '</p>';
+        }
+      }
+
+      function closePreviewModal() {
+        els.previewModal.classList.add('hidden');
+        els.previewPagesContainer.innerHTML = '';
+      }
+
+      // IndexedDB Cross-Tool Bridge ("Send to Exam Resizer ->")
+      function sendToExamResizer() {
+        if (!state.output || !state.output.pdfBytes) return;
+        var blob = new Blob([state.output.pdfBytes], { type: 'application/pdf' });
+        var payload = {
+          blob: blob,
+          filename: state.output.filename,
+          ts: Date.now()
+        };
+
+        if (!window.indexedDB) {
+          window.location.href = '/tools/exam-photo-resizer/?from=pdf-merger';
+          return;
+        }
+
+        var req = window.indexedDB.open('mohit_tools_bridge', 1);
+        req.onupgradeneeded = function (event) {
+          var db = event.target.result;
+          if (!db.objectStoreNames.contains('pending_files')) {
+            db.createObjectStore('pending_files');
+          }
+        };
+        req.onsuccess = function (event) {
+          var db = event.target.result;
+          var tx = db.transaction('pending_files', 'readwrite');
+          var store = tx.objectStore('pending_files');
+          store.put(payload, 'latest');
+          tx.oncomplete = function () {
+            db.close();
+            window.location.href = '/tools/exam-photo-resizer/?from=pdf-merger';
+          };
+          tx.onerror = function () {
+            db.close();
+            window.location.href = '/tools/exam-photo-resizer/?from=pdf-merger';
+          };
+        };
+        req.onerror = function () {
+          window.location.href = '/tools/exam-photo-resizer/?from=pdf-merger';
+        };
+      }
+
+      // Event Listeners Wiring
+      els.addFilesTopBtn.addEventListener('click', function () { els.fileInput.click(); });
+      els.dropZone.addEventListener('click', function () { els.fileInput.click(); });
+      els.dropZone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          els.fileInput.click();
+        }
+      });
+
+      els.fileInput.addEventListener('change', function (e) {
+        handleIncomingFiles(e.target.files);
+        e.target.value = '';
+      });
+
+      els.dropZone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        els.dropZone.classList.add('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+      });
+      els.dropZone.addEventListener('dragleave', function () {
+        els.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+      });
+      els.dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        els.dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40', 'dark:bg-indigo-950/20');
+        if (e.dataTransfer && e.dataTransfer.files) {
+          handleIncomingFiles(e.dataTransfer.files);
+        }
+      });
+
+      // Ctrl+V Paste Image Support
+      window.addEventListener('paste', function (e) {
+        if (!e.clipboardData || !e.clipboardData.items) return;
+        var pastedFiles = [];
+        for (var i = 0; i < e.clipboardData.items.length; i++) {
+          var item = e.clipboardData.items[i];
+          if (item.kind === 'file') {
+            var f = item.getAsFile();
+            if (f) pastedFiles.push(f);
+          }
+        }
+        if (pastedFiles.length > 0) {
+          handleIncomingFiles(pastedFiles);
+        }
+      });
+
+      els.samplePackBtn.addEventListener('click', loadSampleMarksheetPack);
+      els.samplePackEmptyBtn.addEventListener('click', loadSampleMarksheetPack);
+      els.clearQueueBtn.addEventListener('click', function () {
+        state.queue = [];
+        clearError();
+        renderQueue();
+        scheduleOptimize(true);
+      });
+      els.dismissErrorBtn.addEventListener('click', clearError);
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTargetKb(Number(btn.getAttribute('data-preset-kb')), true);
+        });
+      });
+
+      document.querySelectorAll('[data-apply-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setTargetKb(Number(btn.getAttribute('data-apply-preset')), true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      els.customKbInput.addEventListener('input', function () {
+        var val = Number(els.customKbInput.value);
+        if (val >= 50 && val <= 5000) {
+          setTargetKb(val, true);
+        }
+      });
+      els.customKbInput.addEventListener('change', function () {
+        setTargetKb(els.customKbInput.value, true);
+      });
+      els.customKbSlider.addEventListener('input', function () {
+        setTargetKb(els.customKbSlider.value, true);
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setReadabilityMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      els.downloadBtn.addEventListener('click', downloadOutputPdf);
+      els.modalDownloadBtn.addEventListener('click', downloadOutputPdf);
+      els.previewOutputBtn.addEventListener('click', openPreviewModal);
+      els.closePreviewModalBtn.addEventListener('click', closePreviewModal);
+      els.previewModal.addEventListener('click', function (e) {
+        if (e.target === els.previewModal) closePreviewModal();
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !els.previewModal.classList.contains('hidden')) {
+          closePreviewModal();
+        }
+      });
+
+      els.sendBridgeBtn.addEventListener('click', sendToExamResizer);
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          var panel = btn.nextElementSibling;
+          var chevron = btn.querySelector('.faq-chevron');
+          btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (panel) panel.classList.toggle('hidden', expanded);
+          if (chevron) chevron.classList.toggle('rotate-180', !expanded);
+        });
+      });
+
+      // Initialize default preset & mode state
+      setTargetKb(300, false);
+      setReadabilityMode('balanced');
+      renderQueue();
+      renderMeter();
+      updateActionButtons();
+    })();
+  </script>
+</body>
+</html>
+

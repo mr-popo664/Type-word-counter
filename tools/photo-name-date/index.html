@@ -1,0 +1,2289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passport Photo Name &amp; Date (DOP) Maker – SSC, UPSC &amp; NTA</title>
+    <meta
+      name="description"
+      content="Add your name and date of photo (DOP) on a clean white strip for SSC, UPSC, NEET, JEE, and IBPS forms. Frame your photo, add a crisp border, and export 100% inside your browser."
+    />
+    <link rel="canonical" href="https://mohit-tools.com/tools/photo-name-date/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="mohit-tools.com" />
+    <meta property="og:title" content="Passport Photo Name &amp; Date (DOP) Maker – SSC, UPSC &amp; NTA" />
+    <meta
+      property="og:description"
+      content="Add your name and date of photo (DOP) on a clean white strip for SSC, UPSC, NEET, JEE, and IBPS forms. 100% browser-based privacy."
+    />
+    <meta property="og:url" content="https://mohit-tools.com/tools/photo-name-date/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Passport Photo Name &amp; Date (DOP) Maker – SSC, UPSC &amp; NTA" />
+    <meta
+      name="twitter:description"
+      content="Print your name and date of photo on a clean white strip for Indian government exam forms in seconds."
+    />
+
+    <!-- Structured Data: SoftwareApplication & FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Passport Photo Name & Date (DOP) Maker",
+            "url": "https://mohit-tools.com/tools/photo-name-date/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "description": "Free browser-based tool to add candidate name and date of photo (DOP) onto passport photos for SSC, UPSC, JEE, NEET, and IBPS exam forms.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "mohit-tools.com",
+              "url": "https://mohit-tools.com"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Should I include 'DOP:' before the date or write just the date?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Both formats are accepted by SSC, NTA, and UPSC unless a specific notification asks otherwise. Using 'DOP: DD-MM-YYYY' makes it unmistakable that the date is the Date of Photograph rather than your Date of Birth, and you can toggle the prefix on or off with one click."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What date should I put if I forgot when the photo was clicked?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Exam boards like SSC and NTA require the photograph to be taken within 3 months prior to the application closing date. If you took a fresh photo recently, use today's date or a date within the past 10 to 30 days using the quick preset chips."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I download the single JPG or the 4×6 Print Sheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use 'Download JPG' (or 'Send to Exam Resizer') when uploading online to an exam portal. Use 'Download 4×6 Print Sheet' when taking your file to a local photo studio to print 6 physical copies on standard 4×6 inch photo paper."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "My exam portal asks for 20 KB to 50 KB. How do I compress this photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Click the 'Send to Exam Resizer' button after adding your name and date. Your finished passport photo is transferred directly to the Exam Resizer tool inside your browser without re-uploading, where you can set the exact target KB."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my passport photo uploaded to any server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All cropping, text rendering, border drawing, and print sheet tiling happens 100% locally inside your browser using the HTML5 Canvas API. Your photo never leaves your device."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Prevent Theme Flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mohit_tools_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+        color-scheme: light;
+      }
+      html.dark {
+        color-scheme: dark;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      /* Clean range slider styling */
+      input[type='range'].studio-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 6px;
+        border-radius: 9999px;
+        outline: none;
+      }
+      input[type='range'].studio-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #2563eb;
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+      }
+      input[type='range'].studio-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #2563eb;
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+      }
+      .dark input[type='range'].studio-slider::-webkit-slider-thumb {
+        border-color: #11141b;
+      }
+      /* Subtle checkerboard behind transparent/preview stage */
+      .preview-stage-grid {
+        background-color: #f4f4f5;
+        background-image:
+          linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+          linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+          linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      }
+      .dark .preview-stage-grid {
+        background-color: #0e1117;
+        background-image:
+          linear-gradient(45deg, #171b24 25%, transparent 25%),
+          linear-gradient(-45deg, #171b24 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #171b24 75%),
+          linear-gradient(-45deg, transparent 75%, #171b24 75%);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-[#FAFAFA] text-zinc-900 dark:bg-[#0A0C10] dark:text-zinc-100 font-sans antialiased selection:bg-blue-600/15 selection:text-blue-700 dark:selection:text-blue-300"
+  >
+    <!-- Minimal Top Navbar -->
+    <header
+      class="sticky top-0 z-30 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-[#FAFAFA]/90 dark:bg-[#0A0C10]/90 backdrop-blur-md"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2 min-w-0">
+          <a
+            href="/"
+            class="text-sm sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            mohit-tools.com
+          </a>
+          <span class="text-zinc-400 dark:text-zinc-600 text-xs sm:text-sm shrink-0" aria-hidden="true">/</span>
+          <span class="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400 truncate">
+            Name &amp; Date Photo
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a
+            href="/tools/exam-photo-resizer/"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#11141B] text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-white active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+          >
+            <span>Exam Resizer</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="w-9 h-9 inline-flex items-center justify-center rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-[#11141B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 active:scale-[0.98] transition-all shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            <!-- Sun icon (shown in dark mode) -->
+            <svg
+              id="icon-sun"
+              class="hidden dark:block w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg
+              id="icon-moon"
+              class="block dark:hidden w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-16">
+      <!-- Hero Intro -->
+      <section class="max-w-3xl mb-8">
+        <h1
+          class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight"
+          style="text-wrap: balance"
+        >
+          Add Name &amp; Date (DOP) to Passport Photos in Seconds
+        </h1>
+        <p class="mt-3 text-base sm:text-[17px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+          Need your name and photo date printed on a clean white strip for SSC, UPSC, or NTA forms? Type it in, frame
+          your photo, and export—100% inside your browser.
+        </p>
+      </section>
+
+      <!-- Workspace Grid -->
+      <section aria-label="Passport Photo Editor" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Interactive Preview Stage -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-4 sm:p-5"
+          >
+            <!-- Stage Top Bar: Aspect Ratio Presets + Live Metadata -->
+            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3 mb-4">
+              <div
+                role="group"
+                aria-label="Passport aspect ratio preset"
+                class="grid grid-cols-2 sm:inline-flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 w-full sm:w-auto"
+              >
+                <button
+                  type="button"
+                  data-aspect="35x45"
+                  aria-pressed="true"
+                  class="aspect-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all active:scale-[0.98] whitespace-nowrap shrink-0 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm truncate"
+                >
+                  3.5 × 4.5 cm <span class="hidden sm:inline">(SSC / UPSC / NTA)</span>
+                </button>
+                <button
+                  type="button"
+                  data-aspect="1x1"
+                  aria-pressed="false"
+                  class="aspect-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all active:scale-[0.98] whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 truncate"
+                >
+                  1:1 Square <span class="hidden sm:inline">(3.5 × 3.5 cm)</span>
+                </button>
+              </div>
+
+              <!-- Live Output Metadata -->
+              <div class="flex items-center gap-3 text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
+                <span id="meta-dimensions" data-testid="meta-dimensions">413 × 615 px</span>
+                <span class="text-zinc-300 dark:text-zinc-700" aria-hidden="true">·</span>
+                <span id="meta-filesize" data-testid="meta-filesize">Est. — KB</span>
+              </div>
+            </div>
+
+            <!-- Interactive Stage Viewport -->
+            <div
+              id="stage-container"
+              class="relative preview-stage-grid rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 min-h-[380px] sm:min-h-[440px] flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+            >
+              <!-- Empty Upload State -->
+              <div id="empty-state" class="w-full max-w-md text-center">
+                <div
+                  id="dropzone"
+                  class="rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 bg-white/95 dark:bg-[#11141B]/95 p-6 sm:p-8 transition-colors hover:border-blue-500 dark:hover:border-blue-500"
+                >
+                  <div
+                    class="w-12 h-12 mx-auto mb-4 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/60 flex items-center justify-center text-blue-600 dark:text-blue-400"
+                  >
+                    <svg
+                      class="w-6 h-6"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                  </div>
+
+                  <p class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                    Drop your passport photo here
+                  </p>
+                  <p class="mt-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                    Click to browse JPG, PNG, or WEBP — or press
+                    <kbd
+                      class="px-1.5 py-0.5 text-[11px] font-mono rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                      >Ctrl+V</kbd
+                    >
+                    to paste
+                  </p>
+
+                  <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <button
+                      id="btn-browse"
+                      type="button"
+                      class="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs sm:text-sm font-semibold hover:bg-zinc-800 dark:hover:bg-white active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                    >
+                      Choose Photo
+                    </button>
+                    <button
+                      id="btn-sample"
+                      type="button"
+                      class="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 text-xs sm:text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                    >
+                      Try Sample Passport Photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Canvas Preview -->
+              <div id="canvas-wrapper" class="hidden relative flex-col items-center">
+                <div class="relative inline-block shadow-lg rounded-sm overflow-hidden">
+                  <canvas
+                    id="preview-canvas"
+                    data-testid="passport-canvas"
+                    class="block max-h-[390px] w-auto h-auto cursor-grab active:cursor-grabbing select-none"
+                    style="touch-action: none"
+                    aria-label="Interactive passport photo preview. Drag to reposition face."
+                  ></canvas>
+                  <!-- Framing alignment overlay shown only during drag -->
+                  <div
+                    id="drag-guide"
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-150"
+                  >
+                    <div class="w-full h-1/3 border-b border-dashed border-blue-400/70"></div>
+                    <div class="w-1/2 h-full absolute top-0 left-0 border-r border-dashed border-blue-400/60"></div>
+                  </div>
+                </div>
+                <p class="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">
+                  Drag photo to center your face · Press Ctrl+V anytime to replace
+                </p>
+              </div>
+
+              <!-- Hidden File Input -->
+              <input
+                id="file-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                class="sr-only"
+                aria-label="Choose passport photo file"
+              />
+            </div>
+
+            <!-- Inline Framing Controls Bar (Zoom, Rotate, Reset, Replace) -->
+            <div
+              id="framing-bar"
+              class="mt-4 pt-4 border-t border-zinc-200/70 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-4 opacity-50 pointer-events-none transition-opacity"
+            >
+              <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+                <label for="zoom-slider" class="text-xs font-medium text-zinc-700 dark:text-zinc-300 whitespace-nowrap">
+                  Zoom
+                </label>
+                <input
+                  id="zoom-slider"
+                  type="range"
+                  min="1"
+                  max="2.5"
+                  step="0.05"
+                  value="1"
+                  class="studio-slider flex-1 bg-zinc-200 dark:bg-zinc-800"
+                />
+                <span
+                  id="zoom-value"
+                  class="text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400 w-11 text-right"
+                  >1.00×</span
+                >
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  id="btn-rotate"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                >
+                  <svg
+                    class="w-3.5 h-3.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+                    <path d="M21 3v5h-5"></path>
+                  </svg>
+                  <span>Rotate 90°</span>
+                </button>
+
+                <button
+                  id="btn-reset-framing"
+                  type="button"
+                  class="px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                >
+                  Reset
+                </button>
+
+                <button
+                  id="btn-change-photo"
+                  type="button"
+                  class="px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#11141B] text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:scale-[0.98] transition-all whitespace-nowrap shrink-0"
+                >
+                  Change Photo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Name & Date Strip Controls + Export Actions -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-4 sm:p-5 space-y-5"
+          >
+            <!-- Candidate Name -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="input-name" class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  Candidate Name
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">ALL CAPS</span>
+                  <button
+                    id="toggle-caps"
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="Convert candidate name to ALL CAPS"
+                    class="relative inline-flex h-5 w-9 items-center rounded-full bg-blue-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  >
+                    <span
+                      class="toggle-knob inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform translate-x-[18px]"
+                    ></span>
+                  </button>
+                </label>
+              </div>
+              <input
+                id="input-name"
+                type="text"
+                maxlength="48"
+                placeholder="RAHUL SHARMA"
+                autocomplete="name"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/80 text-sm font-medium text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-600/25 focus:border-blue-600 transition-all"
+              />
+            </div>
+
+            <!-- Date of Photo (DOP) -->
+            <div class="pt-4 border-t border-zinc-200/70 dark:border-zinc-800/80">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="input-dop" class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  Date of Photo (DOP)
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">Show "DOP:"</span>
+                  <button
+                    id="toggle-dop-prefix"
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="Show DOP prefix before date"
+                    class="relative inline-flex h-5 w-9 items-center rounded-full bg-blue-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  >
+                    <span
+                      class="toggle-knob inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform translate-x-[18px]"
+                    ></span>
+                  </button>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input
+                  id="input-dop"
+                  type="date"
+                  class="w-full px-3.5 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/80 text-sm font-mono tabular-nums text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-blue-600/25 focus:border-blue-600 transition-all"
+                />
+
+                <!-- Date Format Toggle -->
+                <div
+                  role="group"
+                  aria-label="Date format"
+                  class="grid grid-cols-2 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800"
+                >
+                  <button
+                    type="button"
+                    data-date-format="hyphen"
+                    aria-pressed="true"
+                    class="date-fmt-btn px-2 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm whitespace-nowrap"
+                  >
+                    DD-MM-YYYY
+                  </button>
+                  <button
+                    type="button"
+                    data-date-format="slash"
+                    aria-pressed="false"
+                    class="date-fmt-btn px-2 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 whitespace-nowrap"
+                  >
+                    DD/MM/YYYY
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Preset Chips -->
+              <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  data-preset-days="0"
+                  class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 active:scale-[0.98] transition-all"
+                >
+                  Today
+                </button>
+                <button
+                  type="button"
+                  data-preset-days="10"
+                  class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 active:scale-[0.98] transition-all"
+                >
+                  10 Days Ago
+                </button>
+                <button
+                  type="button"
+                  data-preset-months="1"
+                  class="preset-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-500/60 hover:text-blue-600 dark:hover:text-blue-400 active:scale-[0.98] transition-all"
+                >
+                  1 Month Ago
+                </button>
+              </div>
+            </div>
+
+            <!-- Strip Layout & Styling -->
+            <div class="pt-4 border-t border-zinc-200/70 dark:border-zinc-800/80 space-y-4">
+              <div>
+                <span class="block text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+                  Strip Placement
+                </span>
+                <div
+                  role="group"
+                  aria-label="Strip placement mode"
+                  class="grid grid-cols-2 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800"
+                >
+                  <button
+                    type="button"
+                    data-strip-mode="below"
+                    aria-pressed="true"
+                    class="strip-mode-btn px-2.5 py-2 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm"
+                  >
+                    Below Photo (Extends Strip)
+                  </button>
+                  <button
+                    type="button"
+                    data-strip-mode="overlay"
+                    aria-pressed="false"
+                    class="strip-mode-btn px-2.5 py-2 rounded-lg text-xs font-medium transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  >
+                    Bottom Overlay
+                  </button>
+                </div>
+              </div>
+
+              <!-- Text Size Slider -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="text-size-slider" class="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                    Text Size
+                  </label>
+                  <span id="text-size-label" class="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                    Auto (100%)
+                  </span>
+                </div>
+                <input
+                  id="text-size-slider"
+                  type="range"
+                  min="0.78"
+                  max="1.22"
+                  step="0.02"
+                  value="1"
+                  class="studio-slider w-full bg-zinc-200 dark:bg-zinc-800"
+                />
+                <div class="flex justify-between text-[11px] text-zinc-400 dark:text-zinc-500 mt-1">
+                  <span>Small</span>
+                  <span>Normal</span>
+                  <span>Large</span>
+                </div>
+              </div>
+
+              <!-- Crisp Photo Border Toggle -->
+              <div class="flex items-center justify-between gap-3 pt-1">
+                <div>
+                  <span class="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                    Crisp Photo Border
+                  </span>
+                  <span class="block text-xs text-zinc-500 dark:text-zinc-400">
+                    Adds a 1.5px dark frame around photo &amp; strip
+                  </span>
+                </div>
+                <button
+                  id="toggle-border"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Toggle crisp 1.5px dark border around photo"
+                  class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-blue-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                >
+                  <span
+                    class="toggle-knob inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform translate-x-[18px]"
+                  ></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 border-t border-zinc-200/70 dark:border-zinc-800/80 space-y-2.5">
+              <button
+                id="btn-send-resizer"
+                type="button"
+                disabled
+                class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-300 dark:disabled:bg-zinc-800 disabled:text-zinc-500 dark:disabled:text-zinc-500 disabled:cursor-not-allowed text-white text-sm font-semibold active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+              >
+                <span>Send to Exam Resizer</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  id="btn-download-jpg"
+                  type="button"
+                  disabled
+                  class="py-2.5 px-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-all whitespace-nowrap"
+                >
+                  Download JPG
+                </button>
+                <button
+                  id="btn-download-sheet"
+                  type="button"
+                  disabled
+                  class="py-2.5 px-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm font-semibold active:scale-[0.98] transition-all whitespace-nowrap"
+                >
+                  Download 4×6 Print Sheet
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Step Quick Guide -->
+      <section class="mt-14 pt-10 border-t border-zinc-200/80 dark:border-zinc-800/80">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-6">
+          How It Works in 3 Quick Steps
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold mb-2">01</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">Upload or Paste Photo</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Drop a JPG, PNG, or WEBP passport photo, pick one from your phone gallery, or press Ctrl+V to paste
+              directly. Drag and zoom to keep your face centered.
+            </p>
+          </div>
+          <div
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold mb-2">02</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">Type Name &amp; Photo Date</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Enter your name as printed on your ID/10th marksheet and pick your photo date. Long names automatically
+              scale down so nothing gets cut off at the edges.
+            </p>
+          </div>
+          <div
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold mb-2">03</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">Resize or Download</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Save the single JPG, download a 6-copy 4×6 print sheet for a local studio, or send your finished photo
+              straight to the Exam Resizer for exact 20–50 KB compression.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portal Passport Photo & DOP Specifications Table -->
+      <section class="mt-12" aria-labelledby="portal-photo-specs-heading">
+        <div class="mb-5">
+          <h2
+            id="portal-photo-specs-heading"
+            class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
+          >
+            Passport Photo &amp; DOP Strip Rules Across Indian Exam Portals
+          </h2>
+          <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl">
+            Check whether your target exam requires a Name &amp; Date of Photo (DOP) strip or a plain photograph, then click
+            <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Send to Exam Resizer</strong> to hit the exact KB ceiling.
+          </p>
+        </div>
+
+        <div
+          class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] overflow-hidden"
+        >
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr
+                  class="border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/90 dark:bg-zinc-900/70 text-zinc-700 dark:text-zinc-300 font-semibold"
+                >
+                  <th scope="col" class="py-3.5 px-4">Exam / Portal</th>
+                  <th scope="col" class="py-3.5 px-4 whitespace-nowrap">Dimensions</th>
+                  <th scope="col" class="py-3.5 px-4 whitespace-nowrap">File Size</th>
+                  <th scope="col" class="py-3.5 px-4">Name &amp; DOP Strip Rule</th>
+                  <th scope="col" class="py-3.5 px-4">Recommended Studio Preset</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70 text-zinc-600 dark:text-zinc-400">
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                    UPSC OTR (CSE / NDA / CDS / ESE)
+                  </td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">350×350 to 1000×1000 px (1:1)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">20 KB – 300 KB (JPG)</td>
+                  <td class="py-3 px-4">
+                    Mandatory candidate Name + Date of Photo (DOP) printed clearly at the bottom strip.
+                  </td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                    1:1 Square · Below Photo · ALL CAPS + DOP
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                    NTA (JEE Main / NEET UG / CUET)
+                  </td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">3.5 × 4.5 cm (Postcard 4×6)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">10 KB – 200 KB (JPG)</td>
+                  <td class="py-3 px-4">
+                    Name &amp; date of taking photograph strongly recommended on a clean white bottom strip.
+                  </td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                    3.5 × 4.5 cm · Below Photo · 1.5px Border ON
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                    SSC (CGL / CHSL / GD / MTS / JE)
+                  </td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">3.5 × 4.5 cm (100×120 px)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">20 KB – 50 KB (JPG)</td>
+                  <td class="py-3 px-4">
+                    Uses live webcam capture or recent plain photo; add Name/DOP strip only if notice specifies.
+                  </td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                    3.5 × 4.5 cm · White/Light Backdrop · No Specs
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                    IBPS (PO / Clerk / RRB) &amp; SBI
+                  </td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">4.5 × 3.5 cm (200×230 px)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">20 KB – 50 KB (JPG)</td>
+                  <td class="py-3 px-4">
+                    Recent color passport photo against light background; text strip optional unless stated.
+                  </td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                    3.5 × 4.5 cm · Neutral Gaze · 1.5px Border
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                    GATE / JAM / COAP
+                  </td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">3.5 × 4.5 cm (480×640 px max)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">5 KB – 200 KB (JPG)</td>
+                  <td class="py-3 px-4">
+                    Plain frontal face covering 60–75% of frame on white or very light background; no overlay text.
+                  </td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                    3.5 × 4.5 cm · Plain White Backdrop
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                    Indian Army Agniveer / TES / TGC
+                  </td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">3.5 × 4.5 cm (130×160 px)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">5 KB – 20 KB (JPG)</td>
+                  <td class="py-3 px-4">
+                    Recent studio photo with light background; check rally PDF before adding Name/DOP strip.
+                  </td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                    3.5 × 4.5 cm · Sky-Blue or White Backdrop
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">
+                    MHT-CET / Maharashtra CET Cell
+                  </td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">3.5 × 4.5 cm (200×230 px)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">15 KB – 50 KB (JPG)</td>
+                  <td class="py-3 px-4">
+                    Recent color photograph; Name &amp; DOP strip accepted when placed cleanly below the portrait.
+                  </td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                    3.5 × 4.5 cm · Below Photo · 1.5px Border
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6-Card Passport Photo Rejection Prevention Guide -->
+      <section class="mt-12" aria-labelledby="rejection-rules-heading">
+        <div class="mb-5">
+          <h2
+            id="rejection-rules-heading"
+            class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
+          >
+            6 Common Reasons Exam Portals Reject Passport Photos
+          </h2>
+          <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl">
+            Avoid form cancellation or admit-card holds by checking these six technical details before uploading or printing:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 space-y-2"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold">RULE 01</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Unreadable Text at 20 KB Compression
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Small lowercase letters blur into grey smudges once a portal compresses your file down to 20 KB. Keep
+              <strong class="font-semibold text-zinc-900 dark:text-zinc-100">ALL CAPS</strong> enabled and leave Text
+              Size at <span class="font-mono text-xs">100%</span> so every character stays crisp after resizing.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 space-y-2"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold">RULE 02</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Stale Dates Violating the 3-Month Rule
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              UPSC, SSC, and NTA notifications disqualify photos clicked more than 90 days before the advertisement
+              date. Always enter a recent photo date matching your current appearance—never recycle an old school ID
+              photo with an updated date.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 space-y-2"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold">RULE 03</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Spectacles Glare, Caps &amp; Covered Ears
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Automated image-scrutiny filters reject portraits with flash reflections on eyeglasses, dark sunglasses,
+              caps, or hair hiding both ears. Remove spectacles before clicking your photo even if you wear them daily.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 space-y-2"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold">RULE 04</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              White Strip Blending Into Upload Boxes
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Without an outer border, a white Name &amp; DOP strip blends seamlessly into white application preview boxes,
+              making your photo look awkwardly cropped. Keep <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Crisp Photo Border</strong> turned ON for a clean <span class="font-mono text-xs">1.5px</span> frame.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 space-y-2"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold">RULE 05</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Chin or Collar Cut Off by Overlay Strips
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Placing a bottom overlay over a tightly cropped selfie can cover your chin or collar. Choose
+              <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Below Photo (Extends Strip)</strong> so the
+              white nameplate sits cleanly underneath your portrait without covering any part of your photo.
+            </p>
+          </article>
+
+          <article
+            class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 space-y-2"
+          >
+            <p class="text-xs font-mono tabular-nums text-blue-600 dark:text-blue-400 font-semibold">RULE 06</p>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Studio Printers Cropping Off the Date Strip
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Sending a single passport file to a print shop often causes auto-fill cropping that slices off the bottom
+              DOP line. Use <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Download 4×6 Print Sheet</strong> to export 6 exact copies on an <span class="font-mono text-xs">1800×1200 px</span> canvas with corner trim guides.
+            </p>
+          </article>
+        </div>
+      </section>
+      <!-- Casual FAQ Accordion -->
+      <section class="mt-12" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-5">
+          Frequently Asked Questions
+        </h2>
+        <div
+          class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] divide-y divide-zinc-200/80 dark:divide-zinc-800/80 overflow-hidden"
+        >
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="true"
+              class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Should I include "DOP:" before the date or write just the date?
+              </span>
+              <svg
+                class="faq-chevron w-4 h-4 shrink-0 text-zinc-500 transition-transform duration-200 rotate-180"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Both formats are accepted by SSC, NTA, and UPSC unless a specific notification specifies otherwise. Using
+              <code class="font-mono text-xs px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800">DOP: DD-MM-YYYY</code>
+              makes it unmistakable that the date is the Date of Photograph rather than your Date of Birth, and you can
+              toggle the prefix on or off with one click.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                What date should I put if I forgot when the photo was clicked?
+              </span>
+              <svg
+                class="faq-chevron w-4 h-4 shrink-0 text-zinc-500 transition-transform duration-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Exam boards like SSC and NTA require your photograph to be clicked within 3 months of the application
+              deadline. If your photo was taken recently, pick today's date or use the "10 Days Ago" or "1 Month Ago"
+              preset chip. Avoid reusing very old photos that no longer match your current appearance.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Should I download the single JPG or the 4×6 Print Sheet?
+              </span>
+              <svg
+                class="faq-chevron w-4 h-4 shrink-0 text-zinc-500 transition-transform duration-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Use <strong>Download JPG</strong> (or <strong>Send to Exam Resizer</strong>) when uploading digitally to
+              an exam form. Use <strong>Download 4×6 Print Sheet</strong> when you want 6 identical passport copies on a
+              1800 × 1200 px (4×6 inch, 300 DPI) layout to print cheaply at any local photo studio.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                My exam portal asks for 20 KB to 50 KB — how do I compress this photo?
+              </span>
+              <svg
+                class="faq-chevron w-4 h-4 shrink-0 text-zinc-500 transition-transform duration-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Click <strong>Send to Exam Resizer →</strong> right below the strip settings. It passes your finished
+              photo directly through your browser's local storage bridge to our Exam Resizer tool, where you can dial in
+              exact dimensions and target KB limits.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Is my passport photo uploaded to any server?
+              </span>
+              <svg
+                class="faq-chevron w-4 h-4 shrink-0 text-zinc-500 transition-transform duration-200"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Never. Every crop, zoom, text strip render, and 4×6 sheet export runs locally inside your browser using
+              HTML5 Canvas. Your personal photos never touch a server.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Exam Tools Bento Grid -->
+      <section class="mt-12" aria-labelledby="related-heading">
+        <h2
+          id="related-heading"
+          class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-5"
+        >
+          More Exam Form Utilities
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href="/tools/exam-photo-resizer/"
+            class="group rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Exam Resizer
+              </span>
+              <span class="text-zinc-400 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Compress passport photos and signatures to exact SSC, UPSC, and NTA KB &amp; pixel limits.
+            </p>
+          </a>
+
+          <a
+            href="/tools/signature-cleaner/"
+            class="group rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Signature Cleaner
+              </span>
+              <span class="text-zinc-400 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Turn dark phone camera snaps of your signature into crisp black ink on pure white paper.
+            </p>
+          </a>
+
+          <a
+            href="/tools/pdf-target-kb/"
+            class="group rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                PDF Target KB
+              </span>
+              <span class="text-zinc-400 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Shrink marksheets, caste certificates, and admit cards under 100 KB or 200 KB cleanly.
+            </p>
+          </a>
+
+          <a
+            href="/tools/exam-age-calculator/"
+            class="group rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#11141B] p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                Exam Age Calculator
+              </span>
+              <span class="text-zinc-400 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Check exact age eligibility on official cut-off dates for UPSC, SSC CGL, and banking exams.
+            </p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-[#0A0C10]">
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400"
+      >
+        <p>© <span id="footer-year">2026</span> mohit-tools.com · 100% browser-based student utilities</p>
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-5">
+          <a href="/about.html" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">About</a>
+          <a href="/contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Contact</a>
+          <a href="/privacy-policy.html" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors"
+            >Privacy Policy</a
+          >
+          <a href="/terms.html" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Terms</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Subtle Visual Toast -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs sm:text-sm font-medium shadow-lg opacity-0 translate-y-2 transition-all duration-200"
+    ></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // ============================================================
+        // 1. Cross-Tool IndexedDB Handoff Bridge
+        // ============================================================
+        const HandoffBridge = {
+          DB_NAME: 'mohit_tools_bridge',
+          STORE_NAME: 'pending_files',
+          KEY: 'latest',
+          save(blob, filename) {
+            return new Promise((resolve, reject) => {
+              if (!window.indexedDB) {
+                reject(new Error('IndexedDB is unavailable in this browser.'));
+                return;
+              }
+              const req = indexedDB.open(this.DB_NAME, 1);
+              req.onupgradeneeded = () => {
+                const db = req.result;
+                if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+                  db.createObjectStore(this.STORE_NAME);
+                }
+              };
+              req.onsuccess = () => {
+                const db = req.result;
+                const tx = db.transaction(this.STORE_NAME, 'readwrite');
+                const store = tx.objectStore(this.STORE_NAME);
+                store.put({ blob, filename, ts: Date.now() }, this.KEY);
+                tx.oncomplete = () => {
+                  db.close();
+                  resolve();
+                };
+                tx.onerror = () => {
+                  const err = tx.error;
+                  db.close();
+                  reject(err || new Error('Failed to store photo in bridge.'));
+                };
+              };
+              req.onerror = () => reject(req.error || new Error('Failed to open IndexedDB.'));
+            });
+          },
+        };
+
+        // ============================================================
+        // 2. Pure Date, Text, Layout & Framing Math
+        // ============================================================
+        function getLocalDateISO(daysAgo = 0, monthsAgo = 0, baseDate = new Date()) {
+          const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+          if (monthsAgo) d.setMonth(d.getMonth() - monthsAgo);
+          if (daysAgo) d.setDate(d.getDate() - daysAgo);
+          const yyyy = d.getFullYear();
+          const mm = String(d.getMonth() + 1).padStart(2, '0');
+          const dd = String(d.getDate()).padStart(2, '0');
+          return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function formatDopText(isoDate, format, includePrefix) {
+          if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+          const [yyyy, mm, dd] = isoDate.split('-');
+          const sep = format === 'slash' ? '/' : '-';
+          const formatted = `${dd}${sep}${mm}${sep}${yyyy}`;
+          return includePrefix ? `DOP: ${formatted}` : formatted;
+        }
+
+        function formatCandidateName(rawName, allCaps) {
+          const cleaned = String(rawName || '').trim().replace(/\s+/g, ' ');
+          return allCaps ? cleaned.toUpperCase() : cleaned;
+        }
+
+        function computeOutputLayout(aspect, stripMode, hasName, hasDate, textScale) {
+          const photoW = 413;
+          const photoH = aspect === '1x1' ? 413 : 531;
+          const lineCount = hasName && hasDate ? 2 : hasName || hasDate ? 1 : 0;
+          const scale = Math.max(0.75, Math.min(1.25, Number(textScale) || 1));
+
+          let stripH = 0;
+          if (lineCount === 2) {
+            stripH = Math.round(84 * (0.85 + 0.15 * scale));
+          } else if (lineCount === 1) {
+            stripH = Math.round(52 * (0.85 + 0.15 * scale));
+          } else {
+            stripH = 44;
+          }
+
+          if (stripMode === 'overlay') {
+            return {
+              canvasW: photoW,
+              canvasH: photoH,
+              photoRect: { x: 0, y: 0, w: photoW, h: photoH },
+              stripRect: { x: 0, y: photoH - stripH, w: photoW, h: stripH },
+            };
+          }
+
+          return {
+            canvasW: photoW,
+            canvasH: photoH + stripH,
+            photoRect: { x: 0, y: 0, w: photoW, h: photoH },
+            stripRect: { x: 0, y: photoH, w: photoW, h: stripH },
+          };
+        }
+
+        function computeImageDrawParams(srcW, srcH, rotation, targetW, targetH, zoom, panX, panY) {
+          const rot = ((rotation % 360) + 360) % 360;
+          const swapped = rot === 90 || rot === 270;
+          const effW = swapped ? srcH : srcW;
+          const effH = swapped ? srcW : srcH;
+
+          const coverScale = Math.max(targetW / effW, targetH / effH);
+          const totalScale = coverScale * Math.max(1, zoom);
+
+          const drawW = effW * totalScale;
+          const drawH = effH * totalScale;
+
+          const maxPanX = Math.max(0, (drawW - targetW) / 2);
+          const maxPanY = Math.max(0, (drawH - targetH) / 2);
+
+          const clampedPanX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+          const clampedPanY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+
+          return {
+            rot,
+            totalScale,
+            drawW,
+            drawH,
+            maxPanX,
+            maxPanY,
+            clampedPanX,
+            clampedPanY,
+          };
+        }
+
+        function computePrintSheetTileGeometry(tileW, tileH, sheetW = 1800, sheetH = 1200) {
+          const cols = 3;
+          const rows = 2;
+          const outerX = 96;
+          const outerY = 56;
+          const gapX = 48;
+          const gapY = 44;
+
+          const maxCellW = (sheetW - outerX * 2 - gapX * (cols - 1)) / cols;
+          const maxCellH = (sheetH - outerY * 2 - gapY * (rows - 1)) / rows;
+          const scale = Math.min(1, maxCellW / tileW, maxCellH / tileH);
+
+          const w = Math.round(tileW * scale);
+          const h = Math.round(tileH * scale);
+
+          const totalGridW = w * cols + gapX * (cols - 1);
+          const totalGridH = h * rows + gapY * (rows - 1);
+          const startX = Math.round((sheetW - totalGridW) / 2);
+          const startY = Math.round((sheetH - totalGridH) / 2);
+
+          const placements = [];
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              placements.push({
+                x: startX + c * (w + gapX),
+                y: startY + r * (h + gapY),
+                w,
+                h,
+              });
+            }
+          }
+          return placements;
+        }
+
+        // ============================================================
+        // 3. Application State & DOM Elements
+        // ============================================================
+        const state = {
+          sourceImage: null,
+          aspect: '35x45',
+          zoom: 1.0,
+          panX: 0,
+          panY: 0,
+          rotation: 0,
+          candidateName: '',
+          allCaps: true,
+          dopDate: getLocalDateISO(0),
+          dateFormat: 'hyphen',
+          showDopPrefix: true,
+          stripMode: 'below',
+          textScale: 1.0,
+          showBorder: true,
+        };
+
+        const els = {
+          themeToggle: document.getElementById('theme-toggle'),
+          dropzone: document.getElementById('dropzone'),
+          fileInput: document.getElementById('file-input'),
+          btnBrowse: document.getElementById('btn-browse'),
+          btnSample: document.getElementById('btn-sample'),
+          btnChangePhoto: document.getElementById('btn-change-photo'),
+          emptyState: document.getElementById('empty-state'),
+          canvasWrapper: document.getElementById('canvas-wrapper'),
+          previewCanvas: document.getElementById('preview-canvas'),
+          dragGuide: document.getElementById('drag-guide'),
+          framingBar: document.getElementById('framing-bar'),
+          zoomSlider: document.getElementById('zoom-slider'),
+          zoomValue: document.getElementById('zoom-value'),
+          btnRotate: document.getElementById('btn-rotate'),
+          btnResetFraming: document.getElementById('btn-reset-framing'),
+          metaDimensions: document.getElementById('meta-dimensions'),
+          metaFilesize: document.getElementById('meta-filesize'),
+          inputName: document.getElementById('input-name'),
+          toggleCaps: document.getElementById('toggle-caps'),
+          inputDop: document.getElementById('input-dop'),
+          toggleDopPrefix: document.getElementById('toggle-dop-prefix'),
+          textSizeSlider: document.getElementById('text-size-slider'),
+          textSizeLabel: document.getElementById('text-size-label'),
+          toggleBorder: document.getElementById('toggle-border'),
+          btnSendResizer: document.getElementById('btn-send-resizer'),
+          btnDownloadJpg: document.getElementById('btn-download-jpg'),
+          btnDownloadSheet: document.getElementById('btn-download-sheet'),
+          toast: document.getElementById('toast'),
+          footerYear: document.getElementById('footer-year'),
+        };
+
+        if (els.footerYear) {
+          els.footerYear.textContent = String(new Date().getFullYear());
+        }
+        els.inputDop.value = state.dopDate;
+
+        // ============================================================
+        // 4. Toast Notification Helper
+        // ============================================================
+        let toastTimer = null;
+        function showToast(message) {
+          els.toast.textContent = message;
+          els.toast.classList.remove('opacity-0', 'translate-y-2');
+          els.toast.classList.add('opacity-100', 'translate-y-0');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            els.toast.classList.add('opacity-0', 'translate-y-2');
+            els.toast.classList.remove('opacity-100', 'translate-y-0');
+          }, 2600);
+        }
+
+        // ============================================================
+        // 5. Theme Toggle
+        // ============================================================
+        els.themeToggle.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+
+        // ============================================================
+        // 6. Procedural Sample Passport Photo Generator
+        // ============================================================
+        function createSamplePortraitCanvas() {
+          const w = 600;
+          const h = 750;
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+
+          // Soft sky-blue studio backdrop
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+          bgGrad.addColorStop(0, '#DCEEFB');
+          bgGrad.addColorStop(0.65, '#C6E2F7');
+          bgGrad.addColorStop(1, '#B3D6F2');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Subtle soft radial key light behind subject
+          const halo = ctx.createRadialGradient(w * 0.5, h * 0.36, 30, w * 0.5, h * 0.38, 320);
+          halo.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+          halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = halo;
+          ctx.fillRect(0, 0, w, h);
+
+          // Shoulders & Navy Formal Blazer
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(45, h);
+          ctx.quadraticCurveTo(65, 560, 210, 520);
+          ctx.lineTo(390, 520);
+          ctx.quadraticCurveTo(535, 560, 555, h);
+          ctx.closePath();
+          const suitGrad = ctx.createLinearGradient(0, 520, 0, h);
+          suitGrad.addColorStop(0, '#1E293B');
+          suitGrad.addColorStop(1, '#0F172A');
+          ctx.fillStyle = suitGrad;
+          ctx.fill();
+
+          // Crisp White Inner Shirt V-Neck & Collar
+          ctx.beginPath();
+          ctx.moveTo(232, 520);
+          ctx.lineTo(300, 665);
+          ctx.lineTo(368, 520);
+          ctx.closePath();
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fill();
+
+          // Subtle tie
+          ctx.beginPath();
+          ctx.moveTo(286, 540);
+          ctx.lineTo(314, 540);
+          ctx.lineTo(319, 650);
+          ctx.lineTo(300, 680);
+          ctx.lineTo(281, 650);
+          ctx.closePath();
+          ctx.fillStyle = '#1D4ED8';
+          ctx.fill();
+
+          // Shirt collar wings
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(232, 514);
+          ctx.lineTo(290, 558);
+          ctx.lineTo(252, 590);
+          ctx.lineTo(216, 528);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(368, 514);
+          ctx.lineTo(310, 558);
+          ctx.lineTo(348, 590);
+          ctx.lineTo(384, 528);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Neck
+          const neckGrad = ctx.createLinearGradient(0, 420, 0, 545);
+          neckGrad.addColorStop(0, '#C78E6B');
+          neckGrad.addColorStop(1, '#DDA786');
+          ctx.fillStyle = neckGrad;
+          ctx.beginPath();
+          ctx.moveTo(250, 420);
+          ctx.lineTo(350, 420);
+          ctx.lineTo(356, 535);
+          ctx.quadraticCurveTo(300, 565, 244, 535);
+          ctx.closePath();
+          ctx.fill();
+
+          // Ears
+          ctx.fillStyle = '#D59C7A';
+          ctx.beginPath();
+          ctx.ellipse(185, 315, 16, 32, -0.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(415, 315, 16, 32, 0.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Back Hair Layer (prevents any hairline gap on temples)
+          ctx.fillStyle = '#1C1917';
+          ctx.beginPath();
+          ctx.ellipse(300, 218, 118, 108, 0, Math.PI * 0.92, Math.PI * 2.08);
+          ctx.fill();
+
+          // Head / Face Silhouette
+          const faceGrad = ctx.createRadialGradient(285, 275, 20, 300, 305, 165);
+          faceGrad.addColorStop(0, '#EDC0A3');
+          faceGrad.addColorStop(0.75, '#DDA786');
+          faceGrad.addColorStop(1, '#CA906E');
+          ctx.fillStyle = faceGrad;
+          ctx.beginPath();
+          ctx.moveTo(192, 270);
+          ctx.bezierCurveTo(190, 160, 410, 160, 408, 270);
+          ctx.bezierCurveTo(408, 370, 365, 448, 300, 452);
+          ctx.bezierCurveTo(235, 448, 192, 370, 192, 270);
+          ctx.closePath();
+          ctx.fill();
+
+          // Neat Top Hair Silhouette
+          ctx.fillStyle = '#1C1917';
+          ctx.beginPath();
+          ctx.moveTo(186, 286);
+          ctx.bezierCurveTo(176, 170, 226, 114, 302, 114);
+          ctx.bezierCurveTo(382, 114, 424, 172, 414, 286);
+          ctx.bezierCurveTo(408, 238, 390, 204, 355, 194);
+          ctx.bezierCurveTo(318, 182, 265, 200, 224, 210);
+          ctx.bezierCurveTo(202, 216, 194, 248, 186, 286);
+          ctx.closePath();
+          ctx.fill();
+
+          // Subtle Eyebrows, Eyes, Nose & Neutral Studio Expression
+          ctx.strokeStyle = '#292524';
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(235, 268);
+          ctx.quadraticCurveTo(256, 260, 276, 266);
+          ctx.moveTo(324, 266);
+          ctx.quadraticCurveTo(344, 260, 365, 268);
+          ctx.stroke();
+
+          // Eyes (subtle natural silhouette)
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.ellipse(256, 288, 14, 7, 0, 0, Math.PI * 2);
+          ctx.ellipse(344, 288, 14, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#1C1917';
+          ctx.beginPath();
+          ctx.arc(256, 288, 5.5, 0, Math.PI * 2);
+          ctx.arc(344, 288, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Gentle Nose Shadow
+          ctx.strokeStyle = 'rgba(135, 84, 56, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(300, 288);
+          ctx.lineTo(295, 344);
+          ctx.quadraticCurveTo(300, 350, 308, 345);
+          ctx.stroke();
+
+          // Subtle Studio Smile
+          ctx.strokeStyle = '#9D614B';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(274, 384);
+          ctx.quadraticCurveTo(300, 396, 326, 384);
+          ctx.stroke();
+
+          return c;
+        }
+
+        // ============================================================
+        // 7. Canvas Rendering Engine
+        // ============================================================
+        function fitFontSize(ctx, text, maxWidth, startPx, minPx, weight) {
+          let size = startPx;
+          while (size > minPx) {
+            ctx.font = `${weight} ${size}px "Plus Jakarta Sans", Arial, sans-serif`;
+            if (ctx.measureText(text).width <= maxWidth) {
+              return size;
+            }
+            size -= 0.5;
+          }
+          return minPx;
+        }
+
+        let sizeEstimateTimer = null;
+
+        function renderCanvas() {
+          const canvas = els.previewCanvas;
+          const ctx = canvas.getContext('2d');
+
+          const displayName = formatCandidateName(state.candidateName, state.allCaps);
+          const dopText = formatDopText(state.dopDate, state.dateFormat, state.showDopPrefix);
+          const layout = computeOutputLayout(
+            state.aspect,
+            state.stripMode,
+            Boolean(displayName),
+            Boolean(dopText),
+            state.textScale
+          );
+
+          canvas.width = layout.canvasW;
+          canvas.height = layout.canvasH;
+          els.metaDimensions.textContent = `${layout.canvasW} × ${layout.canvasH} px`;
+
+          // Fill crisp white base
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, layout.canvasW, layout.canvasH);
+
+          // Draw photo inside photoRect
+          if (state.sourceImage) {
+            const srcW = state.sourceImage.naturalWidth || state.sourceImage.width;
+            const srcH = state.sourceImage.naturalHeight || state.sourceImage.height;
+            const { photoRect } = layout;
+
+            const params = computeImageDrawParams(
+              srcW,
+              srcH,
+              state.rotation,
+              photoRect.w,
+              photoRect.h,
+              state.zoom,
+              state.panX,
+              state.panY
+            );
+
+            // Sync clamped pan back to state
+            state.panX = params.clampedPanX;
+            state.panY = params.clampedPanY;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(photoRect.x, photoRect.y, photoRect.w, photoRect.h);
+            ctx.clip();
+
+            const centerX = photoRect.x + photoRect.w / 2 + params.clampedPanX;
+            const centerY = photoRect.y + photoRect.h / 2 + params.clampedPanY;
+
+            ctx.translate(centerX, centerY);
+            ctx.rotate((params.rot * Math.PI) / 180);
+            ctx.scale(params.totalScale, params.totalScale);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(state.sourceImage, -srcW / 2, -srcH / 2, srcW, srcH);
+            ctx.restore();
+          }
+
+          // Draw White Strip
+          const { stripRect } = layout;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(stripRect.x, stripRect.y, stripRect.w, stripRect.h);
+
+          // Subtle top hairline divider for overlay mode or crisp separation
+          if (state.stripMode === 'overlay') {
+            ctx.fillStyle = 'rgba(24, 24, 27, 0.14)';
+            ctx.fillRect(stripRect.x, stripRect.y, stripRect.w, 1);
+          }
+
+          // Draw Name & Date Typography
+          const maxTextWidth = stripRect.w - 28;
+          const centerX = stripRect.x + stripRect.w / 2;
+          const centerY = stripRect.y + stripRect.h / 2;
+          const scale = state.textScale;
+
+          ctx.fillStyle = '#111827';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          if (displayName && dopText) {
+            const nameSize = fitFontSize(ctx, displayName, maxTextWidth, Math.round(25 * scale), 12, '700');
+            const dateSize = fitFontSize(ctx, dopText, maxTextWidth, Math.round(20 * scale), 11, '600');
+            const lineGap = Math.round(6 * scale);
+            const offset = (nameSize + dateSize) / 4 + lineGap / 2;
+
+            ctx.font = `700 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(displayName, centerX, centerY - offset + 1);
+
+            ctx.fillStyle = '#18181B';
+            ctx.font = `600 ${dateSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(dopText, centerX, centerY + offset + 2);
+          } else if (displayName) {
+            const nameSize = fitFontSize(ctx, displayName, maxTextWidth, Math.round(25 * scale), 12, '700');
+            ctx.font = `700 ${nameSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(displayName, centerX, centerY + 1);
+          } else if (dopText) {
+            const dateSize = fitFontSize(ctx, dopText, maxTextWidth, Math.round(22 * scale), 12, '600');
+            ctx.fillStyle = '#18181B';
+            ctx.font = `600 ${dateSize}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(dopText, centerX, centerY + 1);
+          }
+
+          // Crisp 1.5px Photo Border
+          if (state.showBorder) {
+            ctx.save();
+            ctx.strokeStyle = '#18181B';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(0.75, 0.75, layout.canvasW - 1.5, layout.canvasH - 1.5);
+            ctx.restore();
+          }
+
+          // Estimate live JPEG size (debounced)
+          clearTimeout(sizeEstimateTimer);
+          sizeEstimateTimer = setTimeout(() => {
+            if (!state.sourceImage) return;
+            canvas.toBlob(
+              (blob) => {
+                if (blob) {
+                  const kb = Math.max(1, Math.round(blob.size / 1024));
+                  els.metaFilesize.textContent = `Est. ${kb} KB`;
+                }
+              },
+              'image/jpeg',
+              0.95
+            );
+          }, 90);
+        }
+
+        // ============================================================
+        // 8. Image Loading & Activation
+        // ============================================================
+        function activateEditorWithImage(imgSource, toastMessage) {
+          state.sourceImage = imgSource;
+          state.zoom = 1.0;
+          state.panX = 0;
+          state.panY = 0;
+          state.rotation = 0;
+          els.zoomSlider.value = '1';
+          els.zoomValue.textContent = '1.00×';
+
+          els.emptyState.classList.add('hidden');
+          els.canvasWrapper.classList.remove('hidden');
+          els.canvasWrapper.classList.add('flex');
+          els.framingBar.classList.remove('opacity-50', 'pointer-events-none');
+
+          els.btnSendResizer.disabled = false;
+          els.btnDownloadJpg.disabled = false;
+          els.btnDownloadSheet.disabled = false;
+
+          renderCanvas();
+          if (toastMessage) showToast(toastMessage);
+        }
+
+        function handleFile(file, sourceLabel) {
+          if (!file) return;
+          const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+          if (file.type && !validTypes.includes(file.type) && !file.type.startsWith('image/')) {
+            showToast('Please choose a valid JPG, PNG, or WEBP image.');
+            return;
+          }
+
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            activateEditorWithImage(img, sourceLabel || 'Photo loaded');
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            showToast('Could not decode this image file. Try another JPG or PNG.');
+          };
+          img.src = url;
+        }
+
+        // Dropzone & File Picker Events
+        els.btnBrowse.addEventListener('click', (e) => {
+          e.stopPropagation();
+          els.fileInput.click();
+        });
+        els.btnChangePhoto.addEventListener('click', () => {
+          els.fileInput.click();
+        });
+        els.dropzone.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          els.fileInput.click();
+        });
+
+        els.fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleFile(file, 'Photo loaded');
+          e.target.value = '';
+        });
+
+        // Drag and Drop
+        ['dragenter', 'dragover'].forEach((evt) => {
+          els.dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            els.dropzone.classList.add('border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          els.dropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            els.dropzone.classList.remove('border-blue-500', 'bg-blue-50/50', 'dark:bg-blue-950/20');
+          });
+        });
+        els.dropzone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleFile(file, 'Photo dropped');
+        });
+
+        // Global Ctrl+V / Cmd+V Paste Support
+        document.addEventListener('paste', (e) => {
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].type && items[i].type.indexOf('image') !== -1) {
+              const file = items[i].getAsFile();
+              if (file) {
+                e.preventDefault();
+                handleFile(file, 'Image pasted from clipboard');
+              }
+              break;
+            }
+          }
+        });
+
+        // Try Sample Passport Photo
+        els.btnSample.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sampleCanvas = createSamplePortraitCanvas();
+          if (!els.inputName.value.trim()) {
+            els.inputName.value = 'RAHUL SHARMA';
+            state.candidateName = 'RAHUL SHARMA';
+          }
+          activateEditorWithImage(sampleCanvas, 'Sample passport photo loaded');
+        });
+
+        // ============================================================
+        // 9. Interactive Canvas Drag-to-Pan & Zoom / Rotate
+        // ============================================================
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let panStartX = 0;
+        let panStartY = 0;
+
+        els.previewCanvas.addEventListener('pointerdown', (e) => {
+          if (!state.sourceImage) return;
+          isDragging = true;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          panStartX = state.panX;
+          panStartY = state.panY;
+          els.previewCanvas.setPointerCapture(e.pointerId);
+          els.dragGuide.classList.remove('opacity-0');
+          els.dragGuide.classList.add('opacity-100');
+        });
+
+        els.previewCanvas.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const rect = els.previewCanvas.getBoundingClientRect();
+          const scaleFactor = els.previewCanvas.width / Math.max(1, rect.width);
+          const dx = (e.clientX - dragStartX) * scaleFactor;
+          const dy = (e.clientY - dragStartY) * scaleFactor;
+          state.panX = panStartX + dx;
+          state.panY = panStartY + dy;
+          renderCanvas();
+        });
+
+        function endDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          try {
+            els.previewCanvas.releasePointerCapture(e.pointerId);
+          } catch (err) {}
+          els.dragGuide.classList.add('opacity-0');
+          els.dragGuide.classList.remove('opacity-100');
+        }
+        els.previewCanvas.addEventListener('pointerup', endDrag);
+        els.previewCanvas.addEventListener('pointercancel', endDrag);
+
+        els.zoomSlider.addEventListener('input', (e) => {
+          state.zoom = parseFloat(e.target.value);
+          els.zoomValue.textContent = `${state.zoom.toFixed(2)}×`;
+          renderCanvas();
+        });
+
+        els.btnRotate.addEventListener('click', () => {
+          if (!state.sourceImage) return;
+          state.rotation = (state.rotation + 90) % 360;
+          state.panX = 0;
+          state.panY = 0;
+          renderCanvas();
+        });
+
+        els.btnResetFraming.addEventListener('click', () => {
+          // 1. Reset framing
+          state.zoom = 1.0;
+          state.panX = 0;
+          state.panY = 0;
+          state.rotation = 0;
+          els.zoomSlider.value = '1';
+          els.zoomValue.textContent = '1.00×';
+
+          // 2. Reset strip, text, border & aspect ratio settings
+          state.aspect = '35x45';
+          setSegmentedActive(aspectBtns, aspectBtns[0]);
+
+          state.candidateName = '';
+          els.inputName.value = '';
+          state.allCaps = true;
+          setSwitchUI(els.toggleCaps, true);
+
+          state.dopDate = getLocalDateISO(0);
+          els.inputDop.value = state.dopDate;
+          state.dateFormat = 'hyphen';
+          setSegmentedActive(dateFmtBtns, dateFmtBtns[0]);
+          state.showDopPrefix = true;
+          setSwitchUI(els.toggleDopPrefix, true);
+
+          state.stripMode = 'below';
+          setSegmentedActive(stripModeBtns, stripModeBtns[0]);
+
+          state.textScale = 1.0;
+          els.textSizeSlider.value = '1';
+          els.textSizeLabel.textContent = 'Auto (100%)';
+
+          state.showBorder = true;
+          setSwitchUI(els.toggleBorder, true);
+
+          if (state.sourceImage) {
+            renderCanvas();
+          }
+          showToast('Reset to default settings');
+        });
+
+        // ============================================================
+        // 10. Controls & Toggles Wiring
+        // ============================================================
+        function setSwitchUI(btn, checked) {
+          btn.setAttribute('aria-checked', String(checked));
+          const knob = btn.querySelector('.toggle-knob');
+          if (checked) {
+            btn.classList.remove('bg-zinc-300', 'dark:bg-zinc-700');
+            btn.classList.add('bg-blue-600');
+            knob.classList.add('translate-x-[18px]');
+            knob.classList.remove('translate-x-[3px]');
+          } else {
+            btn.classList.add('bg-zinc-300', 'dark:bg-zinc-700');
+            btn.classList.remove('bg-blue-600');
+            knob.classList.remove('translate-x-[18px]');
+            knob.classList.add('translate-x-[3px]');
+          }
+        }
+
+        function setSegmentedActive(buttons, activeBtn) {
+          buttons.forEach((b) => {
+            const isActive = b === activeBtn;
+            b.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+              b.classList.add('bg-white', 'dark:bg-zinc-800', 'text-zinc-900', 'dark:text-zinc-100', 'shadow-sm', 'font-semibold');
+              b.classList.remove('text-zinc-600', 'dark:text-zinc-400', 'font-medium');
+            } else {
+              b.classList.remove('bg-white', 'dark:bg-zinc-800', 'text-zinc-900', 'dark:text-zinc-100', 'shadow-sm', 'font-semibold');
+              b.classList.add('text-zinc-600', 'dark:text-zinc-400', 'font-medium');
+            }
+          });
+        }
+
+        // Aspect Ratio buttons
+        const aspectBtns = Array.from(document.querySelectorAll('.aspect-btn'));
+        aspectBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.aspect = btn.getAttribute('data-aspect');
+            setSegmentedActive(aspectBtns, btn);
+            renderCanvas();
+          });
+        });
+
+        // Candidate Name
+        els.inputName.addEventListener('input', (e) => {
+          state.candidateName = e.target.value;
+          renderCanvas();
+        });
+
+        els.toggleCaps.addEventListener('click', () => {
+          state.allCaps = !state.allCaps;
+          setSwitchUI(els.toggleCaps, state.allCaps);
+          renderCanvas();
+        });
+
+        // Date of Photo
+        els.inputDop.addEventListener('input', (e) => {
+          state.dopDate = e.target.value;
+          renderCanvas();
+        });
+
+        els.toggleDopPrefix.addEventListener('click', () => {
+          state.showDopPrefix = !state.showDopPrefix;
+          setSwitchUI(els.toggleDopPrefix, state.showDopPrefix);
+          renderCanvas();
+        });
+
+        const dateFmtBtns = Array.from(document.querySelectorAll('.date-fmt-btn'));
+        dateFmtBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.dateFormat = btn.getAttribute('data-date-format');
+            setSegmentedActive(dateFmtBtns, btn);
+            renderCanvas();
+          });
+        });
+
+        document.querySelectorAll('.preset-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const days = Number(chip.getAttribute('data-preset-days') || 0);
+            const months = Number(chip.getAttribute('data-preset-months') || 0);
+            const iso = getLocalDateISO(days, months);
+            state.dopDate = iso;
+            els.inputDop.value = iso;
+            renderCanvas();
+          });
+        });
+
+        // Strip Mode
+        const stripModeBtns = Array.from(document.querySelectorAll('.strip-mode-btn'));
+        stripModeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.stripMode = btn.getAttribute('data-strip-mode');
+            setSegmentedActive(stripModeBtns, btn);
+            renderCanvas();
+          });
+        });
+
+        // Text Size Slider
+        els.textSizeSlider.addEventListener('input', (e) => {
+          state.textScale = parseFloat(e.target.value);
+          const pct = Math.round(state.textScale * 100);
+          els.textSizeLabel.textContent = pct === 100 ? 'Auto (100%)' : `${pct}%`;
+          renderCanvas();
+        });
+
+        // Crisp Photo Border Toggle
+        els.toggleBorder.addEventListener('click', () => {
+          state.showBorder = !state.showBorder;
+          setSwitchUI(els.toggleBorder, state.showBorder);
+          renderCanvas();
+        });
+
+        // ============================================================
+        // 11. Export, 4x6 Print Sheet & Cross-Tool Handoff
+        // ============================================================
+        function canvasToJpegBlob(canvas, quality = 0.95) {
+          return new Promise((resolve, reject) => {
+            canvas.toBlob(
+              (blob) => {
+                if (blob) resolve(blob);
+                else reject(new Error('Failed to generate JPEG image.'));
+              },
+              'image/jpeg',
+              quality
+            );
+          });
+        }
+
+        function triggerDownload(blob, filename) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        els.btnDownloadJpg.addEventListener('click', async () => {
+          if (!state.sourceImage) return;
+          renderCanvas();
+          const blob = await canvasToJpegBlob(els.previewCanvas, 0.95);
+          triggerDownload(blob, 'passport-name-date.jpg');
+          showToast('Downloaded passport-name-date.jpg');
+        });
+
+        els.btnDownloadSheet.addEventListener('click', async () => {
+          if (!state.sourceImage) return;
+          renderCanvas();
+          const sheetW = 1800;
+          const sheetH = 1200;
+          const sheet = document.createElement('canvas');
+          sheet.width = sheetW;
+          sheet.height = sheetH;
+          const ctx = sheet.getContext('2d');
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, sheetW, sheetH);
+
+          const placements = computePrintSheetTileGeometry(
+            els.previewCanvas.width,
+            els.previewCanvas.height,
+            sheetW,
+            sheetH
+          );
+
+          placements.forEach(({ x, y, w, h }) => {
+            ctx.drawImage(els.previewCanvas, x, y, w, h);
+
+            // Subtle corner cut marks outside each tile
+            ctx.save();
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.5;
+            const tick = 10;
+            const pad = 4;
+
+            // Top-left
+            ctx.beginPath();
+            ctx.moveTo(x - pad - tick, y);
+            ctx.lineTo(x - pad, y);
+            ctx.moveTo(x, y - pad - tick);
+            ctx.lineTo(x, y - pad);
+            // Top-right
+            ctx.moveTo(x + w + pad, y);
+            ctx.lineTo(x + w + pad + tick, y);
+            ctx.moveTo(x + w, y - pad - tick);
+            ctx.lineTo(x + w, y - pad);
+            // Bottom-left
+            ctx.moveTo(x - pad - tick, y + h);
+            ctx.lineTo(x - pad, y + h);
+            ctx.moveTo(x, y + h + pad);
+            ctx.lineTo(x, y + h + pad + tick);
+            // Bottom-right
+            ctx.moveTo(x + w + pad, y + h);
+            ctx.lineTo(x + w + pad + tick, y + h);
+            ctx.moveTo(x + w, y + h + pad);
+            ctx.lineTo(x + w, y + h + pad + tick);
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          const blob = await canvasToJpegBlob(sheet, 0.95);
+          triggerDownload(blob, 'passport-4x6-print-sheet.jpg');
+          showToast('Downloaded 4×6 print sheet (6 copies)');
+        });
+
+        els.btnSendResizer.addEventListener('click', async () => {
+          if (!state.sourceImage) return;
+          renderCanvas();
+          const originalHtml = els.btnSendResizer.innerHTML;
+          els.btnSendResizer.disabled = true;
+          els.btnSendResizer.textContent = 'Preparing handoff...';
+
+          try {
+            const blob = await canvasToJpegBlob(els.previewCanvas, 0.95);
+            await HandoffBridge.save(blob, 'passport-name-date.jpg');
+            window.location.href = '/tools/exam-photo-resizer/?from=name-date';
+          } catch (err) {
+            els.btnSendResizer.disabled = false;
+            els.btnSendResizer.innerHTML = originalHtml;
+            showToast('Could not access browser storage for handoff. Try Download JPG.');
+          }
+        });
+
+        // ============================================================
+        // 12. FAQ Accordion Interactions
+        // ============================================================
+        document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const item = trigger.closest('.faq-item');
+            const panel = item.querySelector('.faq-panel');
+            const chevron = trigger.querySelector('.faq-chevron');
+            const expanded = trigger.getAttribute('aria-expanded') === 'true';
+
+            trigger.setAttribute('aria-expanded', String(!expanded));
+            panel.classList.toggle('hidden', expanded);
+            chevron.classList.toggle('rotate-180', !expanded);
+          });
+        });
+
+        // Initialize initial metadata text before upload
+        const initialLayout = computeOutputLayout(state.aspect, state.stripMode, false, true, state.textScale);
+        els.metaDimensions.textContent = `${initialLayout.canvasW} × ${initialLayout.canvasH} px`;
+      })();
+    </script>
+  </body>
+</html>
+

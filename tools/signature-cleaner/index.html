@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signature &amp; Thumb Impression Studio Cleaner — mohit-tools</title>
+    <meta
+      name="description"
+      content="Clean messy signature and thumb impression photos in seconds. Strip shadows and notebook lines into crisp white paper or transparent PNGs 100% offline."
+    />
+    <link rel="canonical" href="https://mohit-tools.com/tools/signature-cleaner/" />
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="mohit-tools.com" />
+    <meta property="og:url" content="https://mohit-tools.com/tools/signature-cleaner/" />
+    <meta property="og:title" content="Signature &amp; Thumb Impression Studio Cleaner — mohit-tools" />
+    <meta
+      property="og:description"
+      content="Strip shadows, yellow bulb tint, and ruled notebook lines from signature and thumb impression photos right in your browser."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Signature &amp; Thumb Impression Studio Cleaner — mohit-tools" />
+    <meta
+      name="twitter:description"
+      content="Strip shadows, yellow bulb tint, and ruled notebook lines from signature and thumb impression photos right in your browser."
+    />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before Tailwind parses -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mohit_tools_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              canvas: {
+                light: '#FAFAFA',
+                dark: '#0A0C10',
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Structured Data: SoftwareApplication + FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Signature & Thumb Impression Studio Cleaner",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web Browser",
+            "url": "https://mohit-tools.com/tools/signature-cleaner/",
+            "description": "Free browser-based utility to clean messy signature and thumb impression photos by removing shadows, yellow room lighting, and ruled notebook lines.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "mohit-tools.com",
+              "url": "https://mohit-tools.com/"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can it really remove blue or gray ruled notebook lines?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Our adaptive Paper Whitening slider targets light-to-medium background lines and uneven shadows while locking onto darker pen ink, turning messy lined paper into pure white."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I pick Jet Black or Royal Blue ink for exam forms?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "If the form guidelines don't specify a color, Jet Black on pure white paper is the safest pick for UPSC, SSC, IBPS, and NTA portals because it stays super sharp even after compression. Use Royal Blue only if your exam notification asks for blue ink."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this work for left thumb impressions too?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Absolutely. Keep Paper Whitening around 155–175 and dial Ink Boldness slightly higher so all the tiny fingerprint ridges stay crisp and clear without smudging together."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I resize the cleaned file to an exact KB limit like 10KB–20KB?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Once your signature looks clean here, click the Send to Exam Resizer button. It carries your cleaned file straight over to our Exam Resizer tool where you can lock exact pixel dimensions and KB size."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my signature and thumbprint photos uploaded to any server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never. Every single pixel is processed right inside your browser using HTML5 Canvas. Your files never leave your phone or laptop."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Studio checkerboard for transparent PNG preview (kept bright so dark ink stays crisp in dark mode too) */
+      .studio-checkerboard {
+        background-color: #ffffff;
+        background-image:
+          linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+          linear-gradient(-45deg, #e4e4e7 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+          linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+        background-size: 16px 16px;
+        background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      }
+      .dark .studio-checkerboard {
+        background-color: #f4f4f5;
+        background-image:
+          linear-gradient(45deg, #d4d4d8 25%, transparent 25%),
+          linear-gradient(-45deg, #d4d4d8 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #d4d4d8 75%),
+          linear-gradient(-45deg, transparent 75%, #d4d4d8 75%);
+      }
+
+      /* Custom tactile range sliders */
+      input[type='range'].studio-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 9999px;
+        background: #e4e4e7;
+        outline: none;
+        cursor: pointer;
+      }
+      .dark input[type='range'].studio-slider {
+        background: #27272a;
+      }
+      input[type='range'].studio-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #09090b;
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+        transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .dark input[type='range'].studio-slider::-webkit-slider-thumb {
+        background: #fafafa;
+        border: 2px solid #09090b;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+      }
+      input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.12);
+      }
+      input[type='range'].studio-slider:focus-visible::-webkit-slider-thumb {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      input[type='range'].studio-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: #09090b;
+        border: 2px solid #ffffff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+        cursor: pointer;
+      }
+      .dark input[type='range'].studio-slider::-moz-range-thumb {
+        background: #fafafa;
+        border: 2px solid #09090b;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#FAFAFA] dark:bg-[#0A0C10] text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white transition-colors duration-200">
+    <!-- Minimal Top Navbar -->
+    <header class="sticky top-0 z-40 bg-[#FAFAFA]/85 dark:bg-[#0A0C10]/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Left: Brand + Breadcrumb -->
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <a
+            href="/"
+            class="text-xs sm:text-base font-bold tracking-tight text-zinc-900 dark:text-zinc-50 hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
+          >
+            mohit-tools.com
+          </a>
+          <span class="text-zinc-300 dark:text-zinc-700 select-none shrink-0" aria-hidden="true">/</span>
+          <span class="text-[11px] sm:text-sm font-medium text-zinc-500 dark:text-zinc-400 truncate">
+            Signature Cleaner
+          </span>
+        </div>
+
+        <!-- Right: Quick Link Pill + Theme Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <a
+            href="/tools/exam-photo-resizer/"
+            class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-800 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors active:scale-[0.98] whitespace-nowrap shrink-0"
+          >
+            <span>Exam Resizer</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all active:scale-[0.98] shrink-0"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Studio Container -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-20">
+      <!-- Hero Title & Casual Subtitle -->
+      <section class="max-w-3xl mb-8 sm:mb-10">
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.15] text-balance">
+          Clean Messy Signature &amp; Thumb Photos in Seconds
+        </h1>
+        <p class="mt-3 text-base sm:text-[17px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+          Took a photo of your signature on a lined notebook under yellow room light? Strip out shadows and lines into crisp white paper—100% inside your browser.
+        </p>
+      </section>
+
+      <!-- Interactive Studio Bento Workspace -->
+      <section aria-label="Signature Cleaner Studio" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left/Main Column: Upload Dropzone & Before/After Preview Stage -->
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <!-- Hidden File Input -->
+          <input
+            id="fileInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            class="sr-only"
+          />
+
+          <!-- Empty State: Tactile Drag-and-Drop Zone -->
+          <div
+            id="dropZone"
+            class="bg-white dark:bg-zinc-900/70 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-8 sm:p-12 text-center transition-all duration-150 hover:border-zinc-400 dark:hover:border-zinc-500"
+          >
+            <div class="mx-auto w-12 h-12 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700/80 flex items-center justify-center text-zinc-700 dark:text-zinc-300 mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+              Drop your signature or thumbprint photo here
+            </h2>
+            <p class="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400">
+              Supports JPG, PNG, or WEBP · Or press <kbd class="px-1.5 py-0.5 text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded">Ctrl+V</kbd> / <kbd class="px-1.5 py-0.5 text-xs font-mono bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded">Cmd+V</kbd> to paste
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                id="browseBtn"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
+              >
+                Choose Photo
+              </button>
+              <button
+                id="sampleBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/80 text-sm font-medium hover:bg-zinc-200/70 dark:hover:bg-zinc-700 transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
+              >
+                Try Sample Messy Signature
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Preview Workspace (Hidden until image loads) -->
+          <div id="previewWorkspace" class="hidden flex-col gap-3">
+            <!-- Quick Orientation & Replace Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-zinc-900/70 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 px-3 sm:px-3.5 py-2.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button
+                  id="rotateLeftBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-700 dark:text-zinc-200 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200/80 dark:hover:bg-zinc-700 transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                  <span>Rotate Left 90°</span>
+                </button>
+                <button
+                  id="rotateRightBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-700 dark:text-zinc-200 bg-zinc-100/80 dark:bg-zinc-800/80 hover:bg-zinc-200/80 dark:hover:bg-zinc-700 transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+                    <path d="M21 3v5h-5"></path>
+                  </svg>
+                  <span>Rotate Right 90°</span>
+                </button>
+                <button
+                  id="resetBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
+                >
+                  Reset
+                </button>
+              </div>
+
+              <button
+                id="changePhotoBtn"
+                type="button"
+                class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all active:scale-[0.98] whitespace-nowrap shrink-0"
+              >
+                Upload New Photo
+              </button>
+            </div>
+
+            <!-- Jellykit Before / After Split Stage -->
+            <div class="bg-white dark:bg-zinc-900/70 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-3 sm:p-4">
+              <div class="w-full flex justify-center">
+                <div
+                  id="splitStage"
+                  data-testid="split-stage"
+                  class="relative inline-flex min-w-[260px] max-w-full overflow-hidden rounded-xl border border-zinc-200/80 dark:border-zinc-800 select-none touch-none cursor-ew-resize bg-zinc-100 dark:bg-zinc-950 items-center justify-center"
+                >
+                  <!-- Background / Right Layer: Cleaned Studio Canvas -->
+                  <div id="cleanLayerWrapper" class="relative flex items-center justify-center">
+                    <canvas
+                      id="cleanCanvas"
+                      data-testid="clean-canvas"
+                      class="block max-w-full max-h-[460px] w-auto h-auto"
+                    ></canvas>
+                  </div>
+
+                  <!-- Foreground / Left Layer: Raw Photo Canvas (Clipped via clip-path) -->
+                  <div
+                    id="rawOverlay"
+                    class="absolute inset-0 flex items-center justify-center pointer-events-none"
+                    style="clip-path: inset(0 50% 0 0);"
+                  >
+                    <canvas
+                      id="rawCanvas"
+                      data-testid="raw-canvas"
+                      class="block max-w-full max-h-[460px] w-auto h-auto"
+                    ></canvas>
+                  </div>
+
+                  <!-- Floating Glassmorphic Labels -->
+                  <span class="pointer-events-none absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-950/75 text-white backdrop-blur-md border border-white/15">
+                    Before (Raw)
+                  </span>
+                  <span class="pointer-events-none absolute top-2.5 right-2.5 z-20 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/90 dark:bg-zinc-900/90 text-zinc-900 dark:text-zinc-100 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-700/80 shadow-sm">
+                    After (Studio Clean)
+                  </span>
+
+                  <!-- Vertical Split Divider & Circular Grip Handle -->
+                  <div
+                    id="splitHandle"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="Before and after comparison slider"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="50"
+                    class="absolute inset-y-0 z-30 -translate-x-1/2 flex items-center justify-center focus:outline-none group"
+                    style="left: 50%;"
+                  >
+                    <div class="w-0.5 h-full bg-zinc-900/80 dark:bg-white/90 shadow-[0_0_8px_rgba(0,0,0,0.3)]"></div>
+                    <div class="absolute w-9 h-9 rounded-full bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-600 shadow-md flex items-center justify-center text-zinc-700 dark:text-zinc-200 group-focus-visible:ring-2 group-focus-visible:ring-blue-600 transition-transform group-hover:scale-105">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 3 12 9 6"></polyline>
+                        <polyline points="15 6 21 12 15 18"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Metadata Bar -->
+              <div class="mt-3 pt-2.5 border-t border-zinc-200/70 dark:border-zinc-800/70 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <div class="flex items-center gap-2.5 font-mono tabular-nums">
+                  <span id="metaDimensions" data-testid="meta-dimensions">— × — px</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="metaSize" data-testid="meta-size">Est. — KB</span>
+                </div>
+                <span class="text-zinc-500 dark:text-zinc-400">
+                  Drag handle or click anywhere to compare
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Studio Controls & Export Actions -->
+        <aside class="lg:col-span-4 bg-white dark:bg-zinc-900/70 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 flex flex-col gap-5">
+          <div>
+            <h2 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Studio Adjustments
+            </h2>
+            <p class="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+              Tweak until lines disappear and strokes look sharp.
+            </p>
+          </div>
+
+          <!-- Slider 1: Paper Whitening (Threshold) -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="thresholdSlider" class="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Paper Whitening (Threshold)
+              </label>
+              <span
+                id="thresholdValue"
+                class="font-mono tabular-nums text-xs font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
+              >168</span>
+            </div>
+            <input
+              id="thresholdSlider"
+              type="range"
+              min="80"
+              max="245"
+              step="1"
+              value="168"
+              class="studio-slider"
+            />
+            <div class="flex justify-between text-[11px] text-zinc-400 dark:text-zinc-500">
+              <span>Keep faint ink</span>
+              <span>Strip heavy lines</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Ink Boldness (Contrast) -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="contrastSlider" class="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Ink Boldness (Contrast)
+              </label>
+              <span
+                id="contrastValue"
+                class="font-mono tabular-nums text-xs font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
+              >1.9</span>
+            </div>
+            <input
+              id="contrastSlider"
+              type="range"
+              min="1.0"
+              max="3.5"
+              step="0.1"
+              value="1.9"
+              class="studio-slider"
+            />
+            <div class="flex justify-between text-[11px] text-zinc-400 dark:text-zinc-500">
+              <span>Natural stroke</span>
+              <span>Deep solid ink</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Speckle Cleanup -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="speckleSlider" class="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Speckle Cleanup
+              </label>
+              <span
+                id="speckleValue"
+                class="font-mono tabular-nums text-xs font-semibold px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
+              >1</span>
+            </div>
+            <input
+              id="speckleSlider"
+              type="range"
+              min="0"
+              max="5"
+              step="1"
+              value="1"
+              class="studio-slider"
+            />
+            <div class="flex justify-between text-[11px] text-zinc-400 dark:text-zinc-500">
+              <span>Off</span>
+              <span>Max dust removal</span>
+            </div>
+          </div>
+
+          <!-- Ink Finish Selector -->
+          <div class="flex flex-col gap-2 pt-1 border-t border-zinc-200/70 dark:border-zinc-800/70">
+            <span class="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              Ink Finish
+            </span>
+            <div id="inkFinishGroup" class="grid grid-cols-2 gap-1.5 p-1 bg-zinc-100 dark:bg-zinc-950/70 rounded-xl border border-zinc-200/60 dark:border-zinc-800/80" role="radiogroup" aria-label="Ink Finish">
+              <button
+                type="button"
+                data-ink="black"
+                aria-pressed="true"
+                class="ink-btn px-2.5 py-2 rounded-lg text-xs font-medium transition-all active:scale-[0.98] whitespace-nowrap flex items-center justify-center gap-1.5 bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-[#09090B] border border-zinc-400/40 shrink-0" aria-hidden="true"></span>
+                <span>Jet Black</span>
+              </button>
+              <button
+                type="button"
+                data-ink="blue"
+                aria-pressed="false"
+                class="ink-btn px-2.5 py-2 rounded-lg text-xs font-medium transition-all active:scale-[0.98] whitespace-nowrap flex items-center justify-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] shrink-0" aria-hidden="true"></span>
+                <span>Royal Blue</span>
+              </button>
+              <button
+                type="button"
+                data-ink="original"
+                aria-pressed="false"
+                class="ink-btn px-2.5 py-2 rounded-lg text-xs font-medium transition-all active:scale-[0.98] whitespace-nowrap flex items-center justify-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-blue-600 to-zinc-800 shrink-0" aria-hidden="true"></span>
+                <span>Original Ink</span>
+              </button>
+              <button
+                type="button"
+                data-ink="transparent"
+                aria-pressed="false"
+                class="ink-btn px-2.5 py-2 rounded-lg text-xs font-medium transition-all active:scale-[0.98] whitespace-nowrap flex items-center justify-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+              >
+                <span class="w-2.5 h-2.5 rounded-full border border-dashed border-zinc-500 shrink-0" aria-hidden="true"></span>
+                <span>Transparent PNG</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary Export Buttons -->
+          <div class="flex flex-col gap-2.5 pt-2 border-t border-zinc-200/70 dark:border-zinc-800/70">
+            <button
+              id="handoffBtn"
+              type="button"
+              disabled
+              class="w-full py-3 px-4 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:opacity-45 disabled:pointer-events-none transition-all active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              <span>Send to Exam Resizer</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                id="downloadJpgBtn"
+                type="button"
+                disabled
+                class="py-2.5 px-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-700/80 text-xs font-semibold hover:bg-zinc-200/70 dark:hover:bg-zinc-700 disabled:opacity-45 disabled:pointer-events-none transition-all active:scale-[0.98] whitespace-nowrap"
+              >
+                Download JPG
+              </button>
+              <button
+                id="downloadPngBtn"
+                type="button"
+                disabled
+                class="py-2.5 px-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 border border-zinc-200/80 dark:border-zinc-700/80 text-xs font-semibold hover:bg-zinc-200/70 dark:hover:bg-zinc-700 disabled:opacity-45 disabled:pointer-events-none transition-all active:scale-[0.98] whitespace-nowrap"
+              >
+                Download PNG
+              </button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Section 1: 3-Step Quick Guide -->
+      <section class="mt-16 sm:mt-20">
+        <div class="mb-6">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            How it works in 3 quick steps
+          </h2>
+          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            No Photoshop, no login, and no sketchy uploads.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">01</span>
+            <h3 class="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              1. Snap &amp; Drop
+            </h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Click a photo of your signature or left thumb impression on any paper, then drop it in or paste directly with Ctrl+V.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">02</span>
+            <h3 class="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              2. Slide to Clean
+            </h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Nudge Paper Whitening to erase shadows and notebook lines, then drag the split slider to make sure every stroke stayed sharp.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-6">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">03</span>
+            <h3 class="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              3. Resize or Download
+            </h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Save as a clean white JPG or transparent PNG, or send it straight to our Exam Resizer to hit exact 10KB–20KB portal limits.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2A: Official Exam Portal Signature & Thumbprint Specifications -->
+      <section aria-labelledby="portalSpecsHeading" class="mt-14 sm:mt-16">
+        <div class="mb-5">
+          <h2 id="portalSpecsHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            Signature &amp; Left Thumbprint Specs for Major Indian Exam Portals
+          </h2>
+          <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl">
+            Clean your raw scan here first using the recommended studio preset, then click <strong class="font-semibold text-zinc-900 dark:text-zinc-100">Send to Exam Resizer</strong> to lock exact pixel dimensions and KB size.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/90 dark:bg-zinc-950/60 text-zinc-700 dark:text-zinc-300 font-semibold">
+                  <th scope="col" class="py-3.5 px-4">Exam / Portal</th>
+                  <th scope="col" class="py-3.5 px-4">Document Type</th>
+                  <th scope="col" class="py-3.5 px-4 whitespace-nowrap">Dimensions</th>
+                  <th scope="col" class="py-3.5 px-4 whitespace-nowrap">File Size</th>
+                  <th scope="col" class="py-3.5 px-4">Ink &amp; Paper Rule</th>
+                  <th scope="col" class="py-3.5 px-4">Recommended Cleaner Setting</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70 text-zinc-600 dark:text-zinc-400">
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">UPSC OTR (CSE / NDA / CDS)</td>
+                  <td class="py-3 px-4">Candidate Signature</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">350×350 to 1000×1000 px</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">20 KB – 300 KB (JPG)</td>
+                  <td class="py-3 px-4">Black ink on unruled white paper; running hand only.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black · Threshold 168 · Boldness 2.0</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">SSC (CGL / CHSL / GD / MTS)</td>
+                  <td class="py-3 px-4">Candidate Signature</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">4.0 cm × 2.0 cm (140×60 px)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">10 KB – 20 KB (JPG)</td>
+                  <td class="py-3 px-4">Black or blue ink on white paper; NO block/capital letters.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black · Threshold 172 · Boldness 2.1</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">IBPS (PO / Clerk / RRB / SBI)</td>
+                  <td class="py-3 px-4">Signature + Left Thumb</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">140×60 px (Sig) · 240×240 px (Thumb)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">10–20 KB · 20–50 KB (JPG)</td>
+                  <td class="py-3 px-4">Black ink signature; black or blue stamp pad thumbprint on white paper.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black (Sig) · Royal Blue / Black (Thumb)</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">NTA (JEE Main / NEET UG / CUET)</td>
+                  <td class="py-3 px-4">Signature + Left/Right Fingers</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">3.5 cm × 1.5 cm (Sig)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">4–30 KB (Sig) · 10–200 KB (Thumb)</td>
+                  <td class="py-3 px-4">Running-hand signature on white paper; clear non-smudged ridges.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black · Threshold 162 · Speckle 1</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">GATE / ESE (COAP &amp; GOAPS)</td>
+                  <td class="py-3 px-4">Candidate Signature</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">160×560 px max (1:3.5 ratio)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">5 KB – 200 KB (JPG)</td>
+                  <td class="py-3 px-4">Dark black or dark blue pen covering 70–80% of bounding box.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black or Royal Blue · Boldness 2.0</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">Indian Army Agniveer / CDS</td>
+                  <td class="py-3 px-4">Candidate Signature</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">140×60 px to 200×100 px</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">5 KB – 10 KB (JPG)</td>
+                  <td class="py-3 px-4">Pure white background; zero grey camera shadow around borders.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black · Threshold 175 · Boldness 2.2</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">MHT-CET / Maharashtra CET Cell</td>
+                  <td class="py-3 px-4">Candidate Signature</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">3.5 cm × 1.5 cm (200×80 px)</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">4 KB – 30 KB (JPG)</td>
+                  <td class="py-3 px-4">Black or blue ink on clean white paper; tight crop around strokes.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black or Royal Blue · Threshold 168</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">MahaDBT / NSP Scholarship</td>
+                  <td class="py-3 px-4">Applicant Signature</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">256×64 px to 300×100 px</td>
+                  <td class="py-3 px-4 font-mono tabular-nums whitespace-nowrap">5 KB – 20 KB (JPG/PNG)</td>
+                  <td class="py-3 px-4">Clear legible signature matching bank passbook &amp; ID records.</td>
+                  <td class="py-3 px-4 font-mono text-xs text-zinc-800 dark:text-zinc-200">Jet Black · Threshold 168 · Speckle 1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2B: Why Exam Portals Reject Signatures & Thumbprints -->
+      <section aria-labelledby="rejectionGuideHeading" class="mt-14 sm:mt-16">
+        <div class="mb-6">
+          <h2 id="rejectionGuideHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            6 Common Reasons Exam Portals Reject Signatures &amp; Thumbprints
+          </h2>
+          <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl">
+            Automated scrutiny scripts on SSC, UPSC, IBPS, and NTA portals flag defective uploads before admit cards are generated. Check these six details before submitting:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 space-y-2">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">ISSUE 01</span>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Grey Rectangular Box Around Ink
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Taking a phone photo indoors leaves an off-white or grey paper background. When compressed down to 10KB–20KB, grey pixels turn muddy and trigger automatic rejection. Pushing <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Paper Whitening</strong> to <span class="font-mono text-xs">168–180</span> locks the background to pure <span class="font-mono text-xs">#FFFFFF</span>.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 space-y-2">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">ISSUE 02</span>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              BLOCK / ALL-CAPS Signatures
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              SSC, UPSC, and IBPS explicitly disqualify signatures written entirely in capital letters (e.g., <span class="font-mono text-xs">MOHIT SONAR</span>) or signatures consisting only of initials. Sign in your normal running handwriting on unruled A4 paper before capturing.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 space-y-2">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">ISSUE 03</span>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Smudged Thumbprint Ridges
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Pressing too hard on a fresh stamp pad merges fingerprint ridges into a solid black oval—a frequent cause of NTA and IBPS form correction notices. Tap your left thumb lightly on the pad, stamp once on rough paper to remove excess ink, then stamp onto clean white paper.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 space-y-2">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">ISSUE 04</span>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Thin Ballpoint Strokes Breaking Up
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Fine 0.5mm ballpoint pens often turn dotted or broken after resizing to <span class="font-mono text-xs">140×60 px</span>. Increase <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Ink Boldness</strong> to <span class="font-mono text-xs">2.0–2.3</span> and choose <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Jet Black</strong> so thin loops remain continuous at small dimensions.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 space-y-2">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">ISSUE 05</span>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Ruled Notebook Lines &amp; Margin Red Lines
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Uploading a signature cropped from a ruled register violates white-background guidelines on almost every central and state portal. Use the split-screen slider above to verify that all horizontal blue lines and vertical red margins have vanished completely.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 space-y-2">
+            <span class="font-mono text-xs font-semibold text-zinc-400 dark:text-zinc-500">ISSUE 06</span>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Sideways or Upside-Down Orientation
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Mobile camera EXIF rotation tags are stripped during web canvas export, which can leave vertical signatures rotated 90 degrees. Always check the live preview and click <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Rotate Left 90°</strong> or <strong class="font-semibold text-zinc-800 dark:text-zinc-200">Rotate Right 90°</strong> so your signature reads left-to-right horizontally.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Casual FAQ Accordion (5 Questions) -->
+      <section class="mt-14 sm:mt-16">
+        <div class="mb-6">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            Common questions
+          </h2>
+          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Everything students usually ask before submitting their forms.
+          </p>
+        </div>
+
+        <div id="faqList" class="bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+          <!-- FAQ 1 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="true"
+              class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors rounded-t-2xl"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Can it really remove blue or gray ruled notebook lines?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" style="transform: rotate(180deg);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel px-6 pb-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Yes. Our adaptive Paper Whitening slider targets light-to-medium background lines and uneven shadows while locking onto darker pen ink, turning messy lined paper into pure white.
+            </div>
+          </div>
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Should I pick Jet Black or Royal Blue ink for exam forms?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              If the form guidelines don’t specify a color, Jet Black on pure white paper is the safest pick for UPSC, SSC, IBPS, and NTA portals because it stays super sharp even after compression. Use Royal Blue only if your exam notification asks for blue ink.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Does this work for left thumb impressions too?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Absolutely. Keep Paper Whitening around 155–175 and dial Ink Boldness slightly higher so all the tiny fingerprint ridges stay crisp and clear without smudging together.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                How do I resize the cleaned file to an exact KB limit like 10KB–20KB?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Once your signature looks clean here, click the <strong>Send to Exam Resizer</strong> button. It carries your cleaned file straight over to our Exam Resizer tool where you can lock exact pixel dimensions and KB size.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors rounded-b-2xl"
+            >
+              <span class="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Are my signature and thumbprint photos uploaded to any server?
+              </span>
+              <svg class="faq-chevron w-4 h-4 text-zinc-500 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Never. Every single pixel is processed right inside your browser using HTML5 Canvas. Your files never leave your phone or laptop.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Related Exam Tools Bento Grid -->
+      <section class="mt-14 sm:mt-16">
+        <div class="mb-6">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            More handy exam form tools
+          </h2>
+          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Finish the rest of your application documents in a couple of clicks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href="/tools/exam-photo-resizer/"
+            class="group bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all active:scale-[0.98] flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>Live tool</span>
+                <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">↗</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Exam Resizer
+              </h3>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Compress photos and signatures to exact KB ranges and pixel presets.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="/tools/photo-name-date/"
+            class="group bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all active:scale-[0.98] flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>Photo stamp</span>
+                <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">↗</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Passport Name &amp; Date Maker
+              </h3>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Add a clean white strip with your name and photo date for SSC &amp; JEE forms.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="/tools/pdf-target-kb/"
+            class="group bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all active:scale-[0.98] flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>Document tool</span>
+                <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">↗</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Target-KB PDF Merger
+              </h3>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Combine marksheets and certificates into one PDF under 200KB or 500KB.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href="/tools/exam-age-calculator/"
+            class="group bg-white dark:bg-zinc-900/60 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 p-5 hover:border-zinc-400 dark:hover:border-zinc-600 transition-all active:scale-[0.98] flex flex-col justify-between gap-4"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+                <span>Eligibility</span>
+                <span aria-hidden="true" class="group-hover:translate-x-0.5 transition-transform">↗</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Exam Age &amp; CGPA Calculator
+              </h3>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                Check exact age on cutoff dates and convert CGPA to percentage cleanly.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-950/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <span>© <span id="footerYear">2026</span> mohit-tools.com · 100% browser-side processing</span>
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-5">
+          <a href="/about.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">About</a>
+          <a href="/contact.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
+          <a href="/privacy-policy.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Privacy Policy</a>
+          <a href="/terms.html" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Terms</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Subtle Floating Toast -->
+    <div
+      id="toastBox"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-medium shadow-lg opacity-0 translate-y-2 transition-all duration-200"
+    ></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // =========================================================================
+        // 1. HandoffBridge (IndexedDB: mohit_tools_bridge -> pending_files -> latest)
+        // =========================================================================
+        const HandoffBridge = {
+          DB_NAME: 'mohit_tools_bridge',
+          DB_VERSION: 1,
+          STORE_NAME: 'pending_files',
+          KEY: 'latest',
+
+          openDB() {
+            return new Promise((resolve, reject) => {
+              if (!window.indexedDB) {
+                reject(new Error('IndexedDB is not supported in this browser.'));
+                return;
+              }
+              const req = window.indexedDB.open(this.DB_NAME, this.DB_VERSION);
+              req.onupgradeneeded = (event) => {
+                const db = event.target.result;
+                if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+                  db.createObjectStore(this.STORE_NAME);
+                }
+              };
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error || new Error('Failed to open bridge DB.'));
+            });
+          },
+
+          async saveLatest(blob, filename) {
+            const db = await this.openDB();
+            return new Promise((resolve, reject) => {
+              const tx = db.transaction(this.STORE_NAME, 'readwrite');
+              const store = tx.objectStore(this.STORE_NAME);
+              const payload = {
+                blob: blob,
+                filename: filename || 'cleaned-signature.jpg',
+                ts: Date.now(),
+              };
+              const req = store.put(payload, this.KEY);
+              req.onsuccess = () => resolve(payload);
+              req.onerror = () => reject(req.error || new Error('Failed to save file to bridge.'));
+            });
+          },
+        };
+
+        // =========================================================================
+        // 2. Pure Pixel Thresholding & Adaptive Shadow/Line Removal Engine
+        // =========================================================================
+        /**
+         * Estimates local paper brightness on a downsampled grid so uneven shadows
+         * and warm bulb gradients normalize cleanly without erasing pen strokes.
+         */
+        function estimateLocalPaperBackground(lumBuffer, width, height) {
+          const step = Math.max(4, Math.floor(Math.min(width, height) / 48));
+          const gw = Math.max(1, Math.ceil(width / step));
+          const gh = Math.max(1, Math.ceil(height / step));
+          const grid = new Float32Array(gw * gh);
+
+          for (let gy = 0; gy < gh; gy++) {
+            const y0 = gy * step;
+            const y1 = Math.min(height, y0 + step);
+            for (let gx = 0; gx < gw; gx++) {
+              const x0 = gx * step;
+              const x1 = Math.min(width, x0 + step);
+              let maxLum = 0;
+              // Sample 90th-ish percentile via top-2 brightest in block to reject dust
+              let secondLum = 0;
+              for (let y = y0; y < y1; y += 2) {
+                const row = y * width;
+                for (let x = x0; x < x1; x += 2) {
+                  const v = lumBuffer[row + x];
+                  if (v >= maxLum) {
+                    secondLum = maxLum;
+                    maxLum = v;
+                  } else if (v > secondLum) {
+                    secondLum = v;
+                  }
+                }
+              }
+              grid[gy * gw + gx] = secondLum > 0 ? secondLum : maxLum;
+            }
+          }
+
+          // Smooth grid with 3x3 box pass twice so transitions across shadows are seamless
+          const smoothed = new Float32Array(gw * gh);
+          for (let pass = 0; pass < 2; pass++) {
+            const src = pass === 0 ? grid : smoothed;
+            const dst = pass === 0 ? smoothed : grid;
+            for (let gy = 0; gy < gh; gy++) {
+              for (let gx = 0; gx < gw; gx++) {
+                let sum = 0;
+                let cnt = 0;
+                for (let dy = -1; dy <= 1; dy++) {
+                  const ny = gy + dy;
+                  if (ny < 0 || ny >= gh) continue;
+                  for (let dx = -1; dx <= 1; dx++) {
+                    const nx = gx + dx;
+                    if (nx < 0 || nx >= gw) continue;
+                    sum += src[ny * gw + nx];
+                    cnt++;
+                  }
+                }
+                dst[gy * gw + gx] = sum / cnt;
+              }
+            }
+          }
+
+          return { grid, gw, gh, step };
+        }
+
+        function sampleBackground(bgModel, x, y) {
+          const { grid, gw, gh, step } = bgModel;
+          const fx = Math.min(gw - 1, Math.max(0, x / step));
+          const fy = Math.min(gh - 1, Math.max(0, y / step));
+          const x0 = Math.floor(fx);
+          const y0 = Math.floor(fy);
+          const x1 = Math.min(gw - 1, x0 + 1);
+          const y1 = Math.min(gh - 1, y0 + 1);
+          const tx = fx - x0;
+          const ty = fy - y0;
+
+          const v00 = grid[y0 * gw + x0];
+          const v10 = grid[y0 * gw + x1];
+          const v01 = grid[y1 * gw + x0];
+          const v11 = grid[y1 * gw + x1];
+
+          const top = v00 + (v10 - v00) * tx;
+          const bot = v01 + (v11 - v01) * tx;
+          return top + (bot - top) * ty;
+        }
+
+        /**
+         * Processes raw RGBA image bytes into cleaned output RGBA bytes.
+         * @param {Uint8ClampedArray} srcData
+         * @param {number} width
+         * @param {number} height
+         * @param {{ threshold: number, contrast: number, speckle: number, inkMode: 'black'|'blue'|'original'|'transparent' }} opts
+         * @returns {Uint8ClampedArray}
+         */
+        function cleanSignaturePixels(srcData, width, height, opts) {
+          const total = width * height;
+          const lumBuffer = new Float32Array(total);
+
+          for (let i = 0; i < total; i++) {
+            const idx = i * 4;
+            const r = srcData[idx];
+            const g = srcData[idx + 1];
+            const b = srcData[idx + 2];
+            // Perceptual luminance: L = 0.299R + 0.587G + 0.114B
+            lumBuffer[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+          }
+
+          const bgModel = estimateLocalPaperBackground(lumBuffer, width, height);
+
+          // Higher Paper Whitening slider (80..245, default 168) => more aggressive whitening
+          // Maps 80 -> 255 cutoff, 168 -> 167 cutoff, 245 -> 90 cutoff
+          const cutoff = Math.max(60, Math.min(255, 335 - opts.threshold));
+          const contrast = Math.max(1.0, Math.min(3.5, opts.contrast));
+          const feather = Math.max(6, 22 / contrast);
+
+          // Ink density buffer [0..1] (0 = pure paper, 1 = solid ink)
+          let density = new Float32Array(total);
+
+          for (let y = 0; y < height; y++) {
+            const row = y * width;
+            for (let x = 0; x < width; x++) {
+              const i = row + x;
+              const idx = i * 4;
+              const alphaIn = srcData[idx + 3] / 255;
+              if (alphaIn < 0.05) {
+                density[i] = 0;
+                continue;
+              }
+
+              const r = srcData[idx];
+              const g = srcData[idx + 1];
+              const b = srcData[idx + 2];
+              const lum = lumBuffer[i];
+              const localBg = Math.max(90, sampleBackground(bgModel, x, y));
+
+              // Adaptive shadow compensation: lifts uneven shadows on paper toward 235
+              // while protecting darker ink strokes via quadratic luminance weighting
+              const paperWeight = Math.pow(Math.min(1, lum / 145), 2);
+              const shadowLift = Math.max(0, 235 - localBg) * 0.78 * paperWeight;
+              let normLum = Math.min(255, lum + shadowLift);
+
+              // Gentle ruled-line suppression: light cyan/blue ruled lines (b > r + 14)
+              // with medium-high luminance get pushed closer to paper white
+              if (b - r > 14 && normLum > cutoff * 0.84) {
+                normLum = Math.min(255, normLum + (b - r) * 0.65);
+              }
+
+              if (normLum >= cutoff + feather) {
+                density[i] = 0;
+              } else {
+                const blackPoint = Math.min(88, cutoff * 0.52);
+                const span = Math.max(24, cutoff + feather - blackPoint);
+                const rawDensity = Math.min(1, Math.max(0, (cutoff + feather - normLum) / span));
+                // Smooth edge ramp + Ink Boldness gamma curve
+                const edgeScale = normLum > cutoff - feather
+                  ? Math.min(1, (cutoff + feather - normLum) / (2 * feather))
+                  : 1;
+                const boosted = Math.pow(rawDensity, 1 / contrast);
+                density[i] = Math.min(1, Math.max(0, boosted * edgeScale * alphaIn));
+              }
+            }
+          }
+
+          // Speckle Cleanup pass (0..5)
+          const speckle = Math.max(0, Math.min(5, Math.round(opts.speckle)));
+          if (speckle > 0) {
+            const radius = speckle <= 2 ? 1 : speckle <= 4 ? 2 : 3;
+            const minNeighbors = speckle === 1 ? 2 : speckle === 2 ? 3 : speckle === 3 ? 5 : speckle === 4 ? 8 : 13;
+            const cleaned = new Float32Array(density);
+
+            for (let y = 0; y < height; y++) {
+              const row = y * width;
+              for (let x = 0; x < width; x++) {
+                const i = row + x;
+                if (density[i] <= 0.04) continue;
+
+                let neighbors = 0;
+                const yStart = Math.max(0, y - radius);
+                const yEnd = Math.min(height - 1, y + radius);
+                const xStart = Math.max(0, x - radius);
+                const xEnd = Math.min(width - 1, x + radius);
+
+                for (let ny = yStart; ny <= yEnd; ny++) {
+                  const nRow = ny * width;
+                  for (let nx = xStart; nx <= xEnd; nx++) {
+                    if (nx === x && ny === y) continue;
+                    if (density[nRow + nx] > 0.14) {
+                      neighbors++;
+                      if (neighbors >= minNeighbors) break;
+                    }
+                  }
+                  if (neighbors >= minNeighbors) break;
+                }
+
+                if (neighbors < minNeighbors) {
+                  cleaned[i] = 0;
+                }
+              }
+            }
+            density = cleaned;
+          }
+
+          // Compose final RGBA pixels according to selected Ink Finish
+          const out = new Uint8ClampedArray(srcData.length);
+          const mode = opts.inkMode || 'black';
+
+          for (let i = 0; i < total; i++) {
+            const idx = i * 4;
+            const d = density[i];
+
+            if (mode === 'transparent') {
+              // Transparent background with darkened crisp original-toned or black ink
+              const r = srcData[idx];
+              const g = srcData[idx + 1];
+              const b = srcData[idx + 2];
+              const darken = 0.35;
+              out[idx] = Math.round(r * darken);
+              out[idx + 1] = Math.round(g * darken);
+              out[idx + 2] = Math.round(b * darken);
+              out[idx + 3] = Math.round(d * 255);
+              continue;
+            }
+
+            if (d <= 0.004) {
+              out[idx] = 255;
+              out[idx + 1] = 255;
+              out[idx + 2] = 255;
+              out[idx + 3] = 255;
+              continue;
+            }
+
+            let inkR = 9;
+            let inkG = 9;
+            let inkB = 11;
+
+            if (mode === 'blue') {
+              inkR = 29;
+              inkG = 78;
+              inkB = 216;
+            } else if (mode === 'original') {
+              const sr = srcData[idx];
+              const sg = srcData[idx + 1];
+              const sb = srcData[idx + 2];
+              const maxC = Math.max(sr, sg, sb, 1);
+              const targetPeak = Math.max(35, 165 - d * 95);
+              const scale = targetPeak / maxC;
+              inkR = Math.min(255, Math.round(sr * scale));
+              inkG = Math.min(255, Math.round(sg * scale));
+              inkB = Math.min(255, Math.round(sb * scale));
+            }
+
+            out[idx] = Math.round(255 * (1 - d) + inkR * d);
+            out[idx + 1] = Math.round(255 * (1 - d) + inkG * d);
+            out[idx + 2] = Math.round(255 * (1 - d) + inkB * d);
+            out[idx + 3] = 255;
+          }
+
+          return out;
+        }
+
+        // =========================================================================
+        // 3. Procedural Sample Generator ("Try Sample Messy Signature")
+        // =========================================================================
+        function generateMessySampleCanvas() {
+          const w = 960;
+          const h = 420;
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+
+          // Warm yellow-bulb notebook paper gradient + diagonal room shadow
+          const paperGrad = ctx.createLinearGradient(0, 0, w, h);
+          paperGrad.addColorStop(0, '#EFE6CA');
+          paperGrad.addColorStop(0.55, '#E2D6B5');
+          paperGrad.addColorStop(1, '#BFB394');
+          ctx.fillStyle = paperGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Soft corner shadow vignette from phone holding angle
+          const shadowGrad = ctx.createRadialGradient(w * 0.25, h * 0.3, 60, w * 0.65, h * 0.6, w * 0.85);
+          shadowGrad.addColorStop(0, 'rgba(255, 252, 238, 0.2)');
+          shadowGrad.addColorStop(1, 'rgba(95, 86, 65, 0.35)');
+          ctx.fillStyle = shadowGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Horizontal blue/gray ruled notebook lines
+          ctx.strokeStyle = 'rgba(92, 136, 184, 0.58)';
+          ctx.lineWidth = 2;
+          for (let y = 58; y < h; y += 44) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y + 4); // slight camera tilt
+            ctx.stroke();
+          }
+
+          // Vertical notebook margin line
+          ctx.strokeStyle = 'rgba(195, 92, 104, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(118, 0);
+          ctx.lineTo(112, h);
+          ctx.stroke();
+
+          // Faint paper texture grain + tiny dust specks
+          for (let i = 0; i < 420; i++) {
+            const gx = (i * 197) % w;
+            const gy = (i * 313) % h;
+            ctx.fillStyle = i % 3 === 0 ? 'rgba(90, 82, 68, 0.14)' : 'rgba(255, 255, 255, 0.12)';
+            ctx.fillRect(gx, gy, 2, 2);
+          }
+
+          // Realistic faint blue ballpoint cursive signature ("Mohit S.")
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'rgba(42, 74, 148, 0.78)';
+          ctx.lineWidth = 4.2;
+
+          // Capital M + connected loops
+          ctx.beginPath();
+          ctx.moveTo(190, 255);
+          ctx.bezierCurveTo(205, 165, 222, 125, 232, 128);
+          ctx.bezierCurveTo(240, 130, 236, 205, 244, 240);
+          ctx.bezierCurveTo(255, 195, 285, 128, 298, 132);
+          ctx.bezierCurveTo(310, 135, 290, 230, 308, 245);
+          // 'o' (clean closed loop)
+          ctx.bezierCurveTo(324, 248, 344, 218, 332, 206);
+          ctx.bezierCurveTo(318, 196, 306, 224, 316, 242);
+          ctx.bezierCurveTo(324, 254, 344, 242, 348, 226);
+          // 'h'
+          ctx.bezierCurveTo(368, 238, 392, 148, 382, 132);
+          ctx.bezierCurveTo(372, 118, 362, 215, 368, 245);
+          ctx.bezierCurveTo(376, 222, 405, 202, 412, 224);
+          ctx.bezierCurveTo(418, 244, 428, 246, 444, 225);
+          // 'i'
+          ctx.bezierCurveTo(452, 210, 448, 245, 466, 242);
+          // 't'
+          ctx.bezierCurveTo(486, 238, 505, 152, 498, 144);
+          ctx.bezierCurveTo(490, 136, 484, 232, 504, 244);
+          ctx.bezierCurveTo(516, 250, 535, 236, 552, 225);
+          ctx.stroke();
+
+          // 'i' dot and 't' crossbar
+          ctx.beginPath();
+          ctx.arc(455, 182, 3, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(42, 74, 148, 0.8)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(476, 178);
+          ctx.quadraticCurveTo(512, 170, 538, 174);
+          ctx.stroke();
+
+          // Surname flourish "S." + underline
+          ctx.lineWidth = 3.8;
+          ctx.beginPath();
+          ctx.moveTo(648, 152);
+          ctx.bezierCurveTo(618, 132, 578, 165, 616, 194);
+          ctx.bezierCurveTo(656, 222, 622, 260, 580, 242);
+          ctx.stroke();
+
+          // Sweeping underline tail
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = 'rgba(42, 74, 148, 0.65)';
+          ctx.beginPath();
+          ctx.moveTo(210, 286);
+          ctx.quadraticCurveTo(450, 268, 725, 276);
+          ctx.stroke();
+
+          // Subtle ballpoint dust dots
+          ctx.fillStyle = 'rgba(48, 76, 140, 0.55)';
+          ctx.fillRect(675, 236, 4, 4);
+          ctx.fillRect(156, 145, 2, 2);
+          ctx.fillRect(780, 195, 2, 2);
+
+          return c;
+        }
+
+        // =========================================================================
+        // 4. DOM State & Interactive Studio Controller
+        // =========================================================================
+        const els = {
+          themeToggleBtn: document.getElementById('themeToggleBtn'),
+          fileInput: document.getElementById('fileInput'),
+          dropZone: document.getElementById('dropZone'),
+          browseBtn: document.getElementById('browseBtn'),
+          sampleBtn: document.getElementById('sampleBtn'),
+          changePhotoBtn: document.getElementById('changePhotoBtn'),
+          previewWorkspace: document.getElementById('previewWorkspace'),
+          rotateLeftBtn: document.getElementById('rotateLeftBtn'),
+          rotateRightBtn: document.getElementById('rotateRightBtn'),
+          resetBtn: document.getElementById('resetBtn'),
+          splitStage: document.getElementById('splitStage'),
+          cleanLayerWrapper: document.getElementById('cleanLayerWrapper'),
+          cleanCanvas: document.getElementById('cleanCanvas'),
+          rawOverlay: document.getElementById('rawOverlay'),
+          rawCanvas: document.getElementById('rawCanvas'),
+          splitHandle: document.getElementById('splitHandle'),
+          metaDimensions: document.getElementById('metaDimensions'),
+          metaSize: document.getElementById('metaSize'),
+          thresholdSlider: document.getElementById('thresholdSlider'),
+          thresholdValue: document.getElementById('thresholdValue'),
+          contrastSlider: document.getElementById('contrastSlider'),
+          contrastValue: document.getElementById('contrastValue'),
+          speckleSlider: document.getElementById('speckleSlider'),
+          speckleValue: document.getElementById('speckleValue'),
+          inkButtons: Array.from(document.querySelectorAll('.ink-btn')),
+          handoffBtn: document.getElementById('handoffBtn'),
+          downloadJpgBtn: document.getElementById('downloadJpgBtn'),
+          downloadPngBtn: document.getElementById('downloadPngBtn'),
+          toastBox: document.getElementById('toastBox'),
+          faqTriggers: Array.from(document.querySelectorAll('.faq-trigger')),
+        };
+
+        const DEFAULTS = {
+          threshold: 168,
+          contrast: 1.9,
+          speckle: 1,
+          inkMode: 'black',
+          splitPct: 50,
+        };
+
+        const state = {
+          sourceBitmap: null, // HTMLCanvasElement holding original unrotated photo
+          rotation: 0, // 0, 90, 180, 270
+          threshold: DEFAULTS.threshold,
+          contrast: DEFAULTS.contrast,
+          speckle: DEFAULTS.speckle,
+          inkMode: DEFAULTS.inkMode,
+          splitPct: DEFAULTS.splitPct,
+          hasImage: false,
+          renderQueued: false,
+          toastTimer: null,
+        };
+
+        function showToast(message) {
+          clearTimeout(state.toastTimer);
+          els.toastBox.textContent = message;
+          els.toastBox.classList.remove('opacity-0', 'translate-y-2');
+          els.toastBox.classList.add('opacity-100', 'translate-y-0');
+          state.toastTimer = setTimeout(() => {
+            els.toastBox.classList.add('opacity-0', 'translate-y-2');
+            els.toastBox.classList.remove('opacity-100', 'translate-y-0');
+          }, 2600);
+        }
+
+        // Theme toggle
+        els.themeToggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+          } catch (_) {}
+        });
+
+        // Update footer year cleanly
+        document.getElementById('footerYear').textContent = String(new Date().getFullYear());
+
+        // FAQ Accordion
+        els.faqTriggers.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') === 'true';
+            const panel = btn.nextElementSibling;
+            const chevron = btn.querySelector('.faq-chevron');
+            btn.setAttribute('aria-expanded', String(!expanded));
+            if (panel) panel.classList.toggle('hidden', expanded);
+            if (chevron) chevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+          });
+        });
+
+        // Split Slider Geometry Update
+        function setSplitPosition(pct) {
+          const clamped = Math.max(0, Math.min(100, pct));
+          state.splitPct = clamped;
+          els.rawOverlay.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+          els.splitHandle.style.left = `${clamped}%`;
+          els.splitHandle.setAttribute('aria-valuenow', String(Math.round(clamped)));
+        }
+
+        function pointerToSplitPct(clientX) {
+          const rect = els.splitStage.getBoundingClientRect();
+          if (rect.width <= 0) return 50;
+          return ((clientX - rect.left) / rect.width) * 100;
+        }
+
+        let isDraggingSplit = false;
+        els.splitStage.addEventListener('pointerdown', (e) => {
+          isDraggingSplit = true;
+          els.splitStage.setPointerCapture(e.pointerId);
+          setSplitPosition(pointerToSplitPct(e.clientX));
+        });
+        els.splitStage.addEventListener('pointermove', (e) => {
+          if (!isDraggingSplit) return;
+          setSplitPosition(pointerToSplitPct(e.clientX));
+        });
+        els.splitStage.addEventListener('pointerup', (e) => {
+          isDraggingSplit = false;
+          try { els.splitStage.releasePointerCapture(e.pointerId); } catch (_) {}
+        });
+        els.splitStage.addEventListener('pointercancel', () => {
+          isDraggingSplit = false;
+        });
+
+        // Keyboard support on split handle
+        els.splitHandle.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setSplitPosition(state.splitPct - 4);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setSplitPosition(state.splitPct + 4);
+          }
+        });
+
+        // Draw rotated source onto rawCanvas & run processing pipeline onto cleanCanvas
+        function renderStudio() {
+          if (!state.sourceBitmap) return;
+
+          const src = state.sourceBitmap;
+          const rot = ((state.rotation % 360) + 360) % 360;
+          const swapped = rot === 90 || rot === 270;
+          const outW = swapped ? src.height : src.width;
+          const outH = swapped ? src.width : src.height;
+
+          els.rawCanvas.width = outW;
+          els.rawCanvas.height = outH;
+          els.cleanCanvas.width = outW;
+          els.cleanCanvas.height = outH;
+
+          const rawCtx = els.rawCanvas.getContext('2d', { willReadFrequently: true });
+          rawCtx.save();
+          rawCtx.clearRect(0, 0, outW, outH);
+          rawCtx.translate(outW / 2, outH / 2);
+          rawCtx.rotate((rot * Math.PI) / 180);
+          rawCtx.drawImage(src, -src.width / 2, -src.height / 2);
+          rawCtx.restore();
+
+          // Update checkerboard surface when Transparent PNG mode is active
+          els.cleanLayerWrapper.classList.toggle('studio-checkerboard', state.inkMode === 'transparent');
+
+          const srcImg = rawCtx.getImageData(0, 0, outW, outH);
+          const processedBytes = cleanSignaturePixels(srcImg.data, outW, outH, {
+            threshold: state.threshold,
+            contrast: state.contrast,
+            speckle: state.speckle,
+            inkMode: state.inkMode,
+          });
+
+          const cleanCtx = els.cleanCanvas.getContext('2d');
+          const cleanImg = new ImageData(processedBytes, outW, outH);
+          cleanCtx.putImageData(cleanImg, 0, 0);
+
+          // Update metadata dimensions + estimated file size
+          els.metaDimensions.textContent = `${outW} × ${outH} px`;
+          updateSizeEstimate();
+        }
+
+        function updateSizeEstimate() {
+          if (!state.hasImage) return;
+          const mime = state.inkMode === 'transparent' ? 'image/png' : 'image/jpeg';
+          const quality = mime === 'image/jpeg' ? 0.95 : undefined;
+          els.cleanCanvas.toBlob((blob) => {
+            if (!blob) return;
+            const kb = Math.max(1, Math.round(blob.size / 1024));
+            els.metaSize.textContent = `Est. ${kb} KB`;
+          }, mime, quality);
+        }
+
+        function scheduleRender() {
+          if (state.renderQueued) return;
+          state.renderQueued = true;
+          requestAnimationFrame(() => {
+            state.renderQueued = false;
+            renderStudio();
+          });
+        }
+
+        function loadSourceCanvas(canvas) {
+          // Cap working canvas at 1800px max edge for instant 60fps slider response
+          const MAX_DIM = 1800;
+          let w = canvas.width;
+          let h = canvas.height;
+          if (w > MAX_DIM || h > MAX_DIM) {
+            const ratio = Math.min(MAX_DIM / w, MAX_DIM / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+
+          const working = document.createElement('canvas');
+          working.width = w;
+          working.height = h;
+          const ctx = working.getContext('2d');
+          ctx.drawImage(canvas, 0, 0, w, h);
+
+          state.sourceBitmap = working;
+          state.rotation = 0;
+          state.hasImage = true;
+
+          els.dropZone.classList.add('hidden');
+          els.previewWorkspace.classList.remove('hidden');
+          els.previewWorkspace.classList.add('flex');
+
+          els.handoffBtn.disabled = false;
+          els.downloadJpgBtn.disabled = false;
+          els.downloadPngBtn.disabled = false;
+
+          setSplitPosition(50);
+          renderStudio();
+        }
+
+        function handleImageFile(file) {
+          if (!file) return;
+          const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+          if (!validTypes.includes(file.type)) {
+            showToast('Please pick a JPG, PNG, or WEBP image.');
+            return;
+          }
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            const c = document.createElement('canvas');
+            c.width = img.naturalWidth || img.width;
+            c.height = img.naturalHeight || img.height;
+            c.getContext('2d').drawImage(img, 0, 0);
+            loadSourceCanvas(c);
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            showToast('Could not read that image file. Try another photo.');
+          };
+          img.src = url;
+        }
+
+        // File Browse & Change
+        els.browseBtn.addEventListener('click', () => els.fileInput.click());
+        els.changePhotoBtn.addEventListener('click', () => els.fileInput.click());
+        els.fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleImageFile(file);
+          els.fileInput.value = '';
+        });
+
+        // Drag and Drop
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          els.dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            els.dropZone.classList.add('border-zinc-900', 'dark:border-white', 'bg-zinc-50', 'dark:bg-zinc-800/50');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evtName) => {
+          els.dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            els.dropZone.classList.remove('border-zinc-900', 'dark:border-white', 'bg-zinc-50', 'dark:bg-zinc-800/50');
+          });
+        });
+        els.dropZone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleImageFile(file);
+        });
+
+        // Global Ctrl+V / Cmd+V Clipboard Image Paste
+        window.addEventListener('paste', (e) => {
+          const items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].type && items[i].type.startsWith('image/')) {
+              const file = items[i].getAsFile();
+              if (file) {
+                e.preventDefault();
+                handleImageFile(file);
+                showToast('Pasted image from clipboard');
+                return;
+              }
+            }
+          }
+        });
+
+        // Try Sample Messy Signature
+        els.sampleBtn.addEventListener('click', () => {
+          const sampleCanvas = generateMessySampleCanvas();
+          loadSourceCanvas(sampleCanvas);
+          showToast('Loaded sample messy notebook signature');
+        });
+
+        // Orientation & Reset Controls
+        els.rotateLeftBtn.addEventListener('click', () => {
+          if (!state.hasImage) return;
+          state.rotation = (state.rotation + 270) % 360;
+          renderStudio();
+        });
+        els.rotateRightBtn.addEventListener('click', () => {
+          if (!state.hasImage) return;
+          state.rotation = (state.rotation + 90) % 360;
+          renderStudio();
+        });
+
+        function updateInkButtonUI() {
+          els.inkButtons.forEach((btn) => {
+            const active = btn.dataset.ink === state.inkMode;
+            btn.setAttribute('aria-pressed', String(active));
+            if (active) {
+              btn.classList.add('bg-white', 'dark:bg-zinc-800', 'text-zinc-950', 'dark:text-white', 'shadow-sm');
+              btn.classList.remove('text-zinc-600', 'dark:text-zinc-400', 'hover:text-zinc-900', 'dark:hover:text-zinc-200');
+            } else {
+              btn.classList.remove('bg-white', 'dark:bg-zinc-800', 'text-zinc-950', 'dark:text-white', 'shadow-sm');
+              btn.classList.add('text-zinc-600', 'dark:text-zinc-400', 'hover:text-zinc-900', 'dark:hover:text-zinc-200');
+            }
+          });
+        }
+
+        els.resetBtn.addEventListener('click', () => {
+          state.rotation = 0;
+          state.threshold = DEFAULTS.threshold;
+          state.contrast = DEFAULTS.contrast;
+          state.speckle = DEFAULTS.speckle;
+          state.inkMode = DEFAULTS.inkMode;
+
+          els.thresholdSlider.value = String(DEFAULTS.threshold);
+          els.thresholdValue.textContent = String(DEFAULTS.threshold);
+          els.contrastSlider.value = String(DEFAULTS.contrast);
+          els.contrastValue.textContent = DEFAULTS.contrast.toFixed(1);
+          els.speckleSlider.value = String(DEFAULTS.speckle);
+          els.speckleValue.textContent = String(DEFAULTS.speckle);
+
+          updateInkButtonUI();
+          setSplitPosition(50);
+          renderStudio();
+          showToast('Reset to studio defaults');
+        });
+
+        // Live Interactive Sliders
+        els.thresholdSlider.addEventListener('input', (e) => {
+          state.threshold = Number(e.target.value);
+          els.thresholdValue.textContent = String(state.threshold);
+          scheduleRender();
+        });
+        els.contrastSlider.addEventListener('input', (e) => {
+          state.contrast = Number(e.target.value);
+          els.contrastValue.textContent = state.contrast.toFixed(1);
+          scheduleRender();
+        });
+        els.speckleSlider.addEventListener('input', (e) => {
+          state.speckle = Number(e.target.value);
+          els.speckleValue.textContent = String(state.speckle);
+          scheduleRender();
+        });
+
+        // Ink Finish Buttons
+        els.inkButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.inkMode = btn.dataset.ink;
+            updateInkButtonUI();
+            scheduleRender();
+          });
+        });
+
+        // Export Helper (creates flattened white-background canvas for JPG exports)
+        function exportCleanBlob(mimeType, quality) {
+          return new Promise((resolve, reject) => {
+            if (!state.hasImage) {
+              reject(new Error('No image loaded.'));
+              return;
+            }
+            if (mimeType === 'image/jpeg' && state.inkMode === 'transparent') {
+              const flat = document.createElement('canvas');
+              flat.width = els.cleanCanvas.width;
+              flat.height = els.cleanCanvas.height;
+              const fctx = flat.getContext('2d');
+              fctx.fillStyle = '#FFFFFF';
+              fctx.fillRect(0, 0, flat.width, flat.height);
+              fctx.drawImage(els.cleanCanvas, 0, 0);
+              flat.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Export failed.'))), mimeType, quality);
+              return;
+            }
+            els.cleanCanvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Export failed.'))), mimeType, quality);
+          });
+        }
+
+        function triggerDownload(blob, filename) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // Download JPG
+        els.downloadJpgBtn.addEventListener('click', async () => {
+          try {
+            const blob = await exportCleanBlob('image/jpeg', 0.95);
+            triggerDownload(blob, 'cleaned-signature.jpg');
+            showToast('Downloaded cleaned-signature.jpg');
+          } catch (_) {
+            showToast('Could not export JPG.');
+          }
+        });
+
+        // Download PNG
+        els.downloadPngBtn.addEventListener('click', async () => {
+          try {
+            const blob = await exportCleanBlob('image/png');
+            triggerDownload(blob, 'cleaned-signature.png');
+            showToast('Downloaded cleaned-signature.png');
+          } catch (_) {
+            showToast('Could not export PNG.');
+          }
+        });
+
+        // Primary Action: Send to Exam Resizer ->
+        els.handoffBtn.addEventListener('click', async () => {
+          if (!state.hasImage) return;
+          els.handoffBtn.disabled = true;
+          try {
+            const blob = await exportCleanBlob('image/jpeg', 0.95);
+            await HandoffBridge.saveLatest(blob, 'cleaned-signature.jpg');
+            window.location.href = '/tools/exam-photo-resizer/?from=cleaner';
+          } catch (err) {
+            els.handoffBtn.disabled = false;
+            showToast('Browser storage blocked handoff—please use Download JPG.');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
+
