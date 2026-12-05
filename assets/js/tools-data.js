@@ -353,11 +353,11 @@
 
   const TOOL_CATEGORIES = [
     'All',
-    'Writing & SEO',
-    'Networking',
-    'Creators',
     'Electronics',
+    'Networking',
     'Gaming',
+    'Creators',
+    'Writing & SEO',
     'Exam & Student Kit',
   ];
 

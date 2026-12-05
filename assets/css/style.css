@@ -274,3 +274,14 @@ html.dark .mt-hub-cta {
 html.dark .mt-hub-card:hover .mt-hub-title {
   color: var(--hub-accent-dark);
 }
+
+.mt-hub-chip {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+html.dark .mt-hub-chip {
+  background-color: #27272a;
+  color: #d4d4d8;
+  border-color: #3f3f46;
+}
