@@ -2882,6 +2882,114 @@
         applyPreset('ssc_sig');
         resetChecklist();
 
+        // =====================================================================
+        // 9. CROSS-TOOL INDEXEDDB HANDOFF RECEIVER (mohit_tools_bridge)
+        // =====================================================================
+        (function consumeCrossToolBridge() {
+          if (!window.indexedDB) return;
+
+          var urlParams;
+          try {
+            urlParams = new URLSearchParams(window.location.search);
+          } catch (_) {
+            urlParams = null;
+          }
+
+          var requestedPreset = urlParams ? (urlParams.get('preset') || '') : '';
+          var validPresetIds = EXAM_PRESETS.map(function (item) { return item.id; });
+          if (requestedPreset && validPresetIds.indexOf(requestedPreset) !== -1) {
+            applyPreset(requestedPreset);
+          }
+
+          var openReq = window.indexedDB.open('mohit_tools_bridge', 1);
+          openReq.onupgradeneeded = function (event) {
+            var db = event.target.result;
+            if (!db.objectStoreNames.contains('pending_files')) {
+              db.createObjectStore('pending_files');
+            }
+          };
+
+          openReq.onsuccess = function () {
+            var db = openReq.result;
+            if (!db.objectStoreNames.contains('pending_files')) {
+              db.close();
+              return;
+            }
+
+            var tx = db.transaction('pending_files', 'readwrite');
+            var store = tx.objectStore('pending_files');
+            var getReq = store.get('latest');
+
+            getReq.onsuccess = function () {
+              var record = getReq.result;
+              if (!record || !record.blob) {
+                db.close();
+                return;
+              }
+
+              // Ignore stale payloads older than 15 minutes
+              if (record.ts && Date.now() - record.ts > 15 * 60 * 1000) {
+                store.delete('latest');
+                db.close();
+                return;
+              }
+
+              var rawName = record.filename || 'imported-exam-file.jpg';
+              var lowerName = rawName.toLowerCase();
+
+              // Auto-select matching preset if not explicitly passed via ?preset=
+              if (!requestedPreset || validPresetIds.indexOf(requestedPreset) === -1) {
+                if (lowerName.indexOf('thumb') !== -1) {
+                  applyPreset('neet_thumb');
+                } else if (
+                  lowerName.indexOf('photo') !== -1 ||
+                  lowerName.indexOf('dop') !== -1 ||
+                  lowerName.indexOf('passport') !== -1
+                ) {
+                  applyPreset('ssc_photo');
+                } else {
+                  applyPreset('ssc_sig');
+                }
+              }
+
+              switchTab('photo');
+
+              var mime = record.blob.type || 'image/jpeg';
+              var fileObj;
+              try {
+                fileObj = new File([record.blob], rawName, { type: mime, lastModified: Date.now() });
+              } catch (_) {
+                fileObj = record.blob;
+                fileObj.name = rawName;
+              }
+
+              // Delete key after reading so normal reloads start clean
+              store.delete('latest');
+              db.close();
+
+              handleSelectedPhotoFile(fileObj);
+
+              // Show a subtle floating confirmation toast
+              var toast = document.createElement('div');
+              toast.setAttribute('role', 'status');
+              toast.className =
+                'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg transition-opacity duration-300';
+              toast.textContent = 'Loaded "' + rawName + '" from Exam & Student Kit';
+              document.body.appendChild(toast);
+              setTimeout(function () {
+                toast.style.opacity = '0';
+                setTimeout(function () {
+                  if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 320);
+              }, 3400);
+            };
+
+            getReq.onerror = function () {
+              db.close();
+            };
+          };
+        })();
+
         // Expose pure helper functions in window.__examResizerEngine for automated tests
         window.__examResizerEngine = {
           EXAM_PRESETS: EXAM_PRESETS,
