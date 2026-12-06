@@ -402,14 +402,14 @@
         <!-- 3. Tabbed Exam Preset Selector -->
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div role="tablist" aria-label="Exam preset categories" class="inline-flex items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+            <div role="tablist" aria-label="Exam preset categories" class="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-stretch sm:items-center p-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
               <button
                 id="tabArmy"
                 type="button"
                 role="tab"
                 aria-selected="true"
                 data-tab="army"
-                class="preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm"
+                class="preset-tab flex items-center justify-center text-center leading-tight px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors sm:whitespace-nowrap bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm"
               >
                 Indian Army (18)
               </button>
@@ -419,7 +419,7 @@
                 role="tab"
                 aria-selected="false"
                 data-tab="civilian"
-                class="preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                class="preset-tab flex items-center justify-center text-center leading-tight px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors sm:whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
               >
                 UPSC / SSC / Bank
               </button>
@@ -429,7 +429,7 @@
                 role="tab"
                 aria-selected="false"
                 data-tab="all"
-                class="preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
+                class="preset-tab flex items-center justify-center text-center leading-tight px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors sm:whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
               >
                 All Exams
               </button>
@@ -1529,9 +1529,9 @@
           var isSelected = t.getAttribute('data-tab') === tabName;
           t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
           if (isSelected) {
-            t.className = 'preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm';
+            t.className = 'preset-tab flex items-center justify-center text-center leading-tight px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors sm:whitespace-nowrap bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm';
           } else {
-            t.className = 'preset-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100';
+            t.className = 'preset-tab flex items-center justify-center text-center leading-tight px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors sm:whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100';
           }
         }
         renderPresets();
