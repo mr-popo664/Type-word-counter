@@ -261,16 +261,10 @@
           </svg>
           <span>mohit-tools.com</span>
         </a>
-        <span class="hidden sm:inline text-zinc-300 dark:text-zinc-700 select-none shrink-0" aria-hidden="true">/</span>
-        <span class="hidden sm:inline text-sm font-medium text-zinc-600 dark:text-zinc-400 truncate">Exam Age &amp; Army Eligibility</span>
       </div>
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <a href="/tools/pdf-target-kb/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800/90 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200/90 dark:border-zinc-700/80 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
-          <span>PDF Merger</span>
-          <span aria-hidden="true">↗</span>
-        </a>
         <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark theme" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
           <!-- Sun Icon (shown in dark mode) -->
           <svg id="iconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -681,35 +675,7 @@
 
     <!-- Editorial Section 2: Complete Indian Army Age Limit Reference Table -->
     <section aria-labelledby="army-table-heading" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2">
-        <div class="space-y-1">
-          <h2 id="army-table-heading" class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            Indian Army All Entries — Age Limit, Gender &amp; Qualification Table (2026–27)
-          </h2>
-          <p class="text-sm text-zinc-600 dark:text-zinc-400">
-            Click &ldquo;Load &rarr;&rdquo; on any row to populate the calculator with that entry&rsquo;s official age rule and uniform zero-relaxation setting.
-          </p>
-        </div>
-      </div>
-
-      <div class="studio-card rounded-2xl overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#0B0D12] text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                <th scope="col" class="py-3 px-4">Indian Army Entry</th>
-                <th scope="col" class="py-3 px-4 whitespace-nowrap">Age Limit</th>
-                <th scope="col" class="py-3 px-4">Gender &amp; Marital Status</th>
-                <th scope="col" class="py-3 px-4">Minimum Qualification</th>
-                <th scope="col" class="py-3 px-4 text-right">Calculator</th>
-              </tr>
-            </thead>
-            <tbody id="armyTableBody" class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80 text-xs sm:text-sm">
-              <!-- Populated by JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <table class="hidden" aria-hidden="true"><tbody id="armyTableBody"></tbody></table>
 
       <!-- Two Practical Rule Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
