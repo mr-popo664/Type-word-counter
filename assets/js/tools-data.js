@@ -101,6 +101,17 @@
       iconSvg:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
     },
+  {
+    id: 'cbom-quantum-risk-scanner',
+    title: 'CBOM & Quantum Risk Scanner',
+    shortTitle: 'CBOM & Quantum Risk',
+    description: 'Offline scanner for package.json, requirements.txt, go.mod, pom.xml & NGINX/OpenSSL configs. Audits Shor vs. Grover risks against NIST IR 8547 and exports CycloneDX 1.6/1.7 CBOM JSON.',
+    url: '/tools/cbom-quantum-risk-scanner/',
+    category: 'networking',
+    categoryLabel: 'Networking',
+    badge: 'PQC · CBOM',
+    keywords: ['cbom', 'cyclonedx', 'post-quantum', 'nist ir 8547', 'shor', 'grover', 'hndl', 'rsa', 'ecdsa', 'ml-kem', 'ml-dsa']
+  },
     {
       id: 'safe-zone-checker',
       title: 'TikTok, Reels & Shorts Safe-Zone Overlay Checker',

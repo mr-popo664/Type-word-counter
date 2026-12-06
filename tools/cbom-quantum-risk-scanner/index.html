@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBOM Generator, Viewer &amp; Post-Quantum Risk Scanner (Offline)</title>
+  <meta name="description" content="Auto-scan package.json, requirements.txt, go.mod, pom.xml &amp; NGINX/OpenSSL configs or inspect existing CBOM JSON offline. Export CycloneDX 1.6/1.7 CBOM &amp; PQC fixes." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/cbom-quantum-risk-scanner/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohit-tools.com/tools/cbom-quantum-risk-scanner/" />
+  <meta property="og:site_name" content="mohit-tools.com" />
+  <meta property="og:title" content="CBOM Generator, Viewer &amp; Post-Quantum Risk Scanner (Offline)" />
+  <meta property="og:description" content="Auto-scan package.json, requirements.txt, go.mod, pom.xml &amp; NGINX/OpenSSL configs or inspect existing CBOM JSON offline. Export CycloneDX 1.6/1.7 CBOM &amp; PQC fixes." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CBOM Generator, Viewer &amp; Post-Quantum Risk Scanner (Offline)" />
+  <meta name="twitter:description" content="Auto-scan package.json, requirements.txt, go.mod, pom.xml &amp; NGINX/OpenSSL configs or inspect existing CBOM JSON offline. Export CycloneDX 1.6/1.7 CBOM &amp; PQC fixes." />
+
+  <!-- Pre-paint dark mode check -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('mt_theme');
+        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Shared Site Stylesheet -->
+  <link rel="stylesheet" href="/assets/css/style.css" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+
+  <!-- Unified JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mohit-tools.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Networking",
+            "item": "https://mohit-tools.com/category/networking/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "CBOM & Quantum Risk Scanner",
+            "item": "https://mohit-tools.com/tools/cbom-quantum-risk-scanner/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "CBOM Generator, Viewer & Post-Quantum Risk Scanner",
+        "url": "https://mohit-tools.com/tools/cbom-quantum-risk-scanner/",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "SecurityApplication",
+        "operatingSystem": "Any (100% Client-Side Web Browser)",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Offline client-side scanner for package.json, requirements.txt, go.mod, pom.xml, NGINX/OpenSSL configs, and existing CycloneDX 1.6/1.7 CBOM JSON. Classifies Shor vs. Grover quantum threats against NIST IR 8547 and NSA CNSA 2.0.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Offline scanning of package.json, requirements.txt, go.mod, pom.xml, and NGINX/OpenSSL configs",
+          "Existing CycloneDX 1.6 and 1.7 CBOM JSON viewer and auditor",
+          "Shor vs. Grover threat classification mapped to NIST IR 8547 (October 2026) and NSA CNSA 2.0",
+          "Interactive Mosca's Theorem (X + Y > Z) Harvest Now, Decrypt Later risk calculator",
+          "Copy-paste NIST FIPS 203/204/205 PQC remediation patches"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between an SBOM and a CycloneDX CBOM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An SBOM (Software Bill of Materials) inventories software packages and library dependencies, whereas a CycloneDX CBOM (Cryptographic Bill of Materials, introduced in CycloneDX 1.6 and extended in 1.7) specifically inventories cryptographic-asset components—algorithms, key lengths, OIDs, TLS protocols, cipher suites, and key material—inside cryptoProperties so security teams can audit post-quantum migration readiness."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this CBOM scanner upload my package.json, go.mod, or NGINX config to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every parsing rule, FileReader import, CycloneDX CBOM generator, and NIST IR 8547 compliance check executes 100% locally in your browser using vanilla JavaScript. Zero manifest data, server configs, or CBOM JSON files ever leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which algorithms are completely broken by Shor's algorithm vs. weakened by Grover's algorithm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shor's algorithm runs in polynomial time on a Cryptographically Relevant Quantum Computer (CRQC) and completely breaks asymmetric public-key cryptography including RSA, ECDSA, ECDHE, Ed25519, Ed448, X25519, DSA, and finite-field Diffie-Hellman (DHE). Grover's algorithm provides a quadratic speedup on brute-force search, halving effective symmetric key strength (e.g., reducing AES-128 from 128-bit to ~64-bit security) and weakening collision/preimage margins on smaller hashes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does NIST IR 8547 deprecate RSA-2048, ECDSA, and Ed25519?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under NIST IR 8547 (Transition to Post-Quantum Cryptography Standards, October 2026), quantum-vulnerable public-key algorithms such as RSA, ECDSA, Ed25519, X25519, and Diffie-Hellman are scheduled to be deprecated after 2030 and completely disallowed after 2035. For U.S. national security systems, NSA CNSA 2.0 mandates PQC support in new software and networking acquisitions starting January 1, 2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I paste an existing CycloneDX cbom.json file to audit its quantum readiness?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select 'Inspect Existing CBOM JSON' or paste any CycloneDX 1.6 or 1.7 CBOM JSON directly into the scanner. The engine auto-detects bomFormat: 'CycloneDX', evaluates every cryptographic-asset and cryptoProperties entry for Shor/Grover exposure, calculates your Quantum Readiness Score, and generates targeted PQC remediation patches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I migrate to pure ML-KEM/ML-DSA or hybrid X25519MLKEM768 first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For TLS 1.3 and key establishment, industry standards (IETF, Chrome, Cloudflare, OpenSSL 3.5+, and Go 1.24+) recommend deploying hybrid X25519MLKEM768 first so connections retain classical X25519 security alongside FIPS 203 ML-KEM-768 protection against Harvest Now, Decrypt Later attacks. For code signing and long-lived PKI roots, plan phased dual-signing or migration to pure ML-DSA-65/87 (FIPS 204) or SLH-DSA (FIPS 205)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AES-128 still quantum-safe, or do I need AES-256-GCM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AES-128 is weakened by Grover's algorithm to an effective ~64-bit quantum security margin, which falls below NSA CNSA 2.0 and high-assurance post-quantum targets. Upgrading symmetric encryption to AES-256-GCM (or ChaCha20-Poly1305) and hashing to SHA-384 or SHA-512 restores a >=128-bit post-quantum security margin."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I calculate the TLS packet size impact after replacing RSA/ECDSA with ML-KEM and ML-DSA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Post-quantum algorithms use larger public keys, ciphertexts, and signatures (for example, X25519MLKEM768 adds ~1,184 bytes to ClientHello, and ML-DSA-65 signatures are 3,309 bytes compared to 64-byte ECDSA). Use the linked PQC TLS Handshake Overhead Calculator on mohit-tools.com to model MTU fragmentation, TCP IW10 round trips, and handshake latency before rolling out TLS changes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Fallback & self-contained enhancement rules alongside /assets/css/style.css */
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    code, pre, textarea.font-mono, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .mt-grid-backdrop {
+      background-image:
+        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(2, 132, 199, 0.12), transparent 70%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+    html.dark .mt-grid-backdrop {
+      background-image:
+        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 70%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+    }
+    .mt-adsense-buffer {
+      min-height: 2.5rem;
+      margin: 2.5rem auto;
+      max-width: 72rem;
+    }
+    input[type="range"].mt-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].mt-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #0284C7;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    html.dark input[type="range"].mt-range::-webkit-slider-thumb {
+      background: #38BDF8;
+      border-color: #131620;
+    }
+    input[type="range"].mt-range::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"].mt-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #0284C7;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+    }
+    html.dark input[type="range"].mt-range::-moz-range-thumb {
+      background: #38BDF8;
+      border-color: #131620;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ping {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-[#0B0D12] text-[#0F172A] dark:text-[#F4F4F5] antialiased selection:bg-[#0284C7]/20 dark:selection:bg-[#38BDF8]/25">
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="mt-grid-backdrop border-b border-[#E2E8F0] dark:border-[#252A3A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-4 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/category/networking/" class="hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors">Networking</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-[#0F172A] dark:text-[#F4F4F5]">CBOM &amp; Quantum Risk Scanner</li>
+          </ol>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div class="max-w-3xl">
+            <!-- Live Pulsing Status Badge -->
+            <div class="inline-flex items-start sm:items-center gap-2.5 px-3 py-1.5 sm:py-1 rounded-lg sm:rounded-full border border-[#E2E8F0] dark:border-[#252A3A] bg-white/90 dark:bg-[#131620]/90 text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide text-slate-700 dark:text-slate-200 mb-4 max-w-full">
+              <span class="relative flex h-2 w-2 mt-1 sm:mt-0 shrink-0" aria-hidden="true">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span class="leading-snug">100% CLIENT-SIDE · NIST IR 8547 (OCT 2026) · CYCLONEDX 1.6 / 1.7 CBOM</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F4F4F5]" style="text-wrap: balance;">
+              Cryptographic Bill of Materials (CBOM) &amp; Quantum Risk Scanner
+            </h1>
+
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Audit <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">package.json</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">requirements.txt</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">go.mod</code>, <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">pom.xml</code>, NGINX/OpenSSL configs, or existing CycloneDX <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">cbom.json</code> files completely offline with zero data uploads.
+            </p>
+          </div>
+
+          <!-- Direct Link Pill to PQC Overhead Calculator -->
+          <div class="shrink-0 max-w-full">
+            <a href="/tools/pqc-overhead-calculator/"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[#0284C7]/30 dark:border-[#38BDF8]/30 bg-white dark:bg-[#131620] text-[#0284C7] dark:text-[#38BDF8] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors sm:whitespace-nowrap max-w-full">
+              <span>PQC TLS Handshake Overhead Calculator</span>
+              <span aria-hidden="true" class="shrink-0">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workbench -->
+    <section aria-label="CBOM Scanner Workbench" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN (5 cols): Input + HNDL Calculator -->
+        <div class="lg:col-span-5 min-w-0 flex flex-col gap-6">
+
+          <!-- Input Card -->
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">Manifest, Config, or CBOM Input</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Parsed strictly in local browser memory</p>
+              </div>
+              <span id="detected-format-badge" class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-[#0284C7] dark:text-[#38BDF8] whitespace-nowrap">
+                Detected: Node.js (package.json)
+              </span>
+            </div>
+
+            <!-- Format Selector & File Actions -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-3">
+              <div class="sm:col-span-7">
+                <label for="format-select" class="sr-only">Input format</label>
+                <select id="format-select"
+                        class="w-full h-10 px-3 rounded-lg text-xs sm:text-sm font-medium bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-[#0F172A] dark:text-[#F4F4F5] focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8]">
+                  <option value="auto">Auto-Detect Format</option>
+                  <option value="nodejs">Node.js (package.json)</option>
+                  <option value="python">Python (requirements.txt)</option>
+                  <option value="go">Go (go.mod)</option>
+                  <option value="java">Java (pom.xml)</option>
+                  <option value="nginx">NGINX / Apache / OpenSSL Config</option>
+                  <option value="cbom">Existing CycloneDX CBOM JSON</option>
+                </select>
+              </div>
+              <div class="sm:col-span-5 flex items-center gap-2">
+                <input id="file-upload-input" type="file" accept=".json,.txt,.mod,.xml,.conf,.cfg,.pem,.toml" class="sr-only" />
+                <button id="upload-file-btn" type="button"
+                        class="flex-1 h-10 px-3 rounded-lg text-xs font-semibold border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] hover:border-[#0284C7] dark:hover:border-[#38BDF8] text-[#0F172A] dark:text-[#F4F4F5] transition-colors whitespace-nowrap">
+                  Load File
+                </button>
+                <button id="clear-input-btn" type="button"
+                        class="h-10 px-3 rounded-lg text-xs font-semibold border border-[#E2E8F0] dark:border-[#252A3A] bg-transparent hover:bg-[#F1F5F9] dark:hover:bg-[#1A1E2B] text-slate-600 dark:text-slate-300 transition-colors whitespace-nowrap">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- 6 Sample Presets -->
+            <div class="mb-3">
+              <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-2">Load Sample Preset:</span>
+              <div class="flex flex-wrap gap-1.5" role="group" aria-label="Sample input presets">
+                <button type="button" data-preset="nodejs" class="preset-btn px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors whitespace-nowrap">
+                  Node.js (package.json)
+                </button>
+                <button type="button" data-preset="python" class="preset-btn px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors whitespace-nowrap">
+                  Python (requirements.txt)
+                </button>
+                <button type="button" data-preset="go" class="preset-btn px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors whitespace-nowrap">
+                  Go (go.mod)
+                </button>
+                <button type="button" data-preset="java" class="preset-btn px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors whitespace-nowrap">
+                  Java (pom.xml)
+                </button>
+                <button type="button" data-preset="nginx" class="preset-btn px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors whitespace-nowrap">
+                  NGINX + OpenSSL TLS
+                </button>
+                <button type="button" data-preset="cbom" class="preset-btn px-2.5 py-1.5 rounded-md text-xs font-medium border border-[#4F46E5]/30 dark:border-[#818CF8]/30 bg-[#4F46E5]/10 dark:bg-[#818CF8]/10 text-[#4F46E5] dark:text-[#818CF8] hover:border-[#4F46E5] dark:hover:border-[#818CF8] transition-colors whitespace-nowrap">
+                  Inspect Existing CBOM JSON
+                </button>
+              </div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="mb-3">
+              <label for="scanner-input" class="sr-only">Paste manifest, server config, or CycloneDX CBOM JSON</label>
+              <textarea id="scanner-input" rows="12" spellcheck="false"
+                        placeholder="Paste package.json, requirements.txt, go.mod, pom.xml, NGINX/OpenSSL config, or an existing CycloneDX 1.6/1.7 cbom.json..."
+                        class="w-full p-3.5 rounded-lg font-mono text-xs leading-relaxed bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-[#0F172A] dark:text-[#F4F4F5] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8] resize-y"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                Offline engine · No network payload sent
+              </span>
+              <button id="scan-now-btn" type="button"
+                      class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0284C7] hover:bg-[#0369A1] dark:bg-[#38BDF8] dark:hover:bg-[#0EA5E9] text-white dark:text-[#0B0D12] transition-colors whitespace-nowrap">
+                Scan Cryptographic Assets
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive HNDL Mosca's Theorem Risk Calculator -->
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">
+                  "Harvest Now, Decrypt Later" (HNDL) Calculator
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Mosca's Theorem: <span class="font-mono font-semibold text-[#0F172A] dark:text-[#F4F4F5]">X + Y &gt; Z</span>
+                </p>
+              </div>
+              <span id="hndl-risk-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide bg-[#F43F5E]/15 text-[#E11D48] dark:text-[#FB7185] border border-[#F43F5E]/30 whitespace-nowrap">
+                CRITICAL HNDL EXPOSURE
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Slider X -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <label for="slider-x" class="font-medium text-slate-700 dark:text-slate-300">
+                    Data Confidentiality Shelf-Life (X)
+                  </label>
+                  <span id="slider-x-val" class="font-mono font-semibold tabular-nums text-[#0284C7] dark:text-[#38BDF8]">10 yrs</span>
+                </div>
+                <input id="slider-x" type="range" min="1" max="25" step="1" value="10"
+                       class="mt-range w-full bg-[#E2E8F0] dark:bg-[#252A3A]" />
+                <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1 tabular-nums">
+                  <span>1 yr</span>
+                  <span>12 yrs</span>
+                  <span>25 yrs</span>
+                </div>
+              </div>
+
+              <!-- Slider Y -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <label for="slider-y" class="font-medium text-slate-700 dark:text-slate-300">
+                    PQC Migration &amp; Rollout Time (Y)
+                  </label>
+                  <span id="slider-y-val" class="font-mono font-semibold tabular-nums text-[#0284C7] dark:text-[#38BDF8]">2.0 yrs</span>
+                </div>
+                <input id="slider-y" type="range" min="0.5" max="5" step="0.5" value="2"
+                       class="mt-range w-full bg-[#E2E8F0] dark:bg-[#252A3A]" />
+                <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1 tabular-nums">
+                  <span>0.5 yr</span>
+                  <span>2.5 yrs</span>
+                  <span>5.0 yrs</span>
+                </div>
+              </div>
+
+              <!-- Slider Z -->
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <label for="slider-z" class="font-medium text-slate-700 dark:text-slate-300">
+                    Estimated CRQC Horizon (Z)
+                  </label>
+                  <span id="slider-z-val" class="font-mono font-semibold tabular-nums text-[#4F46E5] dark:text-[#818CF8]">2031 (5 yrs)</span>
+                </div>
+                <input id="slider-z" type="range" min="2030" max="2036" step="1" value="2031"
+                       class="mt-range w-full bg-[#E2E8F0] dark:bg-[#252A3A]" />
+                <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1 tabular-nums">
+                  <span>2030</span>
+                  <span>2033</span>
+                  <span>2036</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formula Comparison Box -->
+            <div class="mt-4 p-3.5 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono mb-2 tabular-nums">
+                <span id="hndl-equation-left" class="font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+                  X + Y = 12.0 yrs
+                </span>
+                <span id="hndl-equation-op" class="font-bold text-[#F43F5E]">&gt;</span>
+                <span id="hndl-equation-right" class="font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+                  Z Horizon = 5.0 yrs (2031)
+                </span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#E2E8F0] dark:bg-[#252A3A] overflow-hidden mb-2.5">
+                <div id="hndl-bar" class="h-full rounded-full bg-[#F43F5E] transition-all duration-200" style="width: 100%;"></div>
+              </div>
+              <p id="hndl-guidance" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Data encrypted with RSA/ECDSA today remains sensitive for 10 years, extending past the 2031 CRQC horizon by 7.0 years. Prioritize hybrid X25519MLKEM768 key exchange immediately.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (7 cols): Live Audit Results + CycloneDX CBOM + Remediation -->
+        <div class="lg:col-span-7 min-w-0 flex flex-col gap-5">
+
+          <!-- Compliance Readiness Strip -->
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Framework Compliance Snapshot:</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">
+                  <span class="text-slate-500 dark:text-slate-400">NIST IR 8547:</span>
+                  <span id="badge-nist" class="font-mono font-semibold text-[#E11D48] dark:text-[#FB7185]">AT RISK</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">
+                  <span class="text-slate-500 dark:text-slate-400">NSA CNSA 2.0:</span>
+                  <span id="badge-cnsa" class="font-mono font-semibold text-[#D97706] dark:text-[#FBBF24]">TRANSITION</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]">
+                  <span class="text-slate-500 dark:text-slate-400">CERT-In / RBI CBOM:</span>
+                  <span id="badge-certin" class="font-mono font-semibold text-[#059669] dark:text-[#34D399]">CBOM EXPORTED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 KPI Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Quantum Readiness</div>
+              <div id="kpi-score" class="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#0284C7] dark:text-[#38BDF8]">0%</div>
+              <div id="kpi-score-sub" class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">0 assets scanned</div>
+            </div>
+            <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Shor-Broken (Asym)</div>
+              <div id="kpi-shor" class="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#F43F5E]">0</div>
+              <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Critical · Replace PQC</div>
+            </div>
+            <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Grover / Legacy</div>
+              <div id="kpi-grover" class="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#F59E0B]">0</div>
+              <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Upgrade key/hash size</div>
+            </div>
+            <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4">
+              <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Quantum-Safe</div>
+              <div id="kpi-safe" class="mt-1.5 text-2xl font-bold font-mono tabular-nums text-[#10B981]">0</div>
+              <div class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">FIPS 203/204 · 256-bit</div>
+            </div>
+          </div>
+
+          <!-- 3-Tab Output Panel -->
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden">
+            <!-- Tab Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 pt-3.5 pb-0 border-b border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9]/60 dark:bg-[#1A1E2B]/60">
+              <div role="tablist" aria-label="Audit Output Views" class="flex items-center gap-1 overflow-x-auto">
+                <button id="tab-btn-findings" role="tab" type="button" aria-selected="true" aria-controls="panel-findings" data-tab="findings"
+                        class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-[#0284C7] dark:border-[#38BDF8] text-[#0284C7] dark:text-[#38BDF8] whitespace-nowrap shrink-0 transition-colors">
+                  Risk Findings &amp; NIST IR 8547
+                </button>
+                <button id="tab-btn-cbom" role="tab" type="button" aria-selected="false" aria-controls="panel-cbom" data-tab="cbom"
+                        class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-[#F4F4F5] whitespace-nowrap shrink-0 transition-colors">
+                  CycloneDX CBOM JSON
+                </button>
+                <button id="tab-btn-patches" role="tab" type="button" aria-selected="false" aria-controls="panel-patches" data-tab="patches"
+                        class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-[#F4F4F5] whitespace-nowrap shrink-0 transition-colors">
+                  PQC Remediation Patches
+                </button>
+              </div>
+            </div>
+
+            <!-- Error Banner (hidden by default) -->
+            <div id="scanner-error-banner" role="alert" class="hidden m-4 p-3.5 rounded-lg bg-[#F43F5E]/10 border border-[#F43F5E]/30 text-xs text-[#BE123C] dark:text-[#FDA4AF]">
+              <strong class="font-semibold">Parse Error:</strong>
+              <span id="scanner-error-text"></span>
+            </div>
+
+            <!-- TAB 1: Risk Findings -->
+            <div id="panel-findings" role="tabpanel" aria-labelledby="tab-btn-findings" class="p-4">
+              <!-- Filter Controls -->
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+                <div class="inline-flex items-center p-1 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]" role="group" aria-label="Filter findings by severity">
+                  <button type="button" data-filter="all" class="filter-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-[#131620] text-[#0F172A] dark:text-[#F4F4F5] shadow-sm whitespace-nowrap">All</button>
+                  <button type="button" data-filter="critical" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap">Critical</button>
+                  <button type="button" data-filter="warning" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap">Warning</button>
+                  <button type="button" data-filter="safe" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap">Safe</button>
+                </div>
+                <span id="findings-count-label" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">0 findings</span>
+              </div>
+
+              <!-- Empty State -->
+              <div id="findings-empty-state" class="hidden py-10 px-4 text-center rounded-lg border border-dashed border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9]/50 dark:bg-[#1A1E2B]/40">
+                <p class="text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">No cryptographic assets detected yet</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                  Paste a dependency manifest, NGINX/OpenSSL configuration, or existing CycloneDX CBOM JSON, or select one of the 6 sample presets on the left.
+                </p>
+              </div>
+
+              <!-- Responsive Findings Table -->
+              <div id="findings-table-wrap" class="overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-[#252A3A]">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-[#F1F5F9] dark:bg-[#1A1E2B] text-slate-600 dark:text-slate-300 border-b border-[#E2E8F0] dark:border-[#252A3A]">
+                      <th scope="col" class="py-2.5 px-2 font-semibold">Detected Asset</th>
+                      <th scope="col" class="py-2.5 px-2 font-semibold">Source Token</th>
+                      <th scope="col" class="py-2.5 px-2 font-semibold">Primitive</th>
+                      <th scope="col" class="py-2.5 px-2 font-semibold">Threat Vector</th>
+                      <th scope="col" class="py-2.5 px-2 font-semibold">NIST IR 8547</th>
+                      <th scope="col" class="py-2.5 px-2 font-semibold">PQC Replacement</th>
+                    </tr>
+                  </thead>
+                  <tbody id="findings-tbody" class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A]"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 2: CycloneDX CBOM JSON -->
+            <div id="panel-cbom" role="tabpanel" aria-labelledby="tab-btn-cbom" class="hidden p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Schema Spec:</span>
+                  <div class="inline-flex items-center p-1 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A]" role="group" aria-label="CycloneDX specification version">
+                    <button type="button" data-spec="1.6" class="spec-toggle-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-white dark:bg-[#131620] text-[#0284C7] dark:text-[#38BDF8] shadow-sm whitespace-nowrap">
+                      CycloneDX 1.6
+                    </button>
+                    <button type="button" data-spec="1.7" class="spec-toggle-btn px-2.5 py-1 rounded-md text-xs font-mono font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap">
+                      CycloneDX 1.7
+                    </button>
+                  </div>
+                </div>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">ECMA-424 · cryptographic-asset</span>
+              </div>
+              <pre id="cbom-json-output" class="p-3.5 rounded-lg font-mono text-xs leading-relaxed bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-[#0F172A] dark:text-[#F4F4F5] overflow-x-auto max-h-[460px]"></pre>
+            </div>
+
+            <!-- TAB 3: Copy-Paste PQC Remediation Patches -->
+            <div id="panel-patches" role="tabpanel" aria-labelledby="tab-btn-patches" class="hidden p-4">
+              <div id="patches-container" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="copy-cbom-btn" type="button"
+                      class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#818CF8] dark:hover:bg-[#6366F1] text-white dark:text-[#0B0D12] transition-colors whitespace-nowrap">
+                Copy CycloneDX CBOM JSON
+              </button>
+              <button id="download-cbom-btn" type="button"
+                      class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] hover:border-[#0284C7] dark:hover:border-[#38BDF8] text-[#0F172A] dark:text-[#F4F4F5] transition-colors whitespace-nowrap">
+                Download cbom.json
+              </button>
+            </div>
+            <a href="/tools/pqc-overhead-calculator/"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0284C7]/10 dark:bg-[#38BDF8]/10 text-[#0284C7] dark:text-[#38BDF8] border border-[#0284C7]/30 dark:border-[#38BDF8]/30 hover:bg-[#0284C7]/20 dark:hover:bg-[#38BDF8]/20 transition-colors sm:whitespace-nowrap max-w-full">
+              <span>Test Replacement Handshake Size in PQC TLS Calculator</span>
+              <span aria-hidden="true" class="shrink-0">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense-safe spacing buffer -->
+    <div class="mt-adsense-buffer" aria-hidden="true"></div>
+
+    <!-- Comprehensive Technical Guide & 8-Item FAQ Grid -->
+    <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 space-y-12">
+
+      <!-- Section 1: What is a CBOM -->
+      <section class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-3">
+          What Is a Cryptographic Bill of Materials (CBOM) in CycloneDX 1.6 &amp; 1.7?
+        </h2>
+        <div class="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p>
+            While a traditional Software Bill of Materials (SBOM) tracks open-source packages and CVEs, a <strong>Cryptographic Bill of Materials (CBOM)</strong> inventories every cryptographic primitive, key size, protocol version, certificate, and Object Identifier (OID) embedded inside your codebase and edge infrastructure. Standardized in <strong>OWASP CycloneDX 1.6 (ECMA-424)</strong> and expanded in <strong>CycloneDX 1.7</strong>, CBOMs model cryptography as first-class <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B]">cryptographic-asset</code> components with structured <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B]">cryptoProperties</code>.
+          </p>
+          <p>
+            In modern DevSecOps pipelines, engineering teams generate raw CBOM artifacts using static analyzers like <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B]">cdxgen</code> or IBM's <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B]">cbomkit</code>, then audit those manifests against post-quantum deadlines. This offline utility serves both workflows: generate an instant CycloneDX 1.6/1.7 CBOM from dependency files and NGINX/OpenSSL configs, or paste an existing <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B]">cbom.json</code> to score quantum readiness locally.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: Shor vs Grover Impact Matrix -->
+      <section class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-3">
+          Shor's Algorithm vs. Grover's Algorithm: Complete Cryptographic Impact Matrix
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">
+          Quantum computers threaten asymmetric and symmetric cryptography in fundamentally different ways. Increasing RSA key sizes to 4096 bits does <em>not</em> defend against Shor's algorithm; only migrating to lattice- or hash-based NIST standards restores long-term security.
+        </p>
+        <div class="overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-[#252A3A]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#F1F5F9] dark:bg-[#1A1E2B] text-slate-700 dark:text-slate-200 border-b border-[#E2E8F0] dark:border-[#252A3A]">
+                <th scope="col" class="py-3 px-4 font-semibold whitespace-nowrap">Algorithm / Protocol</th>
+                <th scope="col" class="py-3 px-4 font-semibold whitespace-nowrap">Category</th>
+                <th scope="col" class="py-3 px-4 font-semibold whitespace-nowrap">Quantum Attack Vector</th>
+                <th scope="col" class="py-3 px-4 font-semibold whitespace-nowrap">Effective Quantum Security</th>
+                <th scope="col" class="py-3 px-4 font-semibold whitespace-nowrap">NIST FIPS / PQC Replacement</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A] text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">RSA-2048 / RSA-3072</td>
+                <td class="py-3 px-4">Asymmetric KEM &amp; Sig</td>
+                <td class="py-3 px-4 text-[#E11D48] dark:text-[#FB7185] font-semibold">Shor's Algorithm</td>
+                <td class="py-3 px-4 font-mono tabular-nums">0-bit (Broken)</td>
+                <td class="py-3 px-4 font-mono">ML-KEM-768 (FIPS 203) / ML-DSA-65 (FIPS 204)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">ECDSA (P-256 / P-384)</td>
+                <td class="py-3 px-4">Digital Signature</td>
+                <td class="py-3 px-4 text-[#E11D48] dark:text-[#FB7185] font-semibold">Shor's Algorithm</td>
+                <td class="py-3 px-4 font-mono tabular-nums">0-bit (Broken)</td>
+                <td class="py-3 px-4 font-mono">ML-DSA-65 / ML-DSA-87 or SLH-DSA (FIPS 205)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">Ed25519 / Ed448</td>
+                <td class="py-3 px-4">Digital Signature</td>
+                <td class="py-3 px-4 text-[#E11D48] dark:text-[#FB7185] font-semibold">Shor's Algorithm</td>
+                <td class="py-3 px-4 font-mono tabular-nums">0-bit (Broken)</td>
+                <td class="py-3 px-4 font-mono">ML-DSA-44 / ML-DSA-65 (FIPS 204)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">X25519 / ECDHE / DHE</td>
+                <td class="py-3 px-4">Key Exchange</td>
+                <td class="py-3 px-4 text-[#E11D48] dark:text-[#FB7185] font-semibold">Shor's Algorithm</td>
+                <td class="py-3 px-4 font-mono tabular-nums">0-bit (Broken)</td>
+                <td class="py-3 px-4 font-mono">X25519MLKEM768 Hybrid or ML-KEM-1024</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">AES-128-GCM</td>
+                <td class="py-3 px-4">Symmetric AEAD</td>
+                <td class="py-3 px-4 text-[#D97706] dark:text-[#FBBF24] font-semibold">Grover's Algorithm</td>
+                <td class="py-3 px-4 font-mono tabular-nums">~64-bit (Weakened)</td>
+                <td class="py-3 px-4 font-mono">AES-256-GCM / ChaCha20-Poly1305</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">AES-256-GCM</td>
+                <td class="py-3 px-4">Symmetric AEAD</td>
+                <td class="py-3 px-4 text-[#059669] dark:text-[#34D399] font-semibold">Grover-Resistant</td>
+                <td class="py-3 px-4 font-mono tabular-nums">128-bit (Safe)</td>
+                <td class="py-3 px-4 font-mono">Retain (CNSA 2.0 Compliant)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">SHA-256</td>
+                <td class="py-3 px-4">Cryptographic Hash</td>
+                <td class="py-3 px-4 text-[#D97706] dark:text-[#FBBF24] font-semibold">Grover / BHT Margin</td>
+                <td class="py-3 px-4 font-mono tabular-nums">128-bit preimage</td>
+                <td class="py-3 px-4 font-mono">SHA-384 / SHA-512 (CNSA 2.0)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-mono font-semibold">SHA-384 / SHA-512</td>
+                <td class="py-3 px-4">Cryptographic Hash</td>
+                <td class="py-3 px-4 text-[#059669] dark:text-[#34D399] font-semibold">Quantum-Safe</td>
+                <td class="py-3 px-4 font-mono tabular-nums">192–256-bit (Safe)</td>
+                <td class="py-3 px-4 font-mono">Retain (CNSA 2.0 Compliant)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 3 & 4: Deadlines + Mosca's Theorem -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-6 sm:p-7">
+          <h2 class="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-3">
+            NIST IR 8547 (Oct 2026), NSA CNSA 2.0 &amp; Regulatory CBOM Deadlines
+          </h2>
+          <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <li>
+              <strong class="text-[#0F172A] dark:text-[#F4F4F5]">January 1, 2027 (NSA CNSA 2.0):</strong> New software, cloud, and networking acquisitions for national security systems must support <code class="font-mono text-xs">ML-KEM-1024</code>, <code class="font-mono text-xs">ML-DSA-87</code>, <code class="font-mono text-xs">AES-256</code>, and <code class="font-mono text-xs">SHA-384/512</code>.
+            </li>
+            <li>
+              <strong class="text-[#0F172A] dark:text-[#F4F4F5]">After 2030 (NIST IR 8547 Deprecation):</strong> Classical asymmetric schemes (RSA, ECDSA, Ed25519, X25519, DH) transition to deprecated status across federal and regulated enterprise stacks.
+            </li>
+            <li>
+              <strong class="text-[#0F172A] dark:text-[#F4F4F5]">After 2035 (NIST IR 8547 Disallowance):</strong> Quantum-vulnerable public-key algorithms are disallowed entirely; 100-day (and moving toward 47-day) TLS certificate lifecycles require automated crypto-agility.
+            </li>
+            <li>
+              <strong class="text-[#0F172A] dark:text-[#F4F4F5]">CERT-In &amp; RBI Financial Mandates:</strong> Banking, payment gateways, and critical infrastructure operators are increasingly required to maintain machine-readable CycloneDX CBOM inventories for third-party audits.
+            </li>
+          </ul>
+        </section>
+
+        <section class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-6 sm:p-7">
+          <h2 class="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-3">
+            How Mosca's Theorem (X + Y &gt; Z) Quantifies "Harvest Now, Decrypt Later" Risk
+          </h2>
+          <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p>
+              Adversaries do not need a quantum computer today to compromise long-lived secrets: passive traffic interception allows attackers to store encrypted TLS sessions or archives now and decrypt them once a Cryptographically Relevant Quantum Computer (CRQC) arrives.
+            </p>
+            <ol class="list-decimal pl-5 space-y-2">
+              <li><strong class="text-[#0F172A] dark:text-[#F4F4F5]">Measure Confidentiality Shelf-Life (X):</strong> Determine how many years intercepted health, financial, or IP records must remain secret (typically 7–20 years).</li>
+              <li><strong class="text-[#0F172A] dark:text-[#F4F4F5]">Estimate Migration Lead Time (Y):</strong> Account for inventorying CBOM assets, upgrading OpenSSL/TLS libraries, re-issuing PKI certificates, and validating MTU budgets.</li>
+              <li><strong class="text-[#0F172A] dark:text-[#F4F4F5]">Compare Against CRQC Horizon (Z):</strong> Whenever <code class="font-mono text-xs">X + Y</code> exceeds the years remaining until <code class="font-mono text-xs">Z</code>, HNDL exposure is already active—prioritize <code class="font-mono text-xs">X25519MLKEM768</code> key exchange first.</li>
+            </ol>
+          </div>
+        </section>
+      </div>
+
+      <!-- Section 5: 8-Item 2-Column Technical FAQ Grid -->
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-6">
+          Frequently Asked Questions: CBOM Generation &amp; Post-Quantum Risk
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              What is the difference between an SBOM and a CycloneDX CBOM?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              An SBOM inventories software packages and library dependencies, whereas a CycloneDX CBOM (introduced in CycloneDX 1.6 and extended in 1.7) specifically inventories <code class="font-mono text-xs">cryptographic-asset</code> components—algorithms, key lengths, OIDs, TLS protocols, and cipher suites—inside <code class="font-mono text-xs">cryptoProperties</code> for quantum risk auditing.
+            </p>
+          </div>
+
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              Does this CBOM scanner upload my package.json, go.mod, or NGINX config to a server?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              No. Every parsing rule, <code class="font-mono text-xs">FileReader</code> import, CycloneDX CBOM generator, and NIST IR 8547 check executes 100% locally in your browser via vanilla JavaScript. Zero manifests, configs, or CBOM JSON files ever leave your device.
+            </p>
+          </div>
+
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              Which algorithms are completely broken by Shor's algorithm vs. weakened by Grover's algorithm?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Shor's algorithm completely breaks asymmetric cryptography—RSA, ECDSA, ECDHE, Ed25519, Ed448, X25519, DSA, and Diffie-Hellman (DHE). Grover's algorithm halves effective symmetric brute-force strength, weakening AES-128 to ~64-bit quantum security and shrinking hash margins on SHA-256.
+            </p>
+          </div>
+
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              When does NIST IR 8547 deprecate RSA-2048, ECDSA, and Ed25519?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Under NIST IR 8547 (October 2026), quantum-vulnerable public-key algorithms including RSA, ECDSA, Ed25519, X25519, and DH are deprecated after <strong>2030</strong> and disallowed after <strong>2035</strong>. NSA CNSA 2.0 additionally mandates PQC readiness in new acquisitions starting January 1, 2027.
+            </p>
+          </div>
+
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              Can I paste an existing CycloneDX cbom.json file to audit its quantum readiness?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Yes. Click <strong>Inspect Existing CBOM JSON</strong> or paste any CycloneDX 1.6/1.7 file into the input area. The scanner auto-detects <code class="font-mono text-xs">bomFormat: "CycloneDX"</code>, evaluates every <code class="font-mono text-xs">cryptographic-asset</code> entry, scores readiness, and builds remediation patches.
+            </p>
+          </div>
+
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              Should I migrate to pure ML-KEM/ML-DSA or hybrid X25519MLKEM768 first?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              For TLS 1.3 key establishment, deploy hybrid <code class="font-mono text-xs">X25519MLKEM768</code> first so connections preserve classical X25519 security alongside FIPS 203 ML-KEM-768 protection against HNDL attacks. For signatures and PKI roots, plan phased migration to pure ML-DSA-65/87 (FIPS 204) or SLH-DSA (FIPS 205).
+            </p>
+          </div>
+
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              Is AES-128 still quantum-safe, or do I need AES-256-GCM?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              AES-128 drops to ~64-bit effective security under Grover's algorithm, which falls below NSA CNSA 2.0 and high-assurance PQC targets. Upgrade symmetric ciphers to <code class="font-mono text-xs">AES-256-GCM</code> (or <code class="font-mono text-xs">ChaCha20-Poly1305</code>) and hashes to <code class="font-mono text-xs">SHA-384</code> or <code class="font-mono text-xs">SHA-512</code>.
+            </p>
+          </div>
+
+          <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] mb-2">
+              How do I calculate the TLS packet size impact after replacing RSA/ECDSA with ML-KEM and ML-DSA?
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Post-quantum keys and signatures are substantially larger (e.g., <code class="font-mono text-xs">X25519MLKEM768</code> adds ~1,184 bytes to ClientHello and <code class="font-mono text-xs">ML-DSA-65</code> signatures are 3,309 bytes). Use the <a href="/tools/pqc-overhead-calculator/" class="text-[#0284C7] dark:text-[#38BDF8] underline underline-offset-2 font-medium">PQC TLS Handshake Overhead Calculator</a> to check MTU fragmentation and round-trip budgets before rollout.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-[#E2E8F0] dark:border-[#252A3A]">
+    <h2 class="text-xl font-bold mb-6">Related Networking &amp; Security Utilities</h2>
+    <div id="related-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="/assets/js/tools-data.js"></script>
+  <script src="/assets/js/layout.js"></script>
+
+  <!-- Pure Vanilla JS CBOM Scanner & PQC Risk Engine -->
+  <script>
+    (function (global) {
+      'use strict';
+
+      // =========================================================================
+      // 1. PRESETS
+      // =========================================================================
+      var PRESETS = {
+        nodejs: {
+          label: 'Node.js (package.json)',
+          appName: 'payments-gateway-api',
+          content: JSON.stringify({
+            name: 'payments-gateway-api',
+            version: '2.4.0',
+            dependencies: {
+              express: '^4.21.2',
+              jsonwebtoken: '^9.0.2',
+              'node-rsa': '^1.1.1',
+              elliptic: '^6.5.7',
+              'crypto-js': '^4.2.0',
+              bcrypt: '^5.1.1',
+              '@noble/post-quantum': '^0.2.1'
+            }
+          }, null, 2)
+        },
+        python: {
+          label: 'Python (requirements.txt)',
+          appName: 'python-auth-worker',
+          content: [
+            'fastapi==0.115.6',
+            'cryptography==44.0.0',
+            'pycryptodome==3.21.0',
+            'paramiko==3.5.0',
+            'pyjwt==2.10.1',
+            'liboqs-python==0.12.0'
+          ].join('\n')
+        },
+        go: {
+          label: 'Go (go.mod)',
+          appName: 'edge-gateway-go',
+          content: [
+            'module github.com/acme/edge-gateway',
+            '',
+            'go 1.24.0',
+            '',
+            'require (',
+            '\tgolang.org/x/crypto v0.33.0',
+            '\tgithub.com/golang-jwt/jwt/v5 v5.2.1',
+            '\tgithub.com/cloudflare/circl v1.6.0',
+            ')'
+          ].join('\n')
+        },
+        java: {
+          label: 'Java (pom.xml)',
+          appName: 'core-ledger-java',
+          content: [
+            '<project>',
+            '  <modelVersion>4.0.0</modelVersion>',
+            '  <groupId>com.acme</groupId>',
+            '  <artifactId>core-ledger</artifactId>',
+            '  <version>3.1.0</version>',
+            '  <dependencies>',
+            '    <dependency>',
+            '      <groupId>org.bouncycastle</groupId>',
+            '      <artifactId>bcprov-jdk18on</artifactId>',
+            '      <version>1.79</version>',
+            '    </dependency>',
+            '    <dependency>',
+            '      <groupId>com.nimbusds</groupId>',
+            '      <artifactId>nimbus-jose-jwt</artifactId>',
+            '      <version>10.0.1</version>',
+            '    </dependency>',
+            '    <dependency>',
+            '      <groupId>io.jsonwebtoken</groupId>',
+            '      <artifactId>jjwt-api</artifactId>',
+            '      <version>0.12.6</version>',
+            '    </dependency>',
+            '  </dependencies>',
+            '</project>'
+          ].join('\n')
+        },
+        nginx: {
+          label: 'NGINX + OpenSSL TLS',
+          appName: 'nginx-edge-tls',
+          content: [
+            'server {',
+            '    listen 443 ssl http2;',
+            '    server_name api.mohit-tools.com;',
+            '',
+            '    ssl_protocols TLSv1.2 TLSv1.3;',
+            '    ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES256-SHA;',
+            '    ssl_ecdh_curve X25519:prime256v1;',
+            '    ssl_prefer_server_ciphers on;',
+            '}',
+            '',
+            '# Certificate provisioning command:',
+            '# openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365'
+          ].join('\n')
+        },
+        cbom: {
+          label: 'Existing CycloneDX CBOM JSON',
+          appName: 'edge-auth-service',
+          content: JSON.stringify({
+            $schema: 'http://cyclonedx.org/schema/bom-1.6.schema.json',
+            bomFormat: 'CycloneDX',
+            specVersion: '1.6',
+            serialNumber: 'urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79',
+            version: 1,
+            metadata: {
+              timestamp: '2026-11-15T10:30:00Z',
+              component: {
+                type: 'application',
+                name: 'edge-auth-service',
+                version: '4.2.0'
+              }
+            },
+            components: [
+              {
+                type: 'cryptographic-asset',
+                'bom-ref': 'crypto-rsa-2048',
+                name: 'RSA-2048',
+                cryptoProperties: {
+                  assetType: 'algorithm',
+                  algorithmProperties: {
+                    primitive: 'signature',
+                    parameterSetIdentifier: '2048',
+                    classicalSecurityLevel: 112,
+                    nistQuantumSecurityLevel: 0
+                  },
+                  oid: '1.2.840.113549.1.1.11'
+                }
+              },
+              {
+                type: 'cryptographic-asset',
+                'bom-ref': 'crypto-ecdsa-p256',
+                name: 'ECDSA-P256',
+                cryptoProperties: {
+                  assetType: 'algorithm',
+                  algorithmProperties: {
+                    primitive: 'signature',
+                    parameterSetIdentifier: '256',
+                    classicalSecurityLevel: 128,
+                    nistQuantumSecurityLevel: 0
+                  },
+                  oid: '1.2.840.10045.4.3.2'
+                }
+              },
+              {
+                type: 'cryptographic-asset',
+                'bom-ref': 'crypto-aes-128-gcm',
+                name: 'AES-128-GCM',
+                cryptoProperties: {
+                  assetType: 'algorithm',
+                  algorithmProperties: {
+                    primitive: 'ae',
+                    parameterSetIdentifier: '128',
+                    classicalSecurityLevel: 128,
+                    nistQuantumSecurityLevel: 1
+                  },
+                  oid: '2.16.840.1.101.3.4.1.6'
+                }
+              },
+              {
+                type: 'cryptographic-asset',
+                'bom-ref': 'crypto-ml-kem-768',
+                name: 'ML-KEM-768',
+                cryptoProperties: {
+                  assetType: 'algorithm',
+                  algorithmProperties: {
+                    primitive: 'kem',
+                    parameterSetIdentifier: '768',
+                    classicalSecurityLevel: 192,
+                    nistQuantumSecurityLevel: 3
+                  },
+                  oid: '2.16.840.1.101.3.4.4.2'
+                }
+              }
+            ]
+          }, null, 2)
+        }
+      };
+
+      // =========================================================================
+      // 2. CLASSIFICATION KNOWLEDGE BASE
+      // =========================================================================
+      var FORMAT_LABELS = {
+        nodejs: 'Node.js (package.json)',
+        python: 'Python (requirements.txt)',
+        go: 'Go (go.mod)',
+        java: 'Java (pom.xml)',
+        nginx: 'NGINX / Apache / OpenSSL Config',
+        cbom: 'Existing CycloneDX CBOM JSON',
+        unknown: 'Generic Config / Text'
+      };
+
+      var PACKAGE_RULES = [
+        // Node.js
+        {
+          match: /^node-rsa$/i,
+          ecosystem: 'nodejs',
+          asset: 'RSA-2048/4096 (node-rsa)',
+          primitive: 'kem',
+          param: '2048',
+          classicalBits: 112,
+          quantumLevel: 0,
+          oid: '1.2.840.113549.1.1.1',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-KEM-768 (FIPS 203) / ML-DSA-65 (FIPS 204)'
+        },
+        {
+          match: /^jsonwebtoken$/i,
+          ecosystem: 'nodejs',
+          asset: 'JWT Asymmetric (RS256 / ES256)',
+          primitive: 'signature',
+          param: '2048',
+          classicalBits: 112,
+          quantumLevel: 0,
+          oid: '1.2.840.113549.1.1.11',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-DSA-65 (FIPS 204) / Hybrid JWS'
+        },
+        {
+          match: /^elliptic$/i,
+          ecosystem: 'nodejs',
+          asset: 'ECDSA / ECDH (P-256 / secp256k1)',
+          primitive: 'keyagree',
+          param: '256',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.2.840.10045.3.1.7',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-DSA-65 / X25519MLKEM768'
+        },
+        {
+          match: /^crypto-js$/i,
+          ecosystem: 'nodejs',
+          asset: 'AES-128 / Legacy Hash Helpers (crypto-js)',
+          primitive: 'ae',
+          param: '128',
+          classicalBits: 128,
+          quantumLevel: 1,
+          oid: '2.16.840.1.101.3.4.1.2',
+          severity: 'warning',
+          category: 'grover',
+          threat: "Grover's Algorithm",
+          nistStatus: 'Grover Margin Halved (~64-bit)',
+          replacement: 'WebCrypto AES-256-GCM & SHA-384'
+        },
+        {
+          match: /^bcrypt(js)?$/i,
+          ecosystem: 'nodejs',
+          asset: 'Blowfish KDF (bcrypt)',
+          primitive: 'kdf',
+          param: '128',
+          classicalBits: 128,
+          quantumLevel: 3,
+          oid: '1.3.6.1.4.1.3029.1.2',
+          severity: 'safe',
+          category: 'safe',
+          threat: 'Quantum-Safe',
+          nistStatus: 'No Shor Break (Consider Argon2id)',
+          replacement: 'Retain / Upgrade to Argon2id'
+        },
+        {
+          match: /^@noble\/post-quantum$/i,
+          ecosystem: 'nodejs',
+          asset: 'ML-KEM & ML-DSA (@noble/post-quantum)',
+          primitive: 'kem',
+          param: '768',
+          classicalBits: 192,
+          quantumLevel: 3,
+          oid: '2.16.840.1.101.3.4.4.2',
+          severity: 'safe',
+          category: 'safe',
+          threat: 'Quantum-Safe',
+          nistStatus: 'FIPS 203 / 204 / 205 Compliant',
+          replacement: 'No Action Required (PQC Ready)'
+        },
+        {
+          match: /^jose$/i,
+          ecosystem: 'nodejs',
+          asset: 'JOSE Asymmetric Signing (RS256/ES256/EdDSA)',
+          primitive: 'signature',
+          param: '256',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.2.840.10045.4.3.2',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-DSA-65 (FIPS 204) when JWA finalized'
+        },
+        {
+          match: /^(md5|sha1)$/i,
+          ecosystem: 'nodejs',
+          asset: 'Legacy Broken Hash (MD5/SHA-1)',
+          primitive: 'hash',
+          param: '128',
+          classicalBits: 64,
+          quantumLevel: 0,
+          oid: '1.2.840.113549.2.5',
+          severity: 'critical',
+          category: 'classical',
+          threat: 'Classical Break',
+          nistStatus: 'Disallowed Immediately',
+          replacement: 'SHA-384 / SHA-512'
+        },
+
+        // Python
+        {
+          match: /^cryptography$/i,
+          ecosystem: 'python',
+          asset: 'PyCA RSA / ECDSA / Ed25519 Primitives',
+          primitive: 'signature',
+          param: '2048',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.2.840.113549.1.1.1',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'Pair with liboqs ML-KEM-768 / ML-DSA-65'
+        },
+        {
+          match: /^pycryptodome(x)?$/i,
+          ecosystem: 'python',
+          asset: 'PyCryptodome Mixed Toolkit (RSA/AES-128)',
+          primitive: 'ae',
+          param: '128',
+          classicalBits: 128,
+          quantumLevel: 1,
+          oid: '2.16.840.1.101.3.4.1.6',
+          severity: 'warning',
+          category: 'grover',
+          threat: "Grover's Algorithm",
+          nistStatus: 'Audit Key Sizes (AES-128 Weakened)',
+          replacement: 'Enforce AES-256-GCM & Migrate RSA to ML-KEM'
+        },
+        {
+          match: /^paramiko$/i,
+          ecosystem: 'python',
+          asset: 'SSH KEX / Host Keys (ECDSA/Ed25519/RSA)',
+          primitive: 'keyagree',
+          param: '256',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.3.101.110',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · HNDL SSH Risk',
+          replacement: 'OpenSSH mlkem768x25519-sha256 Hybrid'
+        },
+        {
+          match: /^pyjwt$/i,
+          ecosystem: 'python',
+          asset: 'PyJWT Asymmetric (RS256 / ES256)',
+          primitive: 'signature',
+          param: '256',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.2.840.10045.4.3.2',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-DSA-65 (FIPS 204) / HS384+ Symmetric'
+        },
+        {
+          match: /^liboqs-python$/i,
+          ecosystem: 'python',
+          asset: 'Open Quantum Safe (ML-KEM / ML-DSA / SLH-DSA)',
+          primitive: 'kem',
+          param: '768',
+          classicalBits: 192,
+          quantumLevel: 3,
+          oid: '2.16.840.1.101.3.4.4.2',
+          severity: 'safe',
+          category: 'safe',
+          threat: 'Quantum-Safe',
+          nistStatus: 'FIPS 203 / 204 / 205 Compliant',
+          replacement: 'No Action Required (PQC Ready)'
+        },
+
+        // Go
+        {
+          match: /^golang\.org\/x\/crypto$/i,
+          ecosystem: 'go',
+          asset: 'Ed25519 / X25519 / SSH (x/crypto)',
+          primitive: 'keyagree',
+          param: '25519',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.3.101.110',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'Go 1.24 crypto/mlkem + X25519MLKEM768'
+        },
+        {
+          match: /^github\.com\/golang-jwt\/jwt(\/v\d+)?$/i,
+          ecosystem: 'go',
+          asset: 'Go JWT Asymmetric (RS256 / ES256 / EdDSA)',
+          primitive: 'signature',
+          param: '256',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.2.840.10045.4.3.2',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-DSA-65 (FIPS 204) via circl'
+        },
+        {
+          match: /^github\.com\/cloudflare\/circl$/i,
+          ecosystem: 'go',
+          asset: 'Cloudflare CIRCL (ML-KEM / X25519MLKEM768 / ML-DSA)',
+          primitive: 'kem',
+          param: '768',
+          classicalBits: 192,
+          quantumLevel: 3,
+          oid: '2.16.840.1.101.3.4.4.2',
+          severity: 'safe',
+          category: 'safe',
+          threat: 'Quantum-Safe',
+          nistStatus: 'FIPS 203 / 204 Hybrid Ready',
+          replacement: 'No Action Required (PQC Ready)'
+        },
+
+        // Java
+        {
+          match: /^bcprov-jdk/i,
+          ecosystem: 'java',
+          asset: 'Bouncy Castle Provider (FIPS 203/204 + Legacy)',
+          primitive: 'kem',
+          param: '768',
+          classicalBits: 192,
+          quantumLevel: 3,
+          oid: '2.16.840.1.101.3.4.4.2',
+          severity: 'safe',
+          category: 'safe',
+          threat: 'Quantum-Safe',
+          nistStatus: 'PQC Capable (1.79+ FIPS 203/204)',
+          replacement: 'Use MLKEMParameterSpec / MLDSAParameterSpec'
+        },
+        {
+          match: /^nimbus-jose-jwt$/i,
+          ecosystem: 'java',
+          asset: 'Nimbus JOSE JWT (RS256 / ES256)',
+          primitive: 'signature',
+          param: '256',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.2.840.113549.1.1.11',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-DSA-65 (FIPS 204) JWS Migration'
+        },
+        {
+          match: /^jjwt(-api|-impl|-jackson)?$/i,
+          ecosystem: 'java',
+          asset: 'JJWT Asymmetric Signing (RS256 / ES256)',
+          primitive: 'signature',
+          param: '256',
+          classicalBits: 128,
+          quantumLevel: 0,
+          oid: '1.2.840.10045.4.3.2',
+          severity: 'critical',
+          category: 'shor',
+          threat: "Shor's Algorithm",
+          nistStatus: 'Deprecated >2030 · Disallowed >2035',
+          replacement: 'ML-DSA-65 (FIPS 204) / HS384+ Symmetric'
+        }
+      ];
+
+      // =========================================================================
+      // 3. FORMAT AUTO-DETECTION
+      // =========================================================================
+      function detectFormat(rawText, selectedFormat) {
+        if (selectedFormat && selectedFormat !== 'auto') {
+          return selectedFormat;
+        }
+        var trimmed = (rawText || '').trim();
+        if (!trimmed) return 'unknown';
+
+        // Try JSON first
+        if (trimmed.charAt(0) === '{') {
+          try {
+            var parsed = JSON.parse(trimmed);
+            if (parsed && (parsed.bomFormat === 'CycloneDX' || (Array.isArray(parsed.components) && parsed.specVersion))) {
+              return 'cbom';
+            }
+            if (parsed && (parsed.dependencies || parsed.devDependencies || parsed.peerDependencies || parsed.name)) {
+              return 'nodejs';
+            }
+          } catch (e) {
+            // Check hints if malformed JSON
+            if (/"bomFormat"\s*:\s*"CycloneDX"/i.test(trimmed) || /"cryptoProperties"/i.test(trimmed)) {
+              return 'cbom';
+            }
+            if (/"dependencies"|"devDependencies"/i.test(trimmed)) {
+              return 'nodejs';
+            }
+          }
+        }
+
+        if (/<project[\s>]|<dependency>|artifactId>/i.test(trimmed)) return 'java';
+        if (/^\s*module\s+\S+|\bgo\s+1\.\d+/m.test(trimmed)) return 'go';
+        if (/ssl_protocols|ssl_ciphers|ssl_ecdh_curve|SSLProtocol|SSLCipherSuite|openssl\s+|-----BEGIN/i.test(trimmed)) return 'nginx';
+        if (/^[a-zA-Z0-9_.\-\[\]]+\s*(==|>=|<=|~=|>|<|!=)\s*[^\s]+/m.test(trimmed) || /(cryptography|pycryptodome|paramiko|pyjwt|liboqs-python)/i.test(trimmed)) {
+          return 'python';
+        }
+        return 'nginx';
+      }
+
+      // =========================================================================
+      // 4. ALGORITHM / ASSET CLASSIFIER (USED FOR CONFIG & CBOM AUDIT)
+      // =========================================================================
+      function classifyAlgorithmName(name, primitiveHint, paramHint) {
+        var upper = String(name || '').toUpperCase();
+        var prim = primitiveHint || 'other';
+        var param = paramHint ? String(paramHint) : '';
+
+        // 1. Quantum-Safe PQC / Hybrid
+        if (/X25519MLKEM768|X25519_MLKEM768|KYBER.*X25519/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'keyagree',
+            param: '768',
+            classicalBits: 128,
+            quantumLevel: 3,
+            oid: '1.3.6.1.4.1.22554.5.6',
+            severity: 'safe',
+            category: 'safe',
+            threat: 'Quantum-Safe',
+            nistStatus: 'FIPS 203 Hybrid Ready',
+            replacement: 'No Action Required (Hybrid PQC)'
+          };
+        }
+        if (/ML-?KEM|KYBER/i.test(upper)) {
+          var kemBits = /1024/.test(upper) ? '1024' : (/512/.test(upper) ? '512' : '768');
+          var kemLevel = kemBits === '1024' ? 5 : (kemBits === '512' ? 1 : 3);
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'kem',
+            param: kemBits,
+            classicalBits: kemBits === '1024' ? 256 : 192,
+            quantumLevel: kemLevel,
+            oid: '2.16.840.1.101.3.4.4.2',
+            severity: 'safe',
+            category: 'safe',
+            threat: 'Quantum-Safe',
+            nistStatus: 'FIPS 203 Approved',
+            replacement: 'No Action Required (PQC Ready)'
+          };
+        }
+        if (/ML-?DSA|DILITHIUM/i.test(upper)) {
+          var dsaBits = /87/.test(upper) ? '87' : (/44/.test(upper) ? '44' : '65');
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'signature',
+            param: dsaBits,
+            classicalBits: dsaBits === '87' ? 256 : 192,
+            quantumLevel: dsaBits === '87' ? 5 : 3,
+            oid: '2.16.840.1.101.3.4.3.18',
+            severity: 'safe',
+            category: 'safe',
+            threat: 'Quantum-Safe',
+            nistStatus: 'FIPS 204 Approved',
+            replacement: 'No Action Required (PQC Ready)'
+          };
+        }
+        if (/SLH-?DSA|SPHINCS/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'signature',
+            param: param || '192',
+            classicalBits: 192,
+            quantumLevel: 3,
+            oid: '2.16.840.1.101.3.4.3.20',
+            severity: 'safe',
+            category: 'safe',
+            threat: 'Quantum-Safe',
+            nistStatus: 'FIPS 205 Approved',
+            replacement: 'No Action Required (PQC Ready)'
+          };
+        }
+
+        // 2. Classically Broken (Immediate Fix)
+        if (/\b(MD5|SHA-?1|3DES|DES-CBC3|RC4|TLSV1\.0|TLSV1\.1|SSLV3|SSLV2)\b/i.test(upper) || upper === 'SHA') {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : (/TLS|SSL/i.test(upper) ? 'protocol' : (/MD5|SHA/i.test(upper) ? 'hash' : 'blockcipher')),
+            param: param || 'legacy',
+            classicalBits: 64,
+            quantumLevel: 0,
+            oid: '1.3.14.3.2.26',
+            severity: 'critical',
+            category: 'classical',
+            threat: 'Classical Break',
+            nistStatus: 'Disallowed Immediately',
+            replacement: /TLS|SSL/i.test(upper) ? 'TLS 1.3 + X25519MLKEM768' : (/MD5|SHA/i.test(upper) ? 'SHA-384 / SHA-512' : 'AES-256-GCM')
+          };
+        }
+
+        // 3. Shor-Broken Asymmetric
+        if (/RSA|RS256|RS384|RS512|PS256/i.test(upper)) {
+          var rsaParam = param || ((upper.match(/\d{3,4}/) || [])[0]) || '2048';
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'signature',
+            param: rsaParam,
+            classicalBits: rsaParam === '4096' ? 140 : (rsaParam === '3072' ? 128 : 112),
+            quantumLevel: 0,
+            oid: '1.2.840.113549.1.1.11',
+            severity: 'critical',
+            category: 'shor',
+            threat: "Shor's Algorithm",
+            nistStatus: 'Deprecated >2030 · Disallowed >2035',
+            replacement: prim === 'kem' ? 'ML-KEM-768 (FIPS 203)' : 'ML-DSA-65 (FIPS 204)'
+          };
+        }
+        if (/ECDSA|ES256|ES384|ES512|PRIME256V1|SECP256R1|SECP384R1|SECP521R1/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'signature',
+            param: param || '256',
+            classicalBits: /384/.test(upper) ? 192 : 128,
+            quantumLevel: 0,
+            oid: '1.2.840.10045.4.3.2',
+            severity: 'critical',
+            category: 'shor',
+            threat: "Shor's Algorithm",
+            nistStatus: 'Deprecated >2030 · Disallowed >2035',
+            replacement: 'ML-DSA-65 / ML-DSA-87 (FIPS 204)'
+          };
+        }
+        if (/ED25519|ED448|EDDSA/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'signature',
+            param: /448/.test(upper) ? '448' : '25519',
+            classicalBits: 128,
+            quantumLevel: 0,
+            oid: '1.3.101.112',
+            severity: 'critical',
+            category: 'shor',
+            threat: "Shor's Algorithm",
+            nistStatus: 'Deprecated >2030 · Disallowed >2035',
+            replacement: 'ML-DSA-44 / ML-DSA-65 (FIPS 204)'
+          };
+        }
+        if (/X25519|X448|ECDHE|ECDH|\bDHE\b|\bDSA\b|\bDH\b/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'keyagree',
+            param: param || '256',
+            classicalBits: 128,
+            quantumLevel: 0,
+            oid: '1.3.101.110',
+            severity: 'critical',
+            category: 'shor',
+            threat: "Shor's Algorithm",
+            nistStatus: 'Deprecated >2030 · Disallowed >2035',
+            replacement: 'X25519MLKEM768 / ML-KEM-768 (FIPS 203)'
+          };
+        }
+        if (/TLSV1\.2/i.test(upper)) {
+          return {
+            asset: 'TLSv1.2',
+            primitive: 'protocol',
+            param: '1.2',
+            classicalBits: 128,
+            quantumLevel: 0,
+            oid: '1.3.6.1.5.5.7.6',
+            severity: 'critical',
+            category: 'shor',
+            threat: "Shor's Algorithm",
+            nistStatus: 'No PQC KEX · Deprecated >2030',
+            replacement: 'TLSv1.3 + X25519MLKEM768'
+          };
+        }
+
+        // 4. Grover-Weakened
+        if (/AES-?128|AES128/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'ae',
+            param: '128',
+            classicalBits: 128,
+            quantumLevel: 1,
+            oid: '2.16.840.1.101.3.4.1.6',
+            severity: 'warning',
+            category: 'grover',
+            threat: "Grover's Algorithm",
+            nistStatus: 'Halved to ~64-bit Quantum Security',
+            replacement: 'AES-256-GCM'
+          };
+        }
+        if (/SHA-?256|SHA256/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'hash',
+            param: '256',
+            classicalBits: 256,
+            quantumLevel: 2,
+            oid: '2.16.840.1.101.3.4.2.1',
+            severity: 'warning',
+            category: 'grover',
+            threat: "Grover's Algorithm",
+            nistStatus: 'Reduced Margin (Below CNSA 2.0)',
+            replacement: 'SHA-384 / SHA-512'
+          };
+        }
+
+        // 5. Quantum-Safe Symmetric / Hash / TLS 1.3
+        if (/AES-?256|AES256|CHACHA20/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'ae',
+            param: '256',
+            classicalBits: 256,
+            quantumLevel: 5,
+            oid: '2.16.840.1.101.3.4.1.46',
+            severity: 'safe',
+            category: 'safe',
+            threat: 'Quantum-Safe',
+            nistStatus: 'CNSA 2.0 & NIST Approved',
+            replacement: 'No Action Required'
+          };
+        }
+        if (/SHA-?384|SHA384|SHA-?512|SHA512/i.test(upper)) {
+          return {
+            asset: name,
+            primitive: prim !== 'other' ? prim : 'hash',
+            param: /512/.test(upper) ? '512' : '384',
+            classicalBits: /512/.test(upper) ? 512 : 384,
+            quantumLevel: 5,
+            oid: /512/.test(upper) ? '2.16.840.1.101.3.4.2.3' : '2.16.840.1.101.3.4.2.2',
+            severity: 'safe',
+            category: 'safe',
+            threat: 'Quantum-Safe',
+            nistStatus: 'CNSA 2.0 & NIST Approved',
+            replacement: 'No Action Required'
+          };
+        }
+        if (/TLSV1\.3/i.test(upper)) {
+          return {
+            asset: 'TLSv1.3',
+            primitive: 'protocol',
+            param: '1.3',
+            classicalBits: 256,
+            quantumLevel: 3,
+            oid: '1.3.6.1.5.5.7.6.13',
+            severity: 'safe',
+            category: 'safe',
+            threat: 'Quantum-Safe',
+            nistStatus: 'Supports X25519MLKEM768 Hybrid',
+            replacement: 'Ensure ssl_ecdh_curve X25519MLKEM768'
+          };
+        }
+
+        return null;
+      }
+
+      // =========================================================================
+      // 5. PARSERS PER ECOSYSTEM
+      // =========================================================================
+      function findLineNumber(lines, token) {
+        var lower = String(token || '').toLowerCase();
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].toLowerCase().indexOf(lower) !== -1) {
+            return i + 1;
+          }
+        }
+        return 1;
+      }
+
+      function matchPackageRule(pkgName, versionStr) {
+        for (var i = 0; i < PACKAGE_RULES.length; i++) {
+          if (PACKAGE_RULES[i].match.test(pkgName)) {
+            var rule = Object.assign({}, PACKAGE_RULES[i]);
+            // Special check: older Bouncy Castle < 1.79 lacks full FIPS 203/204 final ML-KEM/ML-DSA
+            if (/^bcprov-jdk/i.test(pkgName) && versionStr) {
+              var m = String(versionStr).match(/(\d+)\.(\d+)/);
+              if (m) {
+                var maj = parseInt(m[1], 10);
+                var min = parseInt(m[2], 10);
+                if (maj < 1 || (maj === 1 && min < 79)) {
+                  rule.severity = 'warning';
+                  rule.category = 'grover';
+                  rule.threat = 'Legacy Provider';
+                  rule.nistStatus = 'Upgrade to >= 1.79 for FIPS 203/204';
+                  rule.replacement = 'Upgrade bcprov-jdk18on to 1.79+';
+                }
+              }
+            }
+            return rule;
+          }
+        }
+        return null;
+      }
+
+      function parseNodePackageJson(text) {
+        var data;
+        try {
+          data = JSON.parse(text);
+        } catch (err) {
+          return { error: 'Invalid package.json syntax: ' + err.message, findings: [] };
+        }
+        var lines = text.split('\n');
+        var deps = Object.assign({}, data.dependencies || {}, data.devDependencies || {}, data.peerDependencies || {});
+        var findings = [];
+        Object.keys(deps).forEach(function (pkg) {
+          var rule = matchPackageRule(pkg, deps[pkg]);
+          if (rule) {
+            var ln = findLineNumber(lines, '"' + pkg + '"');
+            findings.push(Object.assign({}, rule, {
+              sourceToken: 'Line ' + ln + ': "' + pkg + '": "' + deps[pkg] + '"',
+              pkgName: pkg,
+              pkgVersion: String(deps[pkg])
+            }));
+          }
+        });
+        return {
+          error: null,
+          appName: data.name || 'nodejs-application',
+          appVersion: data.version || '1.0.0',
+          findings: findings
+        };
+      }
+
+      function parsePythonRequirements(text) {
+        var lines = text.split('\n');
+        var findings = [];
+        var seen = {};
+        for (var i = 0; i < lines.length; i++) {
+          var raw = lines[i].trim();
+          if (!raw || raw.charAt(0) === '#') continue;
+          var clean = raw.split('#')[0].trim();
+          var m = clean.match(/^([a-zA-Z0-9_.\-]+)(?:\[[^\]]+\])?\s*(?:(==|>=|<=|~=|!=|>|<)\s*([^\s;]+))?/);
+          if (!m) continue;
+          var pkg = m[1].toLowerCase();
+          var ver = m[3] || '';
+          var rule = matchPackageRule(pkg, ver);
+          if (rule && !seen[pkg]) {
+            seen[pkg] = true;
+            findings.push(Object.assign({}, rule, {
+              sourceToken: 'Line ' + (i + 1) + ': ' + clean,
+              pkgName: pkg,
+              pkgVersion: ver || 'latest'
+            }));
+          }
+        }
+        return {
+          error: null,
+          appName: 'python-service',
+          appVersion: '1.0.0',
+          findings: findings
+        };
+      }
+
+      function parseGoMod(text) {
+        var lines = text.split('\n');
+        var findings = [];
+        var seen = {};
+        var moduleName = 'go-service';
+        for (var i = 0; i < lines.length; i++) {
+          var raw = lines[i].trim();
+          if (!raw || raw.indexOf('//') === 0) continue;
+          var modMatch = raw.match(/^module\s+(\S+)/);
+          if (modMatch) {
+            moduleName = modMatch[1].split('/').pop() || moduleName;
+            continue;
+          }
+          var reqMatch = raw.match(/^(?:require\s+)?([^\s()]+)\s+(v[^\s]+)/);
+          if (reqMatch) {
+            var pkg = reqMatch[1];
+            var ver = reqMatch[2];
+            var rule = matchPackageRule(pkg, ver);
+            if (rule && !seen[pkg]) {
+              seen[pkg] = true;
+              findings.push(Object.assign({}, rule, {
+                sourceToken: 'Line ' + (i + 1) + ': ' + pkg + ' ' + ver,
+                pkgName: pkg,
+                pkgVersion: ver
+              }));
+            }
+          }
+        }
+        return {
+          error: null,
+          appName: moduleName,
+          appVersion: '1.0.0',
+          findings: findings
+        };
+      }
+
+      function parseJavaPom(text) {
+        var lines = text.split('\n');
+        var findings = [];
+        var seen = {};
+        var appName = 'java-application';
+        var topArtMatch = text.match(/<artifactId>([^<]+)<\/artifactId>/);
+        if (topArtMatch) appName = topArtMatch[1].trim();
+
+        var depRegex = /<dependency>([\s\S]*?)<\/dependency>/gi;
+        var match;
+        while ((match = depRegex.exec(text)) !== null) {
+          var block = match[1];
+          var artM = block.match(/<artifactId>\s*([^<\s]+)\s*<\/artifactId>/i);
+          if (!artM) continue;
+          var artifact = artM[1].trim();
+          var verM = block.match(/<version>\s*([^<\s]+)\s*<\/version>/i);
+          var ver = verM ? verM[1].trim() : '';
+          var rule = matchPackageRule(artifact, ver);
+          if (rule && !seen[artifact]) {
+            seen[artifact] = true;
+            var ln = findLineNumber(lines, artifact);
+            findings.push(Object.assign({}, rule, {
+              sourceToken: 'Line ' + ln + ': ' + artifact + (ver ? ' (' + ver + ')' : ''),
+              pkgName: artifact,
+              pkgVersion: ver || 'managed'
+            }));
+          }
+        }
+        return {
+          error: null,
+          appName: appName,
+          appVersion: '1.0.0',
+          findings: findings
+        };
+      }
+
+      function parseNginxOpenSSL(text) {
+        var lines = text.split('\n');
+        var findings = [];
+        var seenKey = {};
+
+        function addFinding(assetName, lineNum, tokenText, primHint, paramHint) {
+          var info = classifyAlgorithmName(assetName, primHint, paramHint);
+          if (!info) return;
+          var dedup = info.asset + '|' + info.primitive;
+          if (seenKey[dedup]) return;
+          seenKey[dedup] = true;
+          findings.push(Object.assign({}, info, {
+            sourceToken: 'Line ' + lineNum + ': ' + tokenText
+          }));
+        }
+
+        var tokenPatterns = [
+          { re: /\bX25519MLKEM768\b/gi, asset: 'X25519MLKEM768', prim: 'keyagree' },
+          { re: /\bML-?KEM-?(512|768|1024)\b/gi, asset: null, prim: 'kem' },
+          { re: /\bML-?DSA-?(44|65|87)\b/gi, asset: null, prim: 'signature' },
+          { re: /\bTLSv1\.0\b/gi, asset: 'TLSv1.0', prim: 'protocol' },
+          { re: /\bTLSv1\.1\b/gi, asset: 'TLSv1.1', prim: 'protocol' },
+          { re: /\bTLSv1\.2\b/gi, asset: 'TLSv1.2', prim: 'protocol' },
+          { re: /\bTLSv1\.3\b/gi, asset: 'TLSv1.3', prim: 'protocol' },
+          { re: /\bSSLv[23]\b/gi, asset: null, prim: 'protocol' },
+          { re: /\brsa:(\d{3,4})\b/gi, asset: null, prim: 'signature' },
+          { re: /\bECDHE\b/gi, asset: 'ECDHE', prim: 'keyagree' },
+          { re: /\bDHE\b/gi, asset: 'DHE', prim: 'keyagree' },
+          { re: /\bX25519\b/gi, asset: 'X25519', prim: 'keyagree' },
+          { re: /\bprime256v1\b/gi, asset: 'ECDSA / ECDH (prime256v1)', prim: 'keyagree' },
+          { re: /\bsecp384r1\b/gi, asset: 'ECDSA / ECDH (secp384r1)', prim: 'keyagree' },
+          { re: /\bECDSA\b/gi, asset: 'ECDSA', prim: 'signature' },
+          { re: /\bEd25519\b/gi, asset: 'Ed25519', prim: 'signature' },
+          { re: /\bRSA\b/gi, asset: 'RSA', prim: 'signature' },
+          { re: /\bAES[-_]?128[-_]?GCM\b|\bAES128\b/gi, asset: 'AES-128-GCM', prim: 'ae' },
+          { re: /\bAES[-_]?256[-_]?GCM\b|\bAES256\b/gi, asset: 'AES-256-GCM', prim: 'ae' },
+          { re: /\bCHACHA20[-_]?POLY1305\b/gi, asset: 'ChaCha20-Poly1305', prim: 'ae' },
+          { re: /\b3DES\b|\bDES-CBC3\b|\bRC4\b/gi, asset: null, prim: 'blockcipher' },
+          { re: /\bSHA384\b|\bSHA-384\b/gi, asset: 'SHA-384', prim: 'hash' },
+          { re: /\bSHA512\b|\bSHA-512\b/gi, asset: 'SHA-512', prim: 'hash' },
+          { re: /\bSHA256\b|\bSHA-256\b/gi, asset: 'SHA-256', prim: 'hash' },
+          { re: /-(SHA)\b|\bSHA-?1\b|\bMD5\b/gi, asset: 'SHA-1 / MD5', prim: 'hash' }
+        ];
+
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i];
+          if (!line.trim()) continue;
+          for (var p = 0; p < tokenPatterns.length; p++) {
+            var tp = tokenPatterns[p];
+            tp.re.lastIndex = 0;
+            var m;
+            while ((m = tp.re.exec(line)) !== null) {
+              // Avoid matching X25519 inside X25519MLKEM768
+              if (tp.asset === 'X25519' && /X25519MLKEM768/i.test(line.slice(Math.max(0, m.index - 2), m.index + 16))) {
+                continue;
+              }
+              // Avoid matching RSA inside DHE-RSA if already caught or capture clean token
+              var matchedText = m[0];
+              var assetLabel = tp.asset;
+              var paramVal = '';
+              if (!assetLabel) {
+                if (/^rsa:/i.test(matchedText)) {
+                  paramVal = m[1];
+                  assetLabel = 'RSA-' + paramVal;
+                } else {
+                  assetLabel = matchedText.toUpperCase();
+                }
+              }
+              if (matchedText.indexOf('-SHA') === 0) {
+                assetLabel = 'SHA-1 (Legacy Cipher MAC)';
+                matchedText = 'DHE-RSA-AES256-SHA';
+              }
+              addFinding(assetLabel, i + 1, matchedText, tp.prim, paramVal);
+            }
+          }
+        }
+
+        return {
+          error: null,
+          appName: 'tls-edge-config',
+          appVersion: '1.0.0',
+          findings: findings
+        };
+      }
+
+      function parseExistingCBOM(text) {
+        var data;
+        try {
+          data = JSON.parse(text);
+        } catch (err) {
+          return { error: 'Invalid CycloneDX CBOM JSON: ' + err.message, findings: [] };
+        }
+        if (!data || !Array.isArray(data.components)) {
+          return { error: 'Valid JSON detected, but missing CycloneDX "components" array.', findings: [] };
+        }
+
+        var lines = text.split('\n');
+        var findings = [];
+        data.components.forEach(function (comp, idx) {
+          if (!comp) return;
+          var cp = comp.cryptoProperties || {};
+          var ap = cp.algorithmProperties || {};
+          var isCrypto = comp.type === 'cryptographic-asset' || Boolean(comp.cryptoProperties);
+          if (!isCrypto) return;
+
+          var name = comp.name || comp['bom-ref'] || ('crypto-asset-' + (idx + 1));
+          var classified = classifyAlgorithmName(name, ap.primitive, ap.parameterSetIdentifier);
+          if (!classified) {
+            classified = {
+              asset: name,
+              primitive: ap.primitive || cp.assetType || 'algorithm',
+              param: ap.parameterSetIdentifier || '',
+              classicalBits: ap.classicalSecurityLevel || 128,
+              quantumLevel: typeof ap.nistQuantumSecurityLevel === 'number' ? ap.nistQuantumSecurityLevel : 0,
+              oid: cp.oid || '',
+              severity: (typeof ap.nistQuantumSecurityLevel === 'number' && ap.nistQuantumSecurityLevel >= 1) ? 'safe' : 'critical',
+              category: (typeof ap.nistQuantumSecurityLevel === 'number' && ap.nistQuantumSecurityLevel >= 1) ? 'safe' : 'shor',
+              threat: (typeof ap.nistQuantumSecurityLevel === 'number' && ap.nistQuantumSecurityLevel >= 1) ? 'Quantum-Safe' : "Shor's Algorithm",
+              nistStatus: (typeof ap.nistQuantumSecurityLevel === 'number' && ap.nistQuantumSecurityLevel >= 1) ? 'NIST PQC Level ' + ap.nistQuantumSecurityLevel : 'Deprecated >2030 · Disallowed >2035',
+              replacement: (typeof ap.nistQuantumSecurityLevel === 'number' && ap.nistQuantumSecurityLevel >= 1) ? 'No Action Required' : 'ML-KEM-768 / ML-DSA-65'
+            };
+          } else if (cp.oid) {
+            classified.oid = cp.oid;
+          }
+
+          var ln = findLineNumber(lines, name);
+          findings.push(Object.assign({}, classified, {
+            sourceToken: 'Component #' + (idx + 1) + ' (Line ' + ln + '): ' + name,
+            originalComponent: comp
+          }));
+        });
+
+        var appName = (data.metadata && data.metadata.component && data.metadata.component.name) ? data.metadata.component.name : 'imported-cbom-application';
+        var appVer = (data.metadata && data.metadata.component && data.metadata.component.version) ? data.metadata.component.version : '1.0.0';
+        return {
+          error: null,
+          appName: appName,
+          appVersion: appVer,
+          specVersion: data.specVersion || '1.6',
+          serialNumber: data.serialNumber || null,
+          findings: findings
+        };
+      }
+
+      // =========================================================================
+      // 6. SCORING, COMPLIANCE & CYCLONEDX 1.6 / 1.7 GENERATION
+      // =========================================================================
+      function computeAuditSummary(findings) {
+        var total = findings.length;
+        var shorCount = 0;
+        var groverCount = 0;
+        var classicalCount = 0;
+        var safeCount = 0;
+        var points = 0;
+
+        for (var i = 0; i < total; i++) {
+          var f = findings[i];
+          if (f.category === 'shor') {
+            shorCount++;
+          } else if (f.category === 'classical') {
+            classicalCount++;
+          } else if (f.category === 'grover') {
+            groverCount++;
+            points += 0.45;
+          } else {
+            safeCount++;
+            points += 1.0;
+          }
+        }
+
+        var score = 0;
+        if (total > 0) {
+          var raw = Math.round((points / total) * 100);
+          var penalty = classicalCount * 15;
+          score = Math.max(0, Math.min(100, raw - penalty));
+        }
+
+        var groverOrLegacyCount = groverCount + classicalCount;
+
+        // Multi-framework compliance
+        var nistStatus = { label: 'NO ASSETS', tone: 'neutral' };
+        var cnsaStatus = { label: 'NO ASSETS', tone: 'neutral' };
+        var certinStatus = { label: 'NO ASSETS', tone: 'neutral' };
+
+        if (total > 0) {
+          if (classicalCount > 0) {
+            nistStatus = { label: 'NON-COMPLIANT', tone: 'critical' };
+          } else if (shorCount > 0) {
+            nistStatus = { label: 'AT RISK (2030)', tone: 'critical' };
+          } else if (groverCount > 0) {
+            nistStatus = { label: 'PARTIAL', tone: 'warning' };
+          } else {
+            nistStatus = { label: 'COMPLIANT', tone: 'safe' };
+          }
+
+          if (shorCount === 0 && classicalCount === 0 && groverCount === 0 && safeCount > 0) {
+            cnsaStatus = { label: 'READY (JAN 2027)', tone: 'safe' };
+          } else {
+            cnsaStatus = { label: 'TRANSITION REQ', tone: 'warning' };
+          }
+
+          if (score >= 80 && classicalCount === 0) {
+            certinStatus = { label: 'AUDIT READY', tone: 'safe' };
+          } else {
+            certinStatus = { label: 'CBOM EXPORTED', tone: 'warning' };
+          }
+        }
+
+        return {
+          total: total,
+          score: score,
+          shorCount: shorCount,
+          groverCount: groverCount,
+          classicalCount: classicalCount,
+          groverOrLegacyCount: groverOrLegacyCount,
+          safeCount: safeCount,
+          nist: nistStatus,
+          cnsa: cnsaStatus,
+          certin: certinStatus
+        };
+      }
+
+      function generateUUIDv4() {
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+          return crypto.randomUUID();
+        }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          var r = (Math.random() * 16) | 0;
+          var v = c === 'x' ? r : (r & 0x3) | 0x8;
+          return v.toString(16);
+        });
+      }
+
+      function buildCycloneDXCBOM(scanResult, specVersion) {
+        var spec = specVersion === '1.7' ? '1.7' : '1.6';
+        var serial = scanResult.serialNumber || ('urn:uuid:' + generateUUIDv4());
+        var components = scanResult.findings.map(function (f, idx) {
+          var slug = f.asset.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          var assetType = f.primitive === 'protocol' ? 'protocol' : 'algorithm';
+          var cp = { assetType: assetType };
+          if (assetType === 'algorithm') {
+            cp.algorithmProperties = {
+              primitive: f.primitive || 'other',
+              parameterSetIdentifier: f.param || 'unknown',
+              classicalSecurityLevel: f.classicalBits || 128,
+              nistQuantumSecurityLevel: typeof f.quantumLevel === 'number' ? f.quantumLevel : 0,
+              executionEnvironment: 'software-plain-ram'
+            };
+          } else {
+            cp.protocolProperties = {
+              type: 'tls',
+              version: f.param || '1.3'
+            };
+          }
+          if (f.oid) {
+            cp.oid = f.oid;
+          }
+
+          return {
+            type: 'cryptographic-asset',
+            'bom-ref': 'crypto-' + slug + '-' + (idx + 1),
+            name: f.asset,
+            evidence: {
+              occurrences: [
+                { location: f.sourceToken }
+              ]
+            },
+            cryptoProperties: cp,
+            properties: [
+              { name: 'quantum:threatVector', value: f.threat },
+              { name: 'nist:ir-8547:status', value: f.nistStatus },
+              { name: 'pqc:recommendedReplacement', value: f.replacement }
+            ]
+          };
+        });
+
+        var bom = {
+          $schema: 'http://cyclonedx.org/schema/bom-' + spec + '.schema.json',
+          bomFormat: 'CycloneDX',
+          specVersion: spec,
+          serialNumber: serial,
+          version: 1,
+          metadata: {
+            timestamp: new Date().toISOString(),
+            tools: {
+              components: [
+                {
+                  type: 'application',
+                  name: 'mohit-tools CBOM & Quantum Risk Scanner',
+                  version: '1.0.0'
+                }
+              ]
+            },
+            component: {
+              type: 'application',
+              name: scanResult.appName || 'scanned-application',
+              version: scanResult.appVersion || '1.0.0'
+            }
+          },
+          components: components
+        };
+
+        if (spec === '1.7') {
+          bom.metadata.properties = [
+            { name: 'cbom:complianceProfile', value: 'NIST-IR-8547-2026 / NSA-CNSA-2.0' }
+          ];
+        }
+
+        return bom;
+      }
+
+      // =========================================================================
+      // 7. TAILORED PQC REMEDIATION PATCH GENERATOR
+      // =========================================================================
+      function generateRemediationPatches(format, scanResult) {
+        var patches = [];
+        var findings = scanResult.findings || [];
+        var hasCriticalOrWarn = findings.some(function (f) { return f.severity !== 'safe'; });
+
+        if (!findings.length) {
+          return [{
+            title: 'No Input Scanned Yet',
+            subtitle: 'Load a manifest, config, or CBOM JSON to generate stack-specific PQC patches.',
+            code: '// Select one of the 6 presets or paste your configuration to view copy-paste remediation code.'
+          }];
+        }
+
+        if (format === 'nginx') {
+          patches.push({
+            title: 'NGINX 1.27+ & OpenSSL 3.5+ Hybrid TLS 1.3 Patch',
+            subtitle: 'Eliminates TLSv1.2, SHA-1, DHE, and AES-128-GCM; enforces X25519MLKEM768 hybrid key exchange.',
+            code: [
+              'server {',
+              '    listen 443 ssl;',
+              '    http2 on;',
+              '    server_name api.mohit-tools.com;',
+              '',
+              '    # Disallow TLSv1.2 and legacy SHA-1 / DHE / AES-128 ciphers',
+              '    ssl_protocols TLSv1.3;',
+              '    ssl_ciphers TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256;',
+              '',
+              '    # Hybrid Post-Quantum Key Exchange (OpenSSL 3.5+ / BoringSSL)',
+              '    ssl_ecdh_curve X25519MLKEM768:X25519;',
+              '    ssl_conf_command Groups X25519MLKEM768:mlkem768:X25519;',
+              '}'
+            ].join('\n')
+          });
+          patches.push({
+            title: 'OpenSSL 3.5+ ML-DSA-65 Certificate Key Generation',
+            subtitle: 'Replaces RSA-2048 provisioning with NIST FIPS 204 ML-DSA-65 post-quantum keys.',
+            code: [
+              '# Generate FIPS 204 ML-DSA-65 private key & self-signed cert (OpenSSL 3.5+)',
+              'openssl genpkey -algorithm ML-DSA-65 -out pqc-key.pem',
+              'openssl req -new -x509 -key pqc-key.pem -out pqc-cert.pem -days 90 -subj "/CN=api.mohit-tools.com"'
+            ].join('\n')
+          });
+          return patches;
+        }
+
+        if (format === 'nodejs') {
+          patches.push({
+            title: 'Node.js FIPS 203 ML-KEM-768 & FIPS 204 ML-DSA-65 (@noble/post-quantum)',
+            subtitle: 'Replaces node-rsa and elliptic with audited pure-JS NIST PQC primitives.',
+            code: [
+              "import { ml_kem768 } from '@noble/post-quantum/ml-kem';",
+              "import { ml_dsa65 } from '@noble/post-quantum/ml-dsa';",
+              "import { randomBytes, createCipheriv } from 'node:crypto';",
+              '',
+              '// 1. Key Encapsulation (replaces node-rsa / ECDH)',
+              'const kemKeys = ml_kem768.keygen();',
+              'const { cipherText, sharedSecret } = ml_kem768.encapsulate(kemKeys.publicKey);',
+              'const decapsulated = ml_kem768.decapsulate(cipherText, kemKeys.secretKey);',
+              '',
+              '// 2. Symmetric AEAD with AES-256-GCM (replaces crypto-js AES-128)',
+              'const iv = randomBytes(12);',
+              "const cipher = createCipheriv('aes-256-gcm', sharedSecret.subarray(0, 32), iv);",
+              '',
+              '// 3. Digital Signatures (replaces RS256 / ES256)',
+              'const sigKeys = ml_dsa65.keygen();',
+              "const payload = new TextEncoder().encode('token-claims');",
+              'const signature = ml_dsa65.sign(sigKeys.secretKey, payload);'
+            ].join('\n')
+          });
+          return patches;
+        }
+
+        if (format === 'python') {
+          patches.push({
+            title: 'Python liboqs-python (ML-KEM-768 + ML-DSA-65) & AES-256-GCM',
+            subtitle: 'Migrates legacy PyCA RSA/ECDSA and PyCryptodome AES-128 calls to NIST PQC.',
+            code: [
+              'import os',
+              'import oqs',
+              'from cryptography.hazmat.primitives.ciphers.aead import AESGCM',
+              '',
+              '# 1. ML-KEM-768 Key Exchange (FIPS 203)',
+              'with oqs.KeyEncapsulation("ML-KEM-768") as kem:',
+              '    public_key = kem.generate_keypair()',
+              '    ciphertext, shared_secret = kem.encap_secret(public_key)',
+              '    recovered_secret = kem.decap_secret(ciphertext)',
+              '',
+              '# 2. AES-256-GCM (256-bit key for Grover resistance)',
+              'aesgcm = AESGCM(recovered_secret[:32])',
+              'nonce = os.urandom(12)',
+              'encrypted = aesgcm.encrypt(nonce, b"sensitive-payload", None)',
+              '',
+              '# 3. ML-DSA-65 Signatures (FIPS 204)',
+              'with oqs.Signature("ML-DSA-65") as signer:',
+              '    sig_pub = signer.generate_keypair()',
+              '    signature = signer.sign(b"jwt-or-payload")'
+            ].join('\n')
+          });
+          return patches;
+        }
+
+        if (format === 'go') {
+          patches.push({
+            title: 'Go 1.24+ Standard Library X25519MLKEM768 & Cloudflare CIRCL',
+            subtitle: 'Enables hybrid post-quantum TLS in net/http and FIPS 203 ML-KEM-768 in Go services.',
+            code: [
+              'package main',
+              '',
+              'import (',
+              '\t"crypto/mlkem"',
+              '\t"crypto/tls"',
+              '\t"github.com/cloudflare/circl/sign/mldsa/mldsa65"',
+              ')',
+              '',
+              '// 1. Enforce TLS 1.3 with Hybrid X25519MLKEM768 (Go 1.24+)',
+              'func pqcTLSConfig() *tls.Config {',
+              '\treturn &tls.Config{',
+              '\t\tMinVersion:       tls.VersionTLS13,',
+              '\t\tCurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519},',
+              '\t}',
+              '}',
+              '',
+              '// 2. FIPS 203 ML-KEM-768 & FIPS 204 ML-DSA-65',
+              'func pqcPrimitives() {',
+              '\tdk, _ := mlkem.GenerateKey768()',
+              '\t_, _ = dk.EncapsulationKey().Encapsulate()',
+              '\t_, sk, _ := mldsa65.GenerateKey(nil)',
+              '\t_ = sk',
+              '}'
+            ].join('\n')
+          });
+          return patches;
+        }
+
+        if (format === 'java') {
+          patches.push({
+            title: 'Java Bouncy Castle 1.79+ FIPS 203 (ML-KEM) & FIPS 204 (ML-DSA)',
+            subtitle: 'Replaces Nimbus/JJWT RSA & ECDSA signing with Bouncy Castle JCA PQC providers.',
+            code: [
+              'import java.security.*;',
+              'import org.bouncycastle.jce.provider.BouncyCastleProvider;',
+              'import org.bouncycastle.jcajce.spec.MLKEMParameterSpec;',
+              'import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;',
+              '',
+              'Security.addProvider(new BouncyCastleProvider());',
+              '',
+              '// 1. ML-KEM-768 KeyPairGenerator',
+              'KeyPairGenerator kemGen = KeyPairGenerator.getInstance("ML-KEM", "BC");',
+              'kemGen.initialize(MLKEMParameterSpec.ml_kem_768, new SecureRandom());',
+              'KeyPair kemPair = kemGen.generateKeyPair();',
+              '',
+              '// 2. ML-DSA-65 Digital Signature',
+              'KeyPairGenerator dsaGen = KeyPairGenerator.getInstance("ML-DSA", "BC");',
+              'dsaGen.initialize(MLDSAParameterSpec.ml_dsa_65, new SecureRandom());',
+              'KeyPair sigPair = dsaGen.generateKeyPair();'
+            ].join('\n')
+          });
+          return patches;
+        }
+
+        // Existing CBOM JSON remediation checklist
+        var actionLines = findings
+          .filter(function (f) { return f.severity !== 'safe'; })
+          .map(function (f) {
+            return '- Replace [' + f.asset + '] (' + f.threat + ') -> ' + f.replacement;
+          });
+
+        patches.push({
+          title: 'Targeted CBOM Migration Action Plan',
+          subtitle: hasCriticalOrWarn
+            ? 'Generated from the cryptographic-asset inventory in your CycloneDX CBOM.'
+            : 'All inspected CBOM components meet post-quantum readiness thresholds.',
+          code: (actionLines.length ? actionLines.join('\n') : '# All inspected CBOM assets are Quantum-Safe (FIPS 203/204/205 or 256-bit symmetric).') +
+            '\n\n# Edge TLS 1.3 Baseline (OpenSSL 3.5+ / NGINX):\nssl_protocols TLSv1.3;\nssl_ecdh_curve X25519MLKEM768:X25519;\nssl_ciphers TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256;'
+        });
+        return patches;
+      }
+
+      // =========================================================================
+      // 8. MOSCA'S THEOREM HNDL CALCULATOR
+      // =========================================================================
+      function calculateHNDL(xYears, yYears, zYear, baseYear) {
+        var nowYear = typeof baseYear === 'number' ? baseYear : 2026;
+        var x = parseFloat(xYears) || 10;
+        var y = parseFloat(yYears) || 2;
+        var z = parseInt(zYear, 10) || 2031;
+        var yearsUntilZ = Math.max(0.5, z - nowYear);
+        var xySum = x + y;
+        var deficit = xySum - yearsUntilZ;
+
+        var status = 'safe';
+        var badge = 'WITHIN SAFE WINDOW';
+        var operator = '<';
+        var guidance = 'Combined shelf-life and migration (' + xySum.toFixed(1) + ' yrs) completes ' + Math.abs(deficit).toFixed(1) + ' years ahead of the ' + z + ' CRQC horizon. Continue phased crypto-agility rollout.';
+
+        if (deficit > 0) {
+          status = 'critical';
+          badge = 'CRITICAL HNDL EXPOSURE';
+          operator = '>';
+          guidance = 'Data encrypted with RSA/ECDSA today remains sensitive beyond the ' + z + ' CRQC horizon by ' + deficit.toFixed(1) + ' years. Adversaries harvesting traffic now can decrypt it before your migration finishes—deploy X25519MLKEM768 immediately.';
+        } else if (Math.abs(deficit) <= 2) {
+          status = 'warning';
+          badge = 'HIGH MIGRATION URGENCY';
+          operator = '≈';
+          guidance = 'Only ' + Math.abs(deficit).toFixed(1) + ' years of margin remain before ' + z + '. Any rollout slip creates immediate Harvest Now, Decrypt Later exposure; begin hybrid TLS testing now.';
+        }
+
+        var ratioPct = Math.min(100, Math.round((xySum / Math.max(yearsUntilZ, xySum)) * 100));
+        return {
+          x: x,
+          y: y,
+          z: z,
+          yearsUntilZ: yearsUntilZ,
+          xySum: xySum,
+          deficit: deficit,
+          status: status,
+          badge: badge,
+          operator: operator,
+          guidance: guidance,
+          ratioPct: ratioPct
+        };
+      }
+
+      // =========================================================================
+      // 9. UNIFIED SCAN ENTRYPOINT
+      // =========================================================================
+      function runScan(rawText, selectedFormat) {
+        var trimmed = (rawText || '').trim();
+        if (!trimmed) {
+          return {
+            format: selectedFormat === 'auto' ? 'unknown' : selectedFormat,
+            error: null,
+            appName: 'empty-input',
+            appVersion: '1.0.0',
+            findings: [],
+            summary: computeAuditSummary([])
+          };
+        }
+
+        var format = detectFormat(trimmed, selectedFormat);
+        var parsed;
+        if (format === 'nodejs') {
+          parsed = parseNodePackageJson(trimmed);
+        } else if (format === 'python') {
+          parsed = parsePythonRequirements(trimmed);
+        } else if (format === 'go') {
+          parsed = parseGoMod(trimmed);
+        } else if (format === 'java') {
+          parsed = parseJavaPom(trimmed);
+        } else if (format === 'cbom') {
+          parsed = parseExistingCBOM(trimmed);
+        } else {
+          parsed = parseNginxOpenSSL(trimmed);
+        }
+
+        parsed.format = format;
+        parsed.summary = computeAuditSummary(parsed.findings || []);
+        return parsed;
+      }
+
+      // Expose pure engine for deterministic testing
+      global.CBOMScannerEngine = {
+        PRESETS: PRESETS,
+        FORMAT_LABELS: FORMAT_LABELS,
+        detectFormat: detectFormat,
+        classifyAlgorithmName: classifyAlgorithmName,
+        runScan: runScan,
+        buildCycloneDXCBOM: buildCycloneDXCBOM,
+        generateRemediationPatches: generateRemediationPatches,
+        calculateHNDL: calculateHNDL
+      };
+
+      // =========================================================================
+      // 10. DOM CONTROLLER (RUNS ONLY IN BROWSER DOCUMENT)
+      // =========================================================================
+      if (typeof document === 'undefined') return;
+
+      var state = {
+        selectedFormat: 'auto',
+        activeTab: 'findings',
+        severityFilter: 'all',
+        cbomSpec: '1.6',
+        lastScan: null,
+        lastCBOMString: ''
+      };
+
+      function qs(id) { return document.getElementById(id); }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderComplianceBadge(el, obj) {
+        if (!el) return;
+        el.textContent = obj.label;
+        el.classList.remove(
+          'text-[#E11D48]', 'dark:text-[#FB7185]',
+          'text-[#D97706]', 'dark:text-[#FBBF24]',
+          'text-[#059669]', 'dark:text-[#34D399]',
+          'text-slate-500', 'dark:text-slate-400'
+        );
+        if (obj.tone === 'critical') {
+          el.classList.add('text-[#E11D48]', 'dark:text-[#FB7185]');
+        } else if (obj.tone === 'warning') {
+          el.classList.add('text-[#D97706]', 'dark:text-[#FBBF24]');
+        } else if (obj.tone === 'safe') {
+          el.classList.add('text-[#059669]', 'dark:text-[#34D399]');
+        } else {
+          el.classList.add('text-slate-500', 'dark:text-slate-400');
+        }
+      }
+
+      function renderFindingsTable() {
+        var scan = state.lastScan;
+        var tbody = qs('findings-tbody');
+        var tableWrap = qs('findings-table-wrap');
+        var emptyState = qs('findings-empty-state');
+        var countLabel = qs('findings-count-label');
+
+        if (!scan || !scan.findings || scan.findings.length === 0) {
+          tbody.innerHTML = '';
+          tableWrap.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          countLabel.textContent = '0 findings';
+          return;
+        }
+
+        var filtered = scan.findings.filter(function (f) {
+          if (state.severityFilter === 'all') return true;
+          return f.severity === state.severityFilter;
+        });
+
+        countLabel.textContent = filtered.length + ' of ' + scan.findings.length + ' findings';
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          tableWrap.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        tableWrap.classList.remove('hidden');
+
+        tbody.innerHTML = filtered.map(function (f) {
+          var badgeHtml = '';
+          if (f.severity === 'critical') {
+            badgeHtml = '<span class="inline-flex items-center px-2 py-0.5 rounded font-semibold text-[11px] bg-[#F43F5E]/15 text-[#E11D48] dark:text-[#FB7185] border border-[#F43F5E]/30 whitespace-nowrap">' + escapeHtml(f.threat) + '</span>';
+          } else if (f.severity === 'warning') {
+            badgeHtml = '<span class="inline-flex items-center px-2 py-0.5 rounded font-semibold text-[11px] bg-[#F59E0B]/15 text-[#B45309] dark:text-[#FBBF24] border border-[#F59E0B]/30 whitespace-nowrap">' + escapeHtml(f.threat) + '</span>';
+          } else {
+            badgeHtml = '<span class="inline-flex items-center px-2 py-0.5 rounded font-semibold text-[11px] bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border border-[#10B981]/30 whitespace-nowrap">' + escapeHtml(f.threat) + '</span>';
+          }
+
+          return '<tr class="hover:bg-[#F1F5F9]/70 dark:hover:bg-[#1A1E2B]/70 transition-colors align-top">' +
+            '<td class="py-2.5 px-2 font-semibold text-[#0F172A] dark:text-[#F4F4F5] leading-snug">' + escapeHtml(f.asset) + '</td>' +
+            '<td class="py-2.5 px-2 font-mono text-[11px] text-slate-600 dark:text-slate-300 max-w-[96px] truncate" title="' + escapeHtml(f.sourceToken) + '">' + escapeHtml(f.sourceToken) + '</td>' +
+            '<td class="py-2.5 px-2 font-mono text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">' + escapeHtml(f.primitive) + '</td>' +
+            '<td class="py-2.5 px-2 whitespace-nowrap">' + badgeHtml + '</td>' +
+            '<td class="py-2.5 px-2 text-slate-600 dark:text-slate-300 leading-snug">' + escapeHtml(f.nistStatus) + '</td>' +
+            '<td class="py-2.5 px-2 font-mono text-[11px] text-[#0284C7] dark:text-[#38BDF8] leading-snug">' + escapeHtml(f.replacement) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function renderCBOMTab() {
+        var scan = state.lastScan;
+        if (!scan) return;
+        var bom = buildCycloneDXCBOM(scan, state.cbomSpec);
+        state.lastCBOMString = JSON.stringify(bom, null, 2);
+        qs('cbom-json-output').textContent = state.lastCBOMString;
+      }
+
+      function renderPatchesTab() {
+        var scan = state.lastScan;
+        var container = qs('patches-container');
+        if (!scan) return;
+        var patches = generateRemediationPatches(scan.format, scan);
+        container.innerHTML = patches.map(function (p, idx) {
+          return '<div class="rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9]/60 dark:bg-[#1A1E2B]/60 overflow-hidden">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-[#E2E8F0] dark:border-[#252A3A]">' +
+              '<div>' +
+                '<h3 class="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-[#F4F4F5]">' + escapeHtml(p.title) + '</h3>' +
+                '<p class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHtml(p.subtitle) + '</p>' +
+              '</div>' +
+              '<button type="button" data-patch-idx="' + idx + '" class="copy-patch-btn px-2.5 py-1 rounded-md text-xs font-semibold border border-[#E2E8F0] dark:border-[#252A3A] bg-white dark:bg-[#131620] hover:border-[#0284C7] dark:hover:border-[#38BDF8] text-[#0F172A] dark:text-[#F4F4F5] transition-colors whitespace-nowrap">Copy Patch</button>' +
+            '</div>' +
+            '<pre class="p-3.5 font-mono text-xs leading-relaxed text-[#0F172A] dark:text-[#F4F4F5] overflow-x-auto"><code>' + escapeHtml(p.code) + '</code></pre>' +
+          '</div>';
+        }).join('');
+
+        var copyBtns = container.querySelectorAll('.copy-patch-btn');
+        copyBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-patch-idx'), 10);
+            var code = patches[idx] ? patches[idx].code : '';
+            copyTextWithFeedback(code, btn, 'Copy Patch');
+          });
+        });
+      }
+
+      function copyTextWithFeedback(text, buttonEl, defaultLabel) {
+        function markCopied() {
+          buttonEl.textContent = 'Copied!';
+          setTimeout(function () {
+            buttonEl.textContent = defaultLabel;
+          }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text);
+            markCopied();
+          });
+        } else {
+          fallbackCopy(text);
+          markCopied();
+        }
+      }
+
+      function fallbackCopy(text) {
+        var tmp = document.createElement('textarea');
+        tmp.value = text;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'absolute';
+        tmp.style.left = '-9999px';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(tmp);
+      }
+
+      function executeScanAndRender() {
+        var rawText = qs('scanner-input').value;
+        var result = runScan(rawText, state.selectedFormat);
+        state.lastScan = result;
+
+        // Detected badge
+        var formatLabel = FORMAT_LABELS[result.format] || 'Auto-Detect';
+        qs('detected-format-badge').textContent = 'Detected: ' + formatLabel;
+
+        // Error banner
+        var errBanner = qs('scanner-error-banner');
+        if (result.error) {
+          qs('scanner-error-text').textContent = result.error;
+          errBanner.classList.remove('hidden');
+        } else {
+          errBanner.classList.add('hidden');
+        }
+
+        // KPIs
+        var s = result.summary;
+        var scoreEl = qs('kpi-score');
+        scoreEl.textContent = s.score + '%';
+        scoreEl.classList.remove('text-[#F43F5E]', 'text-[#F59E0B]', 'text-[#10B981]', 'text-[#0284C7]', 'dark:text-[#38BDF8]');
+        if (s.total === 0) {
+          scoreEl.classList.add('text-[#0284C7]', 'dark:text-[#38BDF8]');
+        } else if (s.score >= 80) {
+          scoreEl.classList.add('text-[#10B981]');
+        } else if (s.score >= 45) {
+          scoreEl.classList.add('text-[#F59E0B]');
+        } else {
+          scoreEl.classList.add('text-[#F43F5E]');
+        }
+
+        qs('kpi-score-sub').textContent = s.total + (s.total === 1 ? ' asset scanned' : ' assets scanned');
+        qs('kpi-shor').textContent = String(s.shorCount);
+        qs('kpi-grover').textContent = String(s.groverOrLegacyCount);
+        qs('kpi-safe').textContent = String(s.safeCount);
+
+        // Compliance badges
+        renderComplianceBadge(qs('badge-nist'), s.nist);
+        renderComplianceBadge(qs('badge-cnsa'), s.cnsa);
+        renderComplianceBadge(qs('badge-certin'), s.certin);
+
+        renderFindingsTable();
+        renderCBOMTab();
+        renderPatchesTab();
+      }
+
+      function updateHNDLUI() {
+        var x = qs('slider-x').value;
+        var y = qs('slider-y').value;
+        var z = qs('slider-z').value;
+        var hndl = calculateHNDL(x, y, z, 2026);
+
+        qs('slider-x-val').textContent = hndl.x + (hndl.x === 1 ? ' yr' : ' yrs');
+        qs('slider-y-val').textContent = hndl.y.toFixed(1) + ' yrs';
+        qs('slider-z-val').textContent = hndl.z + ' (' + hndl.yearsUntilZ.toFixed(0) + ' yrs)';
+
+        qs('hndl-equation-left').textContent = 'X + Y = ' + hndl.xySum.toFixed(1) + ' yrs';
+        qs('hndl-equation-op').textContent = hndl.operator;
+        qs('hndl-equation-right').textContent = 'Z Horizon = ' + hndl.yearsUntilZ.toFixed(1) + ' yrs (' + hndl.z + ')';
+        qs('hndl-guidance').textContent = hndl.guidance;
+
+        var badge = qs('hndl-risk-badge');
+        var bar = qs('hndl-bar');
+        var opEl = qs('hndl-equation-op');
+
+        badge.textContent = hndl.badge;
+        badge.className = 'inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide whitespace-nowrap border';
+        bar.className = 'h-full rounded-full transition-all duration-200';
+        opEl.className = 'font-bold';
+
+        if (hndl.status === 'critical') {
+          badge.classList.add('bg-[#F43F5E]/15', 'text-[#E11D48]', 'dark:text-[#FB7185]', 'border-[#F43F5E]/30');
+          bar.classList.add('bg-[#F43F5E]');
+          opEl.classList.add('text-[#F43F5E]');
+        } else if (hndl.status === 'warning') {
+          badge.classList.add('bg-[#F59E0B]/15', 'text-[#B45309]', 'dark:text-[#FBBF24]', 'border-[#F59E0B]/30');
+          bar.classList.add('bg-[#F59E0B]');
+          opEl.classList.add('text-[#F59E0B]');
+        } else {
+          badge.classList.add('bg-[#10B981]/15', 'text-[#047857]', 'dark:text-[#34D399]', 'border-[#10B981]/30');
+          bar.classList.add('bg-[#10B981]');
+          opEl.classList.add('text-[#10B981]');
+        }
+        bar.style.width = hndl.ratioPct + '%';
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(function (btn) {
+          var isTarget = btn.getAttribute('data-tab') === tabName;
+          btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+          if (isTarget) {
+            btn.classList.remove('border-transparent', 'text-slate-600', 'dark:text-slate-400');
+            btn.classList.add('border-[#0284C7]', 'dark:border-[#38BDF8]', 'text-[#0284C7]', 'dark:text-[#38BDF8]');
+          } else {
+            btn.classList.add('border-transparent', 'text-slate-600', 'dark:text-slate-400');
+            btn.classList.remove('border-[#0284C7]', 'dark:border-[#38BDF8]', 'text-[#0284C7]', 'dark:text-[#38BDF8]');
+          }
+        });
+
+        ['findings', 'cbom', 'patches'].forEach(function (name) {
+          var panel = qs('panel-' + name);
+          if (name === tabName) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      function bindEvents() {
+        var inputEl = qs('scanner-input');
+        var formatEl = qs('format-select');
+        var debounceTimer = null;
+
+        inputEl.addEventListener('input', function () {
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(executeScanAndRender, 160);
+        });
+
+        formatEl.addEventListener('change', function () {
+          state.selectedFormat = formatEl.value;
+          executeScanAndRender();
+        });
+
+        qs('scan-now-btn').addEventListener('click', executeScanAndRender);
+
+        function setActivePresetButton(activeKey) {
+          document.querySelectorAll('.preset-btn').forEach(function (b) {
+            var isMatch = b.getAttribute('data-preset') === activeKey;
+            if (isMatch) {
+              b.classList.add('ring-2', 'ring-[#0284C7]', 'dark:ring-[#38BDF8]');
+            } else {
+              b.classList.remove('ring-2', 'ring-[#0284C7]', 'dark:ring-[#38BDF8]');
+            }
+          });
+        }
+
+        qs('clear-input-btn').addEventListener('click', function () {
+          inputEl.value = '';
+          state.selectedFormat = 'auto';
+          formatEl.value = 'auto';
+          setActivePresetButton('');
+          executeScanAndRender();
+          inputEl.focus();
+        });
+
+        // Local FileReader upload
+        var fileInput = qs('file-upload-input');
+        qs('upload-file-btn').addEventListener('click', function () {
+          fileInput.click();
+        });
+        fileInput.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            inputEl.value = String(ev.target.result || '');
+            state.selectedFormat = 'auto';
+            formatEl.value = 'auto';
+            setActivePresetButton('');
+            executeScanAndRender();
+          };
+          reader.readAsText(file);
+          fileInput.value = '';
+        });
+
+        // 6 Presets
+
+        document.querySelectorAll('.preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-preset');
+            var preset = PRESETS[key];
+            if (!preset) return;
+            inputEl.value = preset.content;
+            state.selectedFormat = 'auto';
+            formatEl.value = 'auto';
+            setActivePresetButton(key);
+            executeScanAndRender();
+          });
+        });
+
+        inputEl.addEventListener('input', function () {
+          setActivePresetButton('');
+        });
+
+        // Tabs + keyboard arrow navigation
+        var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+        tabBtns.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') {
+              var next = tabBtns[(idx + 1) % tabBtns.length];
+              next.focus();
+              switchTab(next.getAttribute('data-tab'));
+            } else if (e.key === 'ArrowLeft') {
+              var prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+              prev.focus();
+              switchTab(prev.getAttribute('data-tab'));
+            }
+          });
+        });
+
+        // Severity filter
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.severityFilter = btn.getAttribute('data-filter');
+            filterBtns.forEach(function (b) {
+              var active = b === btn;
+              b.className = active
+                ? 'filter-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-white dark:bg-[#131620] text-[#0F172A] dark:text-[#F4F4F5] shadow-sm whitespace-nowrap'
+                : 'filter-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap';
+            });
+            renderFindingsTable();
+          });
+        });
+
+        // CycloneDX 1.6 / 1.7 toggle
+        var specBtns = document.querySelectorAll('.spec-toggle-btn');
+        specBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.cbomSpec = btn.getAttribute('data-spec');
+            specBtns.forEach(function (b) {
+              var active = b === btn;
+              b.className = active
+                ? 'spec-toggle-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-white dark:bg-[#131620] text-[#0284C7] dark:text-[#38BDF8] shadow-sm whitespace-nowrap'
+                : 'spec-toggle-btn px-2.5 py-1 rounded-md text-xs font-mono font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white whitespace-nowrap';
+            });
+            renderCBOMTab();
+          });
+        });
+
+        // Copy & Download CBOM JSON
+        var copyBtn = qs('copy-cbom-btn');
+        copyBtn.addEventListener('click', function () {
+          copyTextWithFeedback(state.lastCBOMString || '{}', copyBtn, 'Copy CycloneDX CBOM JSON');
+        });
+
+        qs('download-cbom-btn').addEventListener('click', function () {
+          var content = state.lastCBOMString || '{}';
+          var blob = new Blob([content], { type: 'application/json;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'cbom-cyclonedx-' + state.cbomSpec + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+
+        // HNDL Sliders
+        ['slider-x', 'slider-y', 'slider-z'].forEach(function (id) {
+          qs(id).addEventListener('input', updateHNDLUI);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        bindEvents();
+        // Pre-populate default Node.js preset so the workbench is immediately rich & interactive
+        qs('scanner-input').value = PRESETS.nodejs.content;
+        var defaultPresetBtn = document.querySelector('.preset-btn[data-preset="nodejs"]');
+        if (defaultPresetBtn) defaultPresetBtn.classList.add('ring-2', 'ring-[#0284C7]', 'dark:ring-[#38BDF8]');
+        executeScanAndRender();
+        updateHNDLUI();
+      });
+    })(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+</body>
+</html>
+
