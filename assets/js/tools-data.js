@@ -441,9 +441,17 @@
       return others.slice(0, limit);
     }
 
-    const sameCategory = others.filter(function (t) {
-      return t.category === current.category;
-    });
+    const sameCategory = others
+      .filter(function (t) {
+        return t.category === current.category;
+      })
+      .sort(function (a, b) {
+        if (currentToolId === 'cbom-quantum-risk-scanner') {
+          if (a.id === 'pqc-overhead-calculator') return -1;
+          if (b.id === 'pqc-overhead-calculator') return 1;
+        }
+        return 0;
+      });
     const differentCategory = others.filter(function (t) {
       return t.category !== current.category;
     });
