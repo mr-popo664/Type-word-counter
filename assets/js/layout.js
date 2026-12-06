@@ -95,8 +95,8 @@
         const isCurrent = item.key === activeKey;
         const currentAttr = isCurrent ? ' aria-current="page"' : '';
         const textClasses = isCurrent
-          ? 'text-slate-900 font-semibold dark:px-3 dark:py-1.5 dark:rounded-lg dark:bg-white/[0.08] dark:text-white dark:ring-1 dark:ring-white/[0.12] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-          : 'text-slate-600 hover:text-slate-900 dark:px-3 dark:py-1.5 dark:rounded-lg dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/[0.06]';
+          ? 'mt-nav-active text-slate-900 dark:text-zinc-100 font-semibold'
+          : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100';
         return (
           '<a href="' +
           item.href +
@@ -129,29 +129,81 @@
       })
       .join('');
 
+    if (!document.getElementById('mt-dark-navbar-css')) {
+      const navStyle = document.createElement('style');
+      navStyle.id = 'mt-dark-navbar-css';
+      navStyle.textContent =
+        'html.dark #site-header {' +
+        '  background-color: rgba(11, 15, 25, 0.84) !important;' +
+        '  border-bottom-color: rgba(255, 255, 255, 0.08) !important;' +
+        '  backdrop-filter: blur(16px);' +
+        '  -webkit-backdrop-filter: blur(16px);' +
+        '  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.78);' +
+        '}' +
+        'html.dark #site-header .mt-brand-icon {' +
+        '  color: #818cf8;' +
+        '  filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.45));' +
+        '}' +
+        'html.dark #site-header nav[aria-label="Main navigation"] {' +
+        '  gap: 0.375rem;' +
+        '}' +
+        'html.dark #site-header .mt-nav-link {' +
+        '  padding: 0.375rem 0.75rem;' +
+        '  border-radius: 0.5rem;' +
+        '  color: #cbd5e1;' +
+        '  text-decoration: none;' +
+        '}' +
+        'html.dark #site-header .mt-nav-link:hover {' +
+        '  color: #ffffff;' +
+        '  background-color: rgba(255, 255, 255, 0.06);' +
+        '}' +
+        'html.dark #site-header .mt-nav-link.mt-nav-active {' +
+        '  color: #ffffff;' +
+        '  background-color: rgba(255, 255, 255, 0.08);' +
+        '  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);' +
+        '}' +
+        'html.dark #site-header #theme-toggle-btn,' +
+        'html.dark #site-header #mobile-menu-btn {' +
+        '  background-color: rgba(255, 255, 255, 0.05) !important;' +
+        '  border-color: rgba(255, 255, 255, 0.11) !important;' +
+        '  color: #e2e8f0 !important;' +
+        '  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);' +
+        '}' +
+        'html.dark #site-header #theme-toggle-btn:hover,' +
+        'html.dark #site-header #mobile-menu-btn:hover {' +
+        '  background-color: rgba(255, 255, 255, 0.09) !important;' +
+        '  border-color: rgba(129, 140, 248, 0.45) !important;' +
+        '  color: #ffffff !important;' +
+        '}' +
+        'html.dark #site-header [data-theme-icon="sun"] {' +
+        '  color: #fbbf24;' +
+        '}';
+      document.head.appendChild(navStyle);
+    }
+
     headerEl.className =
-      'sticky top-0 z-40 w-full border-b border-slate-200 dark:border-white/[0.08] bg-white/90 dark:bg-[#0B0F19]/80 backdrop-blur-md dark:backdrop-blur-xl dark:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.75)] transition-all';
+      'sticky top-0 z-40 w-full border-b border-slate-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md transition-all';
 
     headerEl.innerHTML =
       '<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">' +
       '  <div class="flex items-center justify-between gap-8 h-16">' +
-      '    <a href="/" class="group flex items-center gap-2.5 text-slate-900 dark:text-white font-bold text-base tracking-tight whitespace-nowrap shrink-0">' +
-      '      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" class="w-7 h-7 shrink-0 text-indigo-600 dark:text-indigo-400 dark:drop-shadow-[0_0_10px_rgba(129,140,248,0.45)] transition-transform group-hover:scale-105" aria-hidden="true">' +
+      '    <a href="/" class="group flex items-center gap-2.5 text-slate-900 dark:text-zinc-100 font-bold text-base tracking-tight whitespace-nowrap shrink-0">' +
+      '      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" class="mt-brand-icon w-7 h-7 shrink-0 text-indigo-600 dark:text-indigo-500 transition-transform group-hover:scale-105" aria-hidden="true">' +
       '        <rect x="2" y="2" width="24" height="24" rx="6" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.75"/>' +
       '        <path d="M8 19V9l6 6 6-6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '      </svg>' +
       '      <span>Mohit Tools</span>' +
       '    </a>' +
-      '    <nav aria-label="Main navigation" class="hidden md:flex items-center gap-7 dark:gap-2">' +
+      '    <nav aria-label="Main navigation" class="hidden md:flex items-center gap-7">' +
       desktopLinksHtml +
       '    </nav>' +
       '    <div class="flex items-center gap-2 shrink-0">' +
-      '      <button id="theme-toggle-btn" type="button" aria-label="Switch to dark mode" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-indigo-400/40 hover:text-slate-900 dark:hover:bg-white/[0.08] dark:hover:text-white dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer">' +
-      '        <svg data-theme-icon="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 hidden text-amber-400" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
+      '      <button id="theme-toggle-btn" type="button" aria-label="Switch to dark mode" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:text-slate-900 dark:hover:text-zinc-100 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer">' +
+      '        <svg data-theme-icon="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' +
       '        <svg data-theme-icon="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>' +
       '        <span data-theme-label>Dark</span>' +
       '      </button>' +
-      '      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-white/[0.1] bg-slate-50 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:bg-white/[0.08] dark:hover:text-white transition-all cursor-pointer">' +
+      '      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100 transition-all cursor-pointer">' +
       '        <svg data-menu-open xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>' +
       '        <svg data-menu-close xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 hidden" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
       '      </button>' +
