@@ -202,15 +202,17 @@
     }
     .mt-grid-backdrop {
       background-image:
+        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(2, 132, 199, 0.12), transparent 70%),
         linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background-size: 100% 100%, 32px 32px, 32px 32px;
     }
     html.dark .mt-grid-backdrop {
       background-image:
+        radial-gradient(ellipse 70% 55% at 50% -10%, rgba(56, 189, 248, 0.12), transparent 70%),
         linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background-size: 100% 100%, 32px 32px, 32px 32px;
     }
     .mt-adsense-buffer {
       min-height: 2.5rem;

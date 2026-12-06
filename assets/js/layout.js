@@ -145,22 +145,34 @@
         '  filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.45));' +
         '}' +
         'html.dark #site-header nav[aria-label="Main navigation"] {' +
-        '  gap: 0.375rem;' +
+        '  gap: 1.75rem;' +
         '}' +
         'html.dark #site-header .mt-nav-link {' +
-        '  padding: 0.375rem 0.75rem;' +
-        '  border-radius: 0.5rem;' +
-        '  color: #cbd5e1;' +
+        '  position: relative;' +
+        '  padding: 0.375rem 0;' +
+        '  background: transparent !important;' +
+        '  box-shadow: none !important;' +
+        '  color: #94a3b8;' +
         '  text-decoration: none;' +
         '}' +
         'html.dark #site-header .mt-nav-link:hover {' +
         '  color: #ffffff;' +
-        '  background-color: rgba(255, 255, 255, 0.06);' +
+        '  background: transparent !important;' +
         '}' +
         'html.dark #site-header .mt-nav-link.mt-nav-active {' +
         '  color: #ffffff;' +
-        '  background-color: rgba(255, 255, 255, 0.08);' +
-        '  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);' +
+        '  background: transparent !important;' +
+        '  box-shadow: none !important;' +
+        '}' +
+        'html.dark #site-header .mt-nav-link.mt-nav-active::after {' +
+        '  content: "";' +
+        '  position: absolute;' +
+        '  left: 0;' +
+        '  right: 0;' +
+        '  bottom: -2px;' +
+        '  height: 2px;' +
+        '  border-radius: 9999px;' +
+        '  background: linear-gradient(90deg, #818cf8, #38bdf8);' +
         '}' +
         'html.dark #site-header #theme-toggle-btn,' +
         'html.dark #site-header #mobile-menu-btn {' +
