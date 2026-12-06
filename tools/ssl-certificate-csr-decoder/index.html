@@ -1,0 +1,3212 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSL Certificate &amp; CSR Decoder — Free Online X.509 PEM/DER &amp; Post-Quantum Inspector</title>
+  <meta name="description" content="Decode X.509 SSL/TLS certificates, multi-cert PEM chains, binary DER files, and PKCS#10 CSRs locally in your browser. Inspect SANs, SPKI SHA-256 pins, CSR key matches, and NIST FIPS 203/204/205 post-quantum compliance." />
+  <meta name="keywords" content="SSL certificate decoder, CSR decoder, X.509 PEM parser, ASN.1 DER explorer, SPKI SHA-256 pin, ML-DSA RFC 9881, SLH-DSA RFC 9909, ML-KEM RFC 9935, post-quantum certificate inspector, NIST IR 8547" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mohit-tools.com/tools/ssl-certificate-csr-decoder/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohit-tools.com/tools/ssl-certificate-csr-decoder/" />
+  <meta property="og:site_name" content="mohit-tools.com" />
+  <meta property="og:title" content="SSL Certificate &amp; CSR Decoder — Free Online X.509 PEM/DER &amp; Post-Quantum Inspector" />
+  <meta property="og:description" content="Client-side ASN.1 DER parser for X.509 certificates, PEM chains, and PKCS#10 CSRs with SPKI SHA-256 pinning, CSR key-match verification, and NIST PQC compliance auditing." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SSL Certificate &amp; CSR Decoder — X.509 &amp; Post-Quantum Inspector" />
+  <meta name="twitter:description" content="Inspect X.509 certificates, chains, CSRs, SPKI pins, and RFC 9881/9909/9935 post-quantum OIDs 100% locally in your browser." />
+
+  <!-- Google Analytics 4 -->
+  <script>
+    window.__mtGaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Structured Data: SoftwareApplication, FAQPage, BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SSL Certificate & CSR Decoder",
+        "url": "https://mohit-tools.com/tools/ssl-certificate-csr-decoder/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript and Web Crypto API",
+        "description": "Free client-side X.509 PEM/DER certificate chain decoder, PKCS#10 CSR inspector, SPKI SHA-256 pin generator, CSR-to-certificate key matcher, ASN.1 TLV explorer, and NIST FIPS 203/204/205 post-quantum compliance auditor.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "mohit-tools.com",
+          "url": "https://mohit-tools.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mohit-tools.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Networking & Security",
+            "item": "https://mohit-tools.com/#networking"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "SSL Certificate & CSR Decoder",
+            "item": "https://mohit-tools.com/tools/ssl-certificate-csr-decoder/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between PEM and DER certificate formats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DER (Distinguished Encoding Rules) is a compact binary ASN.1 serialization of an X.509 certificate or PKCS#10 CSR, commonly saved with .der or .cer extensions. PEM (Privacy-Enhanced Mail) takes those exact DER bytes, Base64-encodes them into 64-character lines, and wraps them in -----BEGIN CERTIFICATE----- and -----END CERTIFICATE----- headers so they can be pasted safely in text files and concatenated into multi-certificate chains."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is an SPKI SHA-256 pin computed and why does it matter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An SPKI SHA-256 pin (pin-sha256) is the Base64-encoded SHA-256 digest of the raw ASN.1 DER bytes of a certificate's SubjectPublicKeyInfo sequence—not the full certificate. Because it hashes only the public key and algorithm identifier, the pin stays identical across certificate renewals as long as the underlying key pair is preserved, making it ideal for HTTP Public Key Pinning, DANE TLSA records, and mobile app pinning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I verify that a CSR matches an issued SSL certificate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A CSR and its issued X.509 certificate share the exact same SubjectPublicKeyInfo (SPKI) structure derived from your private key. By extracting the SPKI DER bytes from both the PKCS#10 CSR and the issued certificate and comparing their SHA-256 digests, you can confirm with cryptographic certainty that the certificate was issued for your CSR's private key without ever exposing the private key itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the RFC 9881 OIDs for ML-DSA in X.509 certificates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 9881 standardizes NIST FIPS 204 Module-Lattice Digital Signature Algorithm (ML-DSA) identifiers for X.509 PKI under the NIST csor arc: ML-DSA-44 uses 2.16.840.1.101.3.4.3.17 (1,312 B public key / 2,420 B signature), ML-DSA-65 uses 2.16.840.1.101.3.4.3.18 (1,952 B public key / 3,309 B signature), and ML-DSA-87 uses 2.16.840.1.101.3.4.3.19 (2,592 B public key / 4,627 B signature). The AlgorithmIdentifier parameters field MUST be absent, and encryption KeyUsage bits such as keyEncipherment are prohibited."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does RFC 9909 define SLH-DSA in X.509 certificates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 9909 specifies all 12 stateless hash-based signature parameter sets from NIST FIPS 205 (SLH-DSA, OIDs 2.16.840.1.101.3.4.3.20 through .31), spanning SHA2 and SHAKE variants at security categories 1, 3, and 5 in both small-signature (s) and fast-signing (f) profiles. While SLH-DSA public keys are compact (32–64 bytes), signatures range from 7,856 to 49,856 bytes, making wire-size inspection critical for TLS handshake fragmentation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What KeyUsage rules apply to ML-KEM certificates under RFC 9935?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 9935 defines NIST FIPS 203 ML-KEM-512 (2.16.840.1.101.3.4.4.1), ML-KEM-768 (.4.2), and ML-KEM-1024 (.4.3) for X.509 key-establishment certificates. Because ML-KEM is a key encapsulation mechanism rather than a signature scheme, the certificate MUST assert keyEncipherment in KeyUsage, MUST NOT assert signing usages like digitalSignature or keyCertSign, and MUST be signed by a Certificate Authority rather than self-signed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the NIST IR 8547 timeline for deprecating RSA and ECDSA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under NIST IR 8547 (Transition to Post-Quantum Cryptography Standards), quantum-vulnerable public-key algorithms including RSA, ECDSA, ECDH, Ed25519, and Ed448 are scheduled to be deprecated after 2030 and disallowed after 2035. Organizations running long-lived PKI hierarchies or handling data vulnerable to Harvest-Now, Decrypt-Later threats are advised to inventory algorithms now and begin hybrid or pure PQC testing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does CA/Browser Forum restrict certificate lifespans to 398, 200, and 47 days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The CA/Browser Forum capped publicly trusted TLS certificates at 398 days in 2020 to limit key-compromise exposure and accelerate cryptographic agility. Follow-on industry roadmaps further shorten maximum validity to 200 days in 2026 and eventually 47 days by 2029, requiring fully automated ACME renewal pipelines and frequent KeyUsage/SAN hygiene checks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    html { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    code, pre, textarea.font-mono, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .custom-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #94A3B8 #F1F5F9;
+    }
+    html.dark .custom-scroll {
+      scrollbar-color: #334155 #131620;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 9999px; }
+    html.dark .custom-scroll::-webkit-scrollbar-track { background: #131620; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+    html.dark .custom-scroll::-webkit-scrollbar-thumb { background: #334155; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] summary .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body data-tool-id="ssl-certificate-csr-decoder" class="min-h-screen overflow-x-hidden bg-[#F8FAFC] text-slate-700 dark:bg-[#0B0D12] dark:text-slate-300 antialiased selection:bg-[#0284C7]/20 dark:selection:bg-[#38BDF8]/20">
+
+  <header id="site-header"></header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+    <!-- Hero Header -->
+    <section class="space-y-3">
+      <p class="text-xs sm:text-sm font-medium text-[#0284C7] dark:text-[#38BDF8] flex flex-wrap items-center gap-2">
+        <span>Networking &amp; Security</span>
+        <span aria-hidden="true" class="text-slate-400 dark:text-slate-600">·</span>
+        <span>X.509 PEM/DER &amp; PKCS#10</span>
+        <span aria-hidden="true" class="text-slate-400 dark:text-slate-600">·</span>
+        <span>RFC 9881 / 9909 / 9935 PQC Auditor</span>
+      </p>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F4F4F5]" style="text-wrap: balance;">
+        SSL Certificate &amp; CSR Decoder
+      </h1>
+      <p class="max-w-3xl text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        Inspect X.509 certificates, full PEM chains, raw Base64, binary <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B]">.der</code> files, and PKCS#10 CSRs directly in your browser. Computes live WebCrypto SPKI SHA-256 pins, verifies CSR-to-certificate key pairs, explores ASN.1 TLV trees, and audits NIST post-quantum readiness.
+      </p>
+    </section>
+
+    <!-- AdSense Top Banner (CLS-safe) -->
+    <div aria-label="Advertisement" class="min-h-[90px] w-full rounded-xl border border-[#E2E8F0]/70 dark:border-[#252A3A]/70 bg-[#F1F5F9]/40 dark:bg-[#131620]/60 flex items-center justify-center overflow-hidden">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%;min-height:90px"
+           data-ad-client="ca-pub-6956638858546916"
+           data-ad-slot="auto"
+           data-ad-format="horizontal"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Interactive Workspace -->
+    <section aria-label="Certificate and CSR Decoder Workspace" class="space-y-6">
+      <!-- Input Card -->
+      <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <label for="pem-input" class="block text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+              Paste PEM, Certificate Chain, Raw Base64, or Drop File
+            </label>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Supports <code class="font-mono">.pem</code>, <code class="font-mono">.crt</code>, <code class="font-mono">.cer</code>, <code class="font-mono">.csr</code>, and binary <code class="font-mono">.der</code> · 100% client-side, zero uploads
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">Sample Presets:</span>
+            <button type="button" data-preset="ecdsa-chain" class="preset-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+              ECDSA P-256 Leaf + Chain
+            </button>
+            <button type="button" data-preset="rsa-csr" class="preset-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+              PKCS#10 CSR (RSA-2048)
+            </button>
+            <button type="button" data-preset="mldsa-65" class="preset-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+              NIST RFC 9881 ML-DSA-65 Cert
+            </button>
+            <button type="button" data-preset="legacy-sha1" class="preset-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+              Legacy SHA-1 / Expired Cert
+            </button>
+          </div>
+        </div>
+
+        <!-- Dropzone + Textarea -->
+        <div id="dropzone-wrapper" class="relative rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F8FAFC] dark:bg-[#0B0D12] transition-colors">
+          <textarea
+            id="pem-input"
+            rows="7"
+            spellcheck="false"
+            aria-label="Certificate or CSR PEM or Base64 input"
+            placeholder="-----BEGIN CERTIFICATE-----&#10;Paste an X.509 certificate, multi-cert PEM chain, PKCS#10 CSR, raw Base64, or drag &amp; drop a .pem / .crt / .csr / .der file here..."
+            class="w-full min-h-[168px] p-3.5 bg-transparent font-mono text-xs leading-relaxed text-[#0F172A] dark:text-[#F4F4F5] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8] rounded-lg custom-scroll resize-y"
+          ></textarea>
+          <div id="drop-overlay" class="hidden pointer-events-none absolute inset-0 rounded-lg bg-[#0284C7]/10 dark:bg-[#38BDF8]/10 border-2 border-dashed border-[#0284C7] dark:border-[#38BDF8] flex items-center justify-center">
+            <span class="px-4 py-2 rounded-lg bg-[#FFFFFF] dark:bg-[#131620] text-sm font-semibold text-[#0284C7] dark:text-[#38BDF8] shadow-sm">
+              Drop PEM, CRT, CER, CSR, or DER file to decode
+            </span>
+          </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="decode-btn" type="button" class="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0284C7] dark:bg-[#38BDF8] text-white dark:text-[#0B0D12] text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+              Decode Input
+            </button>
+            <label for="file-upload-input" class="min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] text-sm font-medium hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Upload File</span>
+              <input id="file-upload-input" type="file" accept=".pem,.crt,.cer,.csr,.der,.txt" class="sr-only" />
+            </label>
+            <button id="toggle-match-btn" type="button" aria-expanded="false" aria-controls="key-match-drawer" class="min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#FFFFFF] dark:bg-[#131620] text-[#0F172A] dark:text-[#F4F4F5] text-sm font-medium hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <span>Verify CSR ↔ Certificate Key Match</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="input-format-hint" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
+            <button id="clear-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#F43F5E] dark:hover:text-[#F43F5E] transition-colors cursor-pointer">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Private Key Safety Notice (shown only when PRIVATE KEY detected) -->
+        <div id="private-key-warning" class="hidden rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-4 py-3 text-xs text-slate-800 dark:text-slate-200">
+          <strong class="font-semibold text-[#F59E0B]">Private Key Block Ignored:</strong> A private key header was detected in your paste and automatically excluded from parsing. Never paste production private keys into online tools—only public certificates and CSRs are needed for inspection.
+        </div>
+
+        <!-- Parse Error Banner -->
+        <div id="parse-error-banner" role="alert" class="hidden rounded-lg border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-4 py-3 text-sm text-[#F43F5E]"></div>
+
+        <!-- CSR <-> Certificate Key Match Drawer -->
+        <div id="key-match-drawer" class="hidden pt-4 border-t border-[#E2E8F0] dark:border-[#252A3A] space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+                CSR ↔ Certificate Public Key Matcher (SPKI SHA-256)
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Paste a second CSR or Certificate below to verify in real time whether both share the exact same underlying public key.
+              </p>
+            </div>
+            <label for="match-file-input" class="min-h-[44px] px-3 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-medium text-[#0F172A] dark:text-[#F4F4F5] inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto">
+              <span>Load Second File</span>
+              <input id="match-file-input" type="file" accept=".pem,.crt,.cer,.csr,.der,.txt" class="sr-only" />
+            </label>
+          </div>
+          <textarea
+            id="match-input"
+            rows="4"
+            spellcheck="false"
+            aria-label="Second certificate or CSR for SPKI key match comparison"
+            placeholder="Paste your issued certificate or CSR here to compare SPKI SHA-256 hashes..."
+            class="w-full p-3 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F8FAFC] dark:bg-[#0B0D12] font-mono text-xs text-[#0F172A] dark:text-[#F4F4F5] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8] custom-scroll"
+          ></textarea>
+          <div id="match-result-box" class="rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] p-3.5 text-xs">
+            Waiting for both primary and secondary inputs to compute SPKI SHA-256 comparison.
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-8 text-center space-y-3">
+        <p class="text-base font-semibold text-[#0F172A] dark:text-[#F4F4F5]">No Certificate or CSR Loaded</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto">
+          Paste any PEM block, raw Base64 string, drop a binary <code class="font-mono">.der</code> file, or click one of the four presets above to inspect X.509 extensions, SPKI pins, and post-quantum compliance.
+        </p>
+      </div>
+
+      <!-- Decoded Output Workspace -->
+      <div id="results-workspace" class="space-y-6 scroll-mt-20">
+        <!-- Multi-Cert Chain Selector -->
+        <div id="chain-selector-bar" class="hidden bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+              Certificate Chain Detected (<span id="chain-count" class="tabular-nums">0</span> items)
+            </span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Select a link in the chain to inspect its extensions and PQC posture</span>
+          </div>
+          <div id="chain-tabs" role="tablist" aria-label="Certificate Chain Items" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Summary & 4-Column Telemetry Banner -->
+        <div class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="summary-type-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#0284C7]/10 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8]">
+                  X.509 v3 Certificate
+                </span>
+                <span id="summary-quantum-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold">
+                  Verdict
+                </span>
+                <span id="summary-validity-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold">
+                  Validity
+                </span>
+              </div>
+              <h2 id="summary-title" class="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-[#F4F4F5] break-words">
+                —
+              </h2>
+              <p id="summary-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 break-words">
+                —
+              </p>
+            </div>
+
+            <!-- Export Buttons -->
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="copy-spki-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+                Copy SPKI Pin
+              </button>
+              <button id="copy-pem-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+                Copy Clean PEM
+              </button>
+              <button id="copy-json-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+                Copy JSON Report
+              </button>
+              <button id="download-json-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#0284C7] dark:bg-[#38BDF8] text-white dark:text-[#0B0D12] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+                Download .json
+              </button>
+            </div>
+          </div>
+
+          <!-- 4-Column Key Metrics -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 pt-2 border-t border-[#E2E8F0] dark:border-[#252A3A]">
+            <div class="min-w-0 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] p-3.5 space-y-1">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Quantum Readiness</div>
+              <div id="kpi-quantum-main" class="text-sm font-bold text-[#0F172A] dark:text-[#F4F4F5] tabular-nums">—</div>
+              <div id="kpi-quantum-sub" class="text-xs text-slate-500 dark:text-slate-400">—</div>
+            </div>
+            <div class="min-w-0 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] p-3.5 space-y-1">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Validity &amp; Lifespan</div>
+              <div id="kpi-validity-main" class="text-sm font-bold text-[#0F172A] dark:text-[#F4F4F5] tabular-nums">—</div>
+              <div id="kpi-validity-sub" class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">—</div>
+            </div>
+            <div class="min-w-0 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] p-3.5 space-y-1">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Public Key &amp; Signature</div>
+              <div id="kpi-key-main" class="text-sm font-bold text-[#0F172A] dark:text-[#F4F4F5] tabular-nums break-words">—</div>
+              <div id="kpi-key-sub" class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">—</div>
+            </div>
+            <div class="min-w-0 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] p-3.5 space-y-1">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">DER Wire Footprint</div>
+              <div id="kpi-wire-main" class="text-sm font-bold text-[#0F172A] dark:text-[#F4F4F5] tabular-nums">—</div>
+              <div class="text-xs">
+                <a href="/tools/pqc-overhead-calculator/" class="font-medium text-[#0284C7] dark:text-[#38BDF8] hover:underline">
+                  Simulate TCP MSS Fragmentation →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View Tabs -->
+        <div role="tablist" aria-label="Decoded Output Sections" class="flex flex-wrap items-center gap-2">
+          <button type="button" role="tab" aria-selected="true" data-tab="overview" class="view-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer">
+            Overview &amp; Identity
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="extensions" class="view-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer">
+            Extensions &amp; SANs (<span id="tab-ext-count" class="tabular-nums">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="auditor" class="view-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer">
+            PQC &amp; RFC Auditor (<span id="tab-audit-count" class="tabular-nums">0</span>)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="asn1" class="view-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer">
+            ASN.1 TLV Tree
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab="raw" class="view-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer">
+            Clean PEM &amp; JSON
+          </button>
+        </div>
+
+        <!-- Tab 1: Overview & Identity -->
+        <div id="panel-overview" role="tabpanel" class="tab-panel grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Subject & Issuer Identity -->
+          <div class="min-w-0 bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-5">
+            <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">Subject &amp; Issuer Distinguished Names</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8] mb-2">Subject DN</div>
+                <dl id="subject-dn-list" class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A] border border-[#E2E8F0] dark:border-[#252A3A] rounded-lg overflow-hidden text-xs"></dl>
+              </div>
+              <div id="issuer-dn-section">
+                <div class="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8] mb-2">Issuer DN</div>
+                <dl id="issuer-dn-list" class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A] border border-[#E2E8F0] dark:border-[#252A3A] rounded-lg overflow-hidden text-xs"></dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fingerprints, Pinning & Public Key -->
+          <div class="min-w-0 bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-5">
+            <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">Cryptographic Fingerprints, SPKI Pin &amp; Key Info</h3>
+            <dl id="crypto-details-list" class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A] border border-[#E2E8F0] dark:border-[#252A3A] rounded-lg overflow-hidden text-xs"></dl>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5]">Public Key Material / Modulus Hex</span>
+                <span id="pubkey-hex-meta" class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums"></span>
+              </div>
+              <pre id="pubkey-hex-dump" class="p-3 rounded-lg bg-[#F1F5F9] dark:bg-[#0B0D12] border border-[#E2E8F0] dark:border-[#252A3A] font-mono text-[11px] leading-relaxed text-[#0F172A] dark:text-slate-300 max-h-44 overflow-auto custom-scroll break-all whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Extensions & SANs -->
+        <div id="panel-extensions" role="tabpanel" class="tab-panel hidden bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">X.509 v3 Extensions &amp; Requested Attributes</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Parsed directly from DER extension OCTET STRING payloads</p>
+            </div>
+          </div>
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto custom-scroll border border-[#E2E8F0] dark:border-[#252A3A] rounded-lg">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5]">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Extension &amp; OID</th>
+                  <th class="py-3 px-4 font-semibold whitespace-nowrap">Critical</th>
+                  <th class="py-3 px-4 font-semibold">Decoded Value</th>
+                </tr>
+              </thead>
+              <tbody id="extensions-table-body" class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A]"></tbody>
+            </table>
+          </div>
+          <!-- Mobile Stacked Cards -->
+          <div id="extensions-mobile-cards" class="md:hidden space-y-3"></div>
+        </div>
+
+        <!-- Tab 3: PQC & RFC Compliance Auditor -->
+        <div id="panel-auditor" role="tabpanel" class="tab-panel hidden bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">2026 Post-Quantum &amp; RFC Compliance Audit</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Automated checks against NIST IR 8547, RFC 9881 (ML-DSA), RFC 9909 (SLH-DSA), RFC 9935 (ML-KEM), and CA/Browser Forum baselines</p>
+            </div>
+          </div>
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto custom-scroll border border-[#E2E8F0] dark:border-[#252A3A] rounded-lg">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead class="bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5]">
+                <tr>
+                  <th class="py-3 px-4 font-semibold whitespace-nowrap">Status</th>
+                  <th class="py-3 px-4 font-semibold">Audit Check</th>
+                  <th class="py-3 px-4 font-semibold">Standard / Reference</th>
+                  <th class="py-3 px-4 font-semibold">Finding &amp; Recommendation</th>
+                </tr>
+              </thead>
+              <tbody id="auditor-table-body" class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A]"></tbody>
+            </table>
+          </div>
+          <!-- Mobile Stacked Cards -->
+          <div id="auditor-mobile-cards" class="md:hidden space-y-3"></div>
+        </div>
+
+        <!-- Tab 4: ASN.1 TLV Tree Explorer -->
+        <div id="panel-asn1" role="tabpanel" class="tab-panel hidden bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">Interactive ASN.1 DER TLV Tree</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Shows byte offset, tag class/type, header + content length, and decoded ASN.1 primitives</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="asn1-expand-all" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+                Expand All
+              </button>
+              <button id="asn1-collapse-all" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] hover:border-[#0284C7] dark:hover:border-[#38BDF8] transition-colors cursor-pointer">
+                Collapse All
+              </button>
+            </div>
+          </div>
+          <div id="asn1-tree-container" class="rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F8FAFC] dark:bg-[#0B0D12] p-3 font-mono text-xs max-h-[540px] overflow-auto custom-scroll"></div>
+        </div>
+
+        <!-- Tab 5: Clean PEM & Raw JSON -->
+        <div id="panel-raw" role="tabpanel" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="min-w-0 bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">Normalized Clean PEM</h3>
+              <button id="copy-clean-pem-inline" type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] cursor-pointer">Copy PEM</button>
+            </div>
+            <pre id="clean-pem-output" class="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0D12] border border-[#E2E8F0] dark:border-[#252A3A] font-mono text-[11px] leading-relaxed text-[#0F172A] dark:text-slate-300 max-h-[420px] overflow-auto custom-scroll"></pre>
+          </div>
+          <div class="min-w-0 bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5]">Decoded JSON Report</h3>
+              <button id="copy-json-inline" type="button" class="min-h-[44px] px-3 py-1.5 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] cursor-pointer">Copy JSON</button>
+            </div>
+            <pre id="raw-json-output" class="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0D12] border border-[#E2E8F0] dark:border-[#252A3A] font-mono text-[11px] leading-relaxed text-[#0F172A] dark:text-slate-300 max-h-[420px] overflow-auto custom-scroll"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AdSense Mid Banner (CLS-safe) -->
+    <div aria-label="Advertisement" class="min-h-[250px] w-full rounded-xl border border-[#E2E8F0]/70 dark:border-[#252A3A]/70 bg-[#F1F5F9]/40 dark:bg-[#131620]/60 flex items-center justify-center overflow-hidden">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%;min-height:250px"
+           data-ad-client="ca-pub-6956638858546916"
+           data-ad-slot="auto"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Technical Reference Matrix -->
+    <section aria-labelledby="oid-matrix-heading" class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-4">
+      <div class="space-y-1">
+        <h2 id="oid-matrix-heading" class="text-xl font-bold text-[#0F172A] dark:text-[#F4F4F5]">
+          X.509 Classical vs. Post-Quantum OID &amp; Wire Size Matrix
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Reference comparison of classical public-key algorithms against finalized NIST FIPS 203, 204, and 205 standards (RFC 9881, RFC 9909, and RFC 9935).
+        </p>
+      </div>
+      <p class="md:hidden text-xs text-[#0284C7] dark:text-[#38BDF8] font-medium">
+        ← Swipe horizontally to view all OID &amp; byte-size columns →
+      </p>
+      <div class="overflow-x-auto custom-scroll border border-[#E2E8F0] dark:border-[#252A3A] rounded-lg">
+        <table class="w-full min-w-[760px] text-left text-xs border-collapse tabular-nums">
+          <thead class="bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5]">
+            <tr>
+              <th class="py-3 px-4 font-semibold">Algorithm</th>
+              <th class="py-3 px-4 font-semibold">Standard / RFC</th>
+              <th class="py-3 px-4 font-semibold">X.509 OID</th>
+              <th class="py-3 px-4 font-semibold text-right">Public Key</th>
+              <th class="py-3 px-4 font-semibold text-right">Signature / CT</th>
+              <th class="py-3 px-4 font-semibold">Quantum Posture</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A]">
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">RSA-2048</td>
+              <td class="py-3 px-4">PKCS#1 v1.5 / RFC 8017</td>
+              <td class="py-3 px-4 font-mono">1.2.840.113549.1.1.1</td>
+              <td class="py-3 px-4 text-right font-mono">256 B</td>
+              <td class="py-3 px-4 text-right font-mono">256 B</td>
+              <td class="py-3 px-4"><span class="text-[#F43F5E] font-semibold">Shor-Vulnerable</span> · Deprecate &gt;2030</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">ECDSA P-256</td>
+              <td class="py-3 px-4">SEC2 / RFC 5480</td>
+              <td class="py-3 px-4 font-mono">1.2.840.10045.3.1.7</td>
+              <td class="py-3 px-4 text-right font-mono">65 B</td>
+              <td class="py-3 px-4 text-right font-mono">~71 B</td>
+              <td class="py-3 px-4"><span class="text-[#F43F5E] font-semibold">Shor-Vulnerable</span> · Deprecate &gt;2030</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">Ed25519</td>
+              <td class="py-3 px-4">RFC 8410</td>
+              <td class="py-3 px-4 font-mono">1.3.101.112</td>
+              <td class="py-3 px-4 text-right font-mono">32 B</td>
+              <td class="py-3 px-4 text-right font-mono">64 B</td>
+              <td class="py-3 px-4"><span class="text-[#F43F5E] font-semibold">Shor-Vulnerable</span> · Deprecate &gt;2030</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">ML-DSA-44</td>
+              <td class="py-3 px-4">FIPS 204 / RFC 9881</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.3.17</td>
+              <td class="py-3 px-4 text-right font-mono">1,312 B</td>
+              <td class="py-3 px-4 text-right font-mono">2,420 B</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · NIST Level 2</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">ML-DSA-65</td>
+              <td class="py-3 px-4">FIPS 204 / RFC 9881</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.3.18</td>
+              <td class="py-3 px-4 text-right font-mono">1,952 B</td>
+              <td class="py-3 px-4 text-right font-mono">3,309 B</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · NIST Level 3</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">ML-DSA-87</td>
+              <td class="py-3 px-4">FIPS 204 / RFC 9881</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.3.19</td>
+              <td class="py-3 px-4 text-right font-mono">2,592 B</td>
+              <td class="py-3 px-4 text-right font-mono">4,627 B</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · NIST Level 5</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">SLH-DSA-SHA2-128s</td>
+              <td class="py-3 px-4">FIPS 205 / RFC 9909</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.3.20</td>
+              <td class="py-3 px-4 text-right font-mono">32 B</td>
+              <td class="py-3 px-4 text-right font-mono">7,856 B</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · Hash-Based L1</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">SLH-DSA-SHAKE-256f</td>
+              <td class="py-3 px-4">FIPS 205 / RFC 9909</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.3.31</td>
+              <td class="py-3 px-4 text-right font-mono">64 B</td>
+              <td class="py-3 px-4 text-right font-mono">49,856 B</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · Hash-Based L5</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">ML-KEM-512</td>
+              <td class="py-3 px-4">FIPS 203 / RFC 9935</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.4.1</td>
+              <td class="py-3 px-4 text-right font-mono">800 B</td>
+              <td class="py-3 px-4 text-right font-mono">768 B (CT)</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · KEM L1 (keyEncipherment)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">ML-KEM-768</td>
+              <td class="py-3 px-4">FIPS 203 / RFC 9935</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.4.2</td>
+              <td class="py-3 px-4 text-right font-mono">1,184 B</td>
+              <td class="py-3 px-4 text-right font-mono">1,088 B (CT)</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · KEM L3 (keyEncipherment)</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">ML-KEM-1024</td>
+              <td class="py-3 px-4">FIPS 203 / RFC 9935</td>
+              <td class="py-3 px-4 font-mono">2.16.840.1.101.3.4.4.3</td>
+              <td class="py-3 px-4 text-right font-mono">1,568 B</td>
+              <td class="py-3 px-4 text-right font-mono">1,568 B (CT)</td>
+              <td class="py-3 px-4"><span class="text-[#10B981] font-semibold">Quantum-Safe</span> · KEM L5 (keyEncipherment)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Accessible FAQ Accordion -->
+    <section aria-labelledby="faq-heading" class="bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-6 space-y-4">
+      <h2 id="faq-heading" class="text-xl font-bold text-[#0F172A] dark:text-[#F4F4F5]">
+        Frequently Asked Questions: X.509, SPKI Pinning &amp; Post-Quantum PKI
+      </h2>
+      <div class="divide-y divide-[#E2E8F0] dark:divide-[#252A3A] border border-[#E2E8F0] dark:border-[#252A3A] rounded-lg">
+        <details class="group p-4" open>
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>What is the difference between PEM and DER certificate formats?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            DER (Distinguished Encoding Rules) is a compact binary ASN.1 serialization of an X.509 certificate or PKCS#10 CSR, commonly stored as <code class="font-mono">.der</code> or <code class="font-mono">.cer</code>. PEM (Privacy-Enhanced Mail) takes those exact DER bytes, Base64-encodes them into 64-character lines, and wraps them in <code class="font-mono">-----BEGIN CERTIFICATE-----</code> headers so multiple certificates can be concatenated into a single bundle.
+          </p>
+        </details>
+        <details class="group p-4">
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>How is an SPKI SHA-256 pin computed and why does it matter?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            An SPKI SHA-256 pin (<code class="font-mono">pin-sha256="..."</code>) hashes only the raw DER bytes of the certificate's <code class="font-mono">SubjectPublicKeyInfo</code> sequence using SHA-256 and Base64-encodes the digest. Because it excludes the serial number and validity window, the pin survives certificate renewals whenever the same key pair is kept, which is essential for DANE TLSA (<code class="font-mono">3 1 1</code>), Expect-CT, and mobile certificate pinning.
+          </p>
+        </details>
+        <details class="group p-4">
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>How can I verify that a CSR matches an issued SSL certificate?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Both a PKCS#10 CSR and the resulting X.509 certificate embed the identical <code class="font-mono">SubjectPublicKeyInfo</code> ASN.1 sequence from your private key. Use the <strong>Verify CSR ↔ Certificate Key Match</strong> drawer above to compare their SPKI SHA-256 digests locally without touching your private key.
+          </p>
+        </details>
+        <details class="group p-4">
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>What are the RFC 9881 OIDs for ML-DSA in X.509 certificates?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            RFC 9881 assigns <code class="font-mono">2.16.840.1.101.3.4.3.17</code> (ML-DSA-44), <code class="font-mono">.18</code> (ML-DSA-65), and <code class="font-mono">.19</code> (ML-DSA-87). The AlgorithmIdentifier parameters field must be absent, and encryption KeyUsage bits (<code class="font-mono">keyEncipherment</code>, <code class="font-mono">dataEncipherment</code>, <code class="font-mono">keyAgreement</code>) are strictly prohibited.
+          </p>
+        </details>
+        <details class="group p-4">
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>How does RFC 9909 define SLH-DSA in X.509 certificates?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            RFC 9909 standardizes all 12 NIST FIPS 205 SLH-DSA stateless hash-based signature OIDs (<code class="font-mono">2.16.840.1.101.3.4.3.20</code> through <code class="font-mono">.31</code>). Public keys are small (32–64 B), while signatures range from 7,856 B to 49,856 B—making wire-size auditing vital when budgeting TLS handshake flights.
+          </p>
+        </details>
+        <details class="group p-4">
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>What KeyUsage rules apply to ML-KEM certificates under RFC 9935?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            ML-KEM-512 (<code class="font-mono">.4.1</code>), ML-KEM-768 (<code class="font-mono">.4.2</code>), and ML-KEM-1024 (<code class="font-mono">.4.3</code>) are key encapsulation mechanisms, not signing keys. Under RFC 9935, an ML-KEM certificate must assert <code class="font-mono">keyEncipherment</code>, avoid signature bits like <code class="font-mono">digitalSignature</code>, and be CA-issued rather than self-signed.
+          </p>
+        </details>
+        <details class="group p-4">
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>What is the NIST IR 8547 timeline for deprecating RSA and ECDSA?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            NIST IR 8547 schedules classical Shor-vulnerable algorithms (RSA, ECDSA, ECDH, Ed25519, Ed448) for deprecation after 2030 and disallowance after 2035. Systems storing sensitive traffic against Harvest-Now, Decrypt-Later adversaries should plan post-quantum migration well ahead of 2030.
+          </p>
+        </details>
+        <details class="group p-4">
+          <summary class="min-h-[44px] flex items-center justify-between gap-4 cursor-pointer text-sm font-semibold text-[#0F172A] dark:text-[#F4F4F5]">
+            <span>Why does CA/Browser Forum restrict certificate lifespans to 398, 200, and 47 days?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Shorter certificate lifespans reduce the blast radius of compromised keys and compel automated ACME certificate lifecycle management. Public TLS leaf certificates cannot exceed 398 days today, with industry timelines reducing maximum validity to 200 days in 2026 and 47 days by 2029.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Related Networking & Security Utilities -->
+    <section aria-labelledby="related-tools-heading" class="space-y-4">
+      <h2 id="related-tools-heading" class="text-xl font-bold text-[#0F172A] dark:text-[#F4F4F5]">
+        Related Networking &amp; Security Utilities
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="/tools/pqc-overhead-calculator/" class="group bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] border-t-2 border-t-[#0284C7] dark:border-t-[#38BDF8] rounded-xl p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-10 h-10 rounded-lg bg-[#0284C7]/10 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#0284C7]/10 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8]">
+                NIST FIPS 203/204
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
+              Post-Quantum TLS &amp; Packet Overhead Calculator
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Model TLS 1.3 handshake wire sizes, ML-KEM + ML-DSA chain bloat, and TCP MSS packet fragmentation across real MTU budgets.
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8]">
+            Launch Utility →
+          </div>
+        </a>
+
+        <a href="/tools/cbom-quantum-risk-scanner/" class="group bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] border-t-2 border-t-[#0284C7] dark:border-t-[#38BDF8] rounded-xl p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-10 h-10 rounded-lg bg-[#0284C7]/10 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#0284C7]/10 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8]">
+                CycloneDX 1.6/1.7
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
+              CBOM &amp; Quantum Risk Scanner
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Audit Cryptographic Bills of Materials for Shor-vulnerable primitives and export NIST IR 8547 remediation priorities.
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8]">
+            Launch Utility →
+          </div>
+        </a>
+
+        <a href="/tools/subnet-calculator/" class="group bg-[#FFFFFF] dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] border-t-2 border-t-[#0284C7] dark:border-t-[#38BDF8] rounded-xl p-5 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-10 h-10 rounded-lg bg-[#0284C7]/10 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#0284C7]/10 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8]">
+                Binary Visualizer
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-[#0F172A] dark:text-[#F4F4F5] group-hover:text-[#0284C7] dark:group-hover:text-[#38BDF8] transition-colors">
+              IPv4 Subnet Calculator &amp; CIDR Visualizer
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Calculate CIDR masks, host ranges, wildcard masks, and bit-level binary boundaries for SAN IP allowlists and network ACLs.
+            </p>
+          </div>
+          <div class="text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8]">
+            Launch Utility →
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/assets/js/tools-data.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script>
+  (function (globalScope) {
+    'use strict';
+
+    // =========================================================================
+    // 1. OID DICTIONARY & POST-QUANTUM ALGORITHM REGISTRY
+    // =========================================================================
+    const DN_OIDS = {
+      '2.5.4.3': { short: 'CN', name: 'Common Name' },
+      '2.5.4.4': { short: 'SN', name: 'Surname' },
+      '2.5.4.5': { short: 'serialNumber', name: 'Serial Number' },
+      '2.5.4.6': { short: 'C', name: 'Country' },
+      '2.5.4.7': { short: 'L', name: 'Locality' },
+      '2.5.4.8': { short: 'ST', name: 'State / Province' },
+      '2.5.4.9': { short: 'STREET', name: 'Street Address' },
+      '2.5.4.10': { short: 'O', name: 'Organization' },
+      '2.5.4.11': { short: 'OU', name: 'Organizational Unit' },
+      '2.5.4.12': { short: 'title', name: 'Title' },
+      '2.5.4.15': { short: 'businessCategory', name: 'Business Category' },
+      '2.5.4.17': { short: 'postalCode', name: 'Postal Code' },
+      '2.5.4.42': { short: 'GN', name: 'Given Name' },
+      '2.5.4.97': { short: 'organizationIdentifier', name: 'Organization Identifier' },
+      '1.2.840.113549.1.9.1': { short: 'emailAddress', name: 'Email Address' },
+      '0.9.2342.19200300.100.1.25': { short: 'DC', name: 'Domain Component' },
+      '1.3.6.1.4.1.311.60.2.1.1': { short: 'jurisdictionL', name: 'Jurisdiction Locality' },
+      '1.3.6.1.4.1.311.60.2.1.2': { short: 'jurisdictionST', name: 'Jurisdiction State' },
+      '1.3.6.1.4.1.311.60.2.1.3': { short: 'jurisdictionC', name: 'Jurisdiction Country' }
+    };
+
+    const EXTENSION_OIDS = {
+      '2.5.29.14': 'Subject Key Identifier',
+      '2.5.29.15': 'Key Usage',
+      '2.5.29.16': 'Private Key Usage Period',
+      '2.5.29.17': 'Subject Alternative Name (SAN)',
+      '2.5.29.18': 'Issuer Alternative Name',
+      '2.5.29.19': 'Basic Constraints',
+      '2.5.29.30': 'Name Constraints',
+      '2.5.29.31': 'CRL Distribution Points',
+      '2.5.29.32': 'Certificate Policies',
+      '2.5.29.33': 'Policy Mappings',
+      '2.5.29.35': 'Authority Key Identifier',
+      '2.5.29.36': 'Policy Constraints',
+      '2.5.29.37': 'Extended Key Usage',
+      '2.5.29.54': 'Inhibit Any-Policy',
+      '1.3.6.1.5.5.7.1.1': 'Authority Information Access (AIA)',
+      '1.3.6.1.5.5.7.1.11': 'Subject Information Access',
+      '1.3.6.1.5.5.7.1.24': 'TLS Feature (OCSP Must-Staple)',
+      '1.3.6.1.4.1.11129.2.4.2': 'Signed Certificate Timestamp (SCT) List',
+      '1.3.6.1.4.1.11129.2.4.3': 'CT Poison Extension'
+    };
+
+    const EKU_OIDS = {
+      '1.3.6.1.5.5.7.3.1': 'serverAuth (TLS Web Server Authentication)',
+      '1.3.6.1.5.5.7.3.2': 'clientAuth (TLS Web Client Authentication)',
+      '1.3.6.1.5.5.7.3.3': 'codeSigning (Code Signing)',
+      '1.3.6.1.5.5.7.3.4': 'emailProtection (S/MIME Email Protection)',
+      '1.3.6.1.5.5.7.3.8': 'timeStamping (Trusted Timestamping)',
+      '1.3.6.1.5.5.7.3.9': 'OCSPSigning (OCSP Signing)',
+      '1.3.6.1.4.1.311.10.3.3': 'Microsoft Server Gated Crypto',
+      '2.5.29.37.0': 'anyExtendedKeyUsage'
+    };
+
+    const AIA_OIDS = {
+      '1.3.6.1.5.5.7.48.1': 'OCSP',
+      '1.3.6.1.5.5.7.48.2': 'CA Issuers'
+    };
+
+    const CURVE_OIDS = {
+      '1.2.840.10045.3.1.7': { name: 'P-256 (secp256r1)', bits: 256 },
+      '1.3.132.0.34': { name: 'P-384 (secp384r1)', bits: 384 },
+      '1.3.132.0.35': { name: 'P-521 (secp521r1)', bits: 521 },
+      '1.3.132.0.10': { name: 'secp256k1', bits: 256 },
+      '1.3.132.0.33': { name: 'P-224 (secp224r1)', bits: 224 },
+      '1.3.36.3.3.2.8.1.1.7': { name: 'brainpoolP256r1', bits: 256 },
+      '1.3.36.3.3.2.8.1.1.11': { name: 'brainpoolP384r1', bits: 384 }
+    };
+
+    const PQC_OIDS = {
+      // NIST FIPS 204 / RFC 9881 ML-DSA
+      '2.16.840.1.101.3.4.3.17': { name: 'ML-DSA-44', family: 'ML-DSA', standard: 'FIPS 204 / RFC 9881', level: 2, pubBytes: 1312, sigBytes: 2420, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.18': { name: 'ML-DSA-65', family: 'ML-DSA', standard: 'FIPS 204 / RFC 9881', level: 3, pubBytes: 1952, sigBytes: 3309, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.19': { name: 'ML-DSA-87', family: 'ML-DSA', standard: 'FIPS 204 / RFC 9881', level: 5, pubBytes: 2592, sigBytes: 4627, kind: 'sig' },
+      // NIST FIPS 205 / RFC 9909 SLH-DSA
+      '2.16.840.1.101.3.4.3.20': { name: 'SLH-DSA-SHA2-128s', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 1, pubBytes: 32, sigBytes: 7856, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.21': { name: 'SLH-DSA-SHA2-128f', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 1, pubBytes: 32, sigBytes: 17088, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.22': { name: 'SLH-DSA-SHA2-192s', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 3, pubBytes: 48, sigBytes: 16224, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.23': { name: 'SLH-DSA-SHA2-192f', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 3, pubBytes: 48, sigBytes: 35664, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.24': { name: 'SLH-DSA-SHA2-256s', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 5, pubBytes: 64, sigBytes: 29792, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.25': { name: 'SLH-DSA-SHA2-256f', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 5, pubBytes: 64, sigBytes: 49856, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.26': { name: 'SLH-DSA-SHAKE-128s', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 1, pubBytes: 32, sigBytes: 7856, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.27': { name: 'SLH-DSA-SHAKE-128f', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 1, pubBytes: 32, sigBytes: 17088, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.28': { name: 'SLH-DSA-SHAKE-192s', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 3, pubBytes: 48, sigBytes: 16224, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.29': { name: 'SLH-DSA-SHAKE-192f', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 3, pubBytes: 48, sigBytes: 35664, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.30': { name: 'SLH-DSA-SHAKE-256s', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 5, pubBytes: 64, sigBytes: 29792, kind: 'sig' },
+      '2.16.840.1.101.3.4.3.31': { name: 'SLH-DSA-SHAKE-256f', family: 'SLH-DSA', standard: 'FIPS 205 / RFC 9909', level: 5, pubBytes: 64, sigBytes: 49856, kind: 'sig' },
+      // NIST FIPS 203 / RFC 9935 ML-KEM
+      '2.16.840.1.101.3.4.4.1': { name: 'ML-KEM-512', family: 'ML-KEM', standard: 'FIPS 203 / RFC 9935', level: 1, pubBytes: 800, ctBytes: 768, kind: 'kem' },
+      '2.16.840.1.101.3.4.4.2': { name: 'ML-KEM-768', family: 'ML-KEM', standard: 'FIPS 203 / RFC 9935', level: 3, pubBytes: 1184, ctBytes: 1088, kind: 'kem' },
+      '2.16.840.1.101.3.4.4.3': { name: 'ML-KEM-1024', family: 'ML-KEM', standard: 'FIPS 203 / RFC 9935', level: 5, pubBytes: 1568, ctBytes: 1568, kind: 'kem' }
+    };
+
+    const ALG_OIDS = {
+      '1.2.840.113549.1.1.1': { name: 'RSA Encryption', family: 'RSA', hash: null, weakHash: false, quantumSafe: false },
+      '1.2.840.113549.1.1.2': { name: 'md2WithRSAEncryption', family: 'RSA', hash: 'MD2', weakHash: true, quantumSafe: false },
+      '1.2.840.113549.1.1.4': { name: 'md5WithRSAEncryption', family: 'RSA', hash: 'MD5', weakHash: true, quantumSafe: false },
+      '1.2.840.113549.1.1.5': { name: 'sha1WithRSAEncryption', family: 'RSA', hash: 'SHA-1', weakHash: true, quantumSafe: false },
+      '1.2.840.113549.1.1.10': { name: 'RSASSA-PSS', family: 'RSA-PSS', hash: 'PSS', weakHash: false, quantumSafe: false },
+      '1.2.840.113549.1.1.11': { name: 'sha256WithRSAEncryption', family: 'RSA', hash: 'SHA-256', weakHash: false, quantumSafe: false },
+      '1.2.840.113549.1.1.12': { name: 'sha384WithRSAEncryption', family: 'RSA', hash: 'SHA-384', weakHash: false, quantumSafe: false },
+      '1.2.840.113549.1.1.13': { name: 'sha512WithRSAEncryption', family: 'RSA', hash: 'SHA-512', weakHash: false, quantumSafe: false },
+      '1.2.840.113549.1.1.14': { name: 'sha224WithRSAEncryption', family: 'RSA', hash: 'SHA-224', weakHash: false, quantumSafe: false },
+      '1.2.840.10045.2.1': { name: 'EC Public Key', family: 'ECC', hash: null, weakHash: false, quantumSafe: false },
+      '1.2.840.10045.4.1': { name: 'ecdsa-with-SHA1', family: 'ECDSA', hash: 'SHA-1', weakHash: true, quantumSafe: false },
+      '1.2.840.10045.4.3.1': { name: 'ecdsa-with-SHA224', family: 'ECDSA', hash: 'SHA-224', weakHash: false, quantumSafe: false },
+      '1.2.840.10045.4.3.2': { name: 'ecdsa-with-SHA256', family: 'ECDSA', hash: 'SHA-256', weakHash: false, quantumSafe: false },
+      '1.2.840.10045.4.3.3': { name: 'ecdsa-with-SHA384', family: 'ECDSA', hash: 'SHA-384', weakHash: false, quantumSafe: false },
+      '1.2.840.10045.4.3.4': { name: 'ecdsa-with-SHA512', family: 'ECDSA', hash: 'SHA-512', weakHash: false, quantumSafe: false },
+      '1.3.101.110': { name: 'X25519', family: 'X25519', hash: null, weakHash: false, quantumSafe: false },
+      '1.3.101.111': { name: 'X448', family: 'X448', hash: null, weakHash: false, quantumSafe: false },
+      '1.3.101.112': { name: 'Ed25519', family: 'EdDSA', hash: 'SHA-512', weakHash: false, quantumSafe: false },
+      '1.3.101.113': { name: 'Ed448', family: 'EdDSA', hash: 'SHAKE256', weakHash: false, quantumSafe: false },
+      '2.16.840.1.101.3.4.2.1': { name: 'SHA-256', family: 'Digest', hash: 'SHA-256', weakHash: false, quantumSafe: true },
+      '2.16.840.1.101.3.4.2.2': { name: 'SHA-384', family: 'Digest', hash: 'SHA-384', weakHash: false, quantumSafe: true },
+      '2.16.840.1.101.3.4.2.3': { name: 'SHA-512', family: 'Digest', hash: 'SHA-512', weakHash: false, quantumSafe: true },
+      '1.3.14.3.2.26': { name: 'SHA-1', family: 'Digest', hash: 'SHA-1', weakHash: true, quantumSafe: false },
+      '1.2.840.113549.1.9.14': { name: 'extensionRequest (PKCS#9)', family: 'PKCS#9', hash: null, weakHash: false, quantumSafe: false }
+    };
+
+    Object.keys(PQC_OIDS).forEach(function (oid) {
+      const info = PQC_OIDS[oid];
+      ALG_OIDS[oid] = {
+        name: info.name,
+        family: info.family,
+        hash: info.standard,
+        weakHash: false,
+        quantumSafe: true,
+        pqc: info
+      };
+    });
+
+    function lookupOidName(oid) {
+      if (PQC_OIDS[oid]) return PQC_OIDS[oid].name;
+      if (ALG_OIDS[oid]) return ALG_OIDS[oid].name;
+      if (CURVE_OIDS[oid]) return CURVE_OIDS[oid].name;
+      if (EXTENSION_OIDS[oid]) return EXTENSION_OIDS[oid];
+      if (DN_OIDS[oid]) return DN_OIDS[oid].short + ' (' + DN_OIDS[oid].name + ')';
+      if (EKU_OIDS[oid]) return EKU_OIDS[oid];
+      if (AIA_OIDS[oid]) return AIA_OIDS[oid];
+      return null;
+    }
+
+    // =========================================================================
+    // 2. BYTE / BASE64 / PEM UTILITIES
+    // =========================================================================
+    function bytesToHex(bytes, sep) {
+      const delimiter = sep === undefined ? '' : sep;
+      const out = [];
+      for (let i = 0; i < bytes.length; i++) {
+        out.push(bytes[i].toString(16).padStart(2, '0').toUpperCase());
+      }
+      return out.join(delimiter);
+    }
+
+    function bytesToBase64(bytes) {
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      if (typeof btoa === 'function') return btoa(binary);
+      return Buffer.from(bytes).toString('base64');
+    }
+
+    function base64ToBytes(b64) {
+      const clean = b64.replace(/[\r\n\s]/g, '');
+      if (!clean || clean.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) {
+        throw new Error('Invalid Base64 encoding in certificate/CSR payload.');
+      }
+      if (typeof atob === 'function') {
+        const bin = atob(clean);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+      return new Uint8Array(Buffer.from(clean, 'base64'));
+    }
+
+    function formatPem(bytes, label) {
+      const b64 = bytesToBase64(bytes);
+      const lines = [];
+      for (let i = 0; i < b64.length; i += 64) {
+        lines.push(b64.slice(i, i + 64));
+      }
+      return '-----BEGIN ' + label + '-----\n' + lines.join('\n') + '\n-----END ' + label + '-----';
+    }
+
+    function parseInputItems(rawInput) {
+      if (rawInput instanceof Uint8Array) {
+        return { items: [{ label: 'BINARY_DER', bytes: rawInput, sourceFormat: 'DER' }], ignoredPrivateKey: false };
+      }
+      const text = String(rawInput || '').trim();
+      if (!text) {
+        return { items: [], ignoredPrivateKey: false };
+      }
+
+      const pemRegex = /-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/g;
+      const items = [];
+      let ignoredPrivateKey = false;
+      let match;
+
+      while ((match = pemRegex.exec(text)) !== null) {
+        const label = match[1].trim();
+        const body = match[2];
+        if (label.includes('PRIVATE KEY')) {
+          ignoredPrivateKey = true;
+          continue;
+        }
+        if (label === 'CERTIFICATE' || label === 'X509 CERTIFICATE' || label === 'TRUSTED CERTIFICATE' ||
+            label === 'CERTIFICATE REQUEST' || label === 'NEW CERTIFICATE REQUEST') {
+          items.push({
+            label: label,
+            bytes: base64ToBytes(body),
+            sourceFormat: 'PEM'
+          });
+        } else {
+          throw new Error('Unsupported PEM block type: "' + label + '". Expected CERTIFICATE or CERTIFICATE REQUEST.');
+        }
+      }
+
+      if (items.length > 0 || ignoredPrivateKey) {
+        return { items: items, ignoredPrivateKey: ignoredPrivateKey };
+      }
+
+      // Raw Base64 without headers
+      const stripped = text.replace(/[\r\n\s]/g, '');
+      if (/^[A-Za-z0-9+/=]+$/.test(stripped) && stripped.length >= 16) {
+        const bytes = base64ToBytes(stripped);
+        return { items: [{ label: 'RAW_BASE64', bytes: bytes, sourceFormat: 'Base64' }], ignoredPrivateKey: false };
+      }
+
+      throw new Error('Could not recognize input as PEM, raw Base64, or binary ASN.1 DER.');
+    }
+
+    // =========================================================================
+    // 3. PURE VANILLA JS ASN.1 BER/DER PARSER (Uint8Array CURSOR READER)
+    // =========================================================================
+    const UNIVERSAL_TAGS = {
+      0: 'EOC',
+      1: 'BOOLEAN',
+      2: 'INTEGER',
+      3: 'BIT STRING',
+      4: 'OCTET STRING',
+      5: 'NULL',
+      6: 'OBJECT IDENTIFIER',
+      7: 'ObjectDescriptor',
+      8: 'EXTERNAL',
+      9: 'REAL',
+      10: 'ENUMERATED',
+      12: 'UTF8String',
+      13: 'RELATIVE-OID',
+      16: 'SEQUENCE',
+      17: 'SET',
+      18: 'NumericString',
+      19: 'PrintableString',
+      20: 'T61String',
+      21: 'VideotexString',
+      22: 'IA5String',
+      23: 'UTCTime',
+      24: 'GeneralizedTime',
+      25: 'GraphicString',
+      26: 'VisibleString',
+      27: 'GeneralString',
+      28: 'UniversalString',
+      30: 'BMPString'
+    };
+
+    function getTagLabel(tagClass, constructed, tagNumber) {
+      if (tagClass === 0) return UNIVERSAL_TAGS[tagNumber] || ('UNIVERSAL(' + tagNumber + ')');
+      if (tagClass === 1) return 'APPLICATION[' + tagNumber + ']';
+      if (tagClass === 2) return '[' + tagNumber + ']' + (constructed ? ' EXPLICIT' : ' IMPLICIT');
+      return 'PRIVATE[' + tagNumber + ']';
+    }
+
+    function decodeOidBytes(bytes) {
+      if (!bytes || bytes.length === 0) return '';
+      const b0 = bytes[0];
+      const arc1 = b0 < 40 ? 0 : (b0 < 80 ? 1 : 2);
+      const arc2 = b0 - arc1 * 40;
+      const arcs = [arc1, arc2];
+      let val = 0;
+      let bigVal = null;
+      for (let i = 1; i < bytes.length; i++) {
+        const b = bytes[i];
+        if (bigVal !== null) {
+          bigVal = (bigVal << 7n) | BigInt(b & 0x7f);
+          if ((b & 0x80) === 0) {
+            arcs.push(bigVal.toString());
+            bigVal = null;
+          }
+        } else {
+          if (val > 0x0ffffff) {
+            bigVal = (BigInt(val) << 7n) | BigInt(b & 0x7f);
+            val = 0;
+          } else {
+            val = (val << 7) | (b & 0x7f);
+          }
+          if ((b & 0x80) === 0) {
+            if (bigVal !== null) {
+              arcs.push(bigVal.toString());
+              bigVal = null;
+            } else {
+              arcs.push(val);
+              val = 0;
+            }
+          }
+        }
+      }
+      return arcs.join('.');
+    }
+
+    function decodeStringBytes(bytes, tagNumber) {
+      if (tagNumber === 30) {
+        let s = '';
+        for (let i = 0; i + 1 < bytes.length; i += 2) {
+          s += String.fromCharCode((bytes[i] << 8) | bytes[i + 1]);
+        }
+        return s;
+      }
+      if (typeof TextDecoder !== 'undefined') {
+        try {
+          return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+        } catch (e) {}
+      }
+      let out = '';
+      for (let i = 0; i < bytes.length; i++) out += String.fromCharCode(bytes[i]);
+      return out;
+    }
+
+    function decodeAsn1Time(bytes, tagNumber) {
+      const str = decodeStringBytes(bytes, 22).trim();
+      let m;
+      if (tagNumber === 23) {
+        // UTCTime: YYMMDDHHMM(SS)?(Z|+hhmm|-hhmm)
+        m = /^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?(Z|[+-]\d{4})?$/.exec(str);
+        if (!m) return { raw: str, date: null, iso: str };
+        const yy = parseInt(m[1], 10);
+        const year = yy >= 50 ? 1900 + yy : 2000 + yy;
+        const iso = year + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':' + (m[6] || '00') + 'Z';
+        const d = new Date(iso);
+        return { raw: str, date: isNaN(d.getTime()) ? null : d, iso: isNaN(d.getTime()) ? str : d.toISOString() };
+      }
+      // GeneralizedTime: YYYYMMDDHHMMSS(.sss)?Z
+      m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?(?:\.(\d+))?(Z|[+-]\d{4})?$/.exec(str);
+      if (!m) return { raw: str, date: null, iso: str };
+      const iso = m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':' + (m[6] || '00') + 'Z';
+      const d = new Date(iso);
+      return { raw: str, date: isNaN(d.getTime()) ? null : d, iso: isNaN(d.getTime()) ? str : d.toISOString() };
+    }
+
+    function parseASN1(bytes, startOffset, limitOffset, depth) {
+      const offset = startOffset || 0;
+      const limit = limitOffset === undefined ? bytes.length : limitOffset;
+      const d = depth || 0;
+
+      if (offset >= limit) {
+        throw new Error('Unexpected end of ASN.1 data at offset 0x' + offset.toString(16).padStart(4, '0'));
+      }
+      if (d > 36) {
+        throw new Error('ASN.1 nesting depth exceeded limit at offset 0x' + offset.toString(16).padStart(4, '0'));
+      }
+
+      let cursor = offset;
+      const firstTag = bytes[cursor++];
+      const tagClass = (firstTag >> 6) & 0x03;
+      const constructed = (firstTag & 0x20) !== 0;
+      let tagNumber = firstTag & 0x1f;
+
+      if (tagNumber === 0x1f) {
+        tagNumber = 0;
+        let safety = 0;
+        while (true) {
+          if (cursor >= limit) throw new Error('Truncated high-tag-number ASN.1 tag at offset 0x' + offset.toString(16));
+          const b = bytes[cursor++];
+          tagNumber = (tagNumber << 7) | (b & 0x7f);
+          if ((b & 0x80) === 0) break;
+          if (++safety > 6) throw new Error('Invalid high-tag-number ASN.1 tag at offset 0x' + offset.toString(16));
+        }
+      }
+
+      if (cursor >= limit) {
+        throw new Error('Truncated ASN.1 length byte at offset 0x' + cursor.toString(16).padStart(4, '0'));
+      }
+
+      const lenByte = bytes[cursor++];
+      let length = 0;
+      let indefinite = false;
+
+      if (lenByte < 0x80) {
+        length = lenByte;
+      } else if (lenByte === 0x80) {
+        if (!constructed) {
+          throw new Error('Indefinite length only valid for constructed ASN.1 types at offset 0x' + offset.toString(16));
+        }
+        indefinite = true;
+      } else {
+        const numOctets = lenByte & 0x7f;
+        if (numOctets > 4 || cursor + numOctets > limit) {
+          throw new Error('Invalid ASN.1 length octets at offset 0x' + offset.toString(16).padStart(4, '0'));
+        }
+        for (let i = 0; i < numOctets; i++) {
+          length = length * 256 + bytes[cursor++];
+        }
+      }
+
+      const contentStart = cursor;
+      let contentEnd;
+      let end;
+      let children = [];
+
+      if (indefinite) {
+        let p = contentStart;
+        while (true) {
+          if (p + 1 >= limit) throw new Error('Unterminated indefinite-length BER element at offset 0x' + offset.toString(16));
+          if (bytes[p] === 0x00 && bytes[p + 1] === 0x00) {
+            contentEnd = p;
+            end = p + 2;
+            break;
+          }
+          const child = parseASN1(bytes, p, limit, d + 1);
+          children.push(child);
+          p = child.end;
+        }
+        length = contentEnd - contentStart;
+      } else {
+        contentEnd = contentStart + length;
+        if (contentEnd > limit) {
+          throw new Error(
+            'Truncated ASN.1 element at offset 0x' + offset.toString(16).padStart(4, '0') +
+            ': expected ' + length + ' bytes, got ' + (limit - contentStart)
+          );
+        }
+        end = contentEnd;
+        if (constructed) {
+          let p = contentStart;
+          while (p < contentEnd) {
+            const child = parseASN1(bytes, p, contentEnd, d + 1);
+            children.push(child);
+            p = child.end;
+          }
+        }
+      }
+
+      const content = bytes.subarray(contentStart, contentEnd);
+      let encapsulated = null;
+
+      // Try safe ASN.1 encapsulation decode for OCTET STRING or BIT STRING (for TLV explorer)
+      if (!constructed && tagClass === 0 && (tagNumber === 4 || tagNumber === 3)) {
+        const innerBytes = tagNumber === 3 && content.length > 1 && content[0] === 0 ? content.subarray(1) : (tagNumber === 4 ? content : null);
+        if (innerBytes && innerBytes.length >= 2 && (innerBytes[0] === 0x30 || innerBytes[0] === 0x31 || innerBytes[0] === 0x03 || innerBytes[0] === 0x04 || innerBytes[0] === 0x06 || innerBytes[0] === 0x01)) {
+          try {
+            const innerNode = parseASN1(innerBytes, 0, innerBytes.length, d + 1);
+            if (innerNode.end === innerBytes.length) {
+              encapsulated = innerNode;
+            }
+          } catch (e) {
+            encapsulated = null;
+          }
+        }
+      }
+
+      return {
+        start: offset,
+        headerLength: contentStart - offset,
+        contentStart: contentStart,
+        contentEnd: contentEnd,
+        end: end,
+        length: length,
+        totalLength: end - offset,
+        tagClass: tagClass,
+        constructed: constructed,
+        tagNumber: tagNumber,
+        tagName: getTagLabel(tagClass, constructed, tagNumber),
+        raw: bytes.subarray(offset, end),
+        content: content,
+        children: children,
+        encapsulated: encapsulated
+      };
+    }
+
+    function describeAsn1Value(node) {
+      if (node.tagClass !== 0) {
+        if (!node.constructed) {
+          const ascii = decodeStringBytes(node.content, 22);
+          const printable = /^[\x20-\x7E]+$/.test(ascii);
+          return printable ? ('"' + ascii + '" (' + bytesToHex(node.content, ' ') + ')') : bytesToHex(node.content.subarray(0, 24), ' ') + (node.content.length > 24 ? ' …' : '');
+        }
+        return '(' + node.children.length + ' elements)';
+      }
+      switch (node.tagNumber) {
+        case 1: // BOOLEAN
+          return node.content[0] === 0 ? 'FALSE' : 'TRUE';
+        case 2: { // INTEGER
+          if (node.content.length <= 6) {
+            let val = 0;
+            for (let i = 0; i < node.content.length; i++) val = val * 256 + node.content[i];
+            return val + ' (0x' + bytesToHex(node.content) + ')';
+          }
+          return bytesToHex(node.content.subarray(0, 20), ':') + (node.content.length > 20 ? ' … (' + node.content.length + ' B)' : '');
+        }
+        case 3: { // BIT STRING
+          const unused = node.content.length > 0 ? node.content[0] : 0;
+          const payload = node.content.subarray(1);
+          return (payload.length * 8 - unused) + ' bits (' + payload.length + ' B) · ' + bytesToHex(payload.subarray(0, 12), ' ') + (payload.length > 12 ? ' …' : '');
+        }
+        case 4: // OCTET STRING
+          return node.content.length + ' bytes · ' + bytesToHex(node.content.subarray(0, 16), ' ') + (node.content.length > 16 ? ' …' : '');
+        case 5: // NULL
+          return 'NULL';
+        case 6: { // OBJECT IDENTIFIER
+          const oid = decodeOidBytes(node.content);
+          const label = lookupOidName(oid);
+          return label ? (oid + ' (' + label + ')') : oid;
+        }
+        case 12: case 18: case 19: case 20: case 22: case 26: case 28: case 30:
+          return '"' + decodeStringBytes(node.content, node.tagNumber) + '"';
+        case 23: case 24:
+          return decodeAsn1Time(node.content, node.tagNumber).iso;
+        case 16: case 17:
+          return '(' + node.children.length + ' items)';
+        default:
+          return bytesToHex(node.content.subarray(0, 16), ' ');
+      }
+    }
+
+    // =========================================================================
+    // 4. X.509 & PKCS#10 FIELD EXTRACTORS
+    // =========================================================================
+    function parseName(nameNode) {
+      const entries = [];
+      const parts = [];
+      if (!nameNode || !nameNode.children) return { entries: entries, text: '' };
+      for (let i = 0; i < nameNode.children.length; i++) {
+        const rdnSet = nameNode.children[i];
+        if (!rdnSet.children) continue;
+        for (let j = 0; j < rdnSet.children.length; j++) {
+          const atv = rdnSet.children[j];
+          if (!atv.children || atv.children.length < 2) continue;
+          const oid = decodeOidBytes(atv.children[0].content);
+          const val = decodeStringBytes(atv.children[1].content, atv.children[1].tagNumber);
+          const meta = DN_OIDS[oid];
+          const shortKey = meta ? meta.short : oid;
+          const label = meta ? meta.name : oid;
+          entries.push({ oid: oid, short: shortKey, label: label, value: val });
+          parts.push(shortKey + '=' + val);
+        }
+      }
+      return { entries: entries, text: parts.join(', ') };
+    }
+
+    function parseAlgorithmIdentifier(algNode) {
+      if (!algNode || !algNode.children || algNode.children.length === 0) {
+        return { oid: '', name: 'Unknown', paramsOid: null, paramsNode: null, hasParams: false };
+      }
+      const oid = decodeOidBytes(algNode.children[0].content);
+      const paramsNode = algNode.children.length > 1 ? algNode.children[1] : null;
+      const hasParams = paramsNode !== null;
+      let paramsOid = null;
+      if (paramsNode && paramsNode.tagClass === 0 && paramsNode.tagNumber === 6) {
+        paramsOid = decodeOidBytes(paramsNode.content);
+      }
+      const algMeta = ALG_OIDS[oid];
+      return {
+        oid: oid,
+        name: algMeta ? algMeta.name : (PQC_OIDS[oid] ? PQC_OIDS[oid].name : oid),
+        meta: algMeta || null,
+        pqc: PQC_OIDS[oid] || null,
+        paramsOid: paramsOid,
+        paramsNode: paramsNode,
+        hasParams: hasParams
+      };
+    }
+
+    function parseSubjectPublicKeyInfo(spkiNode) {
+      const alg = parseAlgorithmIdentifier(spkiNode.children[0]);
+      const bitStrNode = spkiNode.children[1];
+      const rawKeyBytes = bitStrNode && bitStrNode.content.length > 1 ? bitStrNode.content.subarray(1) : new Uint8Array(0);
+      const spkiDerBytes = spkiNode.raw;
+
+      const info = {
+        algorithmOid: alg.oid,
+        algorithmName: alg.name,
+        family: alg.meta ? alg.meta.family : (alg.pqc ? alg.pqc.family : 'Unknown'),
+        keySizeLabel: '',
+        bits: null,
+        curve: null,
+        exponent: null,
+        modulusHex: null,
+        publicKeyBytes: rawKeyBytes.length,
+        rawKeyHex: bytesToHex(rawKeyBytes, ':'),
+        spkiDerBytes: spkiDerBytes,
+        hasParams: alg.hasParams,
+        paramsTag: alg.paramsNode ? alg.paramsNode.tagName : null,
+        pqc: alg.pqc || null,
+        quantumSafe: Boolean(alg.pqc)
+      };
+
+      if (alg.oid === '1.2.840.113549.1.1.1' || alg.oid === '1.2.840.113549.1.1.10') {
+        // RSA SPKI wraps SEQUENCE { INTEGER modulus, INTEGER exponent }
+        try {
+          const rsaSeq = parseASN1(rawKeyBytes, 0, rawKeyBytes.length, 0);
+          if (rsaSeq.children.length >= 2) {
+            let modBytes = rsaSeq.children[0].content;
+            if (modBytes.length > 1 && modBytes[0] === 0x00) modBytes = modBytes.subarray(1);
+            const expBytes = rsaSeq.children[1].content;
+            let expVal = 0;
+            for (let i = 0; i < expBytes.length; i++) expVal = expVal * 256 + expBytes[i];
+            info.bits = modBytes.length * 8;
+            info.exponent = expVal + ' (0x' + bytesToHex(expBytes) + ')';
+            info.modulusHex = bytesToHex(modBytes, ':');
+            info.keySizeLabel = 'RSA-' + info.bits;
+            info.publicKeyBytes = modBytes.length;
+          }
+        } catch (e) {
+          info.keySizeLabel = 'RSA (' + rawKeyBytes.length + ' B)';
+        }
+      } else if (alg.oid === '1.2.840.10045.2.1') {
+        const curveInfo = alg.paramsOid ? CURVE_OIDS[alg.paramsOid] : null;
+        info.curve = curveInfo ? curveInfo.name : (alg.paramsOid || 'Unknown curve');
+        info.bits = curveInfo ? curveInfo.bits : null;
+        info.keySizeLabel = 'ECDSA ' + (curveInfo ? curveInfo.name.split(' ')[0] : info.curve);
+      } else if (alg.oid === '1.3.101.112' || alg.oid === '1.3.101.113') {
+        info.bits = alg.oid === '1.3.101.112' ? 255 : 448;
+        info.keySizeLabel = alg.name;
+      } else if (alg.pqc) {
+        info.keySizeLabel = alg.pqc.name + ' (NIST Level ' + alg.pqc.level + ')';
+      } else {
+        info.keySizeLabel = alg.name + ' (' + rawKeyBytes.length + ' B)';
+      }
+
+      return info;
+    }
+
+    function ipv4FromBytes(b) {
+      return b[0] + '.' + b[1] + '.' + b[2] + '.' + b[3];
+    }
+
+    function ipv6FromBytes(b) {
+      const groups = [];
+      for (let i = 0; i < 16; i += 2) {
+        groups.push(((b[i] << 8) | b[i + 1]).toString(16));
+      }
+      return groups.join(':');
+    }
+
+    function parseGeneralName(node) {
+      const t = node.tagNumber;
+      if (t === 1) return { type: 'RFC822', value: decodeStringBytes(node.content, 22) };
+      if (t === 2) return { type: 'DNS', value: decodeStringBytes(node.content, 22) };
+      if (t === 6) return { type: 'URI', value: decodeStringBytes(node.content, 22) };
+      if (t === 7) {
+        if (node.content.length === 4) return { type: 'IP', value: ipv4FromBytes(node.content) };
+        if (node.content.length === 16) return { type: 'IP', value: ipv6FromBytes(node.content) };
+        return { type: 'IP', value: bytesToHex(node.content, ':') };
+      }
+      if (t === 4 && node.children.length > 0) return { type: 'DirName', value: parseName(node.children[0]).text };
+      return { type: 'Tag[' + t + ']', value: bytesToHex(node.content, ':') };
+    }
+
+    function parseExtensionPayload(oid, octets) {
+      const parsed = { summary: '', details: {}, rawHex: bytesToHex(octets, ' ') };
+      try {
+        if (oid === '2.5.29.14') { // SKI
+          const node = parseASN1(octets, 0, octets.length, 0);
+          const hex = bytesToHex(node.content, ':');
+          parsed.summary = hex;
+          parsed.details = { keyIdentifier: hex };
+          return parsed;
+        }
+        if (oid === '2.5.29.15') { // Key Usage BIT STRING
+          const node = parseASN1(octets, 0, octets.length, 0);
+          const unused = node.content[0] || 0;
+          const b0 = node.content[1] || 0;
+          const b1 = node.content[2] || 0;
+          const names = [
+            'digitalSignature', 'nonRepudiation', 'keyEncipherment', 'dataEncipherment',
+            'keyAgreement', 'keyCertSign', 'cRLSign', 'encipherOnly', 'decipherOnly'
+          ];
+          const bits = [];
+          for (let i = 0; i < 9; i++) {
+            const byteVal = i < 8 ? b0 : b1;
+            const bitPos = i < 8 ? (7 - i) : (7 - (i - 8));
+            if (i < (node.content.length - 1) * 8 - unused && ((byteVal >> bitPos) & 1)) {
+              bits.push(names[i]);
+            }
+          }
+          parsed.summary = bits.length ? bits.join(', ') : '(none)';
+          parsed.details = { usages: bits };
+          return parsed;
+        }
+        if (oid === '2.5.29.17' || oid === '2.5.29.18') { // SAN / IAN
+          const seq = parseASN1(octets, 0, octets.length, 0);
+          const entries = seq.children.map(parseGeneralName);
+          parsed.summary = entries.map(function (e) { return e.type + ': ' + e.value; }).join(', ');
+          parsed.details = { entries: entries };
+          return parsed;
+        }
+        if (oid === '2.5.29.19') { // Basic Constraints
+          const seq = parseASN1(octets, 0, octets.length, 0);
+          let isCA = false;
+          let pathLen = null;
+          for (let i = 0; i < seq.children.length; i++) {
+            const c = seq.children[i];
+            if (c.tagClass === 0 && c.tagNumber === 1) isCA = c.content[0] !== 0;
+            if (c.tagClass === 0 && c.tagNumber === 2) {
+              let v = 0;
+              for (let k = 0; k < c.content.length; k++) v = v * 256 + c.content[k];
+              pathLen = v;
+            }
+          }
+          parsed.summary = 'CA: ' + (isCA ? 'TRUE' : 'FALSE') + (pathLen !== null ? ', pathLenConstraint: ' + pathLen : '');
+          parsed.details = { isCA: isCA, pathLen: pathLen };
+          return parsed;
+        }
+        if (oid === '2.5.29.35') { // AKI
+          const seq = parseASN1(octets, 0, octets.length, 0);
+          let kid = null;
+          for (let i = 0; i < seq.children.length; i++) {
+            const c = seq.children[i];
+            if (c.tagClass === 2 && c.tagNumber === 0) kid = bytesToHex(c.content, ':');
+          }
+          parsed.summary = kid ? ('keyid: ' + kid) : ('(' + seq.children.length + ' fields)');
+          parsed.details = { keyIdentifier: kid };
+          return parsed;
+        }
+        if (oid === '2.5.29.37') { // EKU
+          const seq = parseASN1(octets, 0, octets.length, 0);
+          const usages = seq.children.map(function (c) {
+            const uOid = decodeOidBytes(c.content);
+            return { oid: uOid, name: EKU_OIDS[uOid] || uOid };
+          });
+          parsed.summary = usages.map(function (u) { return u.name; }).join(', ');
+          parsed.details = { usages: usages };
+          return parsed;
+        }
+        if (oid === '1.3.6.1.5.5.7.1.1') { // AIA
+          const seq = parseASN1(octets, 0, octets.length, 0);
+          const items = [];
+          for (let i = 0; i < seq.children.length; i++) {
+            const ad = seq.children[i];
+            if (ad.children.length >= 2) {
+              const methodOid = decodeOidBytes(ad.children[0].content);
+              const loc = parseGeneralName(ad.children[1]);
+              items.push({ method: AIA_OIDS[methodOid] || methodOid, location: loc.value });
+            }
+          }
+          parsed.summary = items.map(function (it) { return it.method + ' - ' + it.location; }).join(' | ');
+          parsed.details = { accessDescriptions: items };
+          return parsed;
+        }
+        if (oid === '2.5.29.31') { // CRL DP
+          const seq = parseASN1(octets, 0, octets.length, 0);
+          const urls = [];
+          for (let i = 0; i < seq.children.length; i++) {
+            const dp = seq.children[i];
+            for (let j = 0; j < dp.children.length; j++) {
+              const field = dp.children[j];
+              if (field.tagNumber === 0 && field.children.length > 0 && field.children[0].tagNumber === 0) {
+                field.children[0].children.forEach(function (gn) {
+                  urls.push(parseGeneralName(gn).value);
+                });
+              }
+            }
+          }
+          parsed.summary = urls.length ? urls.join(', ') : ('(' + octets.length + ' B CRL DP)');
+          parsed.details = { urls: urls };
+          return parsed;
+        }
+        if (oid === '2.5.29.32') { // Certificate Policies
+          const seq = parseASN1(octets, 0, octets.length, 0);
+          const policies = seq.children.map(function (p) {
+            return p.children.length > 0 ? decodeOidBytes(p.children[0].content) : '';
+          }).filter(Boolean);
+          parsed.summary = 'Policy OIDs: ' + policies.join(', ');
+          parsed.details = { policies: policies };
+          return parsed;
+        }
+      } catch (e) {
+        parsed.summary = 'Raw (' + octets.length + ' B): ' + bytesToHex(octets.subarray(0, 24), ' ');
+        return parsed;
+      }
+      parsed.summary = 'Raw (' + octets.length + ' B): ' + bytesToHex(octets.subarray(0, 24), ' ') + (octets.length > 24 ? ' …' : '');
+      return parsed;
+    }
+
+    function parseExtensionsSequence(extSeqNode) {
+      const list = [];
+      if (!extSeqNode || !extSeqNode.children) return list;
+      for (let i = 0; i < extSeqNode.children.length; i++) {
+        const ext = extSeqNode.children[i];
+        if (!ext.children || ext.children.length < 2) continue;
+        const oid = decodeOidBytes(ext.children[0].content);
+        let critical = false;
+        let octetsNode = ext.children[1];
+        if (ext.children.length >= 3 && ext.children[1].tagClass === 0 && ext.children[1].tagNumber === 1) {
+          critical = ext.children[1].content[0] !== 0;
+          octetsNode = ext.children[2];
+        }
+        const decoded = parseExtensionPayload(oid, octetsNode.content);
+        list.push({
+          oid: oid,
+          name: EXTENSION_OIDS[oid] || oid,
+          critical: critical,
+          summary: decoded.summary,
+          details: decoded.details,
+          byteLength: octetsNode.content.length
+        });
+      }
+      return list;
+    }
+
+    function detectArtifactKind(rootNode, pemLabel) {
+      if (pemLabel === 'CERTIFICATE REQUEST' || pemLabel === 'NEW CERTIFICATE REQUEST') return 'CSR';
+      if (pemLabel === 'CERTIFICATE' || pemLabel === 'X509 CERTIFICATE' || pemLabel === 'TRUSTED CERTIFICATE') return 'CERT';
+      // Auto-detect from ASN.1 structure
+      if (!rootNode.children || rootNode.children.length !== 3) {
+        throw new Error('Top-level ASN.1 SEQUENCE does not match X.509 Certificate or PKCS#10 CSR (expected 3 elements).');
+      }
+      const first = rootNode.children[0];
+      if (!first.children || first.children.length < 3) {
+        throw new Error('Malformed inner ASN.1 structure.');
+      }
+      // X.509 TBSCertificate has [0] EXPLICIT version OR >= 6 elements (v1 cert)
+      if (first.children[0].tagClass === 2 && first.children[0].tagNumber === 0) return 'CERT';
+      if (first.children.length >= 6 && first.children[3] && first.children[3].children && first.children[3].children.length === 2 &&
+          first.children[3].children[0].tagClass === 0 && (first.children[3].children[0].tagNumber === 23 || first.children[3].children[0].tagNumber === 24)) {
+        return 'CERT';
+      }
+      // PKCS#10 CertificationRequestInfo: INTEGER version(0), Name subject, SPKI, [0] attributes
+      if (first.children[0].tagClass === 0 && first.children[0].tagNumber === 2) {
+        return 'CSR';
+      }
+      throw new Error('Unrecognized ASN.1 structure: neither X.509 Certificate nor PKCS#10 CSR.');
+    }
+
+    function extractArtifact(derBytes, pemLabel, nowDate) {
+      const rootNode = parseASN1(derBytes, 0, derBytes.length, 0);
+      if (rootNode.tagClass !== 0 || rootNode.tagNumber !== 16) {
+        throw new Error('Expected top-level ASN.1 SEQUENCE (0x30).');
+      }
+      const kind = detectArtifactKind(rootNode, pemLabel);
+      const inner = rootNode.children[0];
+      const sigAlg = parseAlgorithmIdentifier(rootNode.children[1]);
+      const sigBitString = rootNode.children[2];
+      const signatureBytes = sigBitString && sigBitString.content.length > 1 ? sigBitString.content.subarray(1) : new Uint8Array(0);
+      const now = nowDate || new Date();
+
+      if (kind === 'CSR') {
+        if (inner.children.length < 3) throw new Error('Invalid PKCS#10 CertificationRequestInfo.');
+        let version = 1;
+        if (inner.children[0].content.length > 0) version = inner.children[0].content[0] + 1;
+        const subject = parseName(inner.children[1]);
+        const spki = parseSubjectPublicKeyInfo(inner.children[2]);
+
+        let extensions = [];
+        if (inner.children.length >= 4 && inner.children[3].tagClass === 2 && inner.children[3].tagNumber === 0) {
+          const attrs = inner.children[3].children;
+          for (let i = 0; i < attrs.length; i++) {
+            const attr = attrs[i];
+            if (attr.children && attr.children.length >= 2) {
+              const attrOid = decodeOidBytes(attr.children[0].content);
+              if (attrOid === '1.2.840.113549.1.9.14' && attr.children[1].children.length > 0) {
+                extensions = parseExtensionsSequence(attr.children[1].children[0]);
+              }
+            }
+          }
+        }
+
+        return {
+          kind: 'CSR',
+          kindLabel: 'PKCS#10 v' + version + ' CSR',
+          pemLabel: 'CERTIFICATE REQUEST',
+          derBytes: derBytes,
+          derSize: derBytes.length,
+          version: version,
+          serialHex: null,
+          serialColon: null,
+          subject: subject,
+          issuer: null,
+          isSelfSigned: false,
+          validity: null,
+          spki: spki,
+          signatureAlgorithm: sigAlg,
+          signatureBytesLength: signatureBytes.length,
+          extensions: extensions,
+          asn1Tree: rootNode,
+          now: now
+        };
+      }
+
+      // X.509 Certificate
+      let idx = 0;
+      let version = 1;
+      if (inner.children[0].tagClass === 2 && inner.children[0].tagNumber === 0) {
+        const vNode = inner.children[0].children[0];
+        version = vNode && vNode.content.length ? vNode.content[0] + 1 : 1;
+        idx = 1;
+      }
+      if (inner.children.length < idx + 6) {
+        throw new Error('Truncated TBSCertificate structure.');
+      }
+
+      const serialNode = inner.children[idx];
+      const tbsSigAlg = parseAlgorithmIdentifier(inner.children[idx + 1]);
+      const issuer = parseName(inner.children[idx + 2]);
+      const validityNode = inner.children[idx + 3];
+      const subject = parseName(inner.children[idx + 4]);
+      const spki = parseSubjectPublicKeyInfo(inner.children[idx + 5]);
+
+      let extensions = [];
+      for (let i = idx + 6; i < inner.children.length; i++) {
+        if (inner.children[i].tagClass === 2 && inner.children[i].tagNumber === 3 && inner.children[i].children.length > 0) {
+          extensions = parseExtensionsSequence(inner.children[i].children[0]);
+        }
+      }
+
+      const nbNode = validityNode.children[0];
+      const naNode = validityNode.children[1];
+      const notBefore = decodeAsn1Time(nbNode.content, nbNode.tagNumber);
+      const notAfter = decodeAsn1Time(naNode.content, naNode.tagNumber);
+
+      let validity = {
+        notBeforeIso: notBefore.iso,
+        notAfterIso: notAfter.iso,
+        notBeforeDate: notBefore.date,
+        notAfterDate: notAfter.date,
+        status: 'Unknown',
+        daysRemaining: null,
+        totalLifespanDays: null
+      };
+
+      if (notBefore.date && notAfter.date) {
+        const msPerDay = 86400000;
+        validity.totalLifespanDays = Math.round((notAfter.date.getTime() - notBefore.date.getTime()) / msPerDay);
+        const diffMs = notAfter.date.getTime() - now.getTime();
+        const notYetDiffMs = now.getTime() - notBefore.date.getTime();
+        if (notYetDiffMs < 0) {
+          validity.status = 'NotYetValid';
+          validity.daysRemaining = Math.ceil(diffMs / msPerDay);
+        } else if (diffMs < 0) {
+          validity.status = 'Expired';
+          validity.daysRemaining = Math.floor(diffMs / msPerDay);
+        } else {
+          validity.status = 'Valid';
+          validity.daysRemaining = Math.ceil(diffMs / msPerDay);
+        }
+      }
+
+      const isSelfSigned = subject.text.length > 0 && subject.text === issuer.text;
+
+      return {
+        kind: 'CERT',
+        kindLabel: 'X.509 v' + version + ' Certificate',
+        pemLabel: 'CERTIFICATE',
+        derBytes: derBytes,
+        derSize: derBytes.length,
+        version: version,
+        serialHex: bytesToHex(serialNode.content),
+        serialColon: bytesToHex(serialNode.content, ':'),
+        tbsSignatureAlgorithm: tbsSigAlg,
+        subject: subject,
+        issuer: issuer,
+        isSelfSigned: isSelfSigned,
+        validity: validity,
+        spki: spki,
+        signatureAlgorithm: sigAlg,
+        signatureBytesLength: signatureBytes.length,
+        extensions: extensions,
+        asn1Tree: rootNode,
+        now: now
+      };
+    }
+
+    // =========================================================================
+    // 5. 2026 POST-QUANTUM & RFC COMPLIANCE AUDITOR
+    // =========================================================================
+    function auditArtifact(artifact) {
+      const checks = [];
+      const spki = artifact.spki;
+      const sigAlg = artifact.signatureAlgorithm;
+      const keyUsageExt = artifact.extensions.find(function (e) { return e.oid === '2.5.29.15'; });
+      const basicConstraintsExt = artifact.extensions.find(function (e) { return e.oid === '2.5.29.19'; });
+      const sanExt = artifact.extensions.find(function (e) { return e.oid === '2.5.29.17'; });
+      const usages = keyUsageExt && keyUsageExt.details && keyUsageExt.details.usages ? keyUsageExt.details.usages : [];
+
+      // 1. Quantum Threat Posture (SPKI + Signature)
+      const spkiIsPqc = Boolean(spki.pqc);
+      const sigIsPqc = Boolean(sigAlg.pqc);
+
+      if (spkiIsPqc && (sigIsPqc || artifact.kind === 'CSR')) {
+        checks.push({
+          status: 'pass',
+          statusLabel: 'Quantum-Safe',
+          title: 'NIST Post-Quantum Cryptography Posture',
+          standard: spki.pqc.standard,
+          detail: spki.pqc.name + ' (Security Category ' + spki.pqc.level + ') resists Shor\'s algorithm and Harvest-Now, Decrypt-Later attacks.'
+        });
+      } else if (spkiIsPqc && !sigIsPqc) {
+        checks.push({
+          status: 'warn',
+          statusLabel: 'Hybrid / Transitional',
+          title: 'NIST Post-Quantum Key with Classical CA Signature',
+          standard: spki.pqc.standard + ' / NIST IR 8547',
+          detail: 'Subject key is quantum-safe (' + spki.pqc.name + '), but the issuing signature (' + sigAlg.name + ') remains Shor-vulnerable.'
+        });
+      } else {
+        checks.push({
+          status: 'fail',
+          statusLabel: 'Shor-Vulnerable',
+          title: 'Quantum Threat Verdict (NIST IR 8547)',
+          standard: 'NIST IR 8547',
+          detail: spki.keySizeLabel + ' is vulnerable to Shor\'s algorithm on cryptographically relevant quantum computers. NIST IR 8547 timeline: Deprecated >2030 · Disallowed >2035.'
+        });
+      }
+
+      // 2. RFC 9881 / RFC 9909 / RFC 9935 Compliance
+      if (spki.pqc) {
+        const pqc = spki.pqc;
+        if (pqc.family === 'ML-DSA' || pqc.family === 'SLH-DSA') {
+          const rfc = pqc.family === 'ML-DSA' ? 'RFC 9881' : 'RFC 9909';
+          const prohibited = ['keyEncipherment', 'dataEncipherment', 'keyAgreement', 'encipherOnly', 'decipherOnly'];
+          const foundProhibited = usages.filter(function (u) { return prohibited.indexOf(u) !== -1; });
+          const paramsOk = !spki.hasParams;
+
+          if (foundProhibited.length > 0 || !paramsOk) {
+            const reasons = [];
+            if (foundProhibited.length > 0) reasons.push('Prohibited encryption KeyUsage bits present: ' + foundProhibited.join(', '));
+            if (!paramsOk) reasons.push('AlgorithmIdentifier parameters MUST be absent (found ' + spki.paramsTag + ')');
+            checks.push({
+              status: 'fail',
+              statusLabel: 'RFC Violation',
+              title: rfc + ' ' + pqc.family + ' Profile Check',
+              standard: rfc,
+              detail: reasons.join('; ') + '.'
+            });
+          } else {
+            checks.push({
+              status: 'pass',
+              statusLabel: 'RFC Compliant',
+              title: rfc + ' ' + pqc.family + ' KeyUsage & Parameters Check',
+              standard: rfc,
+              detail: 'AlgorithmIdentifier parameters are absent and KeyUsage (' + (usages.length ? usages.join(', ') : 'unset') + ') contains zero prohibited encryption bits.'
+            });
+          }
+        } else if (pqc.family === 'ML-KEM') {
+          const hasKeyEnc = usages.indexOf('keyEncipherment') !== -1;
+          const forbiddenSig = ['digitalSignature', 'nonRepudiation', 'keyCertSign', 'cRLSign'];
+          const foundForbidden = usages.filter(function (u) { return forbiddenSig.indexOf(u) !== -1; });
+          const selfSignedErr = artifact.kind === 'CERT' && artifact.isSelfSigned;
+          const issues = [];
+          if (!hasKeyEnc) issues.push('Missing required keyEncipherment KeyUsage bit');
+          if (foundForbidden.length > 0) issues.push('Prohibited signature KeyUsage bits present: ' + foundForbidden.join(', '));
+          if (selfSignedErr) issues.push('ML-KEM certificates MUST be CA-issued (cannot be self-signed)');
+          if (spki.hasParams) issues.push('AlgorithmIdentifier parameters MUST be absent');
+
+          checks.push({
+            status: issues.length ? 'fail' : 'pass',
+            statusLabel: issues.length ? 'RFC Violation' : 'RFC Compliant',
+            title: 'RFC 9935 ML-KEM KeyUsage & Issuance Check',
+            standard: 'RFC 9935',
+            detail: issues.length ? issues.join('; ') + '.' : 'CA-issued ML-KEM certificate properly asserts keyEncipherment without signing usages.'
+          });
+        }
+      }
+
+      // 3. Signature Hash & Classical Key Strength Audit
+      const weakSig = Boolean(sigAlg.meta && sigAlg.meta.weakHash);
+      if (weakSig) {
+        checks.push({
+          status: 'fail',
+          statusLabel: 'Critical Weak Hash',
+          title: 'Cryptographic Signature Hash Strength',
+          standard: 'CA/B Forum / NIST SP 800-131A',
+          detail: 'Signature uses deprecated ' + sigAlg.name + ' (' + sigAlg.meta.hash + '). Browsers and modern PKI reject SHA-1 and MD5 certificates.'
+        });
+      } else {
+        checks.push({
+          status: 'pass',
+          statusLabel: 'Strong Signature',
+          title: 'Cryptographic Signature Algorithm',
+          standard: sigAlg.pqc ? sigAlg.pqc.standard : 'RFC 5280 / NIST SP 800-57',
+          detail: 'Signature algorithm ' + sigAlg.name + ' uses an accepted hash/signing construction.'
+        });
+      }
+
+      if (spki.family === 'RSA' && spki.bits !== null) {
+        if (spki.bits < 2048) {
+          checks.push({
+            status: 'fail',
+            statusLabel: 'Weak RSA Key',
+            title: 'RSA Key Length Check',
+            standard: 'CA/B Forum Baseline / NIST SP 800-57',
+            detail: 'RSA-' + spki.bits + ' is below the mandatory 2048-bit minimum and can be factored with modest compute.'
+          });
+        } else if (spki.bits < 3072) {
+          checks.push({
+            status: 'warn',
+            statusLabel: '112-Bit Classical',
+            title: 'RSA Key Length Check',
+            standard: 'NIST SP 800-57',
+            detail: 'RSA-2048 meets current baseline requirements (112-bit classical strength); RSA-3072 or ECDSA/PQC is recommended for long-term parity.'
+          });
+        } else {
+          checks.push({
+            status: 'pass',
+            statusLabel: 'Strong Classical',
+            title: 'RSA Key Length Check',
+            standard: 'NIST SP 800-57',
+            detail: 'RSA-' + spki.bits + ' meets >=128-bit classical security strength.'
+          });
+        }
+      }
+
+      // 4. Validity & CA/B Forum Lifespan Check (Certs only)
+      if (artifact.kind === 'CERT' && artifact.validity) {
+        const v = artifact.validity;
+        if (v.status === 'Expired') {
+          checks.push({
+            status: 'fail',
+            statusLabel: 'Expired',
+            title: 'Certificate Expiration Window',
+            standard: 'RFC 5280',
+            detail: 'Certificate expired ' + Math.abs(v.daysRemaining) + ' days ago (' + v.notAfterIso + ').'
+          });
+        } else if (v.status === 'NotYetValid') {
+          checks.push({
+            status: 'warn',
+            statusLabel: 'Not Yet Valid',
+            title: 'Certificate Expiration Window',
+            standard: 'RFC 5280',
+            detail: 'Certificate validity does not begin until ' + v.notBeforeIso + '.'
+          });
+        } else if (v.daysRemaining !== null && v.daysRemaining <= 30) {
+          checks.push({
+            status: 'warn',
+            statusLabel: 'Expiring Soon',
+            title: 'Certificate Expiration Window',
+            standard: 'Operational Hygiene',
+            detail: 'Certificate expires in ' + v.daysRemaining + ' days (' + v.notAfterIso + '). Schedule renewal.'
+          });
+        } else {
+          checks.push({
+            status: 'pass',
+            statusLabel: 'Active Window',
+            title: 'Certificate Expiration Window',
+            standard: 'RFC 5280',
+            detail: 'Valid for ' + v.daysRemaining + ' more days (until ' + v.notAfterIso + ').'
+          });
+        }
+
+        const isCA = basicConstraintsExt && basicConstraintsExt.details && basicConstraintsExt.details.isCA;
+        if (!isCA && v.totalLifespanDays !== null) {
+          if (v.totalLifespanDays > 398) {
+            checks.push({
+              status: 'fail',
+              statusLabel: 'Exceeds 398d',
+              title: 'CA/Browser Forum Leaf Lifespan Cap',
+              standard: 'CA/B Forum SC-031 / SC-081',
+              detail: 'Total validity is ' + v.totalLifespanDays + ' days, violating the 398-day public TLS limit (and 200-day 2026 / 47-day 2029 horizons).'
+            });
+          } else if (v.totalLifespanDays > 200) {
+            checks.push({
+              status: 'warn',
+              statusLabel: 'Exceeds 200d',
+              title: 'CA/Browser Forum Leaf Lifespan Cap',
+              standard: 'CA/B Forum 200d / 47d Roadmap',
+              detail: 'Total validity (' + v.totalLifespanDays + ' days) fits the legacy 398-day cap, but exceeds the 200-day (2026) and 47-day (2029) automation benchmarks.'
+            });
+          } else if (v.totalLifespanDays > 47) {
+            checks.push({
+              status: 'pass',
+              statusLabel: '200d Compliant',
+              title: 'CA/Browser Forum Leaf Lifespan Cap',
+              standard: 'CA/B Forum 2026 Baseline',
+              detail: 'Total validity (' + v.totalLifespanDays + ' days) complies with 398d and 200d horizons. Consider ACME automation for the 47-day target.'
+            });
+          } else {
+            checks.push({
+              status: 'pass',
+              statusLabel: '47d Ready',
+              title: 'CA/Browser Forum Leaf Lifespan Cap',
+              standard: 'CA/B Forum 2029 Target',
+              detail: 'Total validity (' + v.totalLifespanDays + ' days) already meets the ultra-short 47-day automated renewal benchmark.'
+            });
+          }
+        }
+      }
+
+      // 5. SAN Presence Check for Leaf TLS
+      const isCA = basicConstraintsExt && basicConstraintsExt.details && basicConstraintsExt.details.isCA;
+      if (!isCA) {
+        if (!sanExt || !sanExt.details || !sanExt.details.entries || sanExt.details.entries.length === 0) {
+          checks.push({
+            status: 'warn',
+            statusLabel: 'Missing SAN',
+            title: 'Subject Alternative Name (SAN) Presence',
+            standard: 'RFC 6125 / CA/B Forum',
+            detail: 'No SAN extension detected. Modern TLS clients ignore CN-only certificates and require DNS or IP entries in SAN.'
+          });
+        } else {
+          checks.push({
+            status: 'pass',
+            statusLabel: 'SAN Present',
+            title: 'Subject Alternative Name (SAN) Presence',
+            standard: 'RFC 5280 / RFC 6125',
+            detail: sanExt.details.entries.length + ' SAN identit' + (sanExt.details.entries.length === 1 ? 'y' : 'ies') + ' declared.'
+          });
+        }
+      }
+
+      // 6. DER Wire Size & TLS Fragmentation Impact
+      const mss = 1460;
+      const tcpSegments = Math.ceil(artifact.derSize / mss);
+      checks.push({
+        status: artifact.derSize > 4500 ? 'warn' : 'pass',
+        statusLabel: artifact.derSize + ' B DER',
+        title: 'DER Wire Size & TLS Handshake Footprint',
+        standard: 'TCP MSS (1,460 B)',
+        detail: 'Total DER size is ' + artifact.derSize + ' bytes (Public Key: ' + spki.publicKeyBytes + ' B, Signature: ' + artifact.signatureBytesLength + ' B) — spans ~' + tcpSegments + ' TCP segment(s) on 1,500 B MTU links.'
+      });
+
+      return checks;
+    }
+
+    // =========================================================================
+    // 6. CRYPTOGRAPHIC DIGESTS (WebCrypto SHA-256 / SHA-1 + SPKI PIN)
+    // =========================================================================
+    async function computeFingerprints(artifact, subtleImpl) {
+      const subtle = subtleImpl || (typeof globalThis !== 'undefined' && globalThis.crypto && globalThis.crypto.subtle);
+      if (!subtle) {
+        throw new Error('Web Crypto API (crypto.subtle) is unavailable in this environment.');
+      }
+      const sha256Buf = await subtle.digest('SHA-256', artifact.derBytes);
+      const sha1Buf = await subtle.digest('SHA-1', artifact.derBytes);
+      const spkiSha256Buf = await subtle.digest('SHA-256', artifact.spki.spkiDerBytes);
+
+      const sha256Bytes = new Uint8Array(sha256Buf);
+      const sha1Bytes = new Uint8Array(sha1Buf);
+      const spkiBytes = new Uint8Array(spkiSha256Buf);
+
+      return {
+        sha256Hex: bytesToHex(sha256Bytes, ':'),
+        sha1Hex: bytesToHex(sha1Bytes, ':'),
+        spkiSha256Base64: bytesToBase64(spkiBytes),
+        spkiPinHeader: 'pin-sha256="' + bytesToBase64(spkiBytes) + '"',
+        spkiSha256Hex: bytesToHex(spkiBytes, ':')
+      };
+    }
+
+    // =========================================================================
+    // 7. PROGRAMMATIC ASN.1 DER ENCODER & 4 BUILT-IN VALID SAMPLE PRESETS
+    // =========================================================================
+    function concatBytes(arrays) {
+      let total = 0;
+      for (let i = 0; i < arrays.length; i++) total += arrays[i].length;
+      const out = new Uint8Array(total);
+      let offset = 0;
+      for (let i = 0; i < arrays.length; i++) {
+        out.set(arrays[i], offset);
+        offset += arrays[i].length;
+      }
+      return out;
+    }
+
+    function encodeLength(len) {
+      if (len < 0x80) return new Uint8Array([len]);
+      const octets = [];
+      let n = len;
+      while (n > 0) {
+        octets.unshift(n & 0xff);
+        n = Math.floor(n / 256);
+      }
+      return new Uint8Array([0x80 | octets.length].concat(octets));
+    }
+
+    function derTlv(tag, content) {
+      return concatBytes([new Uint8Array([tag]), encodeLength(content.length), content]);
+    }
+
+    function derSeq(items) { return derTlv(0x30, concatBytes(items)); }
+    function derSet(items) { return derTlv(0x31, concatBytes(items)); }
+    function derNull() { return new Uint8Array([0x05, 0x00]); }
+    function derBool(v) { return new Uint8Array([0x01, 0x01, v ? 0xff : 0x00]); }
+
+    function derIntBytes(bytes) {
+      // Ensure positive unsigned integer representation if MSB set
+      if (bytes.length > 0 && (bytes[0] & 0x80) !== 0) {
+        return derTlv(0x02, concatBytes([new Uint8Array([0x00]), bytes]));
+      }
+      return derTlv(0x02, bytes);
+    }
+
+    function derIntNum(num) {
+      if (num === 0) return derTlv(0x02, new Uint8Array([0x00]));
+      const octets = [];
+      let n = num;
+      while (n > 0) {
+        octets.unshift(n & 0xff);
+        n = Math.floor(n / 256);
+      }
+      return derIntBytes(new Uint8Array(octets));
+    }
+
+    function derOid(oidStr) {
+      const parts = oidStr.split('.').map(function (s) { return parseInt(s, 10); });
+      const out = [parts[0] * 40 + parts[1]];
+      for (let i = 2; i < parts.length; i++) {
+        let v = parts[i];
+        if (v === 0) {
+          out.push(0);
+        } else {
+          const stack = [];
+          while (v > 0) {
+            stack.unshift((v & 0x7f) | (stack.length > 0 ? 0x80 : 0));
+            v = Math.floor(v / 128);
+          }
+          for (let k = 0; k < stack.length; k++) out.push(stack[k]);
+        }
+      }
+      return derTlv(0x06, new Uint8Array(out));
+    }
+
+    function derBitString(bytes, unusedBits) {
+      return derTlv(0x03, concatBytes([new Uint8Array([unusedBits || 0]), bytes]));
+    }
+
+    function derOctetString(bytes) {
+      return derTlv(0x04, bytes);
+    }
+
+    function asciiBytes(str) {
+      const b = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) b[i] = str.charCodeAt(i);
+      return b;
+    }
+
+    function derUtf8(str) { return derTlv(0x0c, typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(str) : asciiBytes(str)); }
+    function derPrintable(str) { return derTlv(0x13, asciiBytes(str)); }
+    function derIa5(str) { return derTlv(0x16, asciiBytes(str)); }
+
+    function derUtcDate(date) {
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      const yy = String(date.getUTCFullYear()).slice(-2);
+      const s = yy + pad(date.getUTCMonth() + 1) + pad(date.getUTCDate()) +
+        pad(date.getUTCHours()) + pad(date.getUTCMinutes()) + pad(date.getUTCSeconds()) + 'Z';
+      return derTlv(0x17, asciiBytes(s));
+    }
+
+    function derGenDate(date) {
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      const s = String(date.getUTCFullYear()) + pad(date.getUTCMonth() + 1) + pad(date.getUTCDate()) +
+        pad(date.getUTCHours()) + pad(date.getUTCMinutes()) + pad(date.getUTCSeconds()) + 'Z';
+      return derTlv(0x18, asciiBytes(s));
+    }
+
+    function derName(pairs) {
+      return derSeq(pairs.map(function (p) {
+        const valNode = p.oid === '2.5.4.6' ? derPrintable(p.val) : (p.oid === '1.2.840.113549.1.9.1' ? derIa5(p.val) : derUtf8(p.val));
+        return derSet([derSeq([derOid(p.oid), valNode])]);
+      }));
+    }
+
+    function derExt(oid, critical, valueBytes) {
+      const parts = [derOid(oid)];
+      if (critical) parts.push(derBool(true));
+      parts.push(derOctetString(valueBytes));
+      return derSeq(parts);
+    }
+
+    function deterministicBytes(length, seed) {
+      const out = new Uint8Array(length);
+      let s = seed >>> 0;
+      for (let i = 0; i < length; i++) {
+        s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+        out[i] = (s >>> 24) & 0xff;
+      }
+      return out;
+    }
+
+    function derKeyUsageExt(critical, bits) {
+      // bits: array of bit indices 0..8
+      let b0 = 0;
+      let b1 = 0;
+      let maxBit = 0;
+      bits.forEach(function (idx) {
+        if (idx > maxBit) maxBit = idx;
+        if (idx < 8) b0 |= (1 << (7 - idx));
+        else b1 |= (1 << (7 - (idx - 8)));
+      });
+      const need2 = maxBit >= 8;
+      const usedInLast = need2 ? (maxBit - 7) : (maxBit + 1);
+      const unused = (8 - usedInLast) % 8;
+      const payload = need2 ? new Uint8Array([b0, b1]) : new Uint8Array([b0]);
+      return derExt('2.5.29.15', critical, derBitString(payload, unused));
+    }
+
+    function derSanExt(entries) {
+      const items = entries.map(function (e) {
+        if (e.type === 'DNS') return derTlv(0x82, asciiBytes(e.value));
+        if (e.type === 'IP') return derTlv(0x87, new Uint8Array(e.bytes));
+        if (e.type === 'URI') return derTlv(0x86, asciiBytes(e.value));
+        return derTlv(0x81, asciiBytes(e.value));
+      });
+      return derExt('2.5.29.17', false, derSeq(items));
+    }
+
+    function buildPresetPem(presetId, referenceDate) {
+      const now = referenceDate || new Date();
+      const dayMs = 86400000;
+
+      if (presetId === 'ecdsa-chain') {
+        // Leaf Cert (ECDSA P-256, 195-day lifespan)
+        const leafStart = new Date(now.getTime() - 30 * dayMs);
+        const leafEnd = new Date(now.getTime() + 165 * dayMs);
+        const p256Point = concatBytes([new Uint8Array([0x04]), deterministicBytes(64, 0xA1B2C3D4)]);
+        p256Point[1] |= 0x40;
+        const leafSpki = derSeq([derSeq([derOid('1.2.840.10045.2.1'), derOid('1.2.840.10045.3.1.7')]), derBitString(p256Point, 0)]);
+        const leafSigAlg = derSeq([derOid('1.2.840.10045.4.3.2')]);
+        const leafExts = derTlv(0xa3, derSeq([
+          derExt('2.5.29.19', true, derSeq([])), // CA: FALSE
+          derKeyUsageExt(true, [0, 2]), // digitalSignature, keyEncipherment
+          derExt('2.5.29.37', false, derSeq([derOid('1.3.6.1.5.5.7.3.1'), derOid('1.3.6.1.5.5.7.3.2')])),
+          derSanExt([
+            { type: 'DNS', value: 'api.mohit-tools.com' },
+            { type: 'DNS', value: '*.mohit-tools.com' },
+            { type: 'IP', bytes: [104, 21, 48, 12] },
+            { type: 'IP', bytes: [0x26, 0x06, 0x47, 0x00, 0x30, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x68, 0x15, 0x30, 0x0c] }
+          ]),
+          derExt('2.5.29.14', false, derOctetString(deterministicBytes(20, 0x11223344))),
+          derExt('2.5.29.35', false, derSeq([derTlv(0x80, deterministicBytes(20, 0x55667788))])),
+          derExt('1.3.6.1.5.5.7.1.1', false, derSeq([
+            derSeq([derOid('1.3.6.1.5.5.7.48.1'), derTlv(0x86, asciiBytes('http://ocsp.cloudmesh-pki.example/g3'))]),
+            derSeq([derOid('1.3.6.1.5.5.7.48.2'), derTlv(0x86, asciiBytes('http://crt.cloudmesh-pki.example/g3.crt'))])
+          ])),
+          derExt('2.5.29.31', false, derSeq([
+            derSeq([derTlv(0xa0, derTlv(0xa0, derTlv(0x86, asciiBytes('http://crl.cloudmesh-pki.example/g3.crl'))))])
+          ]))
+        ]));
+
+        const leafTbs = derSeq([
+          derTlv(0xa0, derIntNum(2)),
+          derIntBytes(new Uint8Array([0x04, 0xa9, 0x3f, 0x12, 0x88, 0x7c, 0x2e, 0x01, 0x9f, 0x44])),
+          leafSigAlg,
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.10', val: 'CloudMesh Security' },
+            { oid: '2.5.4.3', val: 'ZeroTrust Edge CA G3' }
+          ]),
+          derSeq([derUtcDate(leafStart), derUtcDate(leafEnd)]),
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.8', val: 'California' },
+            { oid: '2.5.4.7', val: 'San Francisco' },
+            { oid: '2.5.4.10', val: 'Mohit Tools Infrastructure' },
+            { oid: '2.5.4.3', val: 'api.mohit-tools.com' }
+          ]),
+          leafSpki,
+          leafExts
+        ]);
+
+        const leafSig = derSeq([derIntBytes(deterministicBytes(32, 0x9988)), derIntBytes(deterministicBytes(32, 0x7766))]);
+        const leafCert = derSeq([leafTbs, leafSigAlg, derBitString(leafSig, 0)]);
+
+        // Intermediate CA Cert (ECDSA P-384)
+        const caStart = new Date(now.getTime() - 365 * dayMs);
+        const caEnd = new Date(now.getTime() + 1460 * dayMs);
+        const p384Point = concatBytes([new Uint8Array([0x04]), deterministicBytes(96, 0xCAFEBABE)]);
+        const caSpki = derSeq([derSeq([derOid('1.2.840.10045.2.1'), derOid('1.3.132.0.34')]), derBitString(p384Point, 0)]);
+        const caSigAlg = derSeq([derOid('1.2.840.10045.4.3.3')]);
+        const caExts = derTlv(0xa3, derSeq([
+          derExt('2.5.29.19', true, derSeq([derBool(true), derIntNum(0)])),
+          derKeyUsageExt(true, [0, 5, 6]), // digitalSignature, keyCertSign, cRLSign
+          derExt('2.5.29.14', false, derOctetString(deterministicBytes(20, 0x55667788))),
+          derExt('2.5.29.35', false, derSeq([derTlv(0x80, deterministicBytes(20, 0xAABBCCDD))]))
+        ]));
+        const caTbs = derSeq([
+          derTlv(0xa0, derIntNum(2)),
+          derIntBytes(new Uint8Array([0x1a, 0x45, 0x9c, 0x02, 0x71, 0xee, 0x10, 0x03])),
+          caSigAlg,
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.10', val: 'CloudMesh Security' },
+            { oid: '2.5.4.3', val: 'CloudMesh Root CA R1' }
+          ]),
+          derSeq([derUtcDate(caStart), derUtcDate(caEnd)]),
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.10', val: 'CloudMesh Security' },
+            { oid: '2.5.4.3', val: 'ZeroTrust Edge CA G3' }
+          ]),
+          caSpki,
+          caExts
+        ]);
+        const caSig = derSeq([derIntBytes(deterministicBytes(48, 0x1234)), derIntBytes(deterministicBytes(48, 0x5678))]);
+        const caCert = derSeq([caTbs, caSigAlg, derBitString(caSig, 0)]);
+
+        return formatPem(leafCert, 'CERTIFICATE') + '\n' + formatPem(caCert, 'CERTIFICATE');
+      }
+
+      if (presetId === 'rsa-csr') {
+        const mod = deterministicBytes(256, 0x20482048);
+        mod[0] |= 0x80; // ensure exact 2048 bits
+        mod[255] |= 0x01;
+        const rsaPubSeq = derSeq([derIntBytes(mod), derIntNum(65537)]);
+        const spki = derSeq([derSeq([derOid('1.2.840.113549.1.1.1'), derNull()]), derBitString(rsaPubSeq, 0)]);
+        const extReq = derSeq([
+          derOid('1.2.840.113549.1.9.14'),
+          derSet([derSeq([
+            derKeyUsageExt(true, [0, 2]),
+            derExt('2.5.29.37', false, derSeq([derOid('1.3.6.1.5.5.7.3.1')])),
+            derSanExt([
+              { type: 'DNS', value: 'portal.internal-corp.net' },
+              { type: 'DNS', value: 'auth.internal-corp.net' }
+            ])
+          ])])
+        ]);
+        const reqInfo = derSeq([
+          derIntNum(0),
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.8', val: 'Texas' },
+            { oid: '2.5.4.7', val: 'Austin' },
+            { oid: '2.5.4.10', val: 'Internal Corp' },
+            { oid: '2.5.4.11', val: 'Platform Engineering' },
+            { oid: '2.5.4.3', val: 'portal.internal-corp.net' },
+            { oid: '1.2.840.113549.1.9.1', val: 'secops@internal-corp.net' }
+          ]),
+          spki,
+          derTlv(0xa0, extReq)
+        ]);
+        const sigAlg = derSeq([derOid('1.2.840.113549.1.1.11'), derNull()]);
+        const csr = derSeq([reqInfo, sigAlg, derBitString(deterministicBytes(256, 0xDEADBEEF), 0)]);
+        return formatPem(csr, 'CERTIFICATE REQUEST');
+      }
+
+      if (presetId === 'mldsa-65') {
+        const start = new Date(now.getTime() - 10 * dayMs);
+        const end = new Date(now.getTime() + 170 * dayMs); // 180d lifespan
+        const mldsaOid = '2.16.840.1.101.3.4.3.18';
+        // RFC 9881: parameters MUST be absent, pubKey = 1952 bytes, sig = 3309 bytes
+        const spki = derSeq([derSeq([derOid(mldsaOid)]), derBitString(deterministicBytes(1952, 0xF1952), 0)]);
+        const sigAlg = derSeq([derOid(mldsaOid)]);
+        const exts = derTlv(0xa3, derSeq([
+          derExt('2.5.29.19', true, derSeq([])),
+          derKeyUsageExt(true, [0, 1]), // digitalSignature, nonRepudiation (RFC 9881 compliant)
+          derExt('2.5.29.37', false, derSeq([derOid('1.3.6.1.5.5.7.3.1')])),
+          derSanExt([
+            { type: 'DNS', value: 'pqc-gateway.mohit-tools.com' },
+            { type: 'DNS', value: 'ml-dsa.mohit-tools.com' }
+          ]),
+          derExt('2.5.29.14', false, derOctetString(deterministicBytes(20, 0x204065))),
+          derExt('2.5.29.35', false, derSeq([derTlv(0x80, deterministicBytes(20, 0x9881))]))
+        ]));
+        const tbs = derSeq([
+          derTlv(0xa0, derIntNum(2)),
+          derIntBytes(new Uint8Array([0x09, 0x88, 0x10, 0x65, 0x20, 0x4f, 0xaa, 0x12])),
+          sigAlg,
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.10', val: 'Quantum Resilient Labs' },
+            { oid: '2.5.4.3', val: 'NIST FIPS 204 Issuing CA' }
+          ]),
+          derSeq([derUtcDate(start), derUtcDate(end)]),
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.10', val: 'Quantum Resilient Labs' },
+            { oid: '2.5.4.3', val: 'pqc-gateway.mohit-tools.com' }
+          ]),
+          spki,
+          exts
+        ]);
+        const cert = derSeq([tbs, sigAlg, derBitString(deterministicBytes(3309, 0x3309), 0)]);
+        return formatPem(cert, 'CERTIFICATE');
+      }
+
+      if (presetId === 'legacy-sha1') {
+        const mod = deterministicBytes(128, 0x10241024); // RSA-1024
+        mod[0] |= 0x80;
+        const rsaPubSeq = derSeq([derIntBytes(mod), derIntNum(65537)]);
+        const spki = derSeq([derSeq([derOid('1.2.840.113549.1.1.1'), derNull()]), derBitString(rsaPubSeq, 0)]);
+        const sigAlg = derSeq([derOid('1.2.840.113549.1.1.5'), derNull()]); // sha1WithRSAEncryption
+        const exts = derTlv(0xa3, derSeq([
+          derExt('2.5.29.19', true, derSeq([])),
+          derKeyUsageExt(true, [0, 2]),
+          derSanExt([{ type: 'DNS', value: 'legacy-vpn.example.org' }])
+        ]));
+        const tbs = derSeq([
+          derTlv(0xa0, derIntNum(2)),
+          derIntBytes(new Uint8Array([0x01, 0x0f, 0x12, 0x99])),
+          sigAlg,
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.10', val: 'Legacy Root Authority' },
+            { oid: '2.5.4.3', val: 'Legacy RSA-1024 SHA1 CA' }
+          ]),
+          derSeq([derUtcDate(new Date('2019-01-15T00:00:00Z')), derUtcDate(new Date('2022-06-30T23:59:59Z'))]),
+          derName([
+            { oid: '2.5.4.6', val: 'US' },
+            { oid: '2.5.4.10', val: 'Legacy Systems Ltd' },
+            { oid: '2.5.4.3', val: 'legacy-vpn.example.org' }
+          ]),
+          spki,
+          exts
+        ]);
+        const cert = derSeq([tbs, sigAlg, derBitString(deterministicBytes(128, 0xBAD1), 0)]);
+        return formatPem(cert, 'CERTIFICATE');
+      }
+
+      return '';
+    }
+
+    globalScope.__SSL_DECODER_ENGINE__ = {
+      DN_OIDS: DN_OIDS,
+      EXTENSION_OIDS: EXTENSION_OIDS,
+      EKU_OIDS: EKU_OIDS,
+      CURVE_OIDS: CURVE_OIDS,
+      PQC_OIDS: PQC_OIDS,
+      ALG_OIDS: ALG_OIDS,
+      lookupOidName: lookupOidName,
+      bytesToHex: bytesToHex,
+      bytesToBase64: bytesToBase64,
+      base64ToBytes: base64ToBytes,
+      formatPem: formatPem,
+      parseInputItems: parseInputItems,
+      parseASN1: parseASN1,
+      describeAsn1Value: describeAsn1Value,
+      extractArtifact: extractArtifact,
+      auditArtifact: auditArtifact,
+      computeFingerprints: computeFingerprints,
+      buildPresetPem: buildPresetPem,
+      derSeq: derSeq,
+      derOid: derOid,
+      derBitString: derBitString,
+      derOctetString: derOctetString,
+      derKeyUsageExt: derKeyUsageExt,
+      derExt: derExt,
+      derName: derName,
+      derTlv: derTlv,
+      derIntNum: derIntNum,
+      derIntBytes: derIntBytes,
+      derUtcDate: derUtcDate,
+      derGenDate: derGenDate,
+      derSanExt: derSanExt,
+      derNull: derNull,
+      derBool: derBool
+    };
+  })(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+  <script>
+  (function () {
+    'use strict';
+
+    const E = window.__SSL_DECODER_ENGINE__;
+    if (!E) return;
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const state = {
+      items: [], // Array of { artifact, fingerprints, audits, cleanPem }
+      selectedIndex: 0,
+      activeTab: 'overview',
+      binaryOverride: null // Uint8Array when binary .der file is uploaded
+    };
+
+    // DOM refs
+    const pemInput = document.getElementById('pem-input');
+    const decodeBtn = document.getElementById('decode-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const fileUploadInput = document.getElementById('file-upload-input');
+    const dropzoneWrapper = document.getElementById('dropzone-wrapper');
+    const dropOverlay = document.getElementById('drop-overlay');
+    const inputFormatHint = document.getElementById('input-format-hint');
+    const privateKeyWarning = document.getElementById('private-key-warning');
+    const parseErrorBanner = document.getElementById('parse-error-banner');
+    const emptyState = document.getElementById('empty-state');
+    const resultsWorkspace = document.getElementById('results-workspace');
+
+    const toggleMatchBtn = document.getElementById('toggle-match-btn');
+    const keyMatchDrawer = document.getElementById('key-match-drawer');
+    const matchInput = document.getElementById('match-input');
+    const matchFileInput = document.getElementById('match-file-input');
+    const matchResultBox = document.getElementById('match-result-box');
+
+    const chainSelectorBar = document.getElementById('chain-selector-bar');
+    const chainCountEl = document.getElementById('chain-count');
+    const chainTabsEl = document.getElementById('chain-tabs');
+
+    const summaryTypeBadge = document.getElementById('summary-type-badge');
+    const summaryQuantumBadge = document.getElementById('summary-quantum-badge');
+    const summaryValidityBadge = document.getElementById('summary-validity-badge');
+    const summaryTitle = document.getElementById('summary-title');
+    const summarySubtitle = document.getElementById('summary-subtitle');
+
+    const kpiQuantumMain = document.getElementById('kpi-quantum-main');
+    const kpiQuantumSub = document.getElementById('kpi-quantum-sub');
+    const kpiValidityMain = document.getElementById('kpi-validity-main');
+    const kpiValiditySub = document.getElementById('kpi-validity-sub');
+    const kpiKeyMain = document.getElementById('kpi-key-main');
+    const kpiKeySub = document.getElementById('kpi-key-sub');
+    const kpiWireMain = document.getElementById('kpi-wire-main');
+
+    const subjectDnList = document.getElementById('subject-dn-list');
+    const issuerDnSection = document.getElementById('issuer-dn-section');
+    const issuerDnList = document.getElementById('issuer-dn-list');
+    const cryptoDetailsList = document.getElementById('crypto-details-list');
+    const pubkeyHexMeta = document.getElementById('pubkey-hex-meta');
+    const pubkeyHexDump = document.getElementById('pubkey-hex-dump');
+
+    const extensionsTableBody = document.getElementById('extensions-table-body');
+    const extensionsMobileCards = document.getElementById('extensions-mobile-cards');
+    const auditorTableBody = document.getElementById('auditor-table-body');
+    const auditorMobileCards = document.getElementById('auditor-mobile-cards');
+    const asn1TreeContainer = document.getElementById('asn1-tree-container');
+    const cleanPemOutput = document.getElementById('clean-pem-output');
+    const rawJsonOutput = document.getElementById('raw-json-output');
+
+    const tabExtCount = document.getElementById('tab-ext-count');
+    const tabAuditCount = document.getElementById('tab-audit-count');
+
+    function statusBadgeClasses(status) {
+      if (status === 'pass') return 'bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30';
+      if (status === 'warn') return 'bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30';
+      return 'bg-[#F43F5E]/15 text-[#F43F5E] border border-[#F43F5E]/30';
+    }
+
+    function flashButtonText(btn, msg) {
+      if (!btn) return;
+      const orig = btn.textContent;
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    }
+
+    async function copyToClipboard(text, btn, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        flashButtonText(btn, label || 'Copied!');
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        flashButtonText(btn, label || 'Copied!');
+      }
+    }
+
+    function buildJsonReport(item) {
+      const a = item.artifact;
+      return {
+        type: a.kind,
+        typeLabel: a.kindLabel,
+        version: a.version,
+        serialNumber: a.serialColon,
+        derSizeBytes: a.derSize,
+        subject: a.subject.entries,
+        subjectDN: a.subject.text,
+        issuer: a.issuer ? a.issuer.entries : null,
+        issuerDN: a.issuer ? a.issuer.text : null,
+        validity: a.validity ? {
+          notBefore: a.validity.notBeforeIso,
+          notAfter: a.validity.notAfterIso,
+          status: a.validity.status,
+          daysRemaining: a.validity.daysRemaining,
+          totalLifespanDays: a.validity.totalLifespanDays
+        } : null,
+        publicKey: {
+          algorithm: a.spki.algorithmName,
+          oid: a.spki.algorithmOid,
+          label: a.spki.keySizeLabel,
+          bits: a.spki.bits,
+          curve: a.spki.curve,
+          exponent: a.spki.exponent,
+          bytesLength: a.spki.publicKeyBytes,
+          quantumSafe: a.spki.quantumSafe
+        },
+        signature: {
+          algorithm: a.signatureAlgorithm.name,
+          oid: a.signatureAlgorithm.oid,
+          bytesLength: a.signatureBytesLength
+        },
+        fingerprints: item.fingerprints,
+        extensions: a.extensions,
+        complianceAudit: item.audits
+      };
+    }
+
+    function renderDnList(container, entries) {
+      if (!entries || entries.length === 0) {
+        container.innerHTML = '<div class="p-3 text-slate-500 dark:text-slate-400">No Distinguished Name attributes found.</div>';
+        return;
+      }
+      container.innerHTML = entries.map(function (e) {
+        return '<div class="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-3 px-3.5 py-2.5 bg-[#FFFFFF] dark:bg-[#131620]">' +
+          '<dt class="font-medium text-slate-500 dark:text-slate-400" title="' + escapeHtml(e.oid) + '">' + escapeHtml(e.short) + ' <span class="text-[11px] opacity-75">(' + escapeHtml(e.label) + ')</span></dt>' +
+          '<dd class="font-mono text-[#0F172A] dark:text-[#F4F4F5] break-all">' + escapeHtml(e.value) + '</dd>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderCryptoDetails(item) {
+      const a = item.artifact;
+      const fp = item.fingerprints;
+      const rows = [
+        { k: 'SPKI SHA-256 Pin', v: fp.spkiPinHeader, mono: true },
+        { k: 'SHA-256 Fingerprint', v: fp.sha256Hex, mono: true },
+        { k: 'SHA-1 Fingerprint', v: fp.sha1Hex, mono: true }
+      ];
+      if (a.serialColon) {
+        rows.push({ k: 'Serial Number (Hex)', v: a.serialColon, mono: true });
+      }
+      if (a.validity) {
+        rows.push({ k: 'Not Before (UTC)', v: a.validity.notBeforeIso, mono: true });
+        rows.push({ k: 'Not After (UTC)', v: a.validity.notAfterIso, mono: true });
+      }
+      rows.push({ k: 'Public Key Algorithm', v: a.spki.keySizeLabel + ' (' + a.spki.algorithmOid + ')', mono: false });
+      if (a.spki.exponent) {
+        rows.push({ k: 'RSA Exponent', v: a.spki.exponent, mono: true });
+      }
+      if (a.spki.curve) {
+        rows.push({ k: 'Elliptic Curve', v: a.spki.curve, mono: false });
+      }
+      rows.push({ k: 'Signature Algorithm', v: a.signatureAlgorithm.name + ' (' + a.signatureAlgorithm.oid + ')', mono: false });
+      rows.push({ k: 'Wire Footprint', v: a.derSize + ' B DER · ' + a.spki.publicKeyBytes + ' B PubKey · ' + a.signatureBytesLength + ' B Sig', mono: true });
+
+      cryptoDetailsList.innerHTML = rows.map(function (r) {
+        return '<div class="grid grid-cols-1 sm:grid-cols-[165px_1fr] gap-1 sm:gap-3 px-3.5 py-2.5 bg-[#FFFFFF] dark:bg-[#131620]">' +
+          '<dt class="font-medium text-slate-500 dark:text-slate-400">' + escapeHtml(r.k) + '</dt>' +
+          '<dd class="' + (r.mono ? 'font-mono ' : '') + 'text-[#0F172A] dark:text-[#F4F4F5] break-all tabular-nums">' + escapeHtml(r.v) + '</dd>' +
+        '</div>';
+      }).join('');
+
+      pubkeyHexMeta.textContent = a.spki.publicKeyBytes + ' bytes';
+      pubkeyHexDump.textContent = a.spki.modulusHex || a.spki.rawKeyHex || 'No key bytes decoded';
+    }
+
+    function renderExtensions(item) {
+      const exts = item.artifact.extensions;
+      tabExtCount.textContent = String(exts.length);
+
+      if (exts.length === 0) {
+        extensionsTableBody.innerHTML = '<tr><td colspan="3" class="py-6 px-4 text-center text-slate-500 dark:text-slate-400">No X.509 v3 extensions or CSR extension requests present.</td></tr>';
+        extensionsMobileCards.innerHTML = '<div class="p-4 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] text-xs text-slate-500 dark:text-slate-400">No X.509 v3 extensions present.</div>';
+        return;
+      }
+
+      extensionsTableBody.innerHTML = exts.map(function (ext) {
+        const critBadge = ext.critical
+          ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F59E0B]/15 text-[#F59E0B]">Critical</span>'
+          : '<span class="text-slate-500 dark:text-slate-400">Non-Critical</span>';
+        return '<tr class="hover:bg-[#F8FAFC] dark:hover:bg-[#1A1E2B]/60 align-top">' +
+          '<td class="py-3 px-4">' +
+            '<div class="font-semibold text-[#0F172A] dark:text-[#F4F4F5]">' + escapeHtml(ext.name) + '</div>' +
+            '<div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">' + escapeHtml(ext.oid) + '</div>' +
+          '</td>' +
+          '<td class="py-3 px-4 whitespace-nowrap">' + critBadge + '</td>' +
+          '<td class="py-3 px-4 font-mono text-[11px] leading-relaxed text-[#0F172A] dark:text-slate-200 break-all">' + escapeHtml(ext.summary) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      extensionsMobileCards.innerHTML = exts.map(function (ext) {
+        const critText = ext.critical
+          ? '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F59E0B]/15 text-[#F59E0B]">Critical</span>'
+          : '<span class="text-[11px] text-slate-500 dark:text-slate-400">Non-Critical</span>';
+        return '<div class="rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F8FAFC] dark:bg-[#0B0D12] p-3.5 space-y-2">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div>' +
+              '<div class="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5]">' + escapeHtml(ext.name) + '</div>' +
+              '<div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">' + escapeHtml(ext.oid) + '</div>' +
+            '</div>' +
+            critText +
+          '</div>' +
+          '<div class="font-mono text-[11px] leading-relaxed text-[#0F172A] dark:text-slate-200 break-all pt-1 border-t border-[#E2E8F0] dark:border-[#252A3A]">' + escapeHtml(ext.summary) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderAudits(item) {
+      const audits = item.audits;
+      tabAuditCount.textContent = String(audits.length);
+
+      auditorTableBody.innerHTML = audits.map(function (c) {
+        return '<tr class="hover:bg-[#F8FAFC] dark:hover:bg-[#1A1E2B]/60 align-top">' +
+          '<td class="py-3 px-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold ' + statusBadgeClasses(c.status) + '">' + escapeHtml(c.statusLabel) + '</span></td>' +
+          '<td class="py-3 px-4 font-semibold text-[#0F172A] dark:text-[#F4F4F5]">' + escapeHtml(c.title) + '</td>' +
+          '<td class="py-3 px-4 font-mono text-[11px] text-[#0284C7] dark:text-[#38BDF8] whitespace-nowrap">' + escapeHtml(c.standard) + '</td>' +
+          '<td class="py-3 px-4 text-slate-700 dark:text-slate-300 leading-relaxed">' + escapeHtml(c.detail) + '</td>' +
+        '</tr>';
+      }).join('');
+
+      auditorMobileCards.innerHTML = audits.map(function (c) {
+        return '<div class="rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F8FAFC] dark:bg-[#0B0D12] p-3.5 space-y-2">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-semibold ' + statusBadgeClasses(c.status) + '">' + escapeHtml(c.statusLabel) + '</span>' +
+            '<span class="font-mono text-[11px] text-[#0284C7] dark:text-[#38BDF8]">' + escapeHtml(c.standard) + '</span>' +
+          '</div>' +
+          '<div class="text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5]">' + escapeHtml(c.title) + '</div>' +
+          '<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">' + escapeHtml(c.detail) + '</p>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderAsn1Node(node, depth, defaultOpenDepth) {
+      const children = node.children.length > 0 ? node.children : (node.encapsulated ? [node.encapsulated] : []);
+      const hasChildren = children.length > 0;
+      const offsetHex = '0x' + node.start.toString(16).padStart(4, '0').toUpperCase();
+      const valSummary = E.describeAsn1Value(node);
+      const isEncap = node.children.length === 0 && node.encapsulated !== null;
+
+      if (!hasChildren) {
+        return '<div class="py-1 px-2 rounded hover:bg-[#F1F5F9] dark:hover:bg-[#1A1E2B] flex flex-wrap items-baseline gap-2">' +
+          '<span class="text-slate-400 dark:text-slate-500 tabular-nums">' + offsetHex + '</span>' +
+          '<span class="font-semibold text-[#0284C7] dark:text-[#38BDF8]">' + escapeHtml(node.tagName) + '</span>' +
+          '<span class="text-slate-500 dark:text-slate-400 tabular-nums">(' + node.length + ' B)</span>' +
+          '<span class="text-[#0F172A] dark:text-[#F4F4F5] break-all">' + escapeHtml(valSummary) + '</span>' +
+        '</div>';
+      }
+
+      const openAttr = depth < defaultOpenDepth ? ' open' : '';
+      const encapLabel = isEncap ? ' <span class="text-[#10B981]">[encapsulated ASN.1]</span>' : '';
+      return '<details class="asn1-node pl-3 border-l border-[#E2E8F0] dark:border-[#252A3A]"' + openAttr + '>' +
+        '<summary class="py-1 px-2 rounded hover:bg-[#F1F5F9] dark:hover:bg-[#1A1E2B] cursor-pointer flex flex-wrap items-baseline gap-2">' +
+          '<span class="text-slate-400 dark:text-slate-500 tabular-nums">' + offsetHex + '</span>' +
+          '<span class="font-semibold text-[#0F172A] dark:text-[#F4F4F5]">' + escapeHtml(node.tagName) + '</span>' +
+          '<span class="text-slate-500 dark:text-slate-400 tabular-nums">(' + node.headerLength + '+' + node.length + ' B)</span>' +
+          '<span class="text-slate-600 dark:text-slate-300">' + escapeHtml(valSummary) + encapLabel + '</span>' +
+        '</summary>' +
+        '<div class="ml-2 space-y-0.5">' +
+          children.map(function (c) { return renderAsn1Node(c, depth + 1, defaultOpenDepth); }).join('') +
+        '</div>' +
+      '</details>';
+    }
+
+    function getChainRoleLabel(item, index, total) {
+      const a = item.artifact;
+      if (a.kind === 'CSR') return '[' + index + '] CSR';
+      const bc = a.extensions.find(function (e) { return e.oid === '2.5.29.19'; });
+      const isCA = bc && bc.details && bc.details.isCA;
+      if (isCA && a.isSelfSigned) return '[' + index + '] Root CA';
+      if (isCA) return '[' + index + '] Intermediate';
+      return '[' + index + '] Leaf';
+    }
+
+    function renderSelectedItem() {
+      if (state.items.length === 0) {
+        resultsWorkspace.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      resultsWorkspace.classList.remove('hidden');
+
+      // Chain selector bar
+      if (state.items.length > 1) {
+        chainSelectorBar.classList.remove('hidden');
+        chainCountEl.textContent = String(state.items.length);
+        chainTabsEl.innerHTML = state.items.map(function (it, idx) {
+          const active = idx === state.selectedIndex;
+          const cn = it.artifact.subject.entries.find(function (e) { return e.short === 'CN'; });
+          const label = getChainRoleLabel(it, idx, state.items.length) + ' · ' + (cn ? cn.value : 'Item ' + idx);
+          return '<button type="button" role="tab" aria-selected="' + active + '" data-chain-idx="' + idx + '" class="min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ' +
+            (active
+              ? 'bg-[#0284C7] dark:bg-[#38BDF8] text-white dark:text-[#0B0D12] border-transparent'
+              : 'bg-[#F1F5F9] dark:bg-[#1A1E2B] text-[#0F172A] dark:text-[#F4F4F5] border-[#E2E8F0] dark:border-[#252A3A] hover:border-[#0284C7] dark:hover:border-[#38BDF8]') +
+            '">' + escapeHtml(label) + '</button>';
+        }).join('');
+      } else {
+        chainSelectorBar.classList.add('hidden');
+      }
+
+      const item = state.items[state.selectedIndex];
+      const a = item.artifact;
+      const cnEntry = a.subject.entries.find(function (e) { return e.short === 'CN'; });
+      const titleText = cnEntry ? cnEntry.value : (a.subject.text || 'Unnamed Subject');
+
+      summaryTypeBadge.textContent = a.kindLabel;
+      summaryTitle.textContent = titleText;
+      summarySubtitle.textContent = a.kind === 'CERT'
+        ? ('Issued by: ' + (a.issuer ? a.issuer.text : 'Unknown'))
+        : ('Subject DN: ' + (a.subject.text || '—'));
+
+      if (a.spki.quantumSafe) {
+        summaryQuantumBadge.textContent = 'Quantum-Safe (' + a.spki.pqc.name + ')';
+        summaryQuantumBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold ' + statusBadgeClasses('pass');
+        kpiQuantumMain.textContent = 'Quantum-Safe · ' + a.spki.pqc.name;
+        kpiQuantumSub.textContent = a.spki.pqc.standard + ' (NIST Level ' + a.spki.pqc.level + ')';
+      } else {
+        summaryQuantumBadge.textContent = 'Shor-Vulnerable (Classical)';
+        summaryQuantumBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold ' + statusBadgeClasses('fail');
+        kpiQuantumMain.textContent = 'Shor-Vulnerable (' + a.spki.family + ')';
+        kpiQuantumSub.textContent = 'NIST IR 8547: Deprecated >2030 · Disallowed >2035';
+      }
+
+      if (a.kind === 'CSR') {
+        summaryValidityBadge.textContent = 'PKCS#10 CSR (Unsigned by CA)';
+        summaryValidityBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#F1F5F9] dark:bg-[#1A1E2B] text-slate-600 dark:text-slate-300 border border-[#E2E8F0] dark:border-[#252A3A]';
+        kpiValidityMain.textContent = 'CSR · Pending CA Issuance';
+        kpiValiditySub.textContent = a.extensions.length + ' requested extension(s)';
+      } else if (a.validity.status === 'Expired') {
+        summaryValidityBadge.textContent = 'Expired (' + Math.abs(a.validity.daysRemaining) + 'd ago)';
+        summaryValidityBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold ' + statusBadgeClasses('fail');
+        kpiValidityMain.textContent = 'Expired · ' + Math.abs(a.validity.daysRemaining) + 'd ago';
+        kpiValiditySub.textContent = 'Total lifespan: ' + a.validity.totalLifespanDays + ' days';
+      } else if (a.validity.status === 'NotYetValid') {
+        summaryValidityBadge.textContent = 'Not Yet Valid';
+        summaryValidityBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold ' + statusBadgeClasses('warn');
+        kpiValidityMain.textContent = 'Not Yet Valid';
+        kpiValiditySub.textContent = 'Starts ' + a.validity.notBeforeIso.slice(0, 10);
+      } else {
+        const isWarn = a.validity.daysRemaining <= 30;
+        summaryValidityBadge.textContent = 'Valid · ' + a.validity.daysRemaining + 'd remaining';
+        summaryValidityBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold ' + statusBadgeClasses(isWarn ? 'warn' : 'pass');
+        kpiValidityMain.textContent = 'Valid · ' + a.validity.daysRemaining + ' days left';
+        kpiValiditySub.textContent = 'Lifespan: ' + a.validity.totalLifespanDays + ' days';
+      }
+
+      kpiKeyMain.textContent = a.spki.keySizeLabel;
+      kpiKeySub.textContent = a.signatureAlgorithm.name;
+      kpiWireMain.textContent = a.derSize.toLocaleString() + ' B DER (' + a.spki.publicKeyBytes + ' B PK / ' + a.signatureBytesLength + ' B Sig)';
+
+      renderDnList(subjectDnList, a.subject.entries);
+      if (a.issuer) {
+        issuerDnSection.classList.remove('hidden');
+        renderDnList(issuerDnList, a.issuer.entries);
+      } else {
+        issuerDnSection.classList.add('hidden');
+      }
+
+      renderCryptoDetails(item);
+      renderExtensions(item);
+      renderAudits(item);
+      asn1TreeContainer.innerHTML = renderAsn1Node(a.asn1Tree, 0, 3);
+      cleanPemOutput.textContent = item.cleanPem;
+      rawJsonOutput.textContent = JSON.stringify(buildJsonReport(item), null, 2);
+      updateMatchComparison();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.view-tab').forEach(function (btn) {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.setAttribute('aria-selected', String(active));
+        if (active) {
+          btn.className = 'view-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer bg-[#0284C7] dark:bg-[#38BDF8] text-white dark:text-[#0B0D12] border-transparent';
+        } else {
+          btn.className = 'view-tab min-h-[44px] px-4 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer bg-[#FFFFFF] dark:bg-[#131620] text-[#0F172A] dark:text-[#F4F4F5] border-[#E2E8F0] dark:border-[#252A3A] hover:border-[#0284C7] dark:hover:border-[#38BDF8]';
+        }
+      });
+      document.querySelectorAll('.tab-panel').forEach(function (p) {
+        p.classList.toggle('hidden', p.id !== 'panel-' + tabName);
+      });
+    }
+
+    async function decodeCurrentInput(binaryBytes) {
+      parseErrorBanner.classList.add('hidden');
+      privateKeyWarning.classList.add('hidden');
+
+      try {
+        const source = binaryBytes || pemInput.value;
+        const parsed = E.parseInputItems(source);
+        if (parsed.ignoredPrivateKey) {
+          privateKeyWarning.classList.remove('hidden');
+        }
+        if (parsed.items.length === 0) {
+          state.items = [];
+          inputFormatHint.textContent = '';
+          renderSelectedItem();
+          return;
+        }
+
+        const decodedItems = [];
+        for (let i = 0; i < parsed.items.length; i++) {
+          const entry = parsed.items[i];
+          const artifact = E.extractArtifact(entry.bytes, entry.label);
+          const fingerprints = await E.computeFingerprints(artifact);
+          const audits = E.auditArtifact(artifact);
+          const cleanPem = E.formatPem(artifact.derBytes, artifact.pemLabel);
+          decodedItems.push({
+            artifact: artifact,
+            fingerprints: fingerprints,
+            audits: audits,
+            cleanPem: cleanPem,
+            sourceFormat: entry.sourceFormat
+          });
+        }
+
+        state.items = decodedItems;
+        state.selectedIndex = 0;
+        inputFormatHint.textContent = decodedItems.length + ' item(s) decoded · ' + decodedItems[0].sourceFormat;
+        renderSelectedItem();
+      } catch (err) {
+        parseErrorBanner.textContent = 'Decode Error: ' + (err && err.message ? err.message : String(err));
+        parseErrorBanner.classList.remove('hidden');
+      }
+    }
+
+    async function updateMatchComparison() {
+      if (keyMatchDrawer.classList.contains('hidden')) return;
+      const primary = state.items[state.selectedIndex];
+      const secondRaw = matchInput.value.trim();
+      if (!primary || !secondRaw) {
+        matchResultBox.className = 'rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] bg-[#F1F5F9] dark:bg-[#1A1E2B] p-3.5 text-xs text-slate-600 dark:text-slate-400';
+        matchResultBox.textContent = 'Waiting for both primary and secondary inputs to compute SPKI SHA-256 comparison.';
+        return;
+      }
+
+      try {
+        const parsed = E.parseInputItems(secondRaw);
+        if (parsed.items.length === 0) throw new Error('No certificate or CSR found in secondary input.');
+        const secondArt = E.extractArtifact(parsed.items[0].bytes, parsed.items[0].label);
+        const secondFp = await E.computeFingerprints(secondArt);
+        const matched = primary.fingerprints.spkiSha256Base64 === secondFp.spkiSha256Base64;
+
+        matchResultBox.className = 'rounded-lg border p-3.5 text-xs space-y-2 ' + (matched
+          ? 'border-[#10B981]/40 bg-[#10B981]/10'
+          : 'border-[#F43F5E]/40 bg-[#F43F5E]/10');
+
+        matchResultBox.innerHTML =
+          '<div class="font-bold text-sm ' + (matched ? 'text-[#10B981]' : 'text-[#F43F5E]') + '">' +
+            (matched ? '100% Public Key Match (Identical SPKI SHA-256)' : 'Public Key Mismatch (Different SPKI SHA-256)') +
+          '</div>' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-2 font-mono text-[11px]">' +
+            '<div><span class="text-slate-500 dark:text-slate-400">Primary (' + escapeHtml(primary.artifact.kindLabel) + '):</span><br/>' + escapeHtml(primary.fingerprints.spkiPinHeader) + '</div>' +
+            '<div><span class="text-slate-500 dark:text-slate-400">Secondary (' + escapeHtml(secondArt.kindLabel) + '):</span><br/>' + escapeHtml(secondFp.spkiPinHeader) + '</div>' +
+          '</div>';
+      } catch (err) {
+        matchResultBox.className = 'rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3.5 text-xs text-[#F59E0B]';
+        matchResultBox.textContent = 'Secondary input error: ' + (err && err.message ? err.message : String(err));
+      }
+    }
+
+    function handleFileSelection(file, targetIsMatch) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const buf = new Uint8Array(ev.target.result);
+        let textPreview = '';
+        try {
+          textPreview = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+        } catch (e) {
+          textPreview = '';
+        }
+        const looksText = textPreview && (textPreview.includes('-----BEGIN') || /^[A-Za-z0-9+/=\r\n\s]+$/.test(textPreview.trim()));
+        if (targetIsMatch) {
+          matchInput.value = looksText ? textPreview : E.bytesToBase64(buf);
+          updateMatchComparison();
+        } else if (looksText) {
+          state.binaryOverride = null;
+          pemInput.value = textPreview;
+          decodeCurrentInput();
+        } else {
+          // Binary .der
+          state.binaryOverride = buf;
+          pemInput.value = E.formatPem(buf, 'CERTIFICATE');
+          decodeCurrentInput(buf);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function setActivePresetButton(activeId) {
+      document.querySelectorAll('.preset-btn').forEach(function (b) {
+        const isActive = activeId && b.getAttribute('data-preset') === activeId;
+        b.classList.toggle('border-[#0284C7]', isActive);
+        b.classList.toggle('dark:border-[#38BDF8]', isActive);
+        b.classList.toggle('ring-1', isActive);
+        b.classList.toggle('ring-[#0284C7]/40', isActive);
+        b.classList.toggle('dark:ring-[#38BDF8]/40', isActive);
+      });
+    }
+
+    // Event bindings
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.getAttribute('data-preset');
+        state.binaryOverride = null;
+        setActivePresetButton(id);
+        pemInput.value = E.buildPresetPem(id);
+        decodeCurrentInput();
+      });
+    });
+
+    decodeBtn.addEventListener('click', function () {
+      state.binaryOverride = null;
+      setActivePresetButton(null);
+      decodeCurrentInput();
+    });
+
+    clearBtn.addEventListener('click', function () {
+      state.binaryOverride = null;
+      setActivePresetButton(null);
+      pemInput.value = '';
+      parseErrorBanner.classList.add('hidden');
+      privateKeyWarning.classList.add('hidden');
+      decodeCurrentInput();
+    });
+
+    pemInput.addEventListener('input', function () {
+      state.binaryOverride = null;
+      setActivePresetButton(null);
+      if (pemInput.value.trim().length > 24) {
+        decodeCurrentInput();
+      }
+    });
+
+    fileUploadInput.addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) {
+        handleFileSelection(e.target.files[0], false);
+        e.target.value = '';
+      }
+    });
+
+    matchFileInput.addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) {
+        handleFileSelection(e.target.files[0], true);
+        e.target.value = '';
+      }
+    });
+
+    ['dragenter', 'dragover'].forEach(function (evName) {
+      dropzoneWrapper.addEventListener(evName, function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropOverlay.classList.remove('hidden');
+      });
+    });
+    ['dragleave', 'drop'].forEach(function (evName) {
+      dropzoneWrapper.addEventListener(evName, function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropOverlay.classList.add('hidden');
+      });
+    });
+    dropzoneWrapper.addEventListener('drop', function (e) {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFileSelection(e.dataTransfer.files[0], false);
+      }
+    });
+
+    toggleMatchBtn.addEventListener('click', function () {
+      const hidden = keyMatchDrawer.classList.toggle('hidden');
+      toggleMatchBtn.setAttribute('aria-expanded', String(!hidden));
+      if (!hidden) updateMatchComparison();
+    });
+    matchInput.addEventListener('input', updateMatchComparison);
+
+    chainTabsEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-chain-idx]');
+      if (!btn) return;
+      state.selectedIndex = parseInt(btn.getAttribute('data-chain-idx'), 10) || 0;
+      renderSelectedItem();
+    });
+
+    document.querySelectorAll('.view-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    document.getElementById('asn1-expand-all').addEventListener('click', function () {
+      asn1TreeContainer.querySelectorAll('details.asn1-node').forEach(function (d) { d.open = true; });
+    });
+    document.getElementById('asn1-collapse-all').addEventListener('click', function () {
+      asn1TreeContainer.querySelectorAll('details.asn1-node').forEach(function (d) { d.open = false; });
+    });
+
+    document.getElementById('copy-spki-btn').addEventListener('click', function () {
+      const item = state.items[state.selectedIndex];
+      if (item) copyToClipboard(item.fingerprints.spkiPinHeader, this, 'Pin Copied');
+    });
+    document.getElementById('copy-pem-btn').addEventListener('click', function () {
+      const item = state.items[state.selectedIndex];
+      if (item) copyToClipboard(item.cleanPem, this, 'PEM Copied');
+    });
+    document.getElementById('copy-clean-pem-inline').addEventListener('click', function () {
+      const item = state.items[state.selectedIndex];
+      if (item) copyToClipboard(item.cleanPem, this, 'Copied');
+    });
+    document.getElementById('copy-json-btn').addEventListener('click', function () {
+      const item = state.items[state.selectedIndex];
+      if (item) copyToClipboard(JSON.stringify(buildJsonReport(item), null, 2), this, 'JSON Copied');
+    });
+    document.getElementById('copy-json-inline').addEventListener('click', function () {
+      const item = state.items[state.selectedIndex];
+      if (item) copyToClipboard(JSON.stringify(buildJsonReport(item), null, 2), this, 'Copied');
+    });
+    document.getElementById('download-json-btn').addEventListener('click', function () {
+      const item = state.items[state.selectedIndex];
+      if (!item) return;
+      const blob = new Blob([JSON.stringify(buildJsonReport(item), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (item.artifact.kind === 'CSR' ? 'csr-report.json' : 'certificate-report.json');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Standalone fallback header/footer if layout.js is unavailable (e.g. file://)
+    document.addEventListener('DOMContentLoaded', function () {
+      const hdr = document.getElementById('site-header');
+      if (hdr && hdr.children.length === 0) {
+        hdr.className = 'sticky top-0 z-40 border-b border-[#E2E8F0] dark:border-[#252A3A] bg-[#FFFFFF]/90 dark:bg-[#0B0D12]/90 backdrop-blur-md';
+        hdr.innerHTML =
+          '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">' +
+            '<a href="/" class="font-bold text-lg text-[#0F172A] dark:text-[#F4F4F5] whitespace-nowrap shrink-0">mohit-tools</a>' +
+            '<button id="fallback-theme-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#E2E8F0] dark:border-[#252A3A] text-xs font-semibold text-[#0F172A] dark:text-[#F4F4F5] cursor-pointer">Toggle Theme</button>' +
+          '</div>';
+        const fbBtn = document.getElementById('fallback-theme-btn');
+        if (fbBtn) {
+          fbBtn.addEventListener('click', function () {
+            document.documentElement.classList.toggle('dark');
+          });
+        }
+      }
+      // Initialize AdSense slots safely
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (e) {}
+    });
+
+    // Initialize default view with ECDSA P-256 Leaf + Chain
+    switchTab('overview');
+    setActivePresetButton('ecdsa-chain');
+    pemInput.value = E.buildPresetPem('ecdsa-chain');
+    decodeCurrentInput();
+  })();
+  </script>
+</body>
+</html>
+
