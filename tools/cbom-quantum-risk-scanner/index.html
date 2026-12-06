@@ -2717,7 +2717,25 @@
           executeScanAndRender();
         });
 
-        qs('scan-now-btn').addEventListener('click', executeScanAndRender);
+        qs('scan-now-btn').addEventListener('click', function () {
+          executeScanAndRender();
+          var btn = qs('scan-now-btn');
+          var total = (state.lastScan && state.lastScan.summary) ? state.lastScan.summary.total : 0;
+          btn.textContent = 'Scanned ' + total + (total === 1 ? ' Asset ✓' : ' Assets ✓');
+          var resultsCol = qs('kpi-score') && qs('kpi-score').closest('.lg\\:col-span-7');
+          if (resultsCol) {
+            resultsCol.classList.add('ring-2', 'ring-[#0284C7]/50', 'dark:ring-[#38BDF8]/50', 'rounded-xl', 'transition-shadow');
+            if (window.innerWidth < 1024) {
+              resultsCol.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            setTimeout(function () {
+              resultsCol.classList.remove('ring-2', 'ring-[#0284C7]/50', 'dark:ring-[#38BDF8]/50');
+            }, 650);
+          }
+          setTimeout(function () {
+            btn.textContent = 'Scan Cryptographic Assets';
+          }, 1400);
+        });
 
         function setActivePresetButton(activeKey) {
           document.querySelectorAll('.preset-btn').forEach(function (b) {
