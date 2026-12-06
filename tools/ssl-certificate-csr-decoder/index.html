@@ -3058,10 +3058,21 @@
       });
     });
 
-    decodeBtn.addEventListener('click', function () {
-      state.binaryOverride = null;
-      setActivePresetButton(null);
-      decodeCurrentInput();
+    decodeBtn.addEventListener('click', async function () {
+      if (!pemInput.value.trim() && !state.binaryOverride) {
+        pemInput.focus();
+        flashButtonText(decodeBtn, 'Paste Input First');
+        decodeCurrentInput();
+        return;
+      }
+      await decodeCurrentInput(state.binaryOverride);
+      if (!parseErrorBanner.classList.contains('hidden')) {
+        parseErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        flashButtonText(decodeBtn, 'Invalid Input');
+      } else if (state.items.length > 0) {
+        flashButtonText(decodeBtn, 'Decoded ✓');
+        resultsWorkspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
     clearBtn.addEventListener('click', function () {
