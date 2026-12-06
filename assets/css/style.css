@@ -182,18 +182,25 @@ details[open] .mt-faq-chevron {
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Subtle Grid Pattern for Technical Header Backdrops */
+/* Subtle Grid Pattern + Ambient Hero Spotlight for Technical Header Backdrops */
 .mt-grid-backdrop {
   background-image:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56, 189, 248, 0.11), rgba(99, 102, 241, 0.05) 55%, transparent 80%),
     linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-position: center top, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, repeat;
 }
 
 html.dark .mt-grid-backdrop {
   background-image:
+    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.09) 55%, transparent 80%),
     linear-gradient(to right, rgba(63, 63, 70, 0.22) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(63, 63, 70, 0.22) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-position: center top, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, repeat;
 }
 
 /* Respect User Motion Preferences */
@@ -237,19 +244,38 @@ html.dark .mt-grid-backdrop {
 html.dark .mt-hub-card::before {
   background-color: var(--hub-accent-dark, #818cf8);
 }
+.mt-hub-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at 85% 0%, var(--hub-soft, rgba(99, 102, 241, 0.1)), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
 .mt-hub-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--hub-accent, #4f46e5);
-  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 14px 30px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--hub-border, transparent);
+}
+.mt-hub-card:hover::after {
+  opacity: 1;
+}
+.mt-hub-card:active {
+  transform: translateY(-1px) scale(0.992);
 }
 html.dark .mt-hub-card:hover {
   border-color: var(--hub-accent-dark, #818cf8);
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.78), 0 0 24px -8px var(--hub-soft, rgba(99, 102, 241, 0.25));
 }
 .mt-hub-icon {
   background-color: var(--hub-soft);
   color: var(--hub-accent);
   border: 1px solid var(--hub-border);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mt-hub-card:hover .mt-hub-icon {
+  transform: scale(1.06);
 }
 html.dark .mt-hub-icon {
   color: var(--hub-accent-dark);
