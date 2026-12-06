@@ -1,0 +1,3023 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voltage Divider Calculator with Load, Bandwidth &amp; E24/E96 Pair Finder | Mohit Tools</title>
+    <meta
+      name="description"
+      content="Free voltage divider calculator with load effect, worst-case tolerance, ADC bandwidth check, regulator Vref mode, and E12/E24/E96 standard resistor pair finder."
+    />
+    <link rel="canonical" href="https://mohit-tools.com/tools/voltage-divider-calculator/" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohit Tools" />
+    <meta property="og:url" content="https://mohit-tools.com/tools/voltage-divider-calculator/" />
+    <meta
+      property="og:title"
+      content="Voltage Divider Calculator with Load, Bandwidth &amp; E24/E96 Pair Finder | Mohit Tools"
+    />
+    <meta
+      property="og:description"
+      content="Free voltage divider calculator with load effect, worst-case tolerance, ADC bandwidth check, regulator Vref mode, and E12/E24/E96 standard resistor pair finder."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Voltage Divider Calculator with Load, Bandwidth &amp; E24/E96 Pair Finder | Mohit Tools"
+    />
+    <meta
+      name="twitter:description"
+      content="Free voltage divider calculator with load effect, worst-case tolerance, ADC bandwidth check, regulator Vref mode, and E12/E24/E96 standard resistor pair finder."
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Voltage Divider Calculator with Load, Bandwidth & E24/E96 Pair Finder",
+            "url": "https://mohit-tools.com/tools/voltage-divider-calculator/",
+            "applicationCategory": "EngineeringApplication",
+            "operatingSystem": "All",
+            "description": "Free voltage divider calculator with load effect, worst-case tolerance, ADC bandwidth check, regulator Vref mode, and E12/E24/E96 standard resistor pair finder.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Mohit Tools",
+              "url": "https://mohit-tools.com"
+            },
+            "featureList": [
+              "Forward loaded and unloaded voltage divider analysis",
+              "Worst-case 1% and 5% resistor tolerance window",
+              "Thevenin output impedance and STM32/ESP32 ADC source impedance DRC",
+              "RC low-pass -3 dB signal bandwidth and 10-90% rise time calculation",
+              "Reverse E12, E24, and E96 standard resistor pair finder",
+              "Buck, boost, and LDO regulator Vref feedback resistor solver",
+              "Live dynamic SVG schematic with SPICE netlist export"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I choose the right resistor pair for 5V to 3.3V level shifting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For unidirectional 5V to 3.3V logic shifting (such as MCU UART TX to RX), choose an E24 pair like R1 = 4.7 kΩ and R2 = 9.1 kΩ, which yields 3.297 V with 0.36 mA quiescent current and a 3.10 kΩ Thevenin impedance. At 10 pF pin capacitance, that gives a 5.13 MHz -3 dB bandwidth, fast enough for high-speed UART and low-speed SPI."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does my voltage divider output drop when connected to a microcontroller or load?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Any connected load resistance RL sits in parallel with the bottom resistor R2, lowering the effective lower-leg resistance to (R2 × RL) / (R2 + RL). Unless RL is at least 10× to 20× larger than R2, the output voltage sags noticeably below the unloaded formula. Buffer high-impedance dividers with an op-amp voltage follower or lower R1 and R2."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I use 1 kΩ, 10 kΩ, or 100 kΩ resistors for a voltage divider?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use 1 kΩ–10 kΩ for fast digital signals and direct STM32/ESP32 SAR ADC inputs, which typically specify a maximum 10 kΩ analog source impedance. Use 100 kΩ–1 MΩ for battery voltage monitoring to minimize standby drain, and place a 100 nF ceramic capacitor across R2 to supply the ADC sampling capacitor charge."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between E12, E24, and E96 standard resistor values?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "IEC 60063 E-series define preferred resistor values per decade based on manufacturing tolerance. E12 provides 12 values per decade (typically 5% or 10% carbon/thick-film), E24 provides 24 values per decade (common 1% and 5% bench stock), and E96 provides 96 precision 1% metal-film values per decade for tight voltage dividers and regulator feedback."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use a voltage divider to power a 3.3V sensor or ESP32 from 5V?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. A resistive voltage divider cannot regulate voltage under changing load currents and wastes continuous power as heat. While a divider works for high-impedance logic signals and ADC sensing, always use a dedicated 3.3V LDO or buck regulator such as an AMS1117-3.3 or AP2112K to power sensors or an ESP32."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I calculate feedback resistors for an LM317 or buck converter IC?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Switching regulators and adjustable LDOs regulate their feedback (FB or ADJ) pin to a fixed internal reference voltage Vref using Vout = Vref × (1 + R1 / R2). First pick a bottom resistor R2 between 1 kΩ and 100 kΩ (or per the datasheet recommendation), then compute R1 = R2 × ((Vout / Vref) - 1) and select the nearest E24 or E96 pair."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mohit_tools_theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'monospace'],
+            },
+            colors: {
+              lab: {
+                bg: '#0b0e14',
+                surface: '#151b26',
+                elevated: '#1a2230',
+                border: '#1f2937',
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      html.dark {
+        color-scheme: dark;
+      }
+
+      /* Engineering Grid Pattern */
+      .lab-grid-bg {
+        background-color: #f8fafc;
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      html.dark .lab-grid-bg {
+        background-color: #0b0e14;
+        background-image:
+          linear-gradient(to right, rgba(31, 41, 55, 0.42) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(31, 41, 55, 0.42) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+
+      .schematic-grid-bg {
+        background-color: #f8fafc;
+        background-image: radial-gradient(rgba(100, 116, 139, 0.22) 1px, transparent 1px);
+        background-size: 16px 16px;
+      }
+      html.dark .schematic-grid-bg {
+        background-color: #0d121b;
+        background-image: radial-gradient(rgba(71, 85, 105, 0.35) 1px, transparent 1px);
+        background-size: 16px 16px;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Smooth 150ms transitions */
+      .smooth-ctrl {
+        transition:
+          background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .smooth-ctrl {
+          transition: none;
+        }
+      }
+
+      /* Clean numeric input formatting */
+      input[type='number']::-webkit-inner-spin-button,
+      input[type='number']::-webkit-outer-spin-button {
+        opacity: 0.5;
+      }
+    </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-83D8V0E26W');
+    </script>
+  </head>
+
+  <body class="lab-grid-bg min-h-screen font-sans text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-500/25 selection:text-emerald-700 dark:selection:text-emerald-200">
+    <!-- Top Sticky Navigation Bar (3-zone contract) -->
+    <header class="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-[#1f2937] bg-white/95 dark:bg-[#0b0e14]/95 backdrop-blur-md">
+      <div class="mx-auto flex h-full max-w-[1360px] items-center justify-between gap-8 px-4 sm:px-6">
+        <!-- Zone 1: Brand Wordmark -->
+        <a
+          href="/"
+          class="flex items-center gap-2.5 text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-md px-1 py-0.5"
+        >
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-emerald-600 dark:bg-emerald-500/15 border border-emerald-700/20 dark:border-emerald-500/40 text-white dark:text-emerald-400">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12h4l2-5 3 10 3-10 2 5h6" />
+            </svg>
+          </span>
+          <span>Mohit Tools</span>
+        </a>
+
+        <!-- Zone 2: Clean Single-Line Nav Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="/" class="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0 smooth-ctrl">Home</a>
+          <a href="/#tools" class="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0 smooth-ctrl">All Tools</a>
+          <a href="/about.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0 smooth-ctrl">About</a>
+          <a href="/contact.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0 smooth-ctrl">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Theme Toggle (+ mobile menu trigger on <md) -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light mode"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#151b26] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-100 dark:hover:bg-[#1a2230] whitespace-nowrap shrink-0 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <svg id="theme-icon-sun" class="h-3.5 w-3.5 text-amber-500 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" class="h-3.5 w-3.5 text-slate-700 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span id="theme-toggle-label">Light Mode</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#151b26] p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1a2230] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav
+        id="mobile-nav-drawer"
+        aria-label="Mobile navigation"
+        class="hidden md:hidden border-b border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#0b0e14] px-4 py-3"
+      >
+        <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-700 dark:text-slate-200">
+          <a href="/" class="hover:text-emerald-600 dark:hover:text-emerald-400">Home</a>
+          <a href="/#tools" class="hover:text-emerald-600 dark:hover:text-emerald-400">All Tools</a>
+          <a href="/about.html" class="hover:text-emerald-600 dark:hover:text-emerald-400">About</a>
+          <a href="/contact.html" class="hover:text-emerald-600 dark:hover:text-emerald-400">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-[1360px] px-4 sm:px-6 pb-16 pt-5">
+      <!-- Breadcrumb Bar -->
+      <nav aria-label="Breadcrumb" class="mb-3">
+        <a
+          href="/category/electronics/"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 smooth-ctrl"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>All Electronics Tools</span>
+        </a>
+      </nav>
+
+      <!-- Hero Header -->
+      <section class="mb-6 border-b border-slate-200 dark:border-[#1f2937] pb-5">
+        <div class="mb-2 inline-flex items-center rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-mono font-medium text-emerald-700 dark:text-emerald-300">
+          E12 / E24 / E96 &bull; Load &amp; Bandwidth Lab
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-tight text-slate-900 dark:text-slate-50 [text-wrap:balance] max-w-4xl">
+          Voltage Divider Calculator &amp; E-Series Resistor Pair Finder
+        </h1>
+        <p class="mt-2 max-w-3xl text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+          Evaluate forward loaded and unloaded resistor dividers with worst-case tolerance and RC bandwidth checks, match standard E12/E24/E96 resistor pairs, or size DC-DC regulator V<sub>ref</sub> feedback networks.
+        </p>
+      </section>
+
+      <!-- Mode Switcher Toolbar -->
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="Calculation mode"
+          class="grid grid-cols-1 sm:inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-100/90 dark:bg-[#151b26] p-1 w-full sm:w-auto"
+        >
+          <button
+            id="tab-forward"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-forward"
+            data-mode="forward"
+            class="mode-tab flex-1 sm:flex-initial rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 smooth-ctrl bg-white dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-slate-200/80 dark:border-emerald-500/40 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            1. Forward Divider
+          </button>
+          <button
+            id="tab-reverse"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-reverse"
+            data-mode="reverse"
+            class="mode-tab flex-1 sm:flex-initial rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 smooth-ctrl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            2. E-Series Pair Finder
+          </button>
+          <button
+            id="tab-vref"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-vref"
+            data-mode="vref"
+            class="mode-tab flex-1 sm:flex-initial rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 smooth-ctrl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            3. Regulator V<sub>ref</sub> Feedback
+          </button>
+        </div>
+
+        <button
+          id="btn-reset-defaults"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-600 whitespace-nowrap shrink-0 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        >
+          Reset Bench Defaults
+        </button>
+      </div>
+
+      <!-- Main 2-Column Interactive Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: Controls & Presets (5/12) -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- MODE 1 CONTROLS -->
+          <section
+            id="panel-forward"
+            role="tabpanel"
+            aria-labelledby="tab-forward"
+            class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5 space-y-5"
+          >
+            <!-- One-Click Application Presets -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Quick Bench Presets
+                </h2>
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500">E24 Standard</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="preset-buttons">
+                <button
+                  type="button"
+                  data-preset="5v-3v3"
+                  class="preset-btn text-left rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  <div class="font-semibold">5V &rarr; 3.3V Logic Shifter</div>
+                  <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">R1 4.7 k&Omega; &middot; R2 9.1 k&Omega;</div>
+                </button>
+                <button
+                  type="button"
+                  data-preset="12v-3v3"
+                  class="preset-btn text-left rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  <div class="font-semibold">12V &rarr; 3.3V MCU ADC</div>
+                  <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">R1 10 k&Omega; &middot; R2 3.9 k&Omega;</div>
+                </button>
+                <button
+                  type="button"
+                  data-preset="12v-5v"
+                  class="preset-btn text-left rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  <div class="font-semibold">12V &rarr; 5V Automotive</div>
+                  <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">R1 5.1 k&Omega; &middot; R2 3.6 k&Omega;</div>
+                </button>
+                <button
+                  type="button"
+                  data-preset="24v-3v3"
+                  class="preset-btn text-left rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  <div class="font-semibold">24V &rarr; 3.3V PLC Input</div>
+                  <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">R1 47 k&Omega; &middot; R2 7.5 k&Omega;</div>
+                </button>
+                <button
+                  type="button"
+                  data-preset="4v2-3v3"
+                  class="preset-btn sm:col-span-2 text-left rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+                    <span class="font-semibold">4.2V &rarr; 3.3V 1S LiPo Sense</span>
+                    <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">R1 2.7 k&Omega; &middot; R2 10 k&Omega;</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 dark:border-[#1f2937] pt-4 space-y-4">
+              <!-- Vin -->
+              <div>
+                <label for="fwd-vin" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Input Voltage (V<sub>in</sub>)
+                </label>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
+                  <input
+                    id="fwd-vin"
+                    type="number"
+                    step="any"
+                    min="0"
+                    value="5"
+                    aria-label="Input voltage in volts"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <span class="inline-flex items-center border-l border-slate-200 dark:border-[#1f2937] px-3 text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
+                    V
+                  </span>
+                </div>
+              </div>
+
+              <!-- R1 -->
+              <div>
+                <label for="fwd-r1" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Top Resistor (R<sub>1</sub>)
+                </label>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
+                  <input
+                    id="fwd-r1"
+                    type="number"
+                    step="any"
+                    min="0.001"
+                    value="4.7"
+                    aria-label="Top resistor R1 value"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <select
+                    id="fwd-r1-unit"
+                    aria-label="Top resistor R1 unit"
+                    class="border-l border-slate-200 dark:border-[#1f2937] bg-slate-100 dark:bg-[#1a2230] px-3 py-2 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 rounded-r-lg focus:outline-none"
+                  >
+                    <option value="1">&Omega;</option>
+                    <option value="1000" selected>k&Omega;</option>
+                    <option value="1000000">M&Omega;</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- R2 -->
+              <div>
+                <label for="fwd-r2" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Bottom Resistor (R<sub>2</sub>)
+                </label>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
+                  <input
+                    id="fwd-r2"
+                    type="number"
+                    step="any"
+                    min="0.001"
+                    value="9.1"
+                    aria-label="Bottom resistor R2 value"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <select
+                    id="fwd-r2-unit"
+                    aria-label="Bottom resistor R2 unit"
+                    class="border-l border-slate-200 dark:border-[#1f2937] bg-slate-100 dark:bg-[#1a2230] px-3 py-2 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 rounded-r-lg focus:outline-none"
+                  >
+                    <option value="1">&Omega;</option>
+                    <option value="1000" selected>k&Omega;</option>
+                    <option value="1000000">M&Omega;</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Resistor Tolerance Selector -->
+              <div>
+                <span id="tol-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Resistor Tolerance
+                </span>
+                <div role="radiogroup" aria-labelledby="tol-label" class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-tol="1"
+                    aria-checked="true"
+                    role="radio"
+                    class="tol-btn rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  >
+                    &plusmn;1% Metal Film
+                  </button>
+                  <button
+                    type="button"
+                    data-tol="5"
+                    aria-checked="false"
+                    role="radio"
+                    class="tol-btn rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  >
+                    &plusmn;5% Carbon Film
+                  </button>
+                </div>
+              </div>
+
+              <!-- Optional Load Resistance (RL) Toggle -->
+              <div class="rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50/70 dark:bg-[#0b0e14]/60 p-3.5 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <label for="fwd-rl-toggle" class="text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer">
+                      Connected Load Resistance (R<sub>L</sub>)
+                    </label>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                      Simulate output sag across a parallel load
+                    </p>
+                  </div>
+                  <button
+                    id="fwd-rl-toggle"
+                    type="button"
+                    role="switch"
+                    aria-checked="false"
+                    aria-label="Enable load resistance RL"
+                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-slate-300 dark:border-slate-600 bg-slate-200 dark:bg-slate-700 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  >
+                    <span
+                      id="fwd-rl-knob"
+                      class="pointer-events-none inline-block h-4 w-4 translate-x-1 rounded-full bg-white shadow-sm smooth-ctrl"
+                    ></span>
+                  </button>
+                </div>
+
+                <div id="fwd-rl-field" class="hidden">
+                  <label for="fwd-rl" class="sr-only">Load resistance RL value</label>
+                  <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] focus-within:border-cyan-500 focus-within:ring-1 focus-within:ring-cyan-500">
+                    <input
+                      id="fwd-rl"
+                      type="number"
+                      step="any"
+                      min="0.001"
+                      value="100"
+                      aria-label="Load resistance RL value"
+                      class="w-full bg-transparent px-3 py-2 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                    />
+                    <select
+                      id="fwd-rl-unit"
+                      aria-label="Load resistance RL unit"
+                      class="border-l border-slate-200 dark:border-[#1f2937] bg-slate-100 dark:bg-[#1a2230] px-3 py-2 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 rounded-r-lg focus:outline-none"
+                    >
+                      <option value="1">&Omega;</option>
+                      <option value="1000" selected>k&Omega;</option>
+                      <option value="1000000">M&Omega;</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Optional Load / Bypass Capacitance (CL) -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="fwd-cl" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    Load / Bypass Capacitance (C<sub>L</sub>)
+                  </label>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">AC Bandwidth &amp; Rise Time</span>
+                </div>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-cyan-500 focus-within:ring-1 focus-within:ring-cyan-500">
+                  <input
+                    id="fwd-cl"
+                    type="number"
+                    step="any"
+                    min="0"
+                    value="10"
+                    aria-label="Load or bypass capacitance CL value"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <select
+                    id="fwd-cl-unit"
+                    aria-label="Load capacitance CL unit"
+                    class="border-l border-slate-200 dark:border-[#1f2937] bg-slate-100 dark:bg-[#1a2230] px-3 py-2 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 rounded-r-lg focus:outline-none"
+                  >
+                    <option value="1e-12" selected>pF</option>
+                    <option value="1e-9">nF</option>
+                    <option value="1e-6">&mu;F</option>
+                  </select>
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    data-cl-val="10"
+                    data-cl-unit="1e-12"
+                    class="cl-chip rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-2.5 py-1 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  >
+                    10 pF GPIO
+                  </button>
+                  <button
+                    type="button"
+                    data-cl-val="15"
+                    data-cl-unit="1e-12"
+                    class="cl-chip rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-2.5 py-1 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  >
+                    15 pF ADC Pin
+                  </button>
+                  <button
+                    type="button"
+                    data-cl-val="100"
+                    data-cl-unit="1e-9"
+                    class="cl-chip rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-2.5 py-1 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                  >
+                    100 nF Filter Cap
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MODE 2 CONTROLS: Reverse E-Series Resistor Pair Finder -->
+          <section
+            id="panel-reverse"
+            role="tabpanel"
+            aria-labelledby="tab-reverse"
+            class="hidden rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5 space-y-4"
+          >
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-slate-100">Reverse E-Series Resistor Pair Finder</h2>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Scans standard IEC 60063 resistor combinations to hit your target output voltage with minimal error.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="rev-vin" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Input Voltage (V<sub>in</sub>)
+                </label>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
+                  <input
+                    id="rev-vin"
+                    type="number"
+                    step="any"
+                    min="0.001"
+                    value="12"
+                    aria-label="Reverse mode input voltage"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <span class="inline-flex items-center border-l border-slate-200 dark:border-[#1f2937] px-3 text-xs font-mono text-slate-500 dark:text-slate-400">V</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="rev-vout" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Desired V<sub>out</sub>
+                </label>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
+                  <input
+                    id="rev-vout"
+                    type="number"
+                    step="any"
+                    min="0.001"
+                    value="3.3"
+                    aria-label="Desired output voltage"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <span class="inline-flex items-center border-l border-slate-200 dark:border-[#1f2937] px-3 text-xs font-mono text-slate-500 dark:text-slate-400">V</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- E-Series Selector -->
+            <div>
+              <span id="rev-series-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                Standard E-Series
+              </span>
+              <div role="radiogroup" aria-labelledby="rev-series-label" class="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  data-rev-series="E12"
+                  role="radio"
+                  aria-checked="false"
+                  class="rev-series-btn rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  E12 (10%)
+                </button>
+                <button
+                  type="button"
+                  data-rev-series="E24"
+                  role="radio"
+                  aria-checked="true"
+                  class="rev-series-btn rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  E24 (5%/1%)
+                </button>
+                <button
+                  type="button"
+                  data-rev-series="E96"
+                  role="radio"
+                  aria-checked="false"
+                  class="rev-series-btn rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  E96 (1%)
+                </button>
+              </div>
+            </div>
+
+            <!-- Target Impedance Decade -->
+            <div>
+              <label for="rev-decade" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                Target Impedance Decade
+              </label>
+              <select
+                id="rev-decade"
+                class="w-full rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2.5 text-sm font-medium text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              >
+                <option value="100-1k">100 &Omega; &ndash; 1 k&Omega; (High-Speed Logic)</option>
+                <option value="1k-10k" selected>1 k&Omega; &ndash; 10 k&Omega; (Balanced / General)</option>
+                <option value="10k-100k">10 k&Omega; &ndash; 100 k&Omega; (Low-Power ADC)</option>
+                <option value="100k-1M">100 k&Omega; &ndash; 1 M&Omega; (Battery / Ultra-Low Iq)</option>
+              </select>
+            </div>
+
+            <div
+              id="rev-validation"
+              role="alert"
+              class="hidden rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300"
+            ></div>
+          </section>
+
+          <!-- MODE 3 CONTROLS: Buck / Boost / LDO Feedback Resistor Finder -->
+          <section
+            id="panel-vref"
+            role="tabpanel"
+            aria-labelledby="tab-vref"
+            class="hidden rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5 space-y-4"
+          >
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-slate-100">Regulator Feedback Divider (V<sub>ref</sub>)</h2>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Solves V<sub>out</sub> = V<sub>ref</sub> &times; (1 + R<sub>1</sub> / R<sub>2</sub>) for DC-DC buck, boost, and adjustable LDO feedback pins.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="vref-vout" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Target Output Voltage (V<sub>out</sub>)
+                </label>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
+                  <input
+                    id="vref-vout"
+                    type="number"
+                    step="any"
+                    min="0.1"
+                    value="3.3"
+                    aria-label="Target regulated output voltage"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <span class="inline-flex items-center border-l border-slate-200 dark:border-[#1f2937] px-3 text-xs font-mono text-slate-500 dark:text-slate-400">V</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="vref-ref" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Feedback Reference (V<sub>ref</sub>)
+                </label>
+                <div class="flex rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] focus-within:border-emerald-500 focus-within:ring-1 focus-within:ring-emerald-500">
+                  <input
+                    id="vref-ref"
+                    type="number"
+                    step="any"
+                    min="0.05"
+                    value="0.8"
+                    aria-label="Regulator reference voltage Vref"
+                    class="w-full bg-transparent px-3 py-2.5 text-sm font-mono tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none"
+                  />
+                  <span class="inline-flex items-center border-l border-slate-200 dark:border-[#1f2937] px-3 text-xs font-mono text-slate-500 dark:text-slate-400">V</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vref Quick Chips -->
+            <div>
+              <span class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                Common Regulator V<sub>ref</sub> Chips
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  data-vref="0.6"
+                  class="vref-chip rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-2.5 py-1.5 text-xs font-mono text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  0.6V
+                </button>
+                <button
+                  type="button"
+                  data-vref="0.8"
+                  class="vref-chip rounded-md border border-emerald-500/60 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-mono text-emerald-700 dark:text-emerald-300 hover:border-emerald-500/60 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  0.8V
+                </button>
+                <button
+                  type="button"
+                  data-vref="1.23"
+                  class="vref-chip rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-2.5 py-1.5 text-xs font-mono text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  1.23V LM2596
+                </button>
+                <button
+                  type="button"
+                  data-vref="1.25"
+                  class="vref-chip rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-2.5 py-1.5 text-xs font-mono text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  1.25V LM317/AMS1117
+                </button>
+              </div>
+            </div>
+
+            <!-- E-Series for Vref -->
+            <div>
+              <span id="vref-series-label" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                E-Series Precision
+              </span>
+              <div role="radiogroup" aria-labelledby="vref-series-label" class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  data-vref-series="E24"
+                  role="radio"
+                  aria-checked="true"
+                  class="vref-series-btn rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  E24 Standard
+                </button>
+                <button
+                  type="button"
+                  data-vref-series="E96"
+                  role="radio"
+                  aria-checked="false"
+                  class="vref-series-btn rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  E96 1% Precision
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="vref-validation"
+              role="alert"
+              class="hidden rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300"
+            ></div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Live SVG Schematic, DRC Banner & Telemetry / Finder Results (7/12) -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Live Dynamic SVG Circuit Schematic Card -->
+          <section
+            aria-label="Live circuit schematic"
+            class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] overflow-hidden"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-[#1f2937] px-4 py-2.5">
+              <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <span>Live Divider Schematic</span>
+                <span aria-hidden="true" class="text-slate-300 dark:text-slate-600">&middot;</span>
+                <span id="svg-mode-caption" class="font-mono text-slate-500 dark:text-slate-400">Unloaded Topology</span>
+              </div>
+              <span id="svg-tol-caption" class="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">&plusmn;1% Metal Film</span>
+            </div>
+
+            <div class="schematic-grid-bg p-3 sm:p-4">
+              <svg
+                id="divider-svg"
+                viewBox="0 0 640 310"
+                class="w-full h-auto max-h-[300px] select-none"
+                role="img"
+                aria-label="Interactive resistor voltage divider schematic diagram"
+              >
+                <!-- Top Vin Rail -->
+                <circle cx="190" cy="34" r="6" class="fill-white dark:fill-[#0d121b] stroke-emerald-600 dark:stroke-emerald-400" stroke-width="2.5" />
+                <text x="174" y="39" text-anchor="end" class="fill-slate-700 dark:fill-slate-300 font-sans text-[12px] font-semibold">+V<tspan dy="2" font-size="9">in</tspan></text>
+                <rect x="82" y="18" width="66" height="24" rx="5" class="fill-emerald-500/15 stroke-emerald-500/50" stroke-width="1" />
+                <text id="svg-vin-text" x="115" y="34" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 font-mono text-[12px] font-bold tabular-nums">5.00 V</text>
+
+                <!-- Wire from Vin terminal to R1 top -->
+                <line x1="196" y1="34" x2="260" y2="34" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="2" />
+                <line x1="260" y1="34" x2="260" y2="56" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="2" />
+
+                <!-- Current Arrow I1 -->
+                <path d="M 244 40 L 244 54 M 240 49 L 244 55 L 248 49" fill="none" class="stroke-cyan-600 dark:stroke-cyan-400" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text id="svg-iq-text" x="234" y="51" text-anchor="end" class="fill-cyan-700 dark:fill-cyan-300 font-mono text-[10px] tabular-nums">362 &mu;A</text>
+
+                <!-- R1 Zigzag Resistor -->
+                <path
+                  d="M 260 56 L 260 66 L 249 71 L 271 80 L 249 89 L 271 98 L 249 107 L 271 116 L 260 121 L 260 132"
+                  fill="none"
+                  class="stroke-slate-800 dark:stroke-slate-100"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <!-- R1 Labels -->
+                <text x="236" y="88" text-anchor="end" class="fill-slate-900 dark:fill-slate-100 font-sans text-[12px] font-bold">R<tspan dy="2" font-size="9">1</tspan></text>
+                <text id="svg-r1-val" x="236" y="104" text-anchor="end" class="fill-emerald-700 dark:fill-emerald-400 font-mono text-[12px] font-semibold tabular-nums">4.70 k&Omega;</text>
+                <text id="svg-r1-pwr" x="236" y="119" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 font-mono text-[10px] tabular-nums">0.62 mW</text>
+
+                <!-- Center Vout Node & Horizontal Tap -->
+                <line x1="260" y1="132" x2="260" y2="178" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="2" />
+                <line x1="260" y1="155" x2="386" y2="155" class="stroke-emerald-600 dark:stroke-emerald-400" stroke-width="2.2" />
+                <circle cx="260" cy="155" r="4.5" class="fill-emerald-500 stroke-white dark:stroke-[#0d121b]" stroke-width="1.5" />
+
+                <!-- Vout Tap Terminal & Live Badge -->
+                <circle cx="386" cy="155" r="5.5" class="fill-white dark:fill-[#0d121b] stroke-emerald-600 dark:stroke-emerald-400" stroke-width="2.5" />
+                <text id="svg-vout-label" x="398" y="144" class="fill-slate-800 dark:fill-slate-200 font-sans text-[12px] font-bold">V<tspan dy="2" font-size="9">out</tspan></text>
+                <rect x="398" y="150" width="96" height="26" rx="6" class="fill-emerald-600 dark:fill-emerald-500/20 stroke-emerald-700 dark:stroke-emerald-400/60" stroke-width="1.2" />
+                <text id="svg-vout-val" x="446" y="167" text-anchor="middle" class="fill-white dark:fill-emerald-300 font-mono text-[13px] font-bold tabular-nums">3.297 V</text>
+                <text id="svg-vout-tol" x="446" y="190" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 font-mono text-[10px] tabular-nums">3.26V &ndash; 3.33V</text>
+
+                <!-- R2 Zigzag Resistor -->
+                <path
+                  d="M 260 178 L 260 188 L 249 193 L 271 202 L 249 211 L 271 220 L 249 229 L 271 238 L 260 243 L 260 258"
+                  fill="none"
+                  class="stroke-slate-800 dark:stroke-slate-100"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+                <!-- R2 Labels -->
+                <text x="236" y="210" text-anchor="end" class="fill-slate-900 dark:fill-slate-100 font-sans text-[12px] font-bold">R<tspan dy="2" font-size="9">2</tspan></text>
+                <text id="svg-r2-val" x="236" y="226" text-anchor="end" class="fill-emerald-700 dark:fill-emerald-400 font-mono text-[12px] font-semibold tabular-nums">9.10 k&Omega;</text>
+                <text id="svg-r2-pwr" x="236" y="241" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 font-mono text-[10px] tabular-nums">1.19 mW</text>
+
+                <!-- Bottom GND Rail -->
+                <line x1="260" y1="258" x2="260" y2="274" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="2" />
+                <line x1="242" y1="274" x2="278" y2="274" class="stroke-slate-700 dark:stroke-slate-300" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="249" y1="281" x2="271" y2="281" class="stroke-slate-700 dark:stroke-slate-300" stroke-width="2" stroke-linecap="round" />
+                <line x1="255" y1="288" x2="265" y2="288" class="stroke-slate-700 dark:stroke-slate-300" stroke-width="1.8" stroke-linecap="round" />
+                <text x="260" y="303" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 font-mono text-[10px] font-semibold">GND (0 V)</text>
+
+                <!-- Optional Parallel Load Branch (RL) -->
+                <g id="svg-rl-group" class="opacity-25">
+                  <circle cx="520" cy="155" r="3.5" class="fill-cyan-500" />
+                  <line x1="386" y1="155" x2="520" y2="155" stroke-dasharray="5 4" class="stroke-cyan-600 dark:stroke-cyan-400" stroke-width="1.6" />
+                  <line x1="520" y1="155" x2="520" y2="180" stroke-dasharray="5 4" class="stroke-cyan-600 dark:stroke-cyan-400" stroke-width="1.6" />
+                  <path
+                    d="M 520 180 L 520 188 L 511 193 L 529 201 L 511 209 L 529 217 L 511 225 L 529 233 L 520 238 L 520 258"
+                    fill="none"
+                    stroke-dasharray="4 2"
+                    class="stroke-cyan-600 dark:stroke-cyan-400"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                  <line x1="520" y1="258" x2="520" y2="274" stroke-dasharray="5 4" class="stroke-cyan-600 dark:stroke-cyan-400" stroke-width="1.6" />
+                  <line x1="506" y1="274" x2="534" y2="274" class="stroke-cyan-600 dark:stroke-cyan-400" stroke-width="1.8" stroke-linecap="round" />
+                  <line x1="511" y1="280" x2="529" y2="280" class="stroke-cyan-600 dark:stroke-cyan-400" stroke-width="1.6" stroke-linecap="round" />
+                  <line x1="516" y1="286" x2="524" y2="286" class="stroke-cyan-600 dark:stroke-cyan-400" stroke-width="1.4" stroke-linecap="round" />
+                  <text x="538" y="206" class="fill-cyan-700 dark:fill-cyan-300 font-sans text-[11px] font-bold">R<tspan dy="2" font-size="8">L</tspan></text>
+                  <text id="svg-rl-val" x="538" y="222" class="fill-cyan-700 dark:fill-cyan-300 font-mono text-[11px] font-semibold tabular-nums">Open</text>
+                  <text id="svg-rl-cur" x="538" y="236" class="fill-slate-500 dark:fill-slate-400 font-mono text-[10px] tabular-nums">0 mA</text>
+                </g>
+
+                <!-- Optional Bypass / Load Capacitance Branch (CL) -->
+                <g id="svg-cl-group">
+                  <circle cx="344" cy="155" r="3" class="fill-amber-500" />
+                  <line x1="344" y1="155" x2="344" y2="206" stroke-dasharray="4 3" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="1.6" />
+                  <!-- Capacitor plates -->
+                  <line x1="330" y1="206" x2="358" y2="206" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="330" y1="216" x2="358" y2="216" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="2.4" stroke-linecap="round" />
+                  <line x1="344" y1="216" x2="344" y2="274" stroke-dasharray="4 3" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="1.6" />
+                  <line x1="332" y1="274" x2="356" y2="274" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="1.8" stroke-linecap="round" />
+                  <line x1="337" y1="280" x2="351" y2="280" class="stroke-amber-600 dark:stroke-amber-400" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="364" y="208" class="fill-amber-700 dark:fill-amber-300 font-sans text-[11px] font-bold">C<tspan dy="2" font-size="8">L</tspan></text>
+                  <text id="svg-cl-val" x="364" y="224" class="fill-amber-700 dark:fill-amber-300 font-mono text-[11px] font-semibold tabular-nums">10 pF</text>
+                  <text id="svg-cl-bw" x="364" y="238" class="fill-slate-500 dark:fill-slate-400 font-mono text-[10px] tabular-nums">5.13 MHz</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Cross-Tool & Export Bench Action Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-1.5 border-t border-slate-200 dark:border-[#1f2937] bg-slate-50/70 dark:bg-[#0b0e14]/50 px-3.5 py-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <a
+                  id="link-r1-color"
+                  href="/tools/resistor-decoder/?r=4700"
+                  class="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] px-2.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 whitespace-nowrap smooth-ctrl"
+                >
+                  Inspect R<sub>1</sub> Color Bands
+                </a>
+                <a
+                  id="link-r2-color"
+                  href="/tools/resistor-decoder/?r=9100"
+                  class="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] px-2.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 whitespace-nowrap smooth-ctrl"
+                >
+                  Inspect R<sub>2</sub> Color Bands
+                </a>
+                <a
+                  href="/tools/smd-decoder/"
+                  class="inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] px-2.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 whitespace-nowrap smooth-ctrl"
+                >
+                  Decode SMD Markings
+                </a>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button
+                  id="btn-copy-spice"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500/60 hover:text-cyan-600 dark:hover:text-cyan-400 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                >
+                  Copy BOM &amp; SPICE Netlist
+                </button>
+                <button
+                  id="btn-download-svg"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  Download SVG
+                </button>
+                <button
+                  id="btn-share-link"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 dark:bg-emerald-500 px-2.5 py-1.5 text-[11px] font-semibold text-white dark:text-slate-950 hover:bg-emerald-700 dark:hover:bg-emerald-400 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                >
+                  Share Circuit Link
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Automated Hardware DRC (Design Rule Check) Banner -->
+          <section
+            id="drc-banner"
+            aria-label="Automated hardware design rule checks"
+            class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-4"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Automated Hardware DRC Checks
+              </h2>
+              <span id="drc-summary-label" class="text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400">
+                3 / 3 Passed
+              </span>
+            </div>
+            <div class="space-y-2.5">
+              <!-- DRC 1: ADC Source Impedance -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-slate-200/80 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2">
+                <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+                  <span id="drc-adc-badge" class="inline-flex items-center rounded px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0">
+                    PASS
+                  </span>
+                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">ADC Source Impedance</span>
+                </div>
+                <p id="drc-adc-msg" class="text-xs text-slate-600 dark:text-slate-300 font-mono tabular-nums sm:text-right">
+                  Rth = 3.10 k&Omega; (&le; 10 k&Omega; STM32/ESP32 ADC limit)
+                </p>
+              </div>
+
+              <!-- DRC 2: Load Sag Effect -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-slate-200/80 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2">
+                <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+                  <span id="drc-load-badge" class="inline-flex items-center rounded px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0">
+                    PASS
+                  </span>
+                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">Load Sag Effect</span>
+                </div>
+                <p id="drc-load-msg" class="text-xs text-slate-600 dark:text-slate-300 font-mono tabular-nums sm:text-right">
+                  Unloaded node (high-Z tap)
+                </p>
+              </div>
+
+              <!-- DRC 3: Power Rating Safety -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-slate-200/80 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 px-3 py-2">
+                <div class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+                  <span id="drc-pwr-badge" class="inline-flex items-center rounded px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0">
+                    PASS
+                  </span>
+                  <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">Power Rating Safety</span>
+                </div>
+                <p id="drc-pwr-msg" class="text-xs text-slate-600 dark:text-slate-300 font-mono tabular-nums sm:text-right">
+                  Safe for 0402/0603 1/10W (max 1.19 mW)
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- MODE 1 OUTPUT: Telemetry Readout Grid -->
+          <section
+            id="output-forward"
+            aria-label="Electrical telemetry readouts"
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"
+          >
+            <!-- Card 1: Unloaded Vout -->
+            <div class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-4">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Unloaded V<sub>out</sub>
+              </div>
+              <div class="mt-1.5 flex items-baseline">
+                <span id="out-vout-unloaded" class="text-2xl font-mono font-bold tabular-nums text-emerald-600 dark:text-emerald-400">3.297</span>
+                <span class="ml-1.5 text-xs font-mono uppercase text-slate-400">V</span>
+              </div>
+              <div id="out-ratio-db" class="mt-1.5 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                Ratio 0.6594 &middot; &minus;3.62 dB
+              </div>
+              <div id="out-adc-counts" class="mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                12b@3.3V: 4091/4095 &middot; 10b@5V: 675/1023
+              </div>
+            </div>
+
+            <!-- Card 2: Loaded Vout & Sag -->
+            <div class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-4">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Loaded V<sub>out</sub> &amp; Sag
+              </div>
+              <div class="mt-1.5 flex items-baseline">
+                <span id="out-vout-loaded" class="text-2xl font-mono font-bold tabular-nums text-cyan-600 dark:text-cyan-400">3.297</span>
+                <span class="ml-1.5 text-xs font-mono uppercase text-slate-400">V</span>
+              </div>
+              <div id="out-sag" class="mt-1.5 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                0.0 mV drop (0.00% sag)
+              </div>
+            </div>
+
+            <!-- Card 3: Worst-Case Tolerance Window -->
+            <div class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-4">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Worst-Case Tolerance
+              </div>
+              <div id="out-tol-window" class="mt-1.5 text-lg sm:text-xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                3.263 &ndash; 3.331 V
+              </div>
+              <div id="out-tol-span" class="mt-1.5 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                &plusmn;34 mV (&plusmn;1.02%)
+              </div>
+            </div>
+
+            <!-- Card 4: Thevenin Output Impedance -->
+            <div class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-4">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Thevenin Impedance (R<sub>th</sub>)
+              </div>
+              <div class="mt-1.5 flex items-baseline">
+                <span id="out-rth" class="text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">3.10</span>
+                <span id="out-rth-unit" class="ml-1.5 text-xs font-mono text-slate-400">k&Omega;</span>
+              </div>
+              <div id="out-rth-desc" class="mt-1.5 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                R1 &parallel; R2 equivalent
+              </div>
+            </div>
+
+            <!-- Card 5: Quiescent Current & Power -->
+            <div class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-4">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Quiescent Current (I<sub>q</sub>)
+              </div>
+              <div class="mt-1.5 flex items-baseline">
+                <span id="out-iq" class="text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-100">362.3</span>
+                <span id="out-iq-unit" class="ml-1.5 text-xs font-mono text-slate-400">&mu;A</span>
+              </div>
+              <div id="out-pwr-pair" class="mt-1.5 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                P<sub>R1</sub> 0.62 mW &middot; P<sub>R2</sub> 1.19 mW
+              </div>
+            </div>
+
+            <!-- Card 6: Bandwidth & 10-90% Rise Time -->
+            <div class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-4">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Bandwidth (f<sub>-3dB</sub>) &amp; Rise Time
+              </div>
+              <div class="mt-1.5 flex items-baseline">
+                <span id="out-bw" class="text-2xl font-mono font-bold tabular-nums text-amber-600 dark:text-amber-400">5.13</span>
+                <span id="out-bw-unit" class="ml-1.5 text-xs font-mono text-slate-400">MHz</span>
+              </div>
+              <div id="out-tr" class="mt-1.5 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                t<sub>r</sub> (10&ndash;90%): 68.2 ns
+              </div>
+            </div>
+          </section>
+
+          <!-- MODE 2 OUTPUT: Top 6 E-Series Matches Table -->
+          <section
+            id="output-reverse"
+            aria-label="Top 6 standard E-series resistor matches"
+            class="hidden rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] overflow-hidden"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-[#1f2937] px-4 py-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">Top 6 Standard E-Series Matches</h3>
+                <p id="rev-table-subtitle" class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+                  12.00 V &rarr; 3.30 V &middot; E24 &middot; 1 k&Omega; &ndash; 10 k&Omega;
+                </p>
+              </div>
+              <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">Sorted by lowest error</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <th class="px-3.5 py-2.5">Rank</th>
+                    <th class="px-3.5 py-2.5">R<sub>1</sub> (Top)</th>
+                    <th class="px-3.5 py-2.5">R<sub>2</sub> (Bottom)</th>
+                    <th class="px-3.5 py-2.5">Actual V<sub>out</sub></th>
+                    <th class="px-3.5 py-2.5">Error</th>
+                    <th class="px-3.5 py-2.5">I<sub>q</sub></th>
+                    <th class="px-3.5 py-2.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="rev-table-body" class="divide-y divide-slate-200 dark:divide-[#1f2937] text-xs font-mono tabular-nums"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- MODE 3 OUTPUT: Top 5 Regulator Feedback Matches Table -->
+          <section
+            id="output-vref"
+            aria-label="Top 5 regulator feedback resistor matches"
+            class="hidden rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] overflow-hidden"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-[#1f2937] px-4 py-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">Top 5 Regulator Feedback Pairs</h3>
+                <p id="vref-table-subtitle" class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+                  V<sub>out</sub> = 3.30 V &middot; V<sub>ref</sub> = 0.80 V &middot; Ideal R1/R2 = 3.125
+                </p>
+              </div>
+              <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">V<sub>out</sub> = V<sub>ref</sub>(1 + R1/R2)</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <th class="px-3.5 py-2.5">Rank</th>
+                    <th class="px-3.5 py-2.5">R<sub>1</sub> (Top)</th>
+                    <th class="px-3.5 py-2.5">R<sub>2</sub> (Bottom)</th>
+                    <th class="px-3.5 py-2.5">Regulated V<sub>out</sub></th>
+                    <th class="px-3.5 py-2.5">Error</th>
+                    <th class="px-3.5 py-2.5">Bleed I<sub>R2</sub></th>
+                    <th class="px-3.5 py-2.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="vref-table-body" class="divide-y divide-slate-200 dark:divide-[#1f2937] text-xs font-mono tabular-nums"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- BELOW-THE-FOLD SEO & ENGINEERING REFERENCE ARCHITECTURE -->
+      <div class="mt-12 space-y-10">
+        <!-- 1. Circuit Formulas & Engineering Derivations Card -->
+        <section class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-6">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50">
+            Voltage Divider Formulas &amp; Engineering Derivations
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            Core equations governing resistive attenuation, parallel load sag, worst-case tolerance limits, RC bandwidth, and regulator feedback networks.
+          </p>
+
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 p-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">1. Unloaded Divider</h3>
+              <p class="mt-2 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                V<sub>out</sub> = V<sub>in</sub> &times; [ R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>) ]
+              </p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                Assumes infinite load impedance at V<sub>out</sub>. Attenuation in decibels equals 20 &times; log<sub>10</sub>(V<sub>out</sub> / V<sub>in</sub>).
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 p-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">2. Loaded Divider (R<sub>2</sub> &parallel; R<sub>L</sub>)</h3>
+              <p class="mt-2 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                R<sub>2,eff</sub> = (R<sub>2</sub> &times; R<sub>L</sub>) / (R<sub>2</sub> + R<sub>L</sub>)
+              </p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                Replace R<sub>2</sub> with R<sub>2,eff</sub> in the divider equation. Keep R<sub>L</sub> &ge; 10&times;R<sub>2</sub> to limit load sag below ~10%.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 p-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">3. Worst-Case Tolerance</h3>
+              <p class="mt-2 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                V<sub>min</sub>: R<sub>1</sub>(1+t), R<sub>2</sub>(1&minus;t)
+              </p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                Maximum V<sub>out</sub> occurs at R<sub>1</sub>(1&minus;t) and R<sub>2</sub>(1+t). Opposite-direction drift produces the widest output error band.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 p-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">4. Thevenin Output Impedance</h3>
+              <p class="mt-2 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                R<sub>th</sub> = (R<sub>1</sub> &times; R<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>)
+              </p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                Equivalent source resistance seen by an ADC pin or downstream input (becomes R<sub>1</sub> &parallel; R<sub>2</sub> &parallel; R<sub>L</sub> when loaded).
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 p-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">5. &minus;3 dB Bandwidth &amp; Rise Time</h3>
+              <p class="mt-2 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                f<sub>-3dB</sub> = 1 / (2&pi; &times; R<sub>th</sub> &times; C<sub>L</sub>)
+              </p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                10&ndash;90% step rise time equals t<sub>r</sub> &approx; 2.2 &times; R<sub>th</sub> &times; C<sub>L</sub>. Critical when sizing SPI/UART dividers or filter caps.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 p-4">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">6. Regulator Feedback (V<sub>ref</sub>)</h3>
+              <p class="mt-2 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                V<sub>out</sub> = V<sub>ref</sub> &times; (1 + R<sub>1</sub> / R<sub>2</sub>)
+              </p>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                Rearranges to R<sub>1</sub> = R<sub>2</sub> &times; ((V<sub>out</sub> / V<sub>ref</sub>) &minus; 1). Top resistor R<sub>1</sub> connects V<sub>out</sub> to FB; R<sub>2</sub> connects FB to GND.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Standard E24 Voltage Divider Lookup Table (Interactive) -->
+        <section class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 dark:border-[#1f2937]">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50">
+              Standard E24 Voltage Divider Lookup Table
+            </h2>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              Pre-computed standard E24 resistor pairs for common embedded logic levels and automotive/industrial rails. Click Load to inspect any pair in the live schematic.
+            </p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14]/70 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="px-5 py-3">Conversion</th>
+                  <th class="px-5 py-3">E24 R<sub>1</sub></th>
+                  <th class="px-5 py-3">E24 R<sub>2</sub></th>
+                  <th class="px-5 py-3">Exact V<sub>out</sub></th>
+                  <th class="px-5 py-3">Error</th>
+                  <th class="px-5 py-3 text-right">Load Pair</th>
+                </tr>
+              </thead>
+              <tbody id="lookup-table-body" class="divide-y divide-slate-200 dark:divide-[#1f2937] text-sm font-mono tabular-nums"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Worked Bench Examples -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50 mb-4">
+            Worked Bench Examples
+          </h2>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <article class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5">
+              <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
+                How to step down 5V to 3.3V for ESP32/STM32 UART
+              </h3>
+              <ol class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+                <li>Target ratio: <span class="font-mono">3.3 / 5.0 = 0.660</span>.</li>
+                <li>Pick standard E24 pair <span class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">R1 = 4.7 k&Omega;, R2 = 9.1 k&Omega;</span>.</li>
+                <li>Actual output: <span class="font-mono">5 &times; (9.1 / 13.8) = 3.297 V</span> (&minus;0.09% error).</li>
+                <li>With <span class="font-mono">Rth = 3.10 k&Omega;</span> and <span class="font-mono">10 pF</span> GPIO capacitance, bandwidth reaches <span class="font-mono">5.13 MHz</span> (<span class="font-mono">68 ns</span> rise time), cleanly supporting 921,600 bps UART.</li>
+              </ol>
+            </article>
+
+            <article class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5">
+              <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
+                Designing a 12V battery voltage divider for a 3.3V ADC
+              </h3>
+              <ol class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+                <li>Account for charging peaks up to <span class="font-mono">14.4 V</span>, or design nominally for <span class="font-mono">12V &rarr; 3.3V</span> (<span class="font-mono">R1 = 24 k&Omega;, R2 = 9.1 k&Omega;</span> yields <span class="font-mono">3.299 V</span>).</li>
+                <li>Check source impedance: <span class="font-mono">Rth = 24k &parallel; 9.1k = 6.60 k&Omega;</span>, staying under the <span class="font-mono">10 k&Omega;</span> STM32/ESP32 limit.</li>
+                <li>Add a <span class="font-mono">100 nF</span> ceramic bypass capacitor across R2 to stabilize SAR ADC sampling charge.</li>
+              </ol>
+            </article>
+
+            <article class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5">
+              <h3 class="text-base font-bold text-slate-900 dark:text-slate-100">
+                Calculating voltage sag under a 10 k&Omega; load
+              </h3>
+              <ol class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-decimal list-inside">
+                <li>Suppose <span class="font-mono">Vin = 5V</span> with <span class="font-mono">R1 = 4.7 k&Omega;</span> and <span class="font-mono">R2 = 9.1 k&Omega;</span> (<span class="font-mono">3.297 V</span> unloaded).</li>
+                <li>Connect a <span class="font-mono">10 k&Omega;</span> load across Vout: <span class="font-mono">R2,eff = 9.1k &parallel; 10k = 4.764 k&Omega;</span>.</li>
+                <li>Loaded output drops to <span class="font-mono">5 &times; (4.764 / 9.464) = 2.517 V</span> &mdash; a <span class="font-mono">780 mV (23.7%)</span> sag! Buffer with an op-amp or scale R1/R2 down.</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <!-- 4. Related Electronics Bench Tools Grid -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50 mb-4">
+            Related Electronics Bench Tools
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a
+              href="/tools/resistor-decoder/"
+              class="group rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            >
+              <div class="text-xs font-mono text-emerald-600 dark:text-emerald-400">Through-Hole Identification</div>
+              <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 smooth-ctrl">
+                Resistor Color Code Decoder &rarr;
+              </h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                Decode 4-band, 5-band, and 6-band axial resistor color stripes or convert target ohmic values into exact band colors.
+              </p>
+            </a>
+
+            <a
+              href="/tools/smd-decoder/"
+              class="group rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            >
+              <div class="text-xs font-mono text-cyan-600 dark:text-cyan-400">Surface Mount Bench</div>
+              <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 smooth-ctrl">
+                SMD Resistor &amp; Capacitor Decoder &rarr;
+              </h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                Translate 3-digit, 4-digit, and EIA-96 alphanumeric markings (like 47C or 103) into exact resistance and capacitance.
+              </p>
+            </a>
+
+            <a
+              href="/tools/pcb-trace-calculator/"
+              class="group rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-5 hover:border-emerald-500/60 dark:hover:border-emerald-500/60 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            >
+              <div class="text-xs font-mono text-amber-600 dark:text-amber-400">PCB Layout &amp; Power</div>
+              <h3 class="mt-1.5 text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 smooth-ctrl">
+                PCB Trace Width Calculator &rarr;
+              </h3>
+              <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                Compute minimum copper trace width, voltage drop, and temperature rise per IPC-2221 for 1 oz and 2 oz boards.
+              </p>
+            </a>
+          </div>
+        </section>
+
+        <!-- 5. Expandable FAQ Accordion (6 High-Intent Questions) -->
+        <section class="rounded-xl border border-slate-200 dark:border-[#1f2937] bg-white dark:bg-[#151b26] p-6">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50 mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div class="divide-y divide-slate-200 dark:divide-[#1f2937]" id="faq-accordion">
+            <!-- FAQ 1 -->
+            <div class="py-3 first:pt-0 last:pb-0">
+              <button
+                type="button"
+                aria-expanded="true"
+                aria-controls="faq-panel-1"
+                class="faq-trigger flex w-full items-center justify-between gap-4 py-2 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+              >
+                <span>How do I choose the right resistor pair for 5V to 3.3V level shifting?</span>
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-slate-400 rotate-180 smooth-ctrl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-1" class="faq-panel pt-1 pb-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                For unidirectional 5V to 3.3V logic shifting (such as MCU UART TX to RX), choose an E24 pair like R1 = 4.7 k&Omega; and R2 = 9.1 k&Omega;, which yields 3.297 V with 0.36 mA quiescent current and a 3.10 k&Omega; Thevenin impedance. At 10 pF pin capacitance, that gives a 5.13 MHz &minus;3 dB bandwidth, fast enough for high-speed UART and low-speed SPI.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="py-3 first:pt-0 last:pb-0">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-2"
+                class="faq-trigger flex w-full items-center justify-between gap-4 py-2 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+              >
+                <span>Why does my voltage divider output drop when connected to a microcontroller or load?</span>
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-slate-400 smooth-ctrl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-2" class="faq-panel hidden pt-1 pb-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Any connected load resistance R<sub>L</sub> sits in parallel with the bottom resistor R<sub>2</sub>, lowering the effective lower-leg resistance to (R<sub>2</sub> &times; R<sub>L</sub>) / (R<sub>2</sub> + R<sub>L</sub>). Unless R<sub>L</sub> is at least 10&times; to 20&times; larger than R<sub>2</sub>, the output voltage sags noticeably below the unloaded formula. Buffer high-impedance dividers with an op-amp voltage follower or lower R<sub>1</sub> and R<sub>2</sub>.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="py-3 first:pt-0 last:pb-0">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-3"
+                class="faq-trigger flex w-full items-center justify-between gap-4 py-2 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+              >
+                <span>Should I use 1 k&Omega;, 10 k&Omega;, or 100 k&Omega; resistors for a voltage divider?</span>
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-slate-400 smooth-ctrl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-3" class="faq-panel hidden pt-1 pb-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Use 1 k&Omega;&ndash;10 k&Omega; for fast digital signals and direct STM32/ESP32 SAR ADC inputs, which typically specify a maximum 10 k&Omega; analog source impedance. Use 100 k&Omega;&ndash;1 M&Omega; for battery voltage monitoring to minimize standby drain, and place a 100 nF ceramic capacitor across R<sub>2</sub> to supply the ADC sampling capacitor charge.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="py-3 first:pt-0 last:pb-0">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-4"
+                class="faq-trigger flex w-full items-center justify-between gap-4 py-2 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+              >
+                <span>What is the difference between E12, E24, and E96 standard resistor values?</span>
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-slate-400 smooth-ctrl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-4" class="faq-panel hidden pt-1 pb-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                IEC 60063 E-series define preferred resistor values per decade based on manufacturing tolerance. E12 provides 12 values per decade (typically 5% or 10% carbon/thick-film), E24 provides 24 values per decade (common 1% and 5% bench stock), and E96 provides 96 precision 1% metal-film values per decade for tight voltage dividers and regulator feedback.
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="py-3 first:pt-0 last:pb-0">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-5"
+                class="faq-trigger flex w-full items-center justify-between gap-4 py-2 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+              >
+                <span>Can I use a voltage divider to power a 3.3V sensor or ESP32 from 5V?</span>
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-slate-400 smooth-ctrl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-5" class="faq-panel hidden pt-1 pb-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                No. A resistive voltage divider cannot regulate voltage under changing load currents and wastes continuous power as heat. While a divider works for high-impedance logic signals and ADC sensing, always use a dedicated 3.3V LDO or buck regulator such as an AMS1117-3.3 or AP2112K to power sensors or an ESP32.
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="py-3 first:pt-0 last:pb-0">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-panel-6"
+                class="faq-trigger flex w-full items-center justify-between gap-4 py-2 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+              >
+                <span>How do I calculate feedback resistors for an LM317 or buck converter IC?</span>
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-slate-400 smooth-ctrl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-panel-6" class="faq-panel hidden pt-1 pb-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Switching regulators and adjustable LDOs regulate their feedback (FB or ADJ) pin to a fixed internal reference voltage V<sub>ref</sub> using V<sub>out</sub> = V<sub>ref</sub> &times; (1 + R<sub>1</sub> / R<sub>2</sub>). First pick a bottom resistor R<sub>2</sub> between 1 k&Omega; and 100 k&Omega; (or per the datasheet recommendation), then compute R<sub>1</sub> = R<sub>2</sub> &times; ((V<sub>out</sub> / V<sub>ref</sub>) &minus; 1) and select the nearest E24 or E96 pair.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Quiet Minimal Footer -->
+    <footer class="border-t border-slate-200 dark:border-[#1f2937] bg-white/80 dark:bg-[#0b0e14]/90">
+      <div class="mx-auto flex max-w-[1360px] flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-6 text-xs text-slate-500 dark:text-slate-400">
+        <div>&copy; 2026 Mohit Tools &middot; Precision Electronics Calculators</div>
+        <div class="flex items-center gap-5">
+          <a href="/" class="hover:text-slate-900 dark:hover:text-slate-200">Home</a>
+          <a href="/#tools" class="hover:text-slate-900 dark:hover:text-slate-200">All Tools</a>
+          <a href="/about.html" class="hover:text-slate-900 dark:hover:text-slate-200">About</a>
+          <a href="/contact.html" class="hover:text-slate-900 dark:hover:text-slate-200">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast-banner"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 rounded-lg border border-emerald-500/40 bg-slate-900 dark:bg-[#1a2230] px-4 py-2.5 text-xs font-medium text-white shadow-lg smooth-ctrl"
+    ></div>
+
+    <!-- PURE CALCULATION ENGINE (Testable independently via node:test) -->
+    <script id="divider-engine">
+      (function (root) {
+        'use strict';
+
+        // Standard IEC 60063 E-Series Base Mantissas
+        var E12_BASE = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+
+        var E24_BASE = [
+          1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0,
+          3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1
+        ];
+
+        var E96_BASE = [
+          1.00, 1.02, 1.05, 1.07, 1.10, 1.13, 1.15, 1.18, 1.21, 1.24, 1.27, 1.30,
+          1.33, 1.37, 1.40, 1.43, 1.47, 1.50, 1.54, 1.58, 1.62, 1.65, 1.69, 1.74,
+          1.78, 1.82, 1.87, 1.91, 1.96, 2.00, 2.05, 2.10, 2.15, 2.21, 2.26, 2.32,
+          2.37, 2.43, 2.49, 2.55, 2.61, 2.67, 2.74, 2.80, 2.87, 2.94, 3.01, 3.09,
+          3.16, 3.24, 3.32, 3.40, 3.48, 3.57, 3.65, 3.74, 3.83, 3.92, 4.02, 4.12,
+          4.22, 4.32, 4.42, 4.53, 4.64, 4.75, 4.87, 4.99, 5.11, 5.23, 5.36, 5.49,
+          5.62, 5.76, 5.90, 6.04, 6.19, 6.34, 6.49, 6.65, 6.81, 6.98, 7.15, 7.32,
+          7.50, 7.68, 7.87, 8.06, 8.25, 8.45, 8.66, 8.87, 9.09, 9.31, 9.53, 9.76
+        ];
+
+        var DECADE_RANGES = {
+          '100-1k': { min: 100, max: 1000, label: '100 \u03a9 \u2013 1 k\u03a9' },
+          '1k-10k': { min: 1000, max: 10000, label: '1 k\u03a9 \u2013 10 k\u03a9' },
+          '10k-100k': { min: 10000, max: 100000, label: '10 k\u03a9 \u2013 100 k\u03a9' },
+          '100k-1M': { min: 100000, max: 1000000, label: '100 k\u03a9 \u2013 1 M\u03a9' }
+        };
+
+        var PRESETS = {
+          '5v-3v3': { name: '5V \u2192 3.3V Logic Shifter', vin: 5, r1: 4700, r2: 9100, tol: 1 },
+          '12v-3v3': { name: '12V \u2192 3.3V MCU ADC', vin: 12, r1: 10000, r2: 3900, tol: 1 },
+          '12v-5v': { name: '12V \u2192 5V Automotive', vin: 12, r1: 5100, r2: 3600, tol: 1 },
+          '24v-3v3': { name: '24V \u2192 3.3V PLC Input', vin: 24, r1: 47000, r2: 7500, tol: 1 },
+          '4v2-3v3': { name: '4.2V \u2192 3.3V 1S LiPo Sense', vin: 4.2, r1: 2700, r2: 10000, tol: 1 }
+        };
+
+        var LOOKUP_E24_SPECS = [
+          { label: '5V \u2192 3.3V', vin: 5, target: 3.3, r1: 4700, r2: 9100 },
+          { label: '12V \u2192 5V', vin: 12, target: 5.0, r1: 5100, r2: 3600 },
+          { label: '12V \u2192 3.3V', vin: 12, target: 3.3, r1: 24000, r2: 9100 },
+          { label: '9V \u2192 5V', vin: 9, target: 5.0, r1: 2400, r2: 3000 },
+          { label: '24V \u2192 5V', vin: 24, target: 5.0, r1: 9100, r2: 2400 },
+          { label: '24V \u2192 3.3V', vin: 24, target: 3.3, r1: 47000, r2: 7500 },
+          { label: '4.2V \u2192 3.3V', vin: 4.2, target: 3.3, r1: 2700, r2: 10000 }
+        ];
+
+        function getSeriesBase(seriesName) {
+          if (seriesName === 'E12') return E12_BASE;
+          if (seriesName === 'E96') return E96_BASE;
+          return E24_BASE;
+        }
+
+        function generateResistors(seriesName, minOhm, maxOhm) {
+          var base = getSeriesBase(seriesName);
+          var list = [];
+          for (var exp = 0; exp <= 7; exp++) {
+            var mult = Math.pow(10, exp);
+            for (var i = 0; i < base.length; i++) {
+              var val = Math.round(base[i] * mult * 1000) / 1000;
+              if (val >= minOhm && val <= maxOhm) {
+                list.push(val);
+              }
+            }
+          }
+          return list;
+        }
+
+        function calculateForward(params) {
+          var vin = Number(params.vin);
+          var r1 = Number(params.r1);
+          var r2 = Number(params.r2);
+          var rlEnabled = Boolean(params.rlEnabled);
+          var rl = Number(params.rl);
+          var cl = Number(params.cl);
+          var tolPct = Number(params.tolPct);
+
+          if (!isFinite(vin) || vin < 0) vin = 0;
+          if (!isFinite(r1) || r1 <= 0) r1 = 1e-6;
+          if (!isFinite(r2) || r2 <= 0) r2 = 1e-6;
+          if (!isFinite(cl) || cl < 0) cl = 0;
+          if (!isFinite(tolPct) || tolPct < 0) tolPct = 1;
+
+          var t = tolPct / 100;
+          var hasLoad = rlEnabled && isFinite(rl) && rl > 0;
+
+          // Unloaded divider
+          var ratioUnloaded = r2 / (r1 + r2);
+          var voutUnloaded = vin * ratioUnloaded;
+          var attenuationDb = ratioUnloaded > 0 ? 20 * Math.log10(ratioUnloaded) : -Infinity;
+
+          // Loaded divider
+          var r2Eff = hasLoad ? (r2 * rl) / (r2 + rl) : r2;
+          var ratioLoaded = r2Eff / (r1 + r2Eff);
+          var voutLoaded = vin * ratioLoaded;
+
+          var sagVolts = voutUnloaded - voutLoaded;
+          var sagMv = sagVolts * 1000;
+          var sagPct = voutUnloaded > 0 ? (sagVolts / voutUnloaded) * 100 : 0;
+
+          // Worst-case tolerance bounds (resistors R1, R2 vary by +/- t; RL held nominal)
+          var r1Max = r1 * (1 + t);
+          var r1Min = Math.max(1e-9, r1 * (1 - t));
+          var r2Max = r2 * (1 + t);
+          var r2Min = Math.max(1e-9, r2 * (1 - t));
+
+          var r2EffMin = hasLoad ? (r2Min * rl) / (r2Min + rl) : r2Min;
+          var r2EffMax = hasLoad ? (r2Max * rl) / (r2Max + rl) : r2Max;
+
+          var voutMin = vin * (r2EffMin / (r1Max + r2EffMin));
+          var voutMax = vin * (r2EffMax / (r1Min + r2EffMax));
+          var voutNominal = hasLoad ? voutLoaded : voutUnloaded;
+          var tolDeltaV = Math.max(Math.abs(voutMax - voutNominal), Math.abs(voutNominal - voutMin));
+          var tolDeltaPct = voutNominal > 0 ? (tolDeltaV / voutNominal) * 100 : 0;
+
+          // Thevenin impedances
+          var rthUnloaded = (r1 * r2) / (r1 + r2);
+          var rth = (r1 * r2Eff) / (r1 + r2Eff);
+
+          // Currents & power
+          var iq = vin / (r1 + r2Eff);
+          var iR2 = voutNominal / r2;
+          var iLoad = hasLoad ? voutNominal / rl : 0;
+
+          var pR1 = ((vin - voutNominal) * (vin - voutNominal)) / r1;
+          var pR2 = (voutNominal * voutNominal) / r2;
+          var pTotal = pR1 + pR2;
+          var pMax = Math.max(pR1, pR2);
+
+          // AC Bandwidth & 10-90% Rise Time
+          var bandwidthHz = cl > 0 && rth > 0 ? 1 / (2 * Math.PI * rth * cl) : Infinity;
+          var riseTimeSec = cl > 0 && rth > 0 ? 2.2 * rth * cl : 0;
+
+          // Automated Hardware DRC checks
+          var drc = evaluateDRC({
+            r2: r2,
+            rl: rl,
+            hasLoad: hasLoad,
+            rthUnloaded: rthUnloaded,
+            rth: rth,
+            cl: cl,
+            pMax: pMax
+          });
+
+          return {
+            vin: vin,
+            r1: r1,
+            r2: r2,
+            hasLoad: hasLoad,
+            rl: hasLoad ? rl : Infinity,
+            cl: cl,
+            tolPct: tolPct,
+            ratioUnloaded: ratioUnloaded,
+            voutUnloaded: voutUnloaded,
+            attenuationDb: attenuationDb,
+            voutLoaded: voutLoaded,
+            voutActive: voutNominal,
+            sagVolts: sagVolts,
+            sagMv: sagMv,
+            sagPct: sagPct,
+            voutMin: voutMin,
+            voutMax: voutMax,
+            tolDeltaV: tolDeltaV,
+            tolDeltaPct: tolDeltaPct,
+            rthUnloaded: rthUnloaded,
+            rth: rth,
+            iq: iq,
+            iR2: iR2,
+            iLoad: iLoad,
+            pR1: pR1,
+            pR2: pR2,
+            pTotal: pTotal,
+            pMax: pMax,
+            bandwidthHz: bandwidthHz,
+            riseTimeSec: riseTimeSec,
+            drc: drc
+          };
+        }
+
+        function evaluateDRC(info) {
+          var checks = {};
+
+          // 1. ADC Source Impedance (checks Rth = R1 || R2 against 10 kOhm)
+          var rthCheck = info.rthUnloaded;
+          var rthFmt = formatResistance(rthCheck);
+          if (rthCheck > 10000) {
+            if (info.cl >= 100e-9) {
+              checks.adc = {
+                status: 'CAUTION',
+                message: 'Rth = ' + rthFmt.value + ' ' + rthFmt.unit + ' > 10 k\u03a9 (mitigated by \u2265100 nF cap for slow ADC sampling)'
+              };
+            } else {
+              checks.adc = {
+                status: 'WARNING',
+                message: 'Exceeds 10 k\u03a9 STM32/ESP32 ADC max source impedance (' + rthFmt.value + ' ' + rthFmt.unit + ') \u2014 add a 100 nF cap across R2'
+              };
+            }
+          } else {
+            checks.adc = {
+              status: 'PASS',
+              message: 'Rth = ' + rthFmt.value + ' ' + rthFmt.unit + ' (\u2264 10 k\u03a9 STM32/ESP32 ADC limit)'
+            };
+          }
+
+          // 2. Load Sag Effect
+          if (!info.hasLoad) {
+            checks.load = {
+              status: 'PASS',
+              message: 'Unloaded node (high-Z tap)'
+            };
+          } else if (info.rl < 10 * info.r2) {
+            var ratioStr = (info.rl / info.r2).toFixed(2);
+            checks.load = {
+              status: 'WARNING',
+              message: 'Heavy loading drop (RL = ' + ratioStr + '\u00d7 R2 < 10\u00d7) \u2014 consider an op-amp voltage follower'
+            };
+          } else if (info.rl < 20 * info.r2) {
+            checks.load = {
+              status: 'CAUTION',
+              message: 'Moderate loading (RL between 10\u00d7 and 20\u00d7 R2) \u2014 check sag margin'
+            };
+          } else {
+            checks.load = {
+              status: 'PASS',
+              message: 'Minimal load sag (RL \u2265 20\u00d7 R2)'
+            };
+          }
+
+          // 3. Power Rating Safety
+          var pMw = info.pMax * 1000;
+          var pStr = pMw >= 1000 ? (info.pMax).toFixed(2) + ' W' : pMw.toFixed(2) + ' mW';
+          if (info.pMax <= 0.05) {
+            checks.power = {
+              status: 'PASS',
+              message: 'Safe for 0402/0603 1/10W (peak ' + pStr + ')'
+            };
+          } else if (info.pMax <= 0.125) {
+            checks.power = {
+              status: 'CAUTION',
+              message: 'Use 0805 / 1/8W package (peak ' + pStr + ')'
+            };
+          } else {
+            checks.power = {
+              status: 'WARNING',
+              message: 'High Dissipation \u2014 Use \u2265 1/4W (peak ' + pStr + ')'
+            };
+          }
+
+          return checks;
+        }
+
+        function findNearestIndex(arr, target) {
+          var lo = 0;
+          var hi = arr.length - 1;
+          while (lo < hi) {
+            var mid = (lo + hi) >> 1;
+            if (arr[mid] < target) lo = mid + 1;
+            else hi = mid;
+          }
+          return lo;
+        }
+
+        function findReversePairs(vin, targetVout, seriesName, decadeKey, limit) {
+          var count = limit || 6;
+          if (!isFinite(vin) || !isFinite(targetVout) || vin <= 0 || targetVout <= 0 || targetVout >= vin) {
+            return [];
+          }
+          var range = DECADE_RANGES[decadeKey] || DECADE_RANGES['1k-10k'];
+          // Allow upper resistor to span up to 10x decade max so high step-down ratios (e.g. 24V->3.3V) find exact matches
+          var candidates = generateResistors(seriesName, range.min * 0.47, range.max * 10);
+          var seen = Object.create(null);
+          var matches = [];
+
+          for (var i = 0; i < candidates.length; i++) {
+            var r2 = candidates[i];
+            if (r2 < range.min || r2 > range.max) continue;
+
+            var idealR1 = r2 * (vin / targetVout - 1);
+            var idx = findNearestIndex(candidates, idealR1);
+
+            for (var offset = -1; offset <= 1; offset++) {
+              var cIdx = idx + offset;
+              if (cIdx < 0 || cIdx >= candidates.length) continue;
+              var r1 = candidates[cIdx];
+              var key = r1 + '_' + r2;
+              if (seen[key]) continue;
+              seen[key] = true;
+
+              var actualVout = vin * (r2 / (r1 + r2));
+              var errorV = actualVout - targetVout;
+              var errorPct = (errorV / targetVout) * 100;
+              var absErrPct = Math.abs(errorPct);
+              var iq = vin / (r1 + r2);
+              var rth = (r1 * r2) / (r1 + r2);
+
+              matches.push({
+                r1: r1,
+                r2: r2,
+                actualVout: actualVout,
+                errorMv: errorV * 1000,
+                errorPct: errorPct,
+                absErrorPct: absErrPct,
+                iq: iq,
+                rth: rth
+              });
+            }
+          }
+
+          matches.sort(function (a, b) {
+            var diff = a.absErrorPct - b.absErrorPct;
+            if (Math.abs(diff) > 1e-6) return diff;
+            // Tie-breaker: prefer balanced impedance near geometric center of decade
+            var center = Math.sqrt(range.min * range.max);
+            return Math.abs(a.r2 - center) - Math.abs(b.r2 - center);
+          });
+
+          return matches.slice(0, count);
+        }
+
+        function findVrefFeedbackPairs(targetVout, vref, seriesName, limit) {
+          var count = limit || 5;
+          if (!isFinite(targetVout) || !isFinite(vref) || vref <= 0 || targetVout < vref) {
+            return [];
+          }
+          if (Math.abs(targetVout - vref) < 1e-9) {
+            return [
+              {
+                r1: 0,
+                r2: 10000,
+                actualVout: vref,
+                errorPct: 0,
+                absErrorPct: 0,
+                bleedCurrent: vref / 10000
+              }
+            ];
+          }
+
+          // Typical regulator feedback R2 range: 1 kOhm to 150 kOhm
+          var r2Candidates = generateResistors(seriesName, 1000, 150000);
+          var r1Candidates = generateResistors(seriesName, 100, 2000000);
+          var idealRatio = targetVout / vref - 1;
+          var seen = Object.create(null);
+          var matches = [];
+
+          for (var i = 0; i < r2Candidates.length; i++) {
+            var r2 = r2Candidates[i];
+            var idealR1 = r2 * idealRatio;
+            var idx = findNearestIndex(r1Candidates, idealR1);
+
+            for (var offset = -1; offset <= 1; offset++) {
+              var cIdx = idx + offset;
+              if (cIdx < 0 || cIdx >= r1Candidates.length) continue;
+              var r1 = r1Candidates[cIdx];
+              var key = r1 + '_' + r2;
+              if (seen[key]) continue;
+              seen[key] = true;
+
+              var actualVout = vref * (1 + r1 / r2);
+              var errorPct = ((actualVout - targetVout) / targetVout) * 100;
+              var absErrPct = Math.abs(errorPct);
+              var bleedCurrent = vref / r2;
+
+              matches.push({
+                r1: r1,
+                r2: r2,
+                actualVout: actualVout,
+                errorPct: errorPct,
+                absErrorPct: absErrPct,
+                bleedCurrent: bleedCurrent
+              });
+            }
+          }
+
+          matches.sort(function (a, b) {
+            var diff = a.absErrorPct - b.absErrorPct;
+            if (Math.abs(diff) > 1e-6) return diff;
+            // Tie-breaker: prefer sweet-spot R2 near 10 kOhm for low noise + low quiescent drain
+            return Math.abs(Math.log10(a.r2) - 4) - Math.abs(Math.log10(b.r2) - 4);
+          });
+
+          return matches.slice(0, count);
+        }
+
+        // Formatting Utilities
+        function formatResistance(ohms) {
+          if (!isFinite(ohms)) return { value: '\u221e', unit: '\u03a9', text: '\u221e \u03a9' };
+          if (ohms >= 1e6) {
+            var m = ohms / 1e6;
+            var mStr = m >= 100 ? m.toFixed(0) : m >= 10 ? m.toFixed(1) : m.toFixed(2);
+            return { value: stripTrailingZeros(mStr), unit: 'M\u03a9', text: stripTrailingZeros(mStr) + ' M\u03a9' };
+          }
+          if (ohms >= 1e3) {
+            var k = ohms / 1e3;
+            var kStr = k >= 100 ? k.toFixed(1) : k >= 10 ? k.toFixed(2) : k.toFixed(2);
+            return { value: stripTrailingZeros(kStr), unit: 'k\u03a9', text: stripTrailingZeros(kStr) + ' k\u03a9' };
+          }
+          var oStr = ohms >= 10 ? ohms.toFixed(1) : ohms.toFixed(2);
+          return { value: stripTrailingZeros(oStr), unit: '\u03a9', text: stripTrailingZeros(oStr) + ' \u03a9' };
+        }
+
+        function stripTrailingZeros(str) {
+          if (str.indexOf('.') === -1) return str;
+          return str.replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '');
+        }
+
+        function formatVoltage(v) {
+          if (!isFinite(v)) return '0.000';
+          if (Math.abs(v) >= 100) return v.toFixed(2);
+          if (Math.abs(v) >= 10) return v.toFixed(3);
+          return v.toFixed(3);
+        }
+
+        function formatCurrent(amps) {
+          if (!isFinite(amps) || amps <= 0) return { value: '0', unit: 'mA', text: '0 mA' };
+          if (amps >= 1) return { value: amps.toFixed(2), unit: 'A', text: amps.toFixed(2) + ' A' };
+          if (amps >= 1e-3) return { value: (amps * 1e3).toFixed(2), unit: 'mA', text: (amps * 1e3).toFixed(2) + ' mA' };
+          if (amps >= 1e-6) return { value: (amps * 1e6).toFixed(1), unit: '\u03bcA', text: (amps * 1e6).toFixed(1) + ' \u03bcA' };
+          return { value: (amps * 1e9).toFixed(1), unit: 'nA', text: (amps * 1e9).toFixed(1) + ' nA' };
+        }
+
+        function formatPower(watts) {
+          if (!isFinite(watts) || watts <= 0) return '0.00 mW';
+          if (watts >= 1) return watts.toFixed(2) + ' W';
+          if (watts >= 1e-3) return (watts * 1e3).toFixed(2) + ' mW';
+          return (watts * 1e6).toFixed(1) + ' \u03bcW';
+        }
+
+        function formatFrequency(hz) {
+          if (!isFinite(hz)) return { value: '\u221e', unit: 'Hz', text: 'DC / Unfiltered' };
+          if (hz >= 1e9) return { value: (hz / 1e9).toFixed(2), unit: 'GHz', text: (hz / 1e9).toFixed(2) + ' GHz' };
+          if (hz >= 1e6) return { value: (hz / 1e6).toFixed(2), unit: 'MHz', text: (hz / 1e6).toFixed(2) + ' MHz' };
+          if (hz >= 1e3) return { value: (hz / 1e3).toFixed(2), unit: 'kHz', text: (hz / 1e3).toFixed(2) + ' kHz' };
+          return { value: hz.toFixed(1), unit: 'Hz', text: hz.toFixed(1) + ' Hz' };
+        }
+
+        function formatTime(sec) {
+          if (!isFinite(sec) || sec <= 0) return '0 ns';
+          if (sec >= 1) return sec.toFixed(2) + ' s';
+          if (sec >= 1e-3) return (sec * 1e3).toFixed(2) + ' ms';
+          if (sec >= 1e-6) return (sec * 1e6).toFixed(2) + ' \u03bcs';
+          return (sec * 1e9).toFixed(1) + ' ns';
+        }
+
+        function formatCap(farads) {
+          if (!isFinite(farads) || farads <= 0) return '0 pF';
+          if (farads >= 1e-6) return stripTrailingZeros((farads * 1e6).toFixed(2)) + ' \u03bcF';
+          if (farads >= 1e-9) return stripTrailingZeros((farads * 1e9).toFixed(2)) + ' nF';
+          return stripTrailingZeros((farads * 1e12).toFixed(1)) + ' pF';
+        }
+
+        function splitValueAndUnit(ohms) {
+          if (ohms >= 1e6) return { val: stripTrailingZeros((ohms / 1e6).toFixed(4)), unit: '1000000' };
+          if (ohms >= 1e3) return { val: stripTrailingZeros((ohms / 1e3).toFixed(4)), unit: '1000' };
+          return { val: stripTrailingZeros(ohms.toFixed(4)), unit: '1' };
+        }
+
+        function buildSpiceNetlist(res) {
+          var lines = [
+            '* Mohit Tools Voltage Divider BOM & SPICE Subcircuit',
+            '* Vin = ' + res.vin + ' V | Vout(unloaded) = ' + formatVoltage(res.voutUnloaded) + ' V | Tolerance = +/-' + res.tolPct + '%',
+            '* R1 = ' + formatResistance(res.r1).text + ' (' + formatPower(res.pR1) + ') | R2 = ' + formatResistance(res.r2).text + ' (' + formatPower(res.pR2) + ')',
+            '* Rth = ' + formatResistance(res.rth).text + ' | Iq = ' + formatCurrent(res.iq).text,
+            '.subckt voltage_divider vin vout gnd',
+            'R1 vin vout ' + res.r1,
+            'R2 vout gnd ' + res.r2
+          ];
+          if (res.hasLoad) {
+            lines.push('RL vout gnd ' + res.rl);
+          }
+          if (res.cl > 0) {
+            lines.push('CL vout gnd ' + res.cl);
+          }
+          lines.push('.ends voltage_divider');
+          return lines.join('\n');
+        }
+
+        function parseCircuitQuery(search) {
+          if (!search) return null;
+          var sp = new URLSearchParams(search);
+          if (!sp.has('vin') && !sp.has('r1') && !sp.has('r2')) return null;
+          var parsed = {};
+          if (sp.has('vin')) {
+            var v = parseFloat(sp.get('vin'));
+            if (isFinite(v) && v >= 0) parsed.vin = v;
+          }
+          if (sp.has('r1')) {
+            var r1 = parseFloat(sp.get('r1'));
+            if (isFinite(r1) && r1 > 0) parsed.r1 = r1;
+          }
+          if (sp.has('r2')) {
+            var r2 = parseFloat(sp.get('r2'));
+            if (isFinite(r2) && r2 > 0) parsed.r2 = r2;
+          }
+          if (sp.has('rl')) {
+            var rl = parseFloat(sp.get('rl'));
+            if (isFinite(rl) && rl > 0) {
+              parsed.rlEnabled = true;
+              parsed.rl = rl;
+            }
+          }
+          if (sp.has('tol')) {
+            var tol = parseFloat(sp.get('tol'));
+            if (tol === 1 || tol === 5) parsed.tol = tol;
+          }
+          if (sp.has('cl')) {
+            var cl = parseFloat(sp.get('cl'));
+            if (isFinite(cl) && cl >= 0) parsed.cl = cl;
+          }
+          return parsed;
+        }
+
+        function serializeCircuitQuery(state) {
+          var sp = new URLSearchParams();
+          sp.set('vin', String(state.vin));
+          sp.set('r1', String(state.r1));
+          sp.set('r2', String(state.r2));
+          if (state.rlEnabled && state.rl > 0) {
+            sp.set('rl', String(state.rl));
+          }
+          sp.set('tol', String(state.tolPct));
+          if (state.cl > 0) {
+            sp.set('cl', String(state.cl));
+          }
+          return '?' + sp.toString();
+        }
+
+        var api = {
+          E12_BASE: E12_BASE,
+          E24_BASE: E24_BASE,
+          E96_BASE: E96_BASE,
+          DECADE_RANGES: DECADE_RANGES,
+          PRESETS: PRESETS,
+          LOOKUP_E24_SPECS: LOOKUP_E24_SPECS,
+          generateResistors: generateResistors,
+          calculateForward: calculateForward,
+          evaluateDRC: evaluateDRC,
+          findReversePairs: findReversePairs,
+          findVrefFeedbackPairs: findVrefFeedbackPairs,
+          formatResistance: formatResistance,
+          formatVoltage: formatVoltage,
+          formatCurrent: formatCurrent,
+          formatPower: formatPower,
+          formatFrequency: formatFrequency,
+          formatTime: formatTime,
+          formatCap: formatCap,
+          splitValueAndUnit: splitValueAndUnit,
+          buildSpiceNetlist: buildSpiceNetlist,
+          parseCircuitQuery: parseCircuitQuery,
+          serializeCircuitQuery: serializeCircuitQuery
+        };
+
+        if (typeof module !== 'undefined' && module.exports) {
+          module.exports = api;
+        } else {
+          root.DividerEngine = api;
+        }
+      })(typeof globalThis !== 'undefined' ? globalThis : window);
+    </script>
+
+    <!-- UI CONTROLLER (Pure Vanilla ES6+) -->
+    <script>
+      (function () {
+        'use strict';
+
+        var E = window.DividerEngine;
+        if (!E) return;
+
+        // App State
+        var state = {
+          mode: 'forward', // 'forward' | 'reverse' | 'vref'
+          tolPct: 1,
+          rlEnabled: false,
+          revSeries: 'E24',
+          vrefSeries: 'E24',
+          lastForwardResult: null
+        };
+
+        // DOM Elements
+        var el = {
+          themeToggle: document.getElementById('theme-toggle'),
+          themeLabel: document.getElementById('theme-toggle-label'),
+          mobileMenuBtn: document.getElementById('mobile-menu-btn'),
+          mobileNavDrawer: document.getElementById('mobile-nav-drawer'),
+          modeTabs: document.querySelectorAll('.mode-tab'),
+          panelForward: document.getElementById('panel-forward'),
+          panelReverse: document.getElementById('panel-reverse'),
+          panelVref: document.getElementById('panel-vref'),
+          outputForward: document.getElementById('output-forward'),
+          outputReverse: document.getElementById('output-reverse'),
+          outputVref: document.getElementById('output-vref'),
+          drcBanner: document.getElementById('drc-banner'),
+
+          // Forward inputs
+          fwdVin: document.getElementById('fwd-vin'),
+          fwdR1: document.getElementById('fwd-r1'),
+          fwdR1Unit: document.getElementById('fwd-r1-unit'),
+          fwdR2: document.getElementById('fwd-r2'),
+          fwdR2Unit: document.getElementById('fwd-r2-unit'),
+          tolBtns: document.querySelectorAll('.tol-btn'),
+          rlToggle: document.getElementById('fwd-rl-toggle'),
+          rlKnob: document.getElementById('fwd-rl-knob'),
+          rlField: document.getElementById('fwd-rl-field'),
+          fwdRl: document.getElementById('fwd-rl'),
+          fwdRlUnit: document.getElementById('fwd-rl-unit'),
+          fwdCl: document.getElementById('fwd-cl'),
+          fwdClUnit: document.getElementById('fwd-cl-unit'),
+          clChips: document.querySelectorAll('.cl-chip'),
+          presetBtns: document.querySelectorAll('.preset-btn'),
+          btnResetDefaults: document.getElementById('btn-reset-defaults'),
+
+          // Reverse inputs
+          revVin: document.getElementById('rev-vin'),
+          revVout: document.getElementById('rev-vout'),
+          revSeriesBtns: document.querySelectorAll('.rev-series-btn'),
+          revDecade: document.getElementById('rev-decade'),
+          revValidation: document.getElementById('rev-validation'),
+          revTableSubtitle: document.getElementById('rev-table-subtitle'),
+          revTableBody: document.getElementById('rev-table-body'),
+
+          // Vref inputs
+          vrefVout: document.getElementById('vref-vout'),
+          vrefRef: document.getElementById('vref-ref'),
+          vrefChips: document.querySelectorAll('.vref-chip'),
+          vrefSeriesBtns: document.querySelectorAll('.vref-series-btn'),
+          vrefValidation: document.getElementById('vref-validation'),
+          vrefTableSubtitle: document.getElementById('vref-table-subtitle'),
+          vrefTableBody: document.getElementById('vref-table-body'),
+
+          // SVG elements
+          svgModeCaption: document.getElementById('svg-mode-caption'),
+          svgTolCaption: document.getElementById('svg-tol-caption'),
+          svgVinText: document.getElementById('svg-vin-text'),
+          svgIqText: document.getElementById('svg-iq-text'),
+          svgR1Val: document.getElementById('svg-r1-val'),
+          svgR1Pwr: document.getElementById('svg-r1-pwr'),
+          svgVoutVal: document.getElementById('svg-vout-val'),
+          svgVoutTol: document.getElementById('svg-vout-tol'),
+          svgR2Val: document.getElementById('svg-r2-val'),
+          svgR2Pwr: document.getElementById('svg-r2-pwr'),
+          svgRlGroup: document.getElementById('svg-rl-group'),
+          svgRlVal: document.getElementById('svg-rl-val'),
+          svgRlCur: document.getElementById('svg-rl-cur'),
+          svgClGroup: document.getElementById('svg-cl-group'),
+          svgClVal: document.getElementById('svg-cl-val'),
+          svgClBw: document.getElementById('svg-cl-bw'),
+
+          // Cross-tool & export
+          linkR1Color: document.getElementById('link-r1-color'),
+          linkR2Color: document.getElementById('link-r2-color'),
+          btnCopySpice: document.getElementById('btn-copy-spice'),
+          btnShareLink: document.getElementById('btn-share-link'),
+
+          // DRC badges
+          drcSummaryLabel: document.getElementById('drc-summary-label'),
+          drcAdcBadge: document.getElementById('drc-adc-badge'),
+          drcAdcMsg: document.getElementById('drc-adc-msg'),
+          drcLoadBadge: document.getElementById('drc-load-badge'),
+          drcLoadMsg: document.getElementById('drc-load-msg'),
+          drcPwrBadge: document.getElementById('drc-pwr-badge'),
+          drcPwrMsg: document.getElementById('drc-pwr-msg'),
+
+          // Telemetry cards
+          outVoutUnloaded: document.getElementById('out-vout-unloaded'),
+          outRatioDb: document.getElementById('out-ratio-db'),
+          outVoutLoaded: document.getElementById('out-vout-loaded'),
+          outSag: document.getElementById('out-sag'),
+          outTolWindow: document.getElementById('out-tol-window'),
+          outTolSpan: document.getElementById('out-tol-span'),
+          outRth: document.getElementById('out-rth'),
+          outRthUnit: document.getElementById('out-rth-unit'),
+          outRthDesc: document.getElementById('out-rth-desc'),
+          outIq: document.getElementById('out-iq'),
+          outIqUnit: document.getElementById('out-iq-unit'),
+          outPwrPair: document.getElementById('out-pwr-pair'),
+          outBw: document.getElementById('out-bw'),
+          outBwUnit: document.getElementById('out-bw-unit'),
+          outTr: document.getElementById('out-tr'),
+
+          // Lookup & FAQ & Toast
+          lookupTableBody: document.getElementById('lookup-table-body'),
+          faqTriggers: document.querySelectorAll('.faq-trigger'),
+          toastBanner: document.getElementById('toast-banner')
+        };
+
+        var toastTimer = null;
+        function showToast(msg) {
+          el.toastBanner.textContent = msg;
+          el.toastBanner.classList.remove('opacity-0', 'translate-y-4');
+          el.toastBanner.classList.add('opacity-100', 'translate-y-0');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.toastBanner.classList.add('opacity-0', 'translate-y-4');
+            el.toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          }, 2600);
+        }
+
+        function copyText(text, successMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              function () { showToast(successMsg); },
+              function () { fallbackCopy(text, successMsg); }
+            );
+          } else {
+            fallbackCopy(text, successMsg);
+          }
+        }
+
+        function fallbackCopy(text, successMsg) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(successMsg);
+          } catch (err) {
+            showToast('Copy unavailable in this browser context');
+          }
+        }
+
+        // Theme Management
+        function syncThemeUI() {
+          var isDark = document.documentElement.classList.contains('dark');
+          el.themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+          el.themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+
+        el.themeToggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+          syncThemeUI();
+        });
+
+        el.mobileMenuBtn.addEventListener('click', function () {
+          var expanded = el.mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          el.mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+          el.mobileNavDrawer.classList.toggle('hidden', expanded);
+        });
+
+        // Mode Switching
+        function setMode(mode) {
+          state.mode = mode;
+          el.modeTabs.forEach(function (btn) {
+            var active = btn.getAttribute('data-mode') === mode;
+            btn.setAttribute('aria-selected', String(active));
+            if (active) {
+              btn.className = 'mode-tab flex-1 sm:flex-initial rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 smooth-ctrl bg-white dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-slate-200/80 dark:border-emerald-500/40 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+            } else {
+              btn.className = 'mode-tab flex-1 sm:flex-initial rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 smooth-ctrl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+            }
+          });
+
+          el.panelForward.classList.toggle('hidden', mode !== 'forward');
+          el.panelReverse.classList.toggle('hidden', mode !== 'reverse');
+          el.panelVref.classList.toggle('hidden', mode !== 'vref');
+
+          el.outputForward.classList.toggle('hidden', mode !== 'forward');
+          el.drcBanner.classList.toggle('hidden', mode !== 'forward');
+          el.outputReverse.classList.toggle('hidden', mode !== 'reverse');
+          el.outputVref.classList.toggle('hidden', mode !== 'vref');
+
+          if (mode === 'forward') updateForward();
+          if (mode === 'reverse') updateReverse();
+          if (mode === 'vref') updateVref();
+        }
+
+        el.modeTabs.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setMode(btn.getAttribute('data-mode'));
+          });
+        });
+
+        // Helper: Read Forward Inputs
+        function readForwardInputs() {
+          var vin = parseFloat(el.fwdVin.value);
+          var r1 = parseFloat(el.fwdR1.value) * parseFloat(el.fwdR1Unit.value);
+          var r2 = parseFloat(el.fwdR2.value) * parseFloat(el.fwdR2Unit.value);
+          var rl = parseFloat(el.fwdRl.value) * parseFloat(el.fwdRlUnit.value);
+          var cl = parseFloat(el.fwdCl.value) * parseFloat(el.fwdClUnit.value);
+          return {
+            vin: isFinite(vin) && vin >= 0 ? vin : 0,
+            r1: isFinite(r1) && r1 > 0 ? r1 : 1,
+            r2: isFinite(r2) && r2 > 0 ? r2 : 1,
+            rlEnabled: state.rlEnabled,
+            rl: isFinite(rl) && rl > 0 ? rl : 100000,
+            cl: isFinite(cl) && cl >= 0 ? cl : 0,
+            tolPct: state.tolPct
+          };
+        }
+
+        function setTolerance(tol) {
+          state.tolPct = tol;
+          el.tolBtns.forEach(function (btn) {
+            var active = Number(btn.getAttribute('data-tol')) === tol;
+            btn.setAttribute('aria-checked', String(active));
+            if (active) {
+              btn.className = 'tol-btn rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+            } else {
+              btn.className = 'tol-btn rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+            }
+          });
+        }
+
+        function setLoadEnabled(enabled) {
+          state.rlEnabled = enabled;
+          el.rlToggle.setAttribute('aria-checked', String(enabled));
+          if (enabled) {
+            el.rlToggle.classList.remove('bg-slate-200', 'dark:bg-slate-700', 'border-slate-300', 'dark:border-slate-600');
+            el.rlToggle.classList.add('bg-cyan-600', 'dark:bg-cyan-500', 'border-cyan-600', 'dark:border-cyan-400');
+            el.rlKnob.classList.remove('translate-x-1');
+            el.rlKnob.classList.add('translate-x-6');
+            el.rlField.classList.remove('hidden');
+          } else {
+            el.rlToggle.classList.add('bg-slate-200', 'dark:bg-slate-700', 'border-slate-300', 'dark:border-slate-600');
+            el.rlToggle.classList.remove('bg-cyan-600', 'dark:bg-cyan-500', 'border-cyan-600', 'dark:border-cyan-400');
+            el.rlKnob.classList.add('translate-x-1');
+            el.rlKnob.classList.remove('translate-x-6');
+            el.rlField.classList.add('hidden');
+          }
+        }
+
+        function applyDrcBadge(badgeEl, status) {
+          badgeEl.textContent = status;
+          if (status === 'PASS') {
+            badgeEl.className = 'inline-flex items-center rounded px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wide bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 shrink-0';
+          } else if (status === 'CAUTION') {
+            badgeEl.className = 'inline-flex items-center rounded px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wide bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/40 shrink-0';
+          } else {
+            badgeEl.className = 'inline-flex items-center rounded px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wide bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/40 shrink-0';
+          }
+        }
+
+        function highlightActivePreset(vin, r1, r2) {
+          el.presetBtns.forEach(function (btn) {
+            var p = E.PRESETS[btn.getAttribute('data-preset')];
+            var match = p && Math.abs(p.vin - vin) < 1e-6 && Math.abs(p.r1 - r1) < 1e-3 && Math.abs(p.r2 - r2) < 1e-3;
+            if (match) {
+              btn.classList.add('border-emerald-500', 'dark:border-emerald-500', 'bg-emerald-500/10', 'dark:bg-emerald-500/10');
+              btn.classList.remove('border-slate-200', 'dark:border-[#1f2937]');
+            } else {
+              btn.classList.remove('border-emerald-500', 'dark:border-emerald-500', 'bg-emerald-500/10', 'dark:bg-emerald-500/10');
+              btn.classList.add('border-slate-200', 'dark:border-[#1f2937]');
+            }
+          });
+        }
+
+        function updateSvgAndLinks(res) {
+          var r1Fmt = E.formatResistance(res.r1);
+          var r2Fmt = E.formatResistance(res.r2);
+          var iqFmt = E.formatCurrent(res.iq);
+          var bwFmt = E.formatFrequency(res.bandwidthHz);
+
+          el.svgModeCaption.textContent = res.hasLoad ? 'Loaded Parallel Topology' : 'Unloaded Topology';
+          el.svgTolCaption.textContent = '\u00b1' + res.tolPct + '% ' + (res.tolPct === 1 ? 'Metal Film' : 'Carbon Film');
+
+          el.svgVinText.textContent = res.vin.toFixed(2) + ' V';
+          el.svgIqText.textContent = iqFmt.text;
+          el.svgR1Val.textContent = r1Fmt.text;
+          el.svgR1Pwr.textContent = E.formatPower(res.pR1);
+          el.svgR2Val.textContent = r2Fmt.text;
+          el.svgR2Pwr.textContent = E.formatPower(res.pR2);
+
+          el.svgVoutVal.textContent = E.formatVoltage(res.voutActive) + ' V';
+          el.svgVoutTol.textContent = E.formatVoltage(res.voutMin) + 'V \u2013 ' + E.formatVoltage(res.voutMax) + 'V';
+
+          if (res.hasLoad) {
+            var rlFmt = E.formatResistance(res.rl);
+            var ilFmt = E.formatCurrent(res.iLoad);
+            el.svgRlGroup.classList.remove('opacity-25');
+            el.svgRlGroup.classList.add('opacity-100');
+            el.svgRlVal.textContent = rlFmt.text;
+            el.svgRlCur.textContent = ilFmt.text;
+          } else {
+            el.svgRlGroup.classList.add('opacity-25');
+            el.svgRlGroup.classList.remove('opacity-100');
+            el.svgRlVal.textContent = 'Open';
+            el.svgRlCur.textContent = '0 mA';
+          }
+
+          if (res.cl > 0) {
+            el.svgClGroup.classList.remove('opacity-25');
+            el.svgClGroup.classList.add('opacity-100');
+            el.svgClVal.textContent = E.formatCap(res.cl);
+            el.svgClBw.textContent = bwFmt.text;
+          } else {
+            el.svgClGroup.classList.add('opacity-25');
+            el.svgClGroup.classList.remove('opacity-100');
+            el.svgClVal.textContent = '0 pF';
+            el.svgClBw.textContent = 'No Cap';
+          }
+
+          // Update cross-tool color band inspector links
+          el.linkR1Color.href = '/tools/resistor-decoder/?r=' + Math.round(res.r1 * 100) / 100;
+          el.linkR2Color.href = '/tools/resistor-decoder/?r=' + Math.round(res.r2 * 100) / 100;
+        }
+
+        function updateForward() {
+          var inputs = readForwardInputs();
+          var res = E.calculateForward(inputs);
+          state.lastForwardResult = res;
+
+          highlightActivePreset(inputs.vin, inputs.r1, inputs.r2);
+          updateSvgAndLinks(res);
+
+          // Telemetry Readouts
+          el.outVoutUnloaded.textContent = E.formatVoltage(res.voutUnloaded);
+          var dbStr = isFinite(res.attenuationDb) ? res.attenuationDb.toFixed(2) + ' dB' : '-\u221e dB';
+          el.outRatioDb.textContent = 'Ratio ' + res.ratioUnloaded.toFixed(4) + ' \u00b7 ' + dbStr;
+          var adcEl = document.getElementById('out-adc-counts');
+          if (adcEl) {
+            var vSense = res.voutActive;
+            var adc12 = vSense > 3.305 ? 'OVER (>3.3V)' : Math.min(4095, Math.max(0, Math.round((vSense / 3.3) * 4095))) + '/4095';
+            var adc10 = vSense > 5.005 ? 'OVER (>5V)' : Math.min(1023, Math.max(0, Math.round((vSense / 5.0) * 1023))) + '/1023';
+            adcEl.textContent = '12b@3.3V: ' + adc12 + ' \u00b7 10b@5V: ' + adc10;
+          }
+
+          el.outVoutLoaded.textContent = E.formatVoltage(res.voutLoaded);
+          if (res.hasLoad) {
+            el.outSag.textContent = res.sagMv.toFixed(1) + ' mV drop (' + res.sagPct.toFixed(2) + '% sag)';
+          } else {
+            el.outSag.textContent = '0.0 mV drop (No RL connected)';
+          }
+
+          el.outTolWindow.textContent = res.voutMin.toFixed(3) + ' \u2013 ' + res.voutMax.toFixed(3) + ' V';
+          el.outTolSpan.textContent = '\u00b1' + (res.tolDeltaV * 1000).toFixed(1) + ' mV (\u00b1' + res.tolDeltaPct.toFixed(2) + '%)';
+
+          var rthFmt = E.formatResistance(res.rth);
+          el.outRth.textContent = rthFmt.value;
+          el.outRthUnit.textContent = rthFmt.unit;
+          el.outRthDesc.textContent = res.hasLoad ? 'R1 \u2225 R2 \u2225 RL equivalent' : 'R1 \u2225 R2 equivalent';
+
+          var iqFmt = E.formatCurrent(res.iq);
+          el.outIq.textContent = iqFmt.value;
+          el.outIqUnit.textContent = iqFmt.unit;
+          el.outPwrPair.innerHTML = 'P<sub>R1</sub> ' + E.formatPower(res.pR1) + ' &middot; P<sub>R2</sub> ' + E.formatPower(res.pR2);
+
+          if (res.cl > 0) {
+            var bwFmt = E.formatFrequency(res.bandwidthHz);
+            el.outBw.textContent = bwFmt.value;
+            el.outBwUnit.textContent = bwFmt.unit;
+            el.outTr.innerHTML = 't<sub>r</sub> (10&ndash;90%): ' + E.formatTime(res.riseTimeSec);
+          } else {
+            el.outBw.textContent = '\u221e';
+            el.outBwUnit.textContent = 'Hz';
+            el.outTr.innerHTML = 't<sub>r</sub> (10&ndash;90%): 0 ns (no C<sub>L</sub>)';
+          }
+
+          // Hardware DRC Banner
+          applyDrcBadge(el.drcAdcBadge, res.drc.adc.status);
+          el.drcAdcMsg.textContent = res.drc.adc.message;
+          applyDrcBadge(el.drcLoadBadge, res.drc.load.status);
+          el.drcLoadMsg.textContent = res.drc.load.message;
+          applyDrcBadge(el.drcPwrBadge, res.drc.power.status);
+          el.drcPwrMsg.textContent = res.drc.power.message;
+
+          var passCount = [res.drc.adc, res.drc.load, res.drc.power].filter(function (c) { return c.status === 'PASS'; }).length;
+          el.drcSummaryLabel.textContent = passCount + ' / 3 Passed';
+          el.drcSummaryLabel.className = passCount === 3
+            ? 'text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400'
+            : 'text-xs font-mono font-medium text-amber-600 dark:text-amber-400';
+        }
+
+        function loadPairIntoForward(vin, r1, r2, tol) {
+          el.fwdVin.value = String(vin);
+          var s1 = E.splitValueAndUnit(r1);
+          el.fwdR1.value = s1.val;
+          el.fwdR1Unit.value = s1.unit;
+          var s2 = E.splitValueAndUnit(r2);
+          el.fwdR2.value = s2.val;
+          el.fwdR2Unit.value = s2.unit;
+          if (tol === 1 || tol === 5) setTolerance(tol);
+          setMode('forward');
+        }
+
+        // Mode 2: Reverse E-Series Finder
+        function updateReverse() {
+          var vin = parseFloat(el.revVin.value);
+          var vout = parseFloat(el.revVout.value);
+          var decadeKey = el.revDecade.value;
+          var decadeLabel = (E.DECADE_RANGES[decadeKey] || E.DECADE_RANGES['1k-10k']).label;
+
+          el.revTableSubtitle.textContent =
+            (isFinite(vin) ? vin.toFixed(2) : '0.00') + ' V \u2192 ' +
+            (isFinite(vout) ? vout.toFixed(2) : '0.00') + ' V \u00b7 ' +
+            state.revSeries + ' \u00b7 ' + decadeLabel;
+
+          if (!isFinite(vin) || !isFinite(vout) || vin <= 0 || vout <= 0 || vout >= vin) {
+            el.revValidation.textContent = 'Enter valid voltages with 0 < Desired Vout < Input Vin.';
+            el.revValidation.classList.remove('hidden');
+            el.revTableBody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400">Adjust Vin and Desired Vout (Vout must be strictly less than Vin).</td></tr>';
+            return;
+          }
+
+          el.revValidation.classList.add('hidden');
+          var pairs = E.findReversePairs(vin, vout, state.revSeries, decadeKey, 6);
+          if (pairs.length === 0) {
+            el.revTableBody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400">No standard pairs matched in this range.</td></tr>';
+            return;
+          }
+
+          // Update schematic preview with top match
+          var top = pairs[0];
+          var previewRes = E.calculateForward({
+            vin: vin,
+            r1: top.r1,
+            r2: top.r2,
+            rlEnabled: false,
+            rl: 100000,
+            cl: parseFloat(el.fwdCl.value) * parseFloat(el.fwdClUnit.value) || 10e-12,
+            tolPct: state.revSeries === 'E12' ? 5 : 1
+          });
+          updateSvgAndLinks(previewRes);
+
+          el.revTableBody.innerHTML = pairs.map(function (p, idx) {
+            var r1Str = E.formatResistance(p.r1).text;
+            var r2Str = E.formatResistance(p.r2).text;
+            var iqStr = E.formatCurrent(p.iq).text;
+            var errSign = p.errorPct >= 0 ? '+' : '';
+            var mvSign = p.errorMv >= 0 ? '+' : '';
+            var badgeClass = p.absErrorPct < 0.5
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+              : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40';
+
+            return (
+              '<tr class="hover:bg-slate-50/80 dark:hover:bg-[#1a2230]/60 smooth-ctrl">' +
+                '<td class="px-3.5 py-2.5 text-slate-500 dark:text-slate-400">#' + (idx + 1) + '</td>' +
+                '<td class="px-3.5 py-2.5 font-semibold text-slate-900 dark:text-slate-100">' + r1Str + '</td>' +
+                '<td class="px-3.5 py-2.5 font-semibold text-slate-900 dark:text-slate-100">' + r2Str + '</td>' +
+                '<td class="px-3.5 py-2.5 text-emerald-700 dark:text-emerald-400 font-semibold">' + E.formatVoltage(p.actualVout) + ' V</td>' +
+                '<td class="px-3.5 py-2.5">' +
+                  '<span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold ' + badgeClass + '">' +
+                    errSign + p.errorPct.toFixed(2) + '% (' + mvSign + p.errorMv.toFixed(1) + ' mV)' +
+                  '</span>' +
+                '</td>' +
+                '<td class="px-3.5 py-2.5 text-slate-600 dark:text-slate-300">' + iqStr + '</td>' +
+                '<td class="px-3.5 py-2.5 text-right">' +
+                  '<button type="button" data-load-r1="' + p.r1 + '" data-load-r2="' + p.r2 + '" data-load-vin="' + vin + '" class="rev-load-btn rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-sans font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">Load to Schematic</button>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          el.revTableBody.querySelectorAll('.rev-load-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var lVin = parseFloat(btn.getAttribute('data-load-vin'));
+              var lR1 = parseFloat(btn.getAttribute('data-load-r1'));
+              var lR2 = parseFloat(btn.getAttribute('data-load-r2'));
+              loadPairIntoForward(lVin, lR1, lR2, state.revSeries === 'E12' ? 5 : 1);
+              showToast('Loaded ' + E.formatResistance(lR1).text + ' / ' + E.formatResistance(lR2).text + ' to schematic');
+            });
+          });
+        }
+
+        // Mode 3: Regulator Vref Feedback Finder
+        function updateVref() {
+          var vout = parseFloat(el.vrefVout.value);
+          var vref = parseFloat(el.vrefRef.value);
+
+          var ratioTxt = (isFinite(vout) && isFinite(vref) && vref > 0 && vout >= vref)
+            ? ((vout / vref) - 1).toFixed(3)
+            : 'N/A';
+
+          el.vrefTableSubtitle.textContent =
+            'Vout = ' + (isFinite(vout) ? vout.toFixed(2) : '0.00') + ' V \u00b7 Vref = ' +
+            (isFinite(vref) ? vref.toFixed(2) : '0.00') + ' V \u00b7 Ideal R1/R2 = ' + ratioTxt;
+
+          if (!isFinite(vout) || !isFinite(vref) || vref <= 0 || vout < vref) {
+            el.vrefValidation.textContent = 'Target Vout must be greater than or equal to feedback reference Vref.';
+            el.vrefValidation.classList.remove('hidden');
+            el.vrefTableBody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-xs text-slate-500 dark:text-slate-400">Adjust Target Vout so Vout \u2265 Vref.</td></tr>';
+            return;
+          }
+
+          el.vrefValidation.classList.add('hidden');
+          var pairs = E.findVrefFeedbackPairs(vout, vref, state.vrefSeries, 5);
+
+          // Update schematic preview with top regulator feedback pair (Vin = Vout, tap = Vref)
+          if (pairs.length > 0) {
+            var top = pairs[0];
+            var previewRes = E.calculateForward({
+              vin: top.actualVout,
+              r1: top.r1,
+              r2: top.r2,
+              rlEnabled: false,
+              rl: 100000,
+              cl: parseFloat(el.fwdCl.value) * parseFloat(el.fwdClUnit.value) || 10e-12,
+              tolPct: 1
+            });
+            updateSvgAndLinks(previewRes);
+            el.svgModeCaption.textContent = 'Regulator Feedback (Tap = Vref)';
+          }
+
+          el.vrefTableBody.innerHTML = pairs.map(function (p, idx) {
+            var r1Str = p.r1 === 0 ? '0 \u03a9 (Short)' : E.formatResistance(p.r1).text;
+            var r2Str = E.formatResistance(p.r2).text;
+            var bleedStr = E.formatCurrent(p.bleedCurrent).text;
+            var errSign = p.errorPct >= 0 ? '+' : '';
+            var badgeClass = p.absErrorPct < 0.5
+              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+              : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40';
+
+            return (
+              '<tr class="hover:bg-slate-50/80 dark:hover:bg-[#1a2230]/60 smooth-ctrl">' +
+                '<td class="px-3.5 py-2.5 text-slate-500 dark:text-slate-400">#' + (idx + 1) + '</td>' +
+                '<td class="px-3.5 py-2.5 font-semibold text-slate-900 dark:text-slate-100">' + r1Str + '</td>' +
+                '<td class="px-3.5 py-2.5 font-semibold text-slate-900 dark:text-slate-100">' + r2Str + '</td>' +
+                '<td class="px-3.5 py-2.5 text-emerald-700 dark:text-emerald-400 font-semibold">' + E.formatVoltage(p.actualVout) + ' V</td>' +
+                '<td class="px-3.5 py-2.5">' +
+                  '<span class="inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold ' + badgeClass + '">' +
+                    errSign + p.errorPct.toFixed(2) + '%' +
+                  '</span>' +
+                '</td>' +
+                '<td class="px-3.5 py-2.5 text-slate-600 dark:text-slate-300">' + bleedStr + '</td>' +
+                '<td class="px-3.5 py-2.5 text-right">' +
+                  '<button type="button" data-load-r1="' + Math.max(1, p.r1) + '" data-load-r2="' + p.r2 + '" data-load-vin="' + p.actualVout.toFixed(4) + '" class="vref-load-btn rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-sans font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">Load to Schematic</button>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          el.vrefTableBody.querySelectorAll('.vref-load-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var lVin = parseFloat(btn.getAttribute('data-load-vin'));
+              var lR1 = parseFloat(btn.getAttribute('data-load-r1'));
+              var lR2 = parseFloat(btn.getAttribute('data-load-r2'));
+              loadPairIntoForward(lVin, lR1, lR2, 1);
+              showToast('Loaded feedback pair to Mode 1 schematic');
+            });
+          });
+        }
+
+        // Populate Interactive E24 Lookup Table
+        function renderLookupTable() {
+          el.lookupTableBody.innerHTML = E.LOOKUP_E24_SPECS.map(function (row) {
+            var vout = row.vin * (row.r2 / (row.r1 + row.r2));
+            var errPct = ((vout - row.target) / row.target) * 100;
+            var errSign = errPct >= 0 ? '+' : '';
+            return (
+              '<tr class="hover:bg-slate-50/80 dark:hover:bg-[#1a2230]/50 smooth-ctrl">' +
+                '<td class="px-5 py-3 font-sans font-semibold text-slate-900 dark:text-slate-100">' + row.label + '</td>' +
+                '<td class="px-5 py-3 text-slate-700 dark:text-slate-200">' + E.formatResistance(row.r1).text + '</td>' +
+                '<td class="px-5 py-3 text-slate-700 dark:text-slate-200">' + E.formatResistance(row.r2).text + '</td>' +
+                '<td class="px-5 py-3 font-semibold text-emerald-600 dark:text-emerald-400">' + E.formatVoltage(vout) + ' V</td>' +
+                '<td class="px-5 py-3 text-slate-600 dark:text-slate-300">' + errSign + errPct.toFixed(2) + '%</td>' +
+                '<td class="px-5 py-3 text-right">' +
+                  '<button type="button" data-lut-vin="' + row.vin + '" data-lut-r1="' + row.r1 + '" data-lut-r2="' + row.r2 + '" class="lut-load-btn rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-1.5 text-xs font-sans font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 hover:text-emerald-600 dark:hover:text-emerald-400 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">Load</button>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          el.lookupTableBody.querySelectorAll('.lut-load-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var vin = parseFloat(btn.getAttribute('data-lut-vin'));
+              var r1 = parseFloat(btn.getAttribute('data-lut-r1'));
+              var r2 = parseFloat(btn.getAttribute('data-lut-r2'));
+              loadPairIntoForward(vin, r1, r2, 1);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              showToast('Loaded ' + E.formatResistance(r1).text + ' / ' + E.formatResistance(r2).text);
+            });
+          });
+        }
+
+        // Event Bindings: Forward Inputs
+        [el.fwdVin, el.fwdR1, el.fwdR1Unit, el.fwdR2, el.fwdR2Unit, el.fwdRl, el.fwdRlUnit, el.fwdCl, el.fwdClUnit].forEach(function (input) {
+          input.addEventListener('input', updateForward);
+          input.addEventListener('change', updateForward);
+        });
+
+        el.tolBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setTolerance(Number(btn.getAttribute('data-tol')));
+            updateForward();
+          });
+        });
+
+        el.rlToggle.addEventListener('click', function () {
+          setLoadEnabled(!state.rlEnabled);
+          updateForward();
+        });
+
+        el.clChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            el.fwdCl.value = chip.getAttribute('data-cl-val');
+            el.fwdClUnit.value = chip.getAttribute('data-cl-unit');
+            updateForward();
+          });
+        });
+
+        el.presetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var p = E.PRESETS[btn.getAttribute('data-preset')];
+            if (!p) return;
+            loadPairIntoForward(p.vin, p.r1, p.r2, p.tol);
+          });
+        });
+
+        el.btnResetDefaults.addEventListener('click', function () {
+          setLoadEnabled(false);
+          el.fwdRl.value = '100';
+          el.fwdRlUnit.value = '1000';
+          el.fwdCl.value = '10';
+          el.fwdClUnit.value = '1e-12';
+          loadPairIntoForward(5, 4700, 9100, 1);
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+          showToast('Reset to 5V \u2192 3.3V bench defaults');
+        });
+
+        // Event Bindings: Reverse Mode
+        [el.revVin, el.revVout, el.revDecade].forEach(function (input) {
+          input.addEventListener('input', updateReverse);
+          input.addEventListener('change', updateReverse);
+        });
+
+        el.revSeriesBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.revSeries = btn.getAttribute('data-rev-series');
+            el.revSeriesBtns.forEach(function (b) {
+              var active = b === btn;
+              b.setAttribute('aria-checked', String(active));
+              b.className = active
+                ? 'rev-series-btn rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500'
+                : 'rev-series-btn rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+            });
+            updateReverse();
+          });
+        });
+
+        // Event Bindings: Vref Mode
+        [el.vrefVout, el.vrefRef].forEach(function (input) {
+          input.addEventListener('input', updateVref);
+          input.addEventListener('change', updateVref);
+        });
+
+        el.vrefChips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var val = chip.getAttribute('data-vref');
+            el.vrefRef.value = val;
+            el.vrefChips.forEach(function (c) {
+              var active = c === chip;
+              c.className = active
+                ? 'vref-chip rounded-md border border-emerald-500/60 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-mono text-emerald-700 dark:text-emerald-300 hover:border-emerald-500/60 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500'
+                : 'vref-chip rounded-md border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-2.5 py-1.5 text-xs font-mono text-slate-700 dark:text-slate-200 hover:border-emerald-500/60 whitespace-nowrap smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+            });
+            updateVref();
+          });
+        });
+
+        el.vrefSeriesBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.vrefSeries = btn.getAttribute('data-vref-series');
+            el.vrefSeriesBtns.forEach(function (b) {
+              var active = b === btn;
+              b.setAttribute('aria-checked', String(active));
+              b.className = active
+                ? 'vref-series-btn rounded-lg border border-emerald-500/60 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500'
+                : 'vref-series-btn rounded-lg border border-slate-200 dark:border-[#1f2937] bg-slate-50 dark:bg-[#0b0e14] px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 smooth-ctrl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500';
+            });
+            updateVref();
+          });
+        });
+
+        // Export BOM & SPICE Netlist
+        el.btnCopySpice.addEventListener('click', function () {
+          var res = state.lastForwardResult || E.calculateForward(readForwardInputs());
+          var spice = E.buildSpiceNetlist(res);
+          copyText(spice, 'Copied BOM & SPICE netlist to clipboard');
+        });
+
+        // Download Standalone Vector SVG Schematic
+        var btnDownloadSvg = document.getElementById('btn-download-svg');
+        if (btnDownloadSvg) {
+          btnDownloadSvg.addEventListener('click', function () {
+            var svgEl = document.getElementById('divider-svg');
+            if (!svgEl) return;
+            var clone = svgEl.cloneNode(true);
+            clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            var bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            bg.setAttribute('width', '100%');
+            bg.setAttribute('height', '100%');
+            bg.setAttribute('fill', '#0b0e14');
+            clone.insertBefore(bg, clone.firstChild);
+            var origNodes = svgEl.querySelectorAll('*');
+            var cloneNodes = clone.querySelectorAll('*');
+            for (var i = 0; i < origNodes.length; i++) {
+              var cs = window.getComputedStyle(origNodes[i]);
+              if (cs.stroke && cs.stroke !== 'none') cloneNodes[i + 1].setAttribute('stroke', cs.stroke);
+              if (cs.fill && cs.fill !== 'none') cloneNodes[i + 1].setAttribute('fill', cs.fill);
+              if (cs.fontFamily) cloneNodes[i + 1].setAttribute('font-family', 'monospace, sans-serif');
+            }
+            var blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'voltage-divider-schematic.svg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded voltage-divider-schematic.svg');
+          });
+        }
+
+        // Share Circuit Link
+        el.btnShareLink.addEventListener('click', function () {
+          var inputs = readForwardInputs();
+          var query = E.serializeCircuitQuery(inputs);
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + query);
+          }
+          copyText(window.location.href, 'Circuit link updated & copied to clipboard');
+        });
+
+        // FAQ Accordion
+        el.faqTriggers.forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var expanded = trigger.getAttribute('aria-expanded') === 'true';
+            var panelId = trigger.getAttribute('aria-controls');
+            var panel = document.getElementById(panelId);
+            var chevron = trigger.querySelector('.faq-chevron');
+
+            trigger.setAttribute('aria-expanded', String(!expanded));
+            if (panel) panel.classList.toggle('hidden', expanded);
+            if (chevron) chevron.classList.toggle('rotate-180', !expanded);
+          });
+        });
+
+        // Restore State from URL Query Parameters if present
+        function initFromUrl() {
+          var parsed = E.parseCircuitQuery(window.location.search);
+          if (parsed) {
+            if (parsed.vin !== undefined) el.fwdVin.value = String(parsed.vin);
+            if (parsed.r1 !== undefined) {
+              var s1 = E.splitValueAndUnit(parsed.r1);
+              el.fwdR1.value = s1.val;
+              el.fwdR1Unit.value = s1.unit;
+            }
+            if (parsed.r2 !== undefined) {
+              var s2 = E.splitValueAndUnit(parsed.r2);
+              el.fwdR2.value = s2.val;
+              el.fwdR2Unit.value = s2.unit;
+            }
+            if (parsed.rlEnabled) {
+              setLoadEnabled(true);
+              var sRl = E.splitValueAndUnit(parsed.rl);
+              el.fwdRl.value = sRl.val;
+              el.fwdRlUnit.value = sRl.unit;
+            }
+            if (parsed.tol !== undefined) {
+              setTolerance(parsed.tol);
+            }
+            if (parsed.cl !== undefined) {
+              if (parsed.cl >= 1e-6) {
+                el.fwdCl.value = String(Number((parsed.cl * 1e6).toPrecision(6)));
+                el.fwdClUnit.value = '1e-6';
+              } else if (parsed.cl >= 1e-9) {
+                el.fwdCl.value = String(Number((parsed.cl * 1e9).toPrecision(6)));
+                el.fwdClUnit.value = '1e-9';
+              } else {
+                el.fwdCl.value = String(Number((parsed.cl * 1e12).toPrecision(6)));
+                el.fwdClUnit.value = '1e-12';
+              }
+            }
+          }
+        }
+
+        // Initialize Page
+        syncThemeUI();
+        renderLookupTable();
+        initFromUrl();
+        updateForward();
+      })();
+    </script>
+  </body>
+</html>
+

@@ -249,6 +249,27 @@
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17v-5l4-4h6"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="8" r="1.5"/><path d="M13 17h4v-4"/></svg>',
     },
     {
+      id: 'voltage-divider-calculator',
+      title: 'Voltage Divider Calculator & E-Series Pair Finder',
+      shortTitle: 'Voltage Divider Calculator',
+      category: 'Electronics',
+      description:
+        'Calculate loaded and unloaded voltage dividers with worst-case tolerance, STM32/ESP32 ADC impedance DRC, RC bandwidth, regulator Vref feedback, and E12/E24/E96 resistor matching.',
+      url: '/tools/voltage-divider-calculator/',
+      keywords: [
+        'voltage divider calculator',
+        'voltage divider with load',
+        '5v to 3.3v resistor divider',
+        'e24 resistor pair finder',
+        'e96 resistor divider',
+        'regulator feedback resistor calculator',
+      ],
+      badge: 'E12 / E24 / E96 Lab',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M12 2v4l-3 2 6 3-6 3 6 3-3 2v3"/><path d="M12 12h7"/><circle cx="19" cy="12" r="2"/></svg>',
+    },
+    {
       id: 'ps5-storage-calculator',
       title: 'PS5 "Can I Fit GTA 6?" Storage Calculator & Visualizer',
       shortTitle: 'PS5 Storage Calc',
