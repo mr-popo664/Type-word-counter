@@ -317,18 +317,7 @@ html.dark .mt-hub-chip {
 
 
 /* === Homepage 2-Column Hero & Sandbox Telemetry Panel === */
-.mt-hero-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.25rem;
-  align-items: center;
-}
-@media (min-width: 1024px) {
-  .mt-hero-layout {
-    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
-    gap: 3rem;
-  }
-}
+
 
 .mt-hero-eyebrow {
   display: inline-flex;
@@ -382,46 +371,4 @@ html.dark .mt-hero-gradient {
 }
 .mt-primary-cta:active {
   transform: translateY(0) scale(0.985);
-}
-
-.mt-sandbox-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1rem;
-  padding: 1.35rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92));
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.14);
-}
-html.dark .mt-sandbox-card {
-  background: linear-gradient(180deg, rgba(24, 24, 27, 0.92), rgba(15, 15, 19, 0.95));
-  border-color: #27272a;
-  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.82), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-}
-.mt-sandbox-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #6366f1, #38bdf8, #10b981);
-}
-
-.mt-sandbox-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.mt-sandbox-tile {
-  padding: 0.75rem 0.85rem;
-  border-radius: 0.65rem;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-}
-html.dark .mt-sandbox-tile {
-  background-color: rgba(39, 39, 42, 0.45);
-  border-color: rgba(63, 63, 70, 0.65);
 }
