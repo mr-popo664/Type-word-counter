@@ -31,66 +31,98 @@
     <!-- Structured Data (WebApplication + FAQPage) -->
     <script type="application/ld+json">
       {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "Post-Quantum TLS & Packet Overhead Calculator",
-            "url": "https://mohit-tools.com/tools/pqc-overhead-calculator/",
-            "applicationCategory": "NetworkingApplication",
-            "operatingSystem": "All",
-            "browserRequirements": "Requires JavaScript. Runs 100% client-side.",
-            "description": "Calculate post-quantum cryptography (PQC) key and signature sizes for ML-KEM, ML-DSA, FN-DSA, and SLH-DSA. Visualize TLS handshake bloat, ClientHello fragmentation, and MTU packet overhead.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Mohit Tools",
-              "url": "https://mohit-tools.com/"
-            },
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Why does X25519MLKEM768 not cause excessive TLS handshake latency?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "X25519MLKEM768 adds 1,216 bytes to the ClientHello and 1,120 bytes to the ServerHello, which easily fits inside modern TCP initial congestion windows (initcwnd = 10 MSS, or 14,600 bytes on IPv4). As long as ClientHello fits in a single 1,460-byte MSS segment and the total handshake stays under 10 segments, it avoids an extra network round-trip."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What happens when a PQC ClientHello exceeds the 1,460-byte TCP MSS?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "When the ClientHello exceeds one TCP Maximum Segment Size (for example on IPv6 1,220-byte MSS or constrained 536-byte IoT links, or with HQC-128), it fragments across multiple TCP segments. Legacy middleboxes and stateful firewalls that expect the entire TLS ClientHello in the first packet may stall, reset, or drop the connection."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do Merkle Tree Certificates (MTC) reduce post-quantum certificate bloat?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "A traditional 2-to-4 certificate X.509 chain using ML-DSA-65 repeats large multi-kilobyte public keys and signatures at every intermediate level, quickly exceeding 10 to 20 KB. Merkle Tree Certificates (MTC) replace intermediate X.509 signatures with a compact ~384-byte Merkle inclusion proof anchored to a trusted log, shrinking chain overhead by over 60 to 80 percent."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Should I deploy ML-KEM now even if WebPKI still uses ECDSA certificates?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Key exchange protects confidentiality against Harvest Now, Decrypt Later (HNDL) attacks where adversaries record encrypted traffic today to decrypt with future quantum computers. Authentication signatures (ECDSA/RSA) only need to resist forgery in real time when a quantum computer actually exists (Threat-Now, Forge-Later)."
-                }
-              }
-            ]
-          }
-        ]
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Post-Quantum TLS & Packet Overhead Calculator",
+      "url": "https://mohit-tools.com/tools/pqc-overhead-calculator/",
+      "applicationCategory": "NetworkingApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Runs 100% client-side.",
+      "description": "Calculate post-quantum cryptography (PQC) key and signature sizes for ML-KEM, ML-DSA, FN-DSA, and SLH-DSA. Visualize TLS handshake bloat, ClientHello fragmentation, and MTU packet overhead.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mohit Tools",
+        "url": "https://mohit-tools.com/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does X25519MLKEM768 not cause excessive TLS handshake latency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "X25519MLKEM768 adds 1,216 bytes to the ClientHello and 1,120 bytes to the ServerHello, which easily fits inside modern TCP initial congestion windows (initcwnd = 10 MSS, or 14,600 bytes on IPv4). As long as ClientHello fits in a single 1,460-byte MSS segment and the total handshake stays under 10 segments, it avoids an extra network round-trip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a PQC ClientHello exceeds the 1,460-byte TCP MSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When the ClientHello exceeds one TCP Maximum Segment Size (for example on IPv6 1,220-byte MSS or constrained 536-byte IoT links, or with HQC-128), it fragments across multiple TCP segments. Legacy middleboxes and stateful firewalls that expect the entire TLS ClientHello in the first packet may stall, reset, or drop the connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Merkle Tree Certificates (MTC) reduce post-quantum certificate bloat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A traditional 2-to-4 certificate X.509 chain using ML-DSA-65 repeats large multi-kilobyte public keys and signatures at every intermediate level, quickly exceeding 10 to 20 KB. Merkle Tree Certificates (MTC) replace intermediate X.509 signatures with a compact ~384-byte Merkle inclusion proof anchored to a trusted log, shrinking chain overhead by over 60 to 80 percent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I deploy ML-KEM now even if WebPKI still uses ECDSA certificates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Key exchange protects confidentiality against Harvest Now, Decrypt Later (HNDL) attacks where adversaries record encrypted traffic today to decrypt with future quantum computers. Authentication signatures (ECDSA/RSA) only need to resist forgery in real time when a quantum computer actually exists (Threat-Now, Forge-Later)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between ML-KEM, ML-DSA, and SLH-DSA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIST FIPS 203 (ML-KEM, formerly Kyber) is a lattice-based Key Encapsulation Mechanism used to establish shared encryption keys. NIST FIPS 204 (ML-DSA, formerly Dilithium) is the primary fast lattice-based digital signature standard for certificates and tokens, while NIST FIPS 205 (SLH-DSA, formerly SPHINCS+) is a conservative hash-based backup signature scheme with larger signatures (7.8 KB to 49.8 KB) but minimal mathematical assumptions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AES-256 or SHA-256 need to be replaced for quantum resistance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Shor's algorithm breaks public-key cryptography (RSA, ECDSA, ECDH), whereas Grover's algorithm only offers a quadratic speedup against symmetric ciphers and hash functions. That reduces AES-256 to an effective 128-bit post-quantum security margin, so NIST confirms AES-256 and SHA-256/SHA-3 remain secure without replacement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does IPv6 have a smaller TCP MSS (1,220 B) than IPv4 (1,460 B)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IPv6 mandates a minimum path MTU of 1,280 bytes compared to 1,500 bytes on standard Ethernet IPv4, and the IPv6 base header is 40 bytes (double IPv4's 20-byte header) plus 20 bytes for TCP. Subtracting 60 bytes of headers leaves a 1,220-byte TCP MSS, which makes post-quantum ClientHello messages slightly more likely to span two packets on IPv6 links."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I test if a website or server already supports post-quantum TLS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern browsers (Chrome, Edge, Firefox) and libraries like OpenSSL 3.5+ and OpenSSH 10.0 enable hybrid X25519MLKEM768 by default. You can test any domain from your Linux terminal by running: openssl s_client -connect example.com:443 -groups X25519MLKEM768 and checking the Negotiated TLS1.3 group line in the output."
+          }
+        }
+      ]
+    }
+  ]
+}
     </script>
 
     <!-- Early theme initialization to prevent FOUC -->
@@ -908,31 +940,61 @@
         <div
           class="bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] border-t-2 border-t-[#0284C7] dark:border-t-[#38BDF8] rounded-xl p-6 sm:p-8"
         >
-          <div class="max-w-3xl">
-            <span
-              class="font-mono text-xs font-medium uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]"
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left 7 Columns: Plain-English Guide -->
+            <div class="lg:col-span-7">
+              <span
+                class="font-mono text-xs font-medium uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]"
+              >
+                Beginner's Guide
+              </span>
+              <h2
+                id="beginners-guide-heading"
+                class="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white"
+              >
+                New to Post-Quantum Cryptography? Start Here
+              </h2>
+
+              <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p>
+                  Every time you visit an <strong class="font-semibold text-slate-900 dark:text-slate-200">HTTPS</strong> website, your browser and the server perform a quick digital handshake before any private data is sent. Today, that handshake relies on classical math problems (<strong class="font-semibold text-slate-900 dark:text-slate-200">RSA</strong> and <strong class="font-semibold text-slate-900 dark:text-slate-200">ECDSA</strong>) that regular computers cannot crack—but future large-scale quantum computers will break using Shor's algorithm.
+                </p>
+                <p>
+                  To protect long-lived data, the internet is migrating to <strong class="font-semibold text-slate-900 dark:text-slate-200">Post-Quantum Cryptography (PQC)</strong>—NIST-standardized lattice and hash algorithms that resist quantum attacks. The trade-off is wire size: while classical keys are 32 to 64 bytes, quantum-safe keys and signatures span <strong class="font-semibold text-slate-900 dark:text-slate-200">1,000 to 17,000+ bytes</strong>, requiring multiple <strong class="font-semibold text-slate-900 dark:text-slate-200">TCP packets</strong> (1,460 B each) to cross the network.
+                </p>
+              </div>
+
+              <div class="mt-5 flex flex-wrap gap-2.5 text-xs font-mono">
+                <span class="px-3 py-1.5 rounded-lg bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-700 dark:text-slate-300">
+                  Classical Keys: 32–64 B
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-[#0284C7]/10 dark:bg-[#38BDF8]/10 border border-[#0284C7]/25 dark:border-[#38BDF8]/25 text-[#0284C7] dark:text-[#38BDF8]">
+                  NIST PQC Keys: 1,184–4,627 B
+                </span>
+              </div>
+            </div>
+
+            <!-- Right 5 Columns: 3-Step Visual Cheat Sheet -->
+            <div
+              class="lg:col-span-5 bg-[#F8FAFC] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5"
             >
-              Beginner's Guide
-            </span>
-            <h2
-              id="beginners-guide-heading"
-              class="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white"
-            >
-              New to Post-Quantum Cryptography? Start Here
-            </h2>
-
-            <div class="mt-4 space-y-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              <p>
-                Every time you visit an <strong class="font-semibold text-slate-900 dark:text-slate-200">HTTPS</strong> website, your browser and the server perform a quick digital handshake before any private data is sent. Today, that handshake relies on classical math problems (like <strong class="font-semibold text-slate-900 dark:text-slate-200">RSA</strong> and <strong class="font-semibold text-slate-900 dark:text-slate-200">ECDSA</strong>) that regular computers cannot crack—but future large-scale quantum computers will be able to break using Shor's algorithm.
-              </p>
-
-              <p>
-                To stay safe, the internet is upgrading to <strong class="font-semibold text-slate-900 dark:text-slate-200">Post-Quantum Cryptography (PQC)</strong>—new NIST-standardized algorithms built on complex lattice math that even quantum computers cannot solve. The catch is size: while a classical key or signature is only 32 to 64 bytes, quantum-safe keys and signatures are often <strong class="font-semibold text-slate-900 dark:text-slate-200">1,000 to 17,000+ bytes</strong>. Because networks split data into small chunks called <strong class="font-semibold text-slate-900 dark:text-slate-200">TCP packets</strong> (typically 1,460 bytes of payload per packet), larger cryptographic keys require more packets to travel across the internet.
-              </p>
-
-              <p>
-                <strong class="font-semibold text-slate-900 dark:text-slate-200">How to read this calculator:</strong> Pick a preset at the top (such as <em>TLS 1.3 HTTPS</em>), then watch the <strong class="font-semibold text-slate-900 dark:text-slate-200">Ethernet MTU Packet Segmentation</strong> grid on the right. Each <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F1F5F9] dark:bg-[#1A1E2B] text-slate-800 dark:text-slate-200">PKT</code> tile represents one network packet. As long as the total stays at <strong class="font-semibold text-slate-900 dark:text-slate-200">10 packets or fewer</strong> and the <strong class="font-semibold text-slate-900 dark:text-slate-200">ClientHello</strong> stays inside 1 packet, upgrading to quantum-safe security adds almost zero noticeable delay for users.
-              </p>
+              <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3.5">
+                How to Read This Tool in 3 Steps
+              </div>
+              <ol class="space-y-3.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#0284C7]/15 dark:bg-[#38BDF8]/15 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5">01</span>
+                  <span><strong class="text-slate-900 dark:text-slate-200">Pick a Preset:</strong> Click <em>TLS 1.3 HTTPS</em> or <em>IoT / CoAP</em> at the top to load real-world algorithms.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-[#10B981] shrink-0 mt-0.5">02</span>
+                  <span><strong class="text-slate-900 dark:text-slate-200">Check ClientHello:</strong> Keep the initial client packet under <code class="font-mono text-xs">1,460 B</code> so legacy firewalls never drop it.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-[#818CF8] shrink-0 mt-0.5">03</span>
+                  <span><strong class="text-slate-900 dark:text-slate-200">Stay Under 10 Packets:</strong> If the <code class="font-mono text-xs">PKT</code> grid stays at &le;10 tiles, TCP delivers the handshake in 1 round-trip.</span>
+                </li>
+              </ol>
             </div>
           </div>
         </div>
@@ -1103,12 +1165,16 @@
 
       <!-- FAQ Accordion -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-14 border-t border-[#E2E8F0] dark:border-[#252A3A]">
-        <div class="max-w-3xl">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white mb-5">
+        <div class="mb-6">
+          <span class="font-mono text-xs font-medium uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+            Technical Reference &amp; Troubleshooting
+          </span>
+          <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-slate-950 dark:text-white">
             Frequently Asked Questions
           </h2>
+        </div>
 
-          <div class="space-y-3">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
             <details
               class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
             >
@@ -1131,7 +1197,6 @@
                 X25519MLKEM768 adds 1,216 bytes to the ClientHello and 1,120 bytes to the ServerHello, which easily fits inside modern TCP initial congestion windows (initcwnd = 10 MSS, or 14,600 bytes on IPv4). As long as ClientHello fits in a single 1,460-byte MSS segment and the total handshake stays under 10 segments, it avoids an extra network round-trip.
               </div>
             </details>
-
             <details
               class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
             >
@@ -1154,7 +1219,6 @@
                 When the ClientHello exceeds one TCP Maximum Segment Size (for example on IPv6 1,220-byte MSS or constrained 536-byte IoT links, or with HQC-128), it fragments across multiple TCP segments. Legacy middleboxes and stateful firewalls that expect the entire TLS ClientHello in the first packet may stall, reset, or drop the connection.
               </div>
             </details>
-
             <details
               class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
             >
@@ -1177,7 +1241,6 @@
                 A traditional 2-to-4 certificate X.509 chain using ML-DSA-65 repeats large multi-kilobyte public keys and signatures at every intermediate level, quickly exceeding 10 to 20 KB. Merkle Tree Certificates (MTC) replace intermediate X.509 signatures with a compact ~384-byte Merkle inclusion proof anchored to a trusted log, shrinking chain overhead by over 60 to 80 percent.
               </div>
             </details>
-
             <details
               class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
             >
@@ -1200,7 +1263,94 @@
                 Yes. Key exchange protects confidentiality against Harvest Now, Decrypt Later (HNDL) attacks where adversaries record encrypted traffic today to decrypt with future quantum computers. Authentication signatures (ECDSA/RSA) only need to resist forgery in real time when a quantum computer actually exists (Threat-Now, Forge-Later).
               </div>
             </details>
-          </div>
+            <details
+              class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
+            >
+              <summary
+                class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer text-sm sm:text-base font-medium text-slate-900 dark:text-white select-none list-none hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
+              >
+                <span>What is the difference between ML-KEM, ML-DSA, and SLH-DSA?</span>
+                <svg
+                  class="w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-[#E2E8F0] dark:border-[#252A3A] pt-3">
+                NIST FIPS 203 (ML-KEM, formerly Kyber) is a lattice-based Key Encapsulation Mechanism used to establish shared encryption keys. NIST FIPS 204 (ML-DSA, formerly Dilithium) is the primary fast lattice-based digital signature standard for certificates and tokens, while NIST FIPS 205 (SLH-DSA, formerly SPHINCS+) is a conservative hash-based backup signature scheme with larger signatures (7.8 KB to 49.8 KB) but minimal mathematical assumptions.
+              </div>
+            </details>
+            <details
+              class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
+            >
+              <summary
+                class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer text-sm sm:text-base font-medium text-slate-900 dark:text-white select-none list-none hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
+              >
+                <span>Does AES-256 or SHA-256 need to be replaced for quantum resistance?</span>
+                <svg
+                  class="w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-[#E2E8F0] dark:border-[#252A3A] pt-3">
+                No. Shor's algorithm breaks public-key cryptography (RSA, ECDSA, ECDH), whereas Grover's algorithm only offers a quadratic speedup against symmetric ciphers and hash functions. That reduces AES-256 to an effective 128-bit post-quantum security margin, so NIST confirms AES-256 and SHA-256/SHA-3 remain secure without replacement.
+              </div>
+            </details>
+            <details
+              class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
+            >
+              <summary
+                class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer text-sm sm:text-base font-medium text-slate-900 dark:text-white select-none list-none hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
+              >
+                <span>Why does IPv6 have a smaller TCP MSS (1,220 B) than IPv4 (1,460 B)?</span>
+                <svg
+                  class="w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-[#E2E8F0] dark:border-[#252A3A] pt-3">
+                IPv6 mandates a minimum path MTU of 1,280 bytes compared to 1,500 bytes on standard Ethernet IPv4, and the IPv6 base header is 40 bytes (double IPv4's 20-byte header) plus 20 bytes for TCP. Subtracting 60 bytes of headers leaves a 1,220-byte TCP MSS, which makes post-quantum ClientHello messages slightly more likely to span two packets on IPv6 links.
+              </div>
+            </details>
+            <details
+              class="group bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl overflow-hidden"
+            >
+              <summary
+                class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer text-sm sm:text-base font-medium text-slate-900 dark:text-white select-none list-none hover:text-[#0284C7] dark:hover:text-[#38BDF8] transition-colors"
+              >
+                <span>How can I test if a website or server already supports post-quantum TLS?</span>
+                <svg
+                  class="w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-[#E2E8F0] dark:border-[#252A3A] pt-3">
+                Modern browsers (Chrome, Edge, Firefox) and libraries like OpenSSL 3.5+ and OpenSSH 10.0 enable hybrid X25519MLKEM768 by default. You can test any domain from your Linux terminal by running: openssl s_client -connect example.com:443 -groups X25519MLKEM768 and checking the Negotiated TLS1.3 group line in the output.
+              </div>
+            </details>
         </div>
       </section>
     </main>
