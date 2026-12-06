@@ -78,6 +78,30 @@
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="16" y="3" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M5 8v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><line x1="12" y1="12" x2="12" y2="16"/></svg>',
     },
     {
+      id: 'pqc-overhead-calculator',
+      title: 'Post-Quantum TLS & Packet Overhead Calculator',
+      shortTitle: 'PQC Overhead Calc',
+      category: 'Networking',
+      description:
+        'Calculate post-quantum key and signature wire sizes for ML-KEM, ML-DSA, FN-DSA, and SLH-DSA, and visualize TLS handshake bloat and MTU packet fragmentation.',
+      url: '/tools/pqc-overhead-calculator/',
+      keywords: [
+        'post-quantum cryptography',
+        'pqc',
+        'ml-kem',
+        'ml-dsa',
+        'fn-dsa',
+        'slh-dsa',
+        'tls 1.3 handshake',
+        'mtu fragmentation',
+        'nist fips 203',
+      ],
+      badge: 'NIST FIPS 203/204',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    },
+    {
       id: 'safe-zone-checker',
       title: 'TikTok, Reels & Shorts Safe-Zone Overlay Checker',
       shortTitle: 'Safe-Zone Checker',
