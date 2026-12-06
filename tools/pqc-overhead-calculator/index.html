@@ -220,7 +220,25 @@
           animation-duration: 0.01ms !important;
         }
       }
-    </style>
+    
+  /* Mobile responsiveness fixes (< 640px) */
+  @media (max-width: 639px) {
+    main select {
+      font-size: 12px !important;
+      padding-right: 1.75rem !important;
+      text-overflow: ellipsis;
+    }
+    main table {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    main pre, main code {
+      max-width: 100%;
+    }
+  }
+  </style>
     <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
   <script>
@@ -431,7 +449,7 @@
               id="preset-bar"
               role="group"
               aria-label="Quick Protocol Presets"
-              class="flex items-center gap-2.5 overflow-x-auto pb-1"
+              class="flex items-center gap-2.5 flex-wrap pb-1"
             >
               <button
                 type="button"
@@ -472,9 +490,9 @@
           <!-- Left Control Panel (5 cols on desktop) -->
           <aside
             aria-label="Protocol and network configuration"
-            class="lg:col-span-5 bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] border-t-2 border-t-[#0284C7] dark:border-t-[#38BDF8] rounded-xl p-5 sm:p-6 shadow-sm dark:shadow-none"
+            class="lg:col-span-5 min-w-0 bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] border-t-2 border-t-[#0284C7] dark:border-t-[#38BDF8] rounded-xl p-5 sm:p-6 shadow-sm dark:shadow-none"
           >
-            <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E2E8F0] dark:border-[#252A3A]">
+            <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-4 mb-5 border-b border-[#E2E8F0] dark:border-[#252A3A]">
               <h2 class="text-base font-semibold text-slate-900 dark:text-white">Handshake Parameters</h2>
               <span
                 id="active-preset-label"
@@ -494,7 +512,7 @@
                 </label>
                 <select
                   id="baseline-select"
-                  class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8]"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8] w-full max-w-full min-w-0 text-xs sm:text-sm"
                 >
                   <option value="x25519_ecdsa">X25519 + ECDSA P-256 (64 B KEM · 64 B Sig)</option>
                   <option value="ecdhe_rsa">ECDHE P-256 + RSA-2048 (130 B KEM · 256 B Sig)</option>
@@ -508,7 +526,7 @@
                 </label>
                 <select
                   id="kem-select"
-                  class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8]"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8] w-full max-w-full min-w-0 text-xs sm:text-sm"
                 >
                   <option value="none">None (Signature / Token Only)</option>
                   <option value="x25519">X25519 (Classical ECDH)</option>
@@ -530,7 +548,7 @@
                 </label>
                 <select
                   id="dsa-select"
-                  class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8]"
+                  class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8] w-full max-w-full min-w-0 text-xs sm:text-sm"
                 >
                   <option value="ecdsa_p256">ECDSA P-256 (Classical)</option>
                   <option value="ed25519">Ed25519 (Classical)</option>
@@ -635,21 +653,21 @@
                     <button
                       type="button"
                       data-mtu="1500"
-                      class="mtu-btn min-h-[40px] px-2 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]"
+                      class="mtu-btn min-h-[40px] px-1.5 sm:px-2 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]"
                     >
                       1500 B
                     </button>
                     <button
                       type="button"
                       data-mtu="1280"
-                      class="mtu-btn min-h-[40px] px-2 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]"
+                      class="mtu-btn min-h-[40px] px-1.5 sm:px-2 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]"
                     >
                       1280 B
                     </button>
                     <button
                       type="button"
                       data-mtu="576"
-                      class="mtu-btn min-h-[40px] px-2 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]"
+                      class="mtu-btn min-h-[40px] px-1.5 sm:px-2 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8]"
                     >
                       576 B
                     </button>
@@ -668,7 +686,7 @@
                   </label>
                   <select
                     id="link-select"
-                    class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8]"
+                    class="w-full min-h-[44px] px-3 py-2 rounded-lg text-sm bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0284C7] dark:focus:ring-[#38BDF8] w-full max-w-full min-w-0 text-xs sm:text-sm"
                   >
                     <option value="fiber" selected>Fiber / 5G (100 Mbps · 20 ms RTT)</option>
                     <option value="4g">4G Mobile (10 Mbps · 80 ms RTT)</option>
@@ -704,7 +722,7 @@
           </aside>
 
           <!-- Right Visualizer Panel (7 cols on desktop) -->
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-7 min-w-0 space-y-6">
             <!-- Quantum Threat Readiness Strip -->
             <div
               class="bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -729,7 +747,7 @@
             <div
               class="bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 sm:p-5 overflow-hidden"
             >
-              <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Live Wire Flight Simulation
                 </span>
@@ -738,7 +756,7 @@
                 </span>
               </div>
 
-              <div class="grid grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-4">
                 <!-- Client Node -->
                 <div class="flex flex-col items-center gap-1.5">
                   <div class="w-11 h-11 rounded-xl bg-[#F1F5F9] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] flex items-center justify-center text-[#0284C7] dark:text-[#38BDF8] shadow-sm">
@@ -792,7 +810,7 @@
             </div>
 
             <!-- 4 KPI Cards -->
-            <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 items-stretch">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 items-stretch">
               <!-- KPI 1: Selected Payload -->
               <div
                 class="bg-white dark:bg-[#131620] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-4 flex flex-col justify-between"
@@ -1039,7 +1057,7 @@
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <!-- Left 7 Columns: Plain-English Guide -->
-            <div class="lg:col-span-7">
+            <div class="lg:col-span-7 min-w-0">
               <span
                 class="font-mono text-xs font-medium uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]"
               >
@@ -1073,7 +1091,7 @@
 
             <!-- Right 5 Columns: 3-Step Visual Cheat Sheet -->
             <div
-              class="lg:col-span-5 bg-[#F8FAFC] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5"
+              class="lg:col-span-5 min-w-0 bg-[#F8FAFC] dark:bg-[#1A1E2B] border border-[#E2E8F0] dark:border-[#252A3A] rounded-xl p-5"
             >
               <div class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200 mb-3.5">
                 How to Read This Tool in 3 Steps
@@ -2035,10 +2053,10 @@
             btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
             if (isActive) {
               btn.className =
-                'mtu-btn min-h-[40px] px-2 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8] bg-white dark:bg-[#131620] text-[#0284C7] dark:text-[#38BDF8] shadow-sm border border-[#E2E8F0] dark:border-[#252A3A]';
+                'mtu-btn min-h-[40px] px-1.5 sm:px-2 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8] bg-white dark:bg-[#131620] text-[#0284C7] dark:text-[#38BDF8] shadow-sm border border-[#E2E8F0] dark:border-[#252A3A]';
             } else {
               btn.className =
-                'mtu-btn min-h-[40px] px-2 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100';
+                'mtu-btn min-h-[40px] px-1.5 sm:px-2 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] dark:focus-visible:ring-[#38BDF8] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100';
             }
           });
 
@@ -2083,18 +2101,18 @@
           // KPI 3: ClientHello Check
        if (res.clientHelloBytes === 0) {
          el.kpiClientHelloBadge.className =
-           'mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold whitespace-nowrap bg-slate-200/80 dark:bg-[#1A1E2B] text-slate-700 dark:text-slate-300';
+           'mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold sm:whitespace-nowrap bg-slate-200/80 dark:bg-[#1A1E2B] text-slate-700 dark:text-slate-300';
          el.kpiClientHelloBadge.textContent = 'N/A (No KEM)';
          el.kpiClientHelloDetail.textContent = 'Signature / token mode';
        } else if (res.clientHelloSplit) {
          el.kpiClientHelloBadge.className =
-           'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold whitespace-nowrap bg-amber-500/15 text-amber-800 dark:text-[#F59E0B] border border-amber-500/30';
+           'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold sm:whitespace-nowrap bg-amber-500/15 text-amber-800 dark:text-[#F59E0B] border border-amber-500/30';
          el.kpiClientHelloBadge.textContent = 'Fragmented (> 1 MSS)';
          el.kpiClientHelloDetail.textContent =
            res.clientHelloBytes.toLocaleString('en-US') + ' / ' + res.mtu.mss + ' B MSS';
        } else {
          el.kpiClientHelloBadge.className =
-           'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold whitespace-nowrap bg-emerald-500/15 text-emerald-700 dark:text-[#10B981] border border-emerald-500/30';
+           'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold sm:whitespace-nowrap bg-emerald-500/15 text-emerald-700 dark:text-[#10B981] border border-emerald-500/30';
          el.kpiClientHelloBadge.textContent = 'Single-Packet (1 MSS)';
          el.kpiClientHelloDetail.textContent =
            res.clientHelloBytes.toLocaleString('en-US') + ' / ' + res.mtu.mss + ' B MSS';
