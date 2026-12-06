@@ -184,23 +184,26 @@ details[open] .mt-faq-chevron {
 
 /* Subtle Grid Pattern + Ambient Hero Spotlight for Technical Header Backdrops */
 .mt-grid-backdrop {
+  position: relative;
   background-image:
-    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56, 189, 248, 0.11), rgba(99, 102, 241, 0.05) 55%, transparent 80%),
+    radial-gradient(ellipse 75% 65% at 30% 0%, rgba(79, 70, 229, 0.11), transparent 65%),
+    radial-gradient(ellipse 60% 60% at 80% 15%, rgba(2, 132, 199, 0.10), transparent 65%),
     linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
-  background-position: center top, 0 0, 0 0;
-  background-repeat: no-repeat, repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-position: center top, center top, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
 html.dark .mt-grid-backdrop {
   background-image:
-    radial-gradient(ellipse 65% 55% at 50% 0%, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.09) 55%, transparent 80%),
+    radial-gradient(ellipse 75% 65% at 28% 0%, rgba(99, 102, 241, 0.18), transparent 65%),
+    radial-gradient(ellipse 60% 60% at 82% 15%, rgba(56, 189, 248, 0.14), transparent 65%),
     linear-gradient(to right, rgba(63, 63, 70, 0.22) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(63, 63, 70, 0.22) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
-  background-position: center top, 0 0, 0 0;
-  background-repeat: no-repeat, repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  background-position: center top, center top, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
 
 /* Respect User Motion Preferences */
@@ -248,7 +251,7 @@ html.dark .mt-hub-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(280px circle at 85% 0%, var(--hub-soft, rgba(99, 102, 241, 0.1)), transparent 70%);
+  background: radial-gradient(320px circle at var(--mx, 85%) var(--my, 15%), var(--hub-soft, rgba(99, 102, 241, 0.14)), transparent 70%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -310,4 +313,115 @@ html.dark .mt-hub-chip {
   background-color: #27272a;
   color: #d4d4d8;
   border-color: #3f3f46;
+}
+
+
+/* === Homepage 2-Column Hero & Sandbox Telemetry Panel === */
+.mt-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .mt-hero-layout {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+    gap: 3rem;
+  }
+}
+
+.mt-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #4338ca;
+  background-color: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.22);
+}
+html.dark .mt-hero-eyebrow {
+  color: #a5b4fc;
+  background-color: rgba(99, 102, 241, 0.14);
+  border-color: rgba(129, 140, 248, 0.28);
+}
+
+.mt-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+}
+
+.mt-hero-gradient {
+  background: linear-gradient(120deg, #4f46e5 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.dark .mt-hero-gradient {
+  background: linear-gradient(120deg, #818cf8 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mt-primary-cta {
+  box-shadow: 0 8px 22px -6px rgba(79, 70, 229, 0.48);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 160ms ease,
+              box-shadow 160ms ease;
+}
+.mt-primary-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -6px rgba(79, 70, 229, 0.62);
+}
+.mt-primary-cta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.mt-sandbox-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 1.35rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92));
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.14);
+}
+html.dark .mt-sandbox-card {
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.92), rgba(15, 15, 19, 0.95));
+  border-color: #27272a;
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.82), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+.mt-sandbox-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #38bdf8, #10b981);
+}
+
+.mt-sandbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.mt-sandbox-tile {
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.65rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+html.dark .mt-sandbox-tile {
+  background-color: rgba(39, 39, 42, 0.45);
+  border-color: rgba(63, 63, 70, 0.65);
 }

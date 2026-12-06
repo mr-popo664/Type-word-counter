@@ -449,3 +449,16 @@
   gtag('js', new Date());
   gtag('config', id);
 })();
+
+/* Pointer-tracking spotlight for hub & tool cards */
+(function () {
+  if (typeof window === 'undefined' || !window.matchMedia) return;
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  document.addEventListener('pointermove', function (e) {
+    var card = e.target && e.target.closest ? e.target.closest('.mt-hub-card, .mt-tool-card') : null;
+    if (!card) return;
+    var rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  }, { passive: true });
+})();
