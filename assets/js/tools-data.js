@@ -111,7 +111,8 @@
     categoryLabel: 'Networking',
     badge: 'PQC · CBOM',
     keywords: ['cbom', 'cyclonedx', 'post-quantum', 'nist ir 8547', 'shor', 'grover', 'hndl', 'rsa', 'ecdsa', 'ml-kem', 'ml-dsa']
-  },
+  ,
+    iconSvg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>'},
     {
       id: 'safe-zone-checker',
       title: 'TikTok, Reels & Shorts Safe-Zone Overlay Checker',

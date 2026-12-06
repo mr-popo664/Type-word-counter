@@ -257,6 +257,13 @@
       background: #38BDF8;
       border-color: #131620;
     }
+    html.dark #related-tools-grid .mt-tool-card {
+      background-color: #131620;
+      border-color: #252A3A;
+    }
+    html.dark #related-tools-grid .mt-tool-card:hover {
+      border-color: #38BDF8;
+    }
     @media (prefers-reduced-motion: reduce) {
       .animate-ping {
         animation: none !important;
@@ -267,7 +274,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#0B0D12] text-[#0F172A] dark:text-[#F4F4F5] antialiased selection:bg-[#0284C7]/20 dark:selection:bg-[#38BDF8]/25">
+<body data-tool-id="cbom-quantum-risk-scanner" class="bg-[#F8FAFC] dark:bg-[#0B0D12] text-[#0F172A] dark:text-[#F4F4F5] antialiased selection:bg-[#0284C7]/20 dark:selection:bg-[#38BDF8]/25">
   <header id="site-header"></header>
 
   <main id="main-content">
@@ -883,7 +890,7 @@
 
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-[#E2E8F0] dark:border-[#252A3A]">
     <h2 class="text-xl font-bold mb-6">Related Networking &amp; Security Utilities</h2>
-    <div id="related-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="related-tools-grid" data-current-tool="cbom-quantum-risk-scanner" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
 
   <footer id="site-footer"></footer>
