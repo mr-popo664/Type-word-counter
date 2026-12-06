@@ -1984,31 +1984,26 @@
             'Baseline: ' + res.classicalPackets + (res.classicalPackets === 1 ? ' pkt' : ' pkts');
 
           // KPI 3: ClientHello Check
-          if (res.clientHelloBytes === 0) {
-            el.kpiClientHelloBadge.className =
-              'mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-slate-200/80 dark:bg-[#1A1E2B] text-slate-700 dark:text-slate-300';
-            el.kpiClientHelloBadge.textContent = 'N/A (No KEM)';
-            el.kpiClientHelloDetail.textContent = 'Signature / token mode';
-          } else if (res.clientHelloSplit) {
-            el.kpiClientHelloBadge.className =
-              'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-[#F59E0B] border border-amber-500/30';
-            el.kpiClientHelloBadge.textContent =
-              'ClientHello Split: ' +
-              res.clientHelloBytes.toLocaleString('en-US') +
-              ' B > ' +
-              res.mtu.mss +
-              ' B MSS — Firewall Drop Risk';
-            el.kpiClientHelloDetail.textContent =
-              Math.ceil(res.clientHelloBytes / res.mtu.mss) + ' segments needed for ClientHello';
-          } else {
-            el.kpiClientHelloBadge.className =
-              'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-[#10B981] border border-emerald-500/30';
-            el.kpiClientHelloBadge.textContent =
-              'Single-Packet ClientHello (' + res.clientHelloBytes.toLocaleString('en-US') + ' B)';
-            el.kpiClientHelloDetail.textContent = 'Fits within ' + res.mtu.mss + ' B MSS';
-          }
+       if (res.clientHelloBytes === 0) {
+         el.kpiClientHelloBadge.className =
+           'mt-1.5 inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold whitespace-nowrap bg-slate-200/80 dark:bg-[#1A1E2B] text-slate-700 dark:text-slate-300';
+         el.kpiClientHelloBadge.textContent = 'N/A (No KEM)';
+         el.kpiClientHelloDetail.textContent = 'Signature / token mode';
+       } else if (res.clientHelloSplit) {
+         el.kpiClientHelloBadge.className =
+           'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold whitespace-nowrap bg-amber-500/15 text-amber-800 dark:text-[#F59E0B] border border-amber-500/30';
+         el.kpiClientHelloBadge.textContent = 'Fragmented (> 1 MSS)';
+         el.kpiClientHelloDetail.textContent =
+           res.clientHelloBytes.toLocaleString('en-US') + ' / ' + res.mtu.mss + ' B MSS';
+       } else {
+         el.kpiClientHelloBadge.className =
+           'mt-1.5 inline-block px-2 py-1 rounded text-[11px] font-semibold whitespace-nowrap bg-emerald-500/15 text-emerald-700 dark:text-[#10B981] border border-emerald-500/30';
+         el.kpiClientHelloBadge.textContent = 'Single-Packet (1 MSS)';
+         el.kpiClientHelloDetail.textContent =
+           res.clientHelloBytes.toLocaleString('en-US') + ' / ' + res.mtu.mss + ' B MSS';
+       }
 
-          // KPI 4: Latency
+       // KPI 4: Latency
           el.kpiLatencyMs.textContent = formatMs(res.totalHandshakeMs);
           el.kpiLatencyDetail.textContent =
             res.rttMultiplier + '×' + res.link.rttMs + ' ms RTT + ' + res.serializationMs.toFixed(1) + ' ms tx';
