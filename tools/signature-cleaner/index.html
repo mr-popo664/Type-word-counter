@@ -253,7 +253,7 @@
     </header>
 
     <!-- Main Studio Container -->
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-20">
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-28 sm:pb-20">
       <!-- Hero Title & Casual Subtitle -->
       <section class="max-w-3xl mb-8 sm:mb-10">
         <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.15] text-balance">
@@ -1813,6 +1813,81 @@
         });
       })();
     </script>
-  </body>
+  
+    <!-- Sticky Mobile Bottom Action Bar + Native Android Share -->
+    <div
+      id="mtMobileStickyBar"
+      class="sm:hidden fixed bottom-0 inset-x-0 z-40 hidden bg-white/95 dark:bg-[#0A0C10]/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 px-3.5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-lg"
+    >
+      <div class="grid grid-cols-5 gap-2">
+        <button
+          id="mtStickyPrimaryBtn"
+          type="button"
+          class="col-span-3 min-h-[44px] px-3 py-2 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-bold active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>Send to Exam Resizer</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <button
+          id="mtStickyShareBtn"
+          type="button"
+          class="col-span-2 min-h-[44px] px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13" />
+          </svg>
+          <span>Share / Save</span>
+        </button>
+      </div>
+    </div>
+    <script>
+      (function initMobileStickyAndShare() {
+        var bar = document.getElementById('mtMobileStickyBar');
+        var primaryBtn = document.getElementById('mtStickyPrimaryBtn');
+        var shareBtn = document.getElementById('mtStickyShareBtn');
+        var origHandoff = document.getElementById('handoffBtn');
+        var origJpg = document.getElementById('downloadJpgBtn');
+        if (!bar || !origHandoff || !origJpg) return;
+
+        function syncVisibility() {
+          if (!origHandoff.disabled) {
+            bar.classList.remove('hidden');
+          } else {
+            bar.classList.add('hidden');
+          }
+        }
+        syncVisibility();
+        new MutationObserver(syncVisibility).observe(origHandoff, { attributes: true, attributeFilter: ['disabled'] });
+
+        primaryBtn.addEventListener('click', function () {
+          origHandoff.click();
+        });
+
+        shareBtn.addEventListener('click', function () {
+          var canvas = document.getElementById('cleanCanvas') || document.querySelector('main canvas');
+          if (!canvas || !navigator.share || !navigator.canShare) {
+            origJpg.click();
+            return;
+          }
+          var flat = document.createElement('canvas');
+          flat.width = canvas.width;
+          flat.height = canvas.height;
+          var ctx = flat.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, flat.width, flat.height);
+          ctx.drawImage(canvas, 0, 0);
+          flat.toBlob(function (blob) {
+            if (!blob) { origJpg.click(); return; }
+            var file = new File([blob], 'cleaned-signature.jpg', { type: 'image/jpeg' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: 'Cleaned Signature' }).catch(function () {});
+            } else {
+              origJpg.click();
+            }
+          }, 'image/jpeg', 0.95);
+        });
+      })();
+    </script>
+</body>
 </html>
 

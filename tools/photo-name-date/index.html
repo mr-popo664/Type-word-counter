@@ -272,7 +272,7 @@
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-16">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-28 sm:pb-16">
       <!-- Hero Intro -->
       <section class="max-w-3xl mb-8">
         <h1
@@ -2143,6 +2143,74 @@
         els.metaDimensions.textContent = `${initialLayout.canvasW} × ${initialLayout.canvasH} px`;
       })();
     </script>
-  </body>
+  
+    <!-- Sticky Mobile Bottom Action Bar + Native Android Share -->
+    <div
+      id="mtMobileStickyBar"
+      class="sm:hidden fixed bottom-0 inset-x-0 z-40 hidden bg-white/95 dark:bg-[#0A0C10]/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 px-3.5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-lg"
+    >
+      <div class="grid grid-cols-5 gap-2">
+        <button
+          id="mtStickyPrimaryBtn"
+          type="button"
+          class="col-span-3 min-h-[44px] px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>Send to Exam Resizer</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <button
+          id="mtStickyShareBtn"
+          type="button"
+          class="col-span-2 min-h-[44px] px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13" />
+          </svg>
+          <span>Share / Save</span>
+        </button>
+      </div>
+    </div>
+    <script>
+      (function initMobileStickyAndShare() {
+        var bar = document.getElementById('mtMobileStickyBar');
+        var primaryBtn = document.getElementById('mtStickyPrimaryBtn');
+        var shareBtn = document.getElementById('mtStickyShareBtn');
+        var origSend = document.getElementById('btn-send-resizer');
+        var origJpg = document.getElementById('btn-download-jpg');
+        if (!bar || !origSend || !origJpg) return;
+
+        function syncVisibility() {
+          if (!origSend.disabled) {
+            bar.classList.remove('hidden');
+          } else {
+            bar.classList.add('hidden');
+          }
+        }
+        syncVisibility();
+        new MutationObserver(syncVisibility).observe(origSend, { attributes: true, attributeFilter: ['disabled'] });
+
+        primaryBtn.addEventListener('click', function () {
+          origSend.click();
+        });
+
+        shareBtn.addEventListener('click', function () {
+          var canvas = document.querySelector('main canvas');
+          if (!canvas || !navigator.share || !navigator.canShare) {
+            origJpg.click();
+            return;
+          }
+          canvas.toBlob(function (blob) {
+            if (!blob) { origJpg.click(); return; }
+            var file = new File([blob], 'passport-photo-dop.jpg', { type: 'image/jpeg' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: 'Passport Photo with Name & Date' }).catch(function () {});
+            } else {
+              origJpg.click();
+            }
+          }, 'image/jpeg', 0.95);
+        });
+      })();
+    </script>
+</body>
 </html>
 

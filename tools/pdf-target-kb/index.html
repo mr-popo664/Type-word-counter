@@ -276,7 +276,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-28 sm:pb-16">
     <!-- Hero Header -->
     <section class="max-w-3xl mb-6">
       <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1.5 tracking-wide">
@@ -2243,6 +2243,88 @@
       updateActionButtons();
     })();
   </script>
+
+    <!-- Sticky Mobile Bottom Action Bar + Native Android Share -->
+    <div
+      id="mtMobileStickyBar"
+      class="sm:hidden fixed bottom-0 inset-x-0 z-40 hidden bg-white/95 dark:bg-[#08090C]/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 px-3.5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-lg"
+    >
+      <div class="grid grid-cols-5 gap-2">
+        <button
+          id="mtStickyPrimaryBtn"
+          type="button"
+          class="col-span-3 min-h-[44px] px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <span>Download PDF</span>
+        </button>
+        <button
+          id="mtStickyShareBtn"
+          type="button"
+          class="col-span-2 min-h-[44px] px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold active:scale-[0.98] transition-transform flex items-center justify-center gap-1.5 whitespace-nowrap"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13" />
+          </svg>
+          <span>Share PDF</span>
+        </button>
+      </div>
+    </div>
+    <script>
+      (function initMobileStickyAndShare() {
+        var bar = document.getElementById('mtMobileStickyBar');
+        var primaryBtn = document.getElementById('mtStickyPrimaryBtn');
+        var shareBtn = document.getElementById('mtStickyShareBtn');
+        var origDownload = document.getElementById('downloadBtn');
+        if (!bar || !origDownload) return;
+
+        var latestPdfBlob = null;
+        var origCreateObjectURL = URL.createObjectURL;
+        URL.createObjectURL = function (obj) {
+          if (obj && obj.type === 'application/pdf') {
+            latestPdfBlob = obj;
+          }
+          return origCreateObjectURL.apply(URL, arguments);
+        };
+
+        function syncVisibility() {
+          if (!origDownload.disabled) {
+            bar.classList.remove('hidden');
+          } else {
+            bar.classList.add('hidden');
+          }
+        }
+        syncVisibility();
+        new MutationObserver(syncVisibility).observe(origDownload, { attributes: true, attributeFilter: ['disabled'] });
+
+        primaryBtn.addEventListener('click', function () {
+          origDownload.click();
+        });
+
+        shareBtn.addEventListener('click', function () {
+          if (!navigator.share || !navigator.canShare) {
+            origDownload.click();
+            return;
+          }
+          if (!latestPdfBlob) {
+            origDownload.click();
+            setTimeout(function () {
+              if (!latestPdfBlob) return;
+              var f = new File([latestPdfBlob], 'merged-documents.pdf', { type: 'application/pdf' });
+              if (navigator.canShare({ files: [f] })) {
+                navigator.share({ files: [f], title: 'Merged Marksheet PDF' }).catch(function () {});
+              }
+            }, 150);
+            return;
+          }
+          var file = new File([latestPdfBlob], 'merged-documents.pdf', { type: 'application/pdf' });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], title: 'Merged Marksheet PDF' }).catch(function () {});
+          } else {
+            origDownload.click();
+          }
+        });
+      })();
+    </script>
 </body>
 </html>
 
