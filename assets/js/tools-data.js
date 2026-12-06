@@ -107,7 +107,7 @@
     shortTitle: 'CBOM & Quantum Risk',
     description: 'Offline scanner for package.json, requirements.txt, go.mod, pom.xml & NGINX/OpenSSL configs. Audits Shor vs. Grover risks against NIST IR 8547 and exports CycloneDX 1.6/1.7 CBOM JSON.',
     url: '/tools/cbom-quantum-risk-scanner/',
-    category: 'networking',
+    category: 'Networking',
     categoryLabel: 'Networking',
     badge: 'PQC · CBOM',
     keywords: ['cbom', 'cyclonedx', 'post-quantum', 'nist ir 8547', 'shor', 'grover', 'hndl', 'rsa', 'ecdsa', 'ml-kem', 'ml-dsa']
