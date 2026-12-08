@@ -436,7 +436,7 @@
     },
     {
       id: 'ctc-to-in-hand-calculator',
-      title: 'CTC to In-Hand Salary & Tax Regime Decoder (FY 2026–27)',
+      title: 'CTC to In-Hand Salary & Tax Calculator (FY 2026–27)',
       shortTitle: 'CTC to In-Hand Calc',
       category: 'Finance',
       description:
