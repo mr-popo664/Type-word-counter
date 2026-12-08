@@ -236,6 +236,47 @@
     </style>
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916"
      crossorigin="anonymous"></script>
+      <style id="mobile-schedule-fix">
+      @media (max-width: 639px) {
+        html, body {
+          overflow-x: clip;
+        }
+        #comparison-schedule-table {
+          width: max-content;
+          min-width: 100%;
+          border-collapse: separate;
+          border-spacing: 0;
+        }
+        #comparison-schedule-table th,
+        #comparison-schedule-table td {
+          padding: 0.5rem 0.625rem !important;
+          font-size: 12px !important;
+          white-space: nowrap !important;
+        }
+        #comparison-schedule-table th:first-child,
+        #comparison-schedule-table td:first-child {
+          position: sticky;
+          left: 0;
+          z-index: 10;
+          min-width: 3.35rem;
+          font-weight: 600;
+          background-color: #ffffff;
+          border-right: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        html.dark #comparison-schedule-table th:first-child,
+        html.dark #comparison-schedule-table td:first-child {
+          background-color: #0f172a;
+          border-right-color: rgba(51, 65, 85, 0.75);
+        }
+        #comparison-schedule-table thead th:first-child {
+          z-index: 20;
+          background-color: #f8fafc;
+        }
+        html.dark #comparison-schedule-table thead th:first-child {
+          background-color: #1e293b;
+        }
+      }
+    </style>
   </head>
 
   <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/20 pb-24 lg:pb-0">
@@ -741,8 +782,9 @@
               </span>
             </button>
 
-            <div id="schedule-table-wrap" class="hidden border-t border-slate-200 dark:border-slate-800 max-h-96 overflow-auto">
-              <table class="w-full text-xs text-left border-collapse">
+            <p class="sm:hidden text-[11px] text-slate-500 dark:text-slate-400 mb-2 flex items-center justify-between"><span>Pinned Year column</span><span>Swipe table &rarr;</span></p>
+<div id="schedule-table-wrap" class="overflow-x-auto w-full hidden border-t border-slate-200 dark:border-slate-800 max-h-96 overflow-auto">
+              <table id="comparison-schedule-table" class="w-full text-xs text-left border-collapse">
                 <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
                   <tr>
                     <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Year</th>
