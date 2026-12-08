@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Loan Prepayment vs. Step-Up SIP Lab (Post-Tax &amp; Inflation Truth Engine) | mohit-tools.com</title>
+    <meta
+      name="description"
+      content="Compare Indian home loan prepayment against a step-up equity mutual fund SIP with 12.5% LTCG tax, inflation adjustment, and Sec 24(b) reality checks. 100% browser-local."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mohit-tools.com/tools/home-loan-prepayment-vs-sip/" />
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="mohit-tools.com" />
+    <meta property="og:url" content="https://mohit-tools.com/tools/home-loan-prepayment-vs-sip/" />
+    <meta property="og:title" content="Home Loan Prepayment vs. Step-Up SIP Lab (Post-Tax &amp; Inflation Truth Engine)" />
+    <meta
+      property="og:description"
+      content="Should you prepay your home loan or invest extra surplus in a step-up equity SIP? Run a month-by-month simulation with 12.5% LTCG tax and inflation adjustment."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Home Loan Prepayment vs. Step-Up SIP Lab | mohit-tools.com" />
+    <meta
+      name="twitter:description"
+      content="100% browser-local Indian home loan prepayment vs. step-up SIP simulator with FY 2026-27 LTCG tax and inflation truth toggles."
+    />
+
+    <!-- Google Analytics (G-83D8V0E26W) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-83D8V0E26W');
+    </script>
+
+    <!-- Structured Data: SoftwareApplication & FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Home Loan Prepayment vs. Step-Up SIP Lab",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "url": "https://mohit-tools.com/tools/home-loan-prepayment-vs-sip/",
+            "description": "Post-Tax and Inflation Truth Engine comparing Indian home loan prepayment (with post-closure SIP) against a step-up equity SIP.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "mohit-tools.com",
+              "url": "https://mohit-tools.com"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does SBI, HDFC, or ICICI charge a penalty for home loan prepayment?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Under RBI guidelines, banks and housing finance companies cannot charge any prepayment or foreclosure penalty on floating-rate home loans sanctioned to individual borrowers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Should I reduce my EMI or reduce my loan tenure when prepaying?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Always choose to reduce your loan tenure unless you face an urgent monthly cashflow crunch. Reducing tenure keeps your EMI steady and cuts years of compounding interest."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens once my home loan finishes early in Year 13?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For an apples-to-apples comparison, this simulator redirects your freed-up regular EMI plus extra monthly surplus into an equity SIP for the remaining years until the original tenure ends."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is paying 1 extra EMI every year so powerful?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "One extra EMI a year goes 100% toward reducing principal, shrinking a typical 20-year loan at 8.25% to under 17 years and saving lakhs in cumulative interest."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does prepaying my home loan hurt my tax deductions under the New Tax Regime?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Under the New Tax Regime, Section 24(b) home loan interest deduction on self-occupied property is not available, so prepaying has zero tax downside for most salaried borrowers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is it better to prepay a home loan or a car or personal loan first?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Always clear high-interest personal loans (11% to 18%) and credit cards first, and typically car loans next, before prepaying a lower-rate home loan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my loan data saved anywhere on mohit-tools.com?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All amortization schedules, tax calculations, and PNG verdict exports run 100% locally inside your browser memory with no login or server uploads."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Fonts: Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme FOUC before Tailwind loads -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mohit_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Tailwind CSS CDN with class darkMode -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              prepay: '#10B981',
+              sip: '#6366F1',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Touch-friendly range slider styling */
+      input[type='range'].lab-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 44px;
+        background: transparent;
+        cursor: pointer;
+        margin: 0;
+      }
+      input[type='range'].lab-slider:focus {
+        outline: none;
+      }
+      input[type='range'].lab-slider::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 9999px;
+        background: #e2e8f0;
+      }
+      html.dark input[type='range'].lab-slider::-webkit-slider-runnable-track {
+        background: #1e293b;
+      }
+      input[type='range'].lab-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 9999px;
+        background: #0f172a;
+        border: 3px solid #ffffff;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+        margin-top: -8px;
+        transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      html.dark input[type='range'].lab-slider::-webkit-slider-thumb {
+        background: #f8fafc;
+        border-color: #0f172a;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      }
+      input[type='range'].lab-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.12);
+      }
+      input[type='range'].lab-slider:focus-visible::-webkit-slider-thumb {
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.45);
+      }
+      input[type='range'].lab-slider::-moz-range-track {
+        height: 6px;
+        border-radius: 9999px;
+        background: #e2e8f0;
+      }
+      html.dark input[type='range'].lab-slider::-moz-range-track {
+        background: #1e293b;
+      }
+      input[type='range'].lab-slider::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+        border-radius: 9999px;
+        background: #0f172a;
+        border: 3px solid #ffffff;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      }
+      html.dark input[type='range'].lab-slider::-moz-range-thumb {
+        background: #f8fafc;
+        border-color: #0f172a;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500/20 pb-24 lg:pb-0">
+    <!-- Minimalist Top Navigation Bar (3-zone contract) -->
+    <header class="lg:sticky lg:top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4 sm:gap-8">
+        <!-- Zone 1: Brand + / Finance breadcrumb -->
+        <div class="flex items-center gap-2 min-w-0">
+          <a
+            href="https://mohit-tools.com"
+            class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity"
+          >
+            mohit-tools.com
+          </a>
+          <span class="text-slate-300 dark:text-slate-700 select-none" aria-hidden="true">/</span>
+          <span class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
+            Finance
+          </span>
+        </div>
+
+        <!-- Zone 2: Quick-jump links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#simulator" class="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">Simulator</a>
+          <a href="#how-it-works" class="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">How It Works</a>
+          <a href="#rules-tax" class="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">Rules &amp; Tax</a>
+          <a href="#faqs" class="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">FAQs</a>
+        </nav>
+
+        <!-- Zone 3: Theme Toggle -->
+        <div class="flex items-center shrink-0">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle light or dark theme"
+            class="min-h-[40px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-16 space-y-12">
+      <!-- Hero Section -->
+      <section class="max-w-4xl space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-medium">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>100% Browser-Local • No Login • Zero Spam Calls</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight [text-wrap:balance]">
+          Home Loan Prepayment vs. Step-Up SIP Lab
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+          <span class="font-semibold text-slate-900 dark:text-slate-100">Post-Tax &amp; Inflation Truth Engine:</span>
+          Compare guaranteed risk-free loan interest savings (plus investing your freed EMI after early closure) against a step-up equity SIP after FY 2026–27 12.5% LTCG tax and real inflation.
+        </p>
+      </section>
+
+      <!-- Main Simulator Split Dashboard -->
+      <section id="simulator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: 5 Columns Inputs -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-6">
+          <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Your Loan &amp; Surplus Inputs</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Adjust sliders or type exact figures</p>
+            </div>
+            <button
+              id="btn-reset"
+              type="button"
+              class="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            >
+              Reset Defaults
+            </button>
+          </div>
+
+          <!-- Quick Indian Loan Preset Chips -->
+          <div class="space-y-2">
+            <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">Quick Loan Presets</span>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-loan-preset="3000000" class="preset-chip min-h-[40px] px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors whitespace-nowrap">₹30L Loan</button>
+              <button type="button" data-loan-preset="5000000" class="preset-chip min-h-[40px] px-2 py-1.5 rounded-xl border border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-xs font-semibold font-mono tabular-nums text-indigo-700 dark:text-indigo-300 transition-colors whitespace-nowrap">₹50L Loan</button>
+              <button type="button" data-loan-preset="7500000" class="preset-chip min-h-[40px] px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors whitespace-nowrap">₹75L Loan</button>
+              <button type="button" data-loan-preset="10000000" class="preset-chip min-h-[40px] px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors whitespace-nowrap">₹1 Cr Loan</button>
+            </div>
+          </div>
+
+          <!-- Input 1: Outstanding Loan Principal -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-loan" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Outstanding Loan Principal (₹)</label>
+              <div class="relative w-36 shrink-0">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">₹</span>
+                <input
+                  id="input-loan"
+                  type="text"
+                  inputmode="numeric"
+                  value="50,00,000"
+                  aria-label="Outstanding Loan Principal in Rupees"
+                  class="w-full min-h-[40px] pl-6 pr-2.5 py-1.5 text-right text-sm font-mono font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+            </div>
+            <input id="slider-loan" type="range" min="500000" max="50000000" step="100000" value="5000000" aria-label="Outstanding Loan Principal slider" class="lab-slider" />
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span id="badge-loan" class="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono font-medium tabular-nums whitespace-nowrap">₹50.00 Lakhs</span>
+              <span class="text-slate-400 dark:text-slate-500 font-mono whitespace-nowrap shrink-0">₹5L – ₹5 Cr</span>
+            </div>
+          </div>
+
+          <!-- Input 2: Home Loan Interest Rate -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-rate" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Home Loan Interest Rate (% p.a.)</label>
+              <div class="relative w-28 shrink-0">
+                <input
+                  id="input-rate"
+                  type="number"
+                  inputmode="decimal"
+                  min="6.5"
+                  max="14"
+                  step="0.05"
+                  value="8.25"
+                  class="w-full min-h-[40px] pl-2.5 pr-7 py-1.5 text-right text-sm font-mono font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">%</span>
+              </div>
+            </div>
+            <input id="slider-rate" type="range" min="6.5" max="14" step="0.05" value="8.25" aria-label="Home Loan Interest Rate slider" class="lab-slider" />
+            <div class="flex items-center justify-between text-xs gap-2 text-slate-500 dark:text-slate-400">
+              <span>Standard EMI: <strong id="display-base-emi" class="font-mono tabular-nums text-slate-800 dark:text-slate-200 whitespace-nowrap">₹42,603/mo</strong></span>
+              <span class="font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">6.5% – 14.0%</span>
+            </div>
+          </div>
+
+          <!-- Input 3: Remaining Loan Tenure -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-tenure" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Remaining Loan Tenure (Years)</label>
+              <div class="relative w-28 shrink-0">
+                <input
+                  id="input-tenure"
+                  type="number"
+                  inputmode="numeric"
+                  min="3"
+                  max="30"
+                  step="1"
+                  value="20"
+                  class="w-full min-h-[40px] pl-2.5 pr-9 py-1.5 text-right text-sm font-mono font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">Yrs</span>
+              </div>
+            </div>
+            <input id="slider-tenure" type="range" min="3" max="30" step="1" value="20" aria-label="Remaining Loan Tenure slider" class="lab-slider" />
+            <div class="flex items-center justify-between text-xs gap-2 text-slate-400 dark:text-slate-500 font-mono">
+              <span id="display-total-months">240 monthly EMIs</span>
+              <span class="whitespace-nowrap shrink-0">3 – 30 Yrs</span>
+            </div>
+          </div>
+
+          <!-- Input 4: Extra Monthly Surplus Available -->
+          <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-surplus" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Extra Monthly Surplus (₹)</label>
+              <div class="relative w-36 shrink-0">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">₹</span>
+                <input
+                  id="input-surplus"
+                  type="text"
+                  inputmode="numeric"
+                  value="15,000"
+                  aria-label="Extra Monthly Surplus in Rupees"
+                  class="w-full min-h-[40px] pl-6 pr-2.5 py-1.5 text-right text-sm font-mono font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+            </div>
+            <input id="slider-surplus" type="range" min="1000" max="200000" step="1" value="15000" aria-label="Extra Monthly Surplus slider" class="lab-slider" />
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span id="badge-surplus" class="inline-block px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono font-medium tabular-nums whitespace-nowrap">₹0.15 Lakhs/mo</span>
+              <button
+                id="btn-extra-emi"
+                type="button"
+                class="min-h-[34px] px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors whitespace-nowrap"
+              >
+                Set to 1 Extra EMI/Year
+              </button>
+            </div>
+          </div>
+
+          <!-- Input 5: Annual Step-Up on Extra Surplus -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-stepup" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Annual Step-Up on Surplus (% / yr)</label>
+              <div class="relative w-28 shrink-0">
+                <input
+                  id="input-stepup"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="15"
+                  step="1"
+                  value="5"
+                  class="w-full min-h-[40px] pl-2.5 pr-7 py-1.5 text-right text-sm font-mono font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">%</span>
+              </div>
+            </div>
+            <input id="slider-stepup" type="range" min="0" max="15" step="1" value="5" aria-label="Annual Step-Up slider" class="lab-slider" />
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span>Models annual salary hikes increasing your prepay or SIP</span>
+              <span class="font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">0% – 15%</span>
+            </div>
+          </div>
+
+          <!-- Input 6: Expected Equity Mutual Fund Return -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-sip" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Expected Equity SIP Return (% CAGR)</label>
+              <div class="relative w-28 shrink-0">
+                <input
+                  id="input-sip"
+                  type="number"
+                  inputmode="decimal"
+                  min="6"
+                  max="18"
+                  step="0.5"
+                  value="12.0"
+                  class="w-full min-h-[40px] pl-2.5 pr-7 py-1.5 text-right text-sm font-mono font-semibold tabular-nums rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">%</span>
+              </div>
+            </div>
+            <input id="slider-sip" type="range" min="6" max="18" step="0.5" value="12" aria-label="Expected Equity Mutual Fund Return slider" class="lab-slider" />
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span>Pre-tax CAGR benchmark (Nifty 50 / Flexi-Cap)</span>
+              <span class="font-mono text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">6% – 18%</span>
+            </div>
+          </div>
+
+          <!-- Honest Reality Toggles -->
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-3.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Honest Reality Toggles</h3>
+
+            <!-- Toggle 1: 12.5% LTCG Tax -->
+            <label class="flex items-start justify-between gap-3 cursor-pointer select-none min-h-[44px]">
+              <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">
+                <strong class="font-semibold block">Deduct 12.5% LTCG Tax on SIP Gains</strong>
+                <span class="text-xs text-slate-500 dark:text-slate-400">FY 2026–27 rule: 12.5% + 4% cess (13% eff.) above ₹1.25L gain</span>
+              </span>
+              <input id="toggle-tax" type="checkbox" checked class="mt-1 h-5 w-5 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 shrink-0 cursor-pointer" />
+            </label>
+
+            <!-- Toggle 2: Inflation Adjusted Value -->
+            <div class="space-y-2">
+              <label class="flex items-start justify-between gap-3 cursor-pointer select-none min-h-[44px]">
+                <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">
+                  <strong class="font-semibold block">Show Inflation-Adjusted Value</strong>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Deflate future corpus &amp; net wealth to today's purchasing power</span>
+                </span>
+                <input id="toggle-real" type="checkbox" class="mt-1 h-5 w-5 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 shrink-0 cursor-pointer" />
+              </label>
+              <div id="inflation-rate-box" class="hidden pl-3 border-l border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+                <label for="input-inf" class="text-xs font-medium text-slate-600 dark:text-slate-300">Annual Inflation Rate (% p.a.)</label>
+                <div class="relative w-24 shrink-0">
+                  <input
+                    id="input-inf"
+                    type="number"
+                    inputmode="decimal"
+                    min="2"
+                    max="10"
+                    step="0.5"
+                    value="6.0"
+                    class="w-full min-h-[36px] pl-2 pr-6 py-1 text-right text-xs font-mono font-semibold tabular-nums rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Toggle 3: Old Regime Sec 24b -->
+            <label class="flex items-start justify-between gap-3 cursor-pointer select-none min-h-[44px]">
+              <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">
+                <strong class="font-semibold block">Old Regime Tax Benefit (Sec 24b up to ₹2L/yr)</strong>
+                <span class="text-xs text-slate-500 dark:text-slate-400">30% slab rebate on annual interest (OFF by default for New Regime)</span>
+              </span>
+              <input id="toggle-sec24b" type="checkbox" class="mt-1 h-5 w-5 rounded border-slate-300 dark:border-slate-600 text-indigo-600 focus:ring-indigo-500 shrink-0 cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: 7 Columns Visual Verdict, KPIs, Charts & Table -->
+        <div id="visual-comparison" class="lg:col-span-7 space-y-6">
+          <!-- Hero Verdict Banner -->
+          <div id="verdict-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="verdict-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                Path B · Step-Up SIP Leads
+              </span>
+              <span id="verdict-mode-tag" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                Post-Tax Nominal Rupees
+              </span>
+            </div>
+
+            <div class="space-y-1.5">
+              <h2 id="verdict-headline" class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white font-mono tabular-nums leading-snug">
+                Strategy B (Step-Up SIP) Wins by <span class="whitespace-nowrap">+₹18,45,200</span>
+              </h2>
+              <p id="verdict-subcopy" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Both strategies invest the exact same total cashflow over 20 years. Once debt-free early in Year 14, Path A invests your freed EMI until Year 20.
+              </p>
+            </div>
+
+            <!-- Break-Even Return Rate Callout -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+              <div class="text-slate-600 dark:text-slate-300">
+                <span class="font-semibold text-slate-900 dark:text-white">Break-Even Equity Return Rate:</span>
+                <span id="breakeven-desc" class="text-slate-500 dark:text-slate-400"> Minimum SIP CAGR needed to beat loan prepayment</span>
+              </div>
+              <div id="breakeven-rate" class="font-mono font-bold tabular-nums text-base sm:text-lg text-slate-900 dark:text-white shrink-0">
+                9.52% p.a.
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Side-by-Side KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- KPI 1: Loan-Free Timeline -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-1.5">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Loan-Free Timeline</div>
+              <div id="kpi-tenure-arrow" class="text-base sm:text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-white leading-snug">
+                20 Yrs → 13 Yrs 5 Mos
+              </div>
+              <div id="kpi-tenure-saved" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 font-mono tabular-nums">
+                Saves 6 Yrs 7 Mos
+              </div>
+            </div>
+
+            <!-- KPI 2: Guaranteed Interest Saved -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-1.5">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Guaranteed Interest Saved</div>
+              <div id="kpi-interest-saved" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 leading-tight">
+                ₹24,60,500
+              </div>
+              <div id="kpi-interest-note" class="text-xs text-slate-500 dark:text-slate-400">
+                100% risk-free, tax-free savings
+              </div>
+            </div>
+
+            <!-- KPI 3: Net Post-Tax Wealth (SIP Path vs Post-Closure SIP) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-1.5">
+              <div class="text-xs font-semibold text-indigo-700 dark:text-indigo-400">Net Post-Tax Corpus (Path B)</div>
+              <div id="kpi-sip-wealth" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-indigo-600 dark:text-indigo-400 leading-tight">
+                ₹68,90,000
+              </div>
+              <div id="kpi-prepay-sip" class="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+                Path A post-closure SIP: ₹50,44,800
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Year-by-Year SVG Trajectory Chart -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Year-by-Year Net Wealth Trajectory</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Home Equity Repaid + Post-Tax Liquid SIP Corpus (hover or tap chart for exact year)</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs font-medium shrink-0">
+                <span class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+                  <span class="w-3 h-1 rounded-full bg-emerald-500 inline-block"></span>
+                  Path A: Prepay
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-300">
+                  <span class="w-3 h-1 rounded-full bg-indigo-500 inline-block"></span>
+                  Path B: Step-Up SIP
+                </span>
+              </div>
+            </div>
+
+            <!-- SVG Chart Container -->
+            <div class="relative w-full select-none" id="chart-wrapper">
+              <svg
+                id="trajectory-svg"
+                viewBox="0 0 720 320"
+                class="w-full h-auto overflow-visible"
+                role="img"
+                aria-label="Year-by-year Net Wealth comparison between Loan Prepayment and Step-Up SIP"
+              ></svg>
+
+              <!-- Floating Tooltip -->
+              <div
+                id="chart-tooltip"
+                class="hidden pointer-events-none absolute z-20 top-2 right-2 sm:w-64 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm p-3 shadow-lg text-xs space-y-1.5"
+              ></div>
+            </div>
+
+            <!-- Compact Head-to-Head Comparison Bars -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-medium text-slate-600 dark:text-slate-300">
+                  <span>Total Bank Interest Paid</span>
+                  <span class="font-mono tabular-nums text-slate-500 dark:text-slate-400">Lower is better</span>
+                </div>
+                <div class="space-y-1.5">
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-emerald-700 dark:text-emerald-400 font-medium">Path A (Prepay)</span><span id="bar-int-a-val" class="font-mono tabular-nums font-semibold">₹29.5L</span></div>
+                    <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="bar-int-a" class="h-full bg-emerald-500 rounded-full transition-all duration-200" style="width: 55%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-indigo-700 dark:text-indigo-400 font-medium">Path B (Regular EMI)</span><span id="bar-int-b-val" class="font-mono tabular-nums font-semibold">₹54.1L</span></div>
+                    <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="bar-int-b" class="h-full bg-indigo-500 rounded-full transition-all duration-200" style="width: 100%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between font-medium text-slate-600 dark:text-slate-300">
+                  <span>Final Liquid Corpus at Year <span id="bar-end-year">20</span></span>
+                  <span class="font-mono tabular-nums text-slate-500 dark:text-slate-400">Higher is better</span>
+                </div>
+                <div class="space-y-1.5">
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-emerald-700 dark:text-emerald-400 font-medium">Path A (Post-Closure SIP)</span><span id="bar-corp-a-val" class="font-mono tabular-nums font-semibold">₹50.4L</span></div>
+                    <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="bar-corp-a" class="h-full bg-emerald-500 rounded-full transition-all duration-200" style="width: 72%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-indigo-700 dark:text-indigo-400 font-medium">Path B (Step-Up SIP)</span><span id="bar-corp-b-val" class="font-mono tabular-nums font-semibold">₹68.9L</span></div>
+                    <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="bar-corp-b" class="h-full bg-indigo-500 rounded-full transition-all duration-200" style="width: 100%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Viral Export & Action Bar -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <button
+                id="btn-download-png"
+                type="button"
+                class="min-h-[44px] flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download PNG Verdict Card</span>
+              </button>
+
+              <a
+                id="btn-whatsapp"
+                href="https://wa.me/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-h-[44px] flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.594c.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.25.688-.156.281.094 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+                </svg>
+                <span>Share on WhatsApp</span>
+              </a>
+
+              <button
+                id="btn-copy-summary"
+                type="button"
+                class="min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Summary</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Year-by-Year Comparison Table (Collapsible) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <button
+              id="btn-toggle-table"
+              type="button"
+              aria-expanded="false"
+              aria-controls="schedule-table-wrap"
+              class="w-full min-h-[52px] px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+            >
+              <div>
+                <span class="block text-sm font-bold text-slate-900 dark:text-white">Year-by-Year Comparison Schedule</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400">Inspect loan balance, cumulative interest saved, and post-tax SIP corpus</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 whitespace-nowrap shrink-0">
+                <span id="table-toggle-label">Show Table</span>
+                <svg id="table-toggle-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+
+            <div id="schedule-table-wrap" class="hidden border-t border-slate-200 dark:border-slate-800 max-h-96 overflow-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Year</th>
+                    <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Std Loan Bal</th>
+                    <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Prepaid Bal</th>
+                    <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Interest Saved</th>
+                    <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Path A SIP</th>
+                    <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">Path B SIP</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 font-mono tabular-nums text-slate-700 dark:text-slate-300"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 60-Second How-To Tutorial & The Golden Rule Cheat Sheet -->
+      <section id="how-it-works" class="pt-4 space-y-8">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">60-Second How-To Tutorial</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Four quick steps to see whether prepaying your loan or running a step-up SIP leaves you wealthier.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">Step 01</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Enter Current Balance</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Type your remaining home loan principal and bank interest rate from your latest loan statement, or tap a preset like ₹50L.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">Step 02</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Set Extra Monthly Surplus</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Choose what you can comfortably save beyond your EMI, or tap <strong>"Set to 1 Extra EMI/Year"</strong> to test a classic salary-bonus strategy.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">Step 03</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Keep Reality Toggles Honest</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Leave <strong>12.5% LTCG Tax</strong> ON and try toggling <strong>Inflation Adjustment</strong> ON to view numbers in today's purchasing power.
+            </p>
+          </article>
+
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">Step 04</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Check Your Break-Even Rate</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Look at the Break-Even Equity CAGR. If your loan rate is above ~8.5%, risk-free prepayment often beats uncertain market returns.
+            </p>
+          </article>
+        </div>
+
+        <!-- Golden Rule 3-Tier Decision Cheat Sheet -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">The Golden Rule of Prepayment vs. SIP (Cheat Sheet)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">A simple 3-tier rule of thumb based on your current home loan interest rate</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-xl border border-indigo-200 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 space-y-1.5">
+              <div class="text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300">Loan Rate &lt; 7.5%</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Equity SIP Usually Wins</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Over a 10+ year horizon, diversified equity mutual funds (11%–12% CAGR) comfortably outpace cheap home loan debt even after 12.5% LTCG tax.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-4 space-y-1.5">
+              <div class="text-xs font-mono font-bold text-amber-700 dark:text-amber-300">Loan Rate 7.5% – 8.75%</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Hybrid 50/50 Split</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Put 50% of your extra surplus toward annual principal prepayment and 50% into a step-up SIP for both debt peace of mind and long-term compounding.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 space-y-1.5">
+              <div class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">Loan Rate &gt; 8.75%</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white">Prepaying Debt Wins Safely</div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Prepaying a 9% loan gives a guaranteed, tax-free ~9% return. To match that after 12.5% LTCG tax, equity markets must deliver ~10.3%+ reliably.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Plain-English Money Glossary -->
+      <section id="rules-tax" class="pt-4 space-y-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Plain-English Money Glossary &amp; FY 2026–27 Rules</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Key Indian home loan and mutual fund tax mechanics behind this simulator.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Amortization Trap</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              In the first 5 years of a 20-year home loan, 70% to 80% of every EMI goes purely toward bank interest rather than reducing your house principal. That is why early prepayments crush total interest dramatically.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">RBI Floating Rate Reset</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              When the RBI raises repo rates, banks usually keep your monthly EMI unchanged and quietly stretch your loan tenure by years. Regular small prepayments stop your loan from silently ballooning.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">12.5% LTCG Tax &amp; ₹1.25 Lakh Exemption</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Under FY 2026–27 Indian tax rules, long-term profits on equity mutual funds held over 12 months are taxed at 12.5% plus 4% health &amp; education cess (13% effective) on gains above the ₹1,25,000 annual exemption.
+            </p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Inflation-Adjusted Value</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              A ₹1 Crore corpus 20 years from now sounds huge, but at 6% annual inflation it buys only what roughly ₹31.18 Lakhs buys today. Toggling Inflation Adjustment ON reveals real purchasing power.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Interactive FAQ Accordion (7 Real Indian Borrower Questions) -->
+      <section id="faqs" class="pt-4 space-y-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Practical answers for Indian home loan borrowers.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800 overflow-hidden" id="faq-list">
+          <div class="faq-item">
+            <button type="button" aria-expanded="true" class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <span>Does SBI, HDFC, or ICICI charge a penalty for home loan prepayment?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-400 rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-panel px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              No. Under strict RBI rules, banks and housing finance companies cannot charge any prepayment or foreclosure penalty on floating-rate home loans taken by individual borrowers. Always confirm your loan is on a floating rate rather than a fixed rate.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <span>Should I reduce my EMI or reduce my loan tenure when prepaying?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Always ask your bank to <strong>reduce your loan tenure</strong> (keeping the EMI unchanged) unless you urgently need lower monthly obligations. Reducing tenure knocks off the final high-interest years immediately and maximizes interest savings.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <span>What happens once my home loan finishes early in Year 13?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              To keep both paths 100% fair on identical total cashflow, this simulator takes the entire freed-up Standard EMI plus your Extra Monthly Surplus after your loan hits ₹0 and invests it in the Equity SIP until Year 20, then deducts 12.5% LTCG tax.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <span>Why is paying 1 extra EMI every year so powerful?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Because your regular EMIs already cover monthly interest, 100% of that 13th EMI cuts straight into your loan principal. On a ₹50L loan at 8.25% for 20 years, paying just 1 extra EMI a year (plus 5% annual step-up) shaves off over 4 years!
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <span>Does prepaying my home loan hurt my tax deductions under the New Tax Regime?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              No. Under the New Tax Regime (used by most salaried Indians in FY 2026–27), there is no Section 24(b) deduction on self-occupied home loan interest. If you still opt for the Old Tax Regime, switch on the Sec 24(b) toggle above to model the 30% tax rebate on interest up to ₹2L/year.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <span>Is it better to prepay a home loan or a car/personal loan first?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Always pay off credit cards (30%–42% p.a.) and personal loans (11%–18% p.a.) first, followed by car loans (9%–11%), before prepaying your home loan. Also ensure you keep a 6-month emergency fund before locking cash into loan prepayment.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+              <span>Is my loan data saved anywhere on mohit-tools.com?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+            </button>
+            <div class="faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Never. All amortization math, LTCG tax deductions, inflation adjustments, and PNG scorecard exports happen strictly inside your browser's memory. Only your theme preference and cookie notice dismissal are stored locally.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="text-sm font-bold text-slate-900 dark:text-white">mohit-tools.com</div>
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <a href="https://mohit-tools.com" class="hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+            <a href="https://mohit-tools.com/about.html" class="hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+            <a href="https://mohit-tools.com/contact.html" class="hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+            <a href="https://mohit-tools.com/privacy-policy.html" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policy</a>
+            <a href="https://mohit-tools.com/terms.html" class="hover:text-slate-900 dark:hover:text-white transition-colors">Terms of Service</a>
+          </nav>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-4xl">
+          Educational Planning Disclaimer: This calculator models simplified monthly compounding and FY 2026–27 Indian LTCG equity rules for educational planning only. Actual bank interest resets, floating rate spreads, exit loads, and individual tax slabs may vary. Consult a SEBI-registered investment adviser or CA before making major financial decisions.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Sticky Mobile Bottom Verdict Bar (< 1024px) -->
+    <div
+      id="mobile-sticky-bar"
+      class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-lg"
+    >
+      <div class="min-w-0 space-y-0.5">
+        <div id="mobile-sticky-badge" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 truncate">
+          SIP Wins
+        </div>
+        <div id="mobile-sticky-advantage" class="text-base font-extrabold font-mono tabular-nums text-slate-900 dark:text-white truncate">
+          +₹18,45,200
+        </div>
+      </div>
+      <button
+        id="btn-mobile-chart"
+        type="button"
+        class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
+      >
+        Chart ↑
+      </button>
+    </div>
+
+    <!-- Non-intrusive Cookie Consent Banner -->
+    <div
+      id="cookie-banner"
+      role="dialog"
+      aria-label="Cookie notice"
+      class="hidden fixed bottom-20 lg:bottom-4 left-4 right-4 lg:right-auto lg:max-w-sm z-50 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-3.5 shadow-xl flex items-center justify-between gap-3"
+    >
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-snug">
+        We use minimal cookies for anonymous analytics &amp; saving your theme preference. Financial inputs stay 100% in your browser.
+      </p>
+      <button
+        id="btn-accept-cookies"
+        type="button"
+        class="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold whitespace-nowrap shrink-0"
+      >
+        Got it
+      </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed top-16 right-4 z-50 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 text-xs font-semibold shadow-lg"
+    ></div>
+
+    <script data-sim-engine="true">
+      'use strict';
+
+      // =====================================================================
+      // 1. ISOLATED CONFIGURATION & INDIAN DEFAULTS (DEC 2026)
+      // =====================================================================
+      var SIM_CONFIG = {
+        defaults: {
+          loan: 5000000,       // ₹50,00,000
+          rate: 8.25,          // 8.25% p.a.
+          tenure: 20,          // 20 years
+          surplus: 15000,      // ₹15,000/month
+          stepup: 5,           // 5% annual step-up
+          sip: 12.0,           // 12.0% equity CAGR
+          tax: true,           // 12.5% LTCG + 4% cess ON
+          real: false,         // Inflation adjustment OFF
+          inf: 6.0,            // 6.0% annual inflation
+          sec24b: false,       // Old regime Sec 24(b) OFF
+        },
+        bounds: {
+          loan: { min: 500000, max: 50000000 },
+          rate: { min: 6.5, max: 14.0 },
+          tenure: { min: 3, max: 30 },
+          surplus: { min: 1000, max: 200000 },
+          stepup: { min: 0, max: 15 },
+          sip: { min: 6.0, max: 18.0 },
+          inf: { min: 2.0, max: 10.0 },
+        },
+        taxRules: {
+          ltcgRate: 0.125,          // 12.5% equity LTCG (FY 2026-27)
+          cessMultiplier: 1.04,     // 4% Health & Education Cess -> 13.0% effective
+          ltcgExemption: 125000,    // ₹1,25,000 exemption
+          sec24bMaxAnnual: 200000,  // ₹2,00,000 interest cap
+          sec24bTaxSlab: 0.30,      // 30% Old Regime marginal slab
+        },
+      };
+
+      // =====================================================================
+      // 2. PURE SIMULATION ENGINE (ZERO DOM DEPENDENCIES)
+      // =====================================================================
+      function calcStandardEmi(principal, annualRatePct, tenureYears) {
+        var n = Math.max(1, Math.round(tenureYears * 12));
+        var r = annualRatePct / 1200;
+        if (r === 0) return principal / n;
+        var factor = Math.pow(1 + r, n);
+        return (principal * r * factor) / (factor - 1);
+      }
+
+      function applyLtcgTax(corpus, invested, taxEnabled) {
+        if (!taxEnabled) return corpus;
+        var gains = Math.max(0, corpus - invested);
+        var taxable = Math.max(0, gains - SIM_CONFIG.taxRules.ltcgExemption);
+        var tax = taxable * SIM_CONFIG.taxRules.ltcgRate * SIM_CONFIG.taxRules.cessMultiplier;
+        return Math.max(0, corpus - tax);
+      }
+
+      function runSimulation(params) {
+        var P = params.loan;
+        var r = params.rate / 1200;
+        var years = Math.round(params.tenure);
+        var N = years * 12;
+        var baseEmi = calcStandardEmi(P, params.rate, years);
+        var monthlySipFactor = Math.pow(1 + params.sip / 100, 1 / 12) - 1;
+        var infRate = params.inf / 100;
+
+        // Trackers for Baseline / Path B (Regular EMI + Step-Up SIP)
+        var balStd = P;
+        var totalInterestB = 0;
+        var yearInterestB = 0;
+        var cumTaxSavedB = 0;
+        var sipGrossB = 0;
+        var sipInvestedB = 0;
+
+        // Trackers for Path A (Aggressive Prepayment + Post-Closure SIP)
+        var balPrep = P;
+        var totalInterestA = 0;
+        var yearInterestA = 0;
+        var cumTaxSavedA = 0;
+        var sipGrossA = 0;
+        var sipInvestedA = 0;
+        var loanFreeMonth = null;
+
+        // Present-value interest saved tracker (for inflation-adjusted view)
+        var pvInterestSaved = 0;
+
+        var yearlyRows = [
+          {
+            year: 0,
+            stdBalance: P,
+            prepBalance: P,
+            interestSavedNominal: 0,
+            interestSavedReal: 0,
+            postTaxSipA: 0,
+            postTaxSipB: 0,
+            netWealthA: 0,
+            netWealthB: 0,
+            netWealthAReal: 0,
+            netWealthBReal: 0,
+          },
+        ];
+
+        for (var m = 1; m <= N; m++) {
+          var yearIdx = Math.floor((m - 1) / 12); // 0-indexed year for step-up
+          var extraMonthly = params.surplus * Math.pow(1 + params.stepup / 100, yearIdx);
+
+          // --- Path B (Standard Loan + Step-Up SIP) ---
+          var intB = 0;
+          if (balStd > 0.005) {
+            intB = balStd * r;
+            var prinB = Math.min(balStd, baseEmi - intB);
+            balStd = Math.max(0, balStd - prinB);
+            totalInterestB += intB;
+            yearInterestB += intB;
+          }
+          // Invest extraMonthly at start of month (or end: using beginning-of-month SIP convention -> compounds this month)
+          sipGrossB = (sipGrossB + extraMonthly) * (1 + monthlySipFactor);
+          sipInvestedB += extraMonthly;
+
+          // --- Path A (Prepay Loan + Post-Closure SIP) ---
+          var intA = 0;
+          var totalBudgetThisMonth = baseEmi + extraMonthly;
+          if (balPrep > 0.005) {
+            intA = balPrep * r;
+            totalInterestA += intA;
+            yearInterestA += intA;
+            var payoffNeeded = balPrep + intA;
+            if (payoffNeeded <= totalBudgetThisMonth) {
+              // Loan becomes 0 in this exact month! Redirect leftover cashflow into SIP immediately.
+              var leftoverCash = totalBudgetThisMonth - payoffNeeded;
+              balPrep = 0;
+              if (loanFreeMonth === null) loanFreeMonth = m;
+              sipGrossA = (sipGrossA + leftoverCash) * (1 + monthlySipFactor);
+              sipInvestedA += leftoverCash;
+            } else {
+              var prinA = totalBudgetThisMonth - intA;
+              balPrep = Math.max(0, balPrep - prinA);
+              sipGrossA = sipGrossA * (1 + monthlySipFactor);
+            }
+          } else {
+            // Debt-free! Redirect entire freed-up Standard EMI + stepped-up Extra Surplus into Equity SIP
+            sipGrossA = (sipGrossA + totalBudgetThisMonth) * (1 + monthlySipFactor);
+            sipInvestedA += totalBudgetThisMonth;
+          }
+
+          var monthIntDiff = Math.max(0, intB - intA);
+          pvInterestSaved += monthIntDiff / Math.pow(1 + infRate, m / 12);
+
+          // End of each 12-month year
+          if (m % 12 === 0) {
+            var yr = m / 12;
+            if (params.sec24b) {
+              cumTaxSavedA += SIM_CONFIG.taxRules.sec24bTaxSlab * Math.min(yearInterestA, SIM_CONFIG.taxRules.sec24bMaxAnnual);
+              cumTaxSavedB += SIM_CONFIG.taxRules.sec24bTaxSlab * Math.min(yearInterestB, SIM_CONFIG.taxRules.sec24bMaxAnnual);
+            }
+            yearInterestA = 0;
+            yearInterestB = 0;
+
+            var postTaxA = applyLtcgTax(sipGrossA, sipInvestedA, params.tax);
+            var postTaxB = applyLtcgTax(sipGrossB, sipInvestedB, params.tax);
+
+            // Net Wealth at Year yr = Home Equity Repaid (P - remainingBal) + Post-Tax Liquid SIP + Sec 24(b) Tax Saved
+            var netWealthA = (P - balPrep) + postTaxA + cumTaxSavedA;
+            var netWealthB = (P - balStd) + postTaxB + cumTaxSavedB;
+            var deflator = Math.pow(1 + infRate, yr);
+
+            yearlyRows.push({
+              year: yr,
+              stdBalance: balStd,
+              prepBalance: balPrep,
+              interestSavedNominal: Math.max(0, totalInterestB - totalInterestA),
+              interestSavedReal: pvInterestSaved,
+              postTaxSipA: postTaxA,
+              postTaxSipB: postTaxB,
+              netWealthA: netWealthA,
+              netWealthB: netWealthB,
+              netWealthAReal: netWealthA / deflator,
+              netWealthBReal: netWealthB / deflator,
+            });
+          }
+        }
+
+        if (loanFreeMonth === null) loanFreeMonth = N;
+
+        var finalRow = yearlyRows[yearlyRows.length - 1];
+        var endDeflator = Math.pow(1 + infRate, years);
+        var scale = params.real ? 1 / endDeflator : 1;
+
+        var interestSavedNominal = Math.max(0, totalInterestB - totalInterestA);
+        var interestSavedDisplay = params.real ? pvInterestSaved : interestSavedNominal;
+
+        var netWealthAEnd = finalRow.netWealthA * scale;
+        var netWealthBEnd = finalRow.netWealthB * scale;
+        var postTaxSipAEnd = finalRow.postTaxSipA * scale;
+        var postTaxSipBEnd = finalRow.postTaxSipB * scale;
+        var totalInterestADisp = totalInterestA * scale;
+        var totalInterestBDisp = totalInterestB * scale;
+
+        var netAdvantageBOverA = netWealthBEnd - netWealthAEnd;
+        var monthsSaved = Math.max(0, N - loanFreeMonth);
+
+        return {
+          baseEmi: baseEmi,
+          totalMonths: N,
+          loanFreeMonth: loanFreeMonth,
+          monthsSaved: monthsSaved,
+          totalInterestA: totalInterestADisp,
+          totalInterestB: totalInterestBDisp,
+          interestSaved: interestSavedDisplay,
+          postTaxSipA: postTaxSipAEnd,
+          postTaxSipB: postTaxSipBEnd,
+          netWealthA: netWealthAEnd,
+          netWealthB: netWealthBEnd,
+          netAdvantage: netAdvantageBOverA, // > 0 => Path B (SIP) wins; < 0 => Path A (Prepay) wins
+          cumTaxSavedA: cumTaxSavedA * scale,
+          cumTaxSavedB: cumTaxSavedB * scale,
+          yearlyRows: yearlyRows,
+        };
+      }
+
+      function findBreakEvenCagr(params) {
+        var low = 0.0;
+        var high = 30.0;
+        for (var i = 0; i < 42; i++) {
+          var mid = (low + high) / 2;
+          var res = runSimulation({
+            loan: params.loan,
+            rate: params.rate,
+            tenure: params.tenure,
+            surplus: params.surplus,
+            stepup: params.stepup,
+            sip: mid,
+            tax: params.tax,
+            real: false,
+            inf: params.inf,
+            sec24b: params.sec24b,
+          });
+          if (res.netAdvantage > 0) {
+            high = mid;
+          } else {
+            low = mid;
+          }
+        }
+        return (low + high) / 2;
+      }
+
+      // =====================================================================
+      // 3. INDIAN CURRENCY & TENURE FORMATTERS
+      // =====================================================================
+      function formatINR(num) {
+        var rounded = Math.round(num);
+        var sign = rounded < 0 ? '-' : '';
+        return sign + '₹' + Math.abs(rounded).toLocaleString('en-IN');
+      }
+
+      function formatLakhsCrores(num) {
+        var abs = Math.abs(num);
+        var sign = num < 0 ? '-' : '';
+        if (abs >= 10000000) {
+          return sign + '₹' + (abs / 10000000).toFixed(2) + ' Cr';
+        }
+        if (abs >= 100000) {
+          return sign + '₹' + (abs / 100000).toFixed(2) + ' Lakhs';
+        }
+        return sign + '₹' + Math.round(abs).toLocaleString('en-IN');
+      }
+
+      function formatShortLakhs(num) {
+        var abs = Math.abs(num);
+        var sign = num < 0 ? '-' : '';
+        if (abs >= 10000000) {
+          return sign + '₹' + (abs / 10000000).toFixed(2) + 'Cr';
+        }
+        if (abs >= 100000) {
+          return sign + '₹' + (abs / 100000).toFixed(1) + 'L';
+        }
+        if (abs >= 1000) {
+          return sign + '₹' + (abs / 1000).toFixed(0) + 'k';
+        }
+        return sign + '₹' + Math.round(abs);
+      }
+
+      function formatMonthsToYrsMos(totalMonths) {
+        var y = Math.floor(totalMonths / 12);
+        var m = totalMonths % 12;
+        if (y === 0) return m + (m === 1 ? ' Mo' : ' Mos');
+        if (m === 0) return y + (y === 1 ? ' Yr' : ' Yrs');
+        return y + (y === 1 ? ' Yr ' : ' Yrs ') + m + (m === 1 ? ' Mo' : ' Mos');
+      }
+
+      // =====================================================================
+      // 4. DOM CONTROLLER & STATE MANAGEMENT (RUNS ONLY IN BROWSER)
+      // =====================================================================
+      if (typeof document !== 'undefined') {
+        (function initApp() {
+          var state = Object.assign({}, SIM_CONFIG.defaults);
+          var lastResult = null;
+          var lastBreakEven = 0;
+
+          // DOM References
+          var el = {
+            inputLoan: document.getElementById('input-loan'),
+            sliderLoan: document.getElementById('slider-loan'),
+            badgeLoan: document.getElementById('badge-loan'),
+
+            inputRate: document.getElementById('input-rate'),
+            sliderRate: document.getElementById('slider-rate'),
+            displayBaseEmi: document.getElementById('display-base-emi'),
+
+            inputTenure: document.getElementById('input-tenure'),
+            sliderTenure: document.getElementById('slider-tenure'),
+            displayTotalMonths: document.getElementById('display-total-months'),
+
+            inputSurplus: document.getElementById('input-surplus'),
+            sliderSurplus: document.getElementById('slider-surplus'),
+            badgeSurplus: document.getElementById('badge-surplus'),
+            btnExtraEmi: document.getElementById('btn-extra-emi'),
+
+            inputStepup: document.getElementById('input-stepup'),
+            sliderStepup: document.getElementById('slider-stepup'),
+
+            inputSip: document.getElementById('input-sip'),
+            sliderSip: document.getElementById('slider-sip'),
+
+            toggleTax: document.getElementById('toggle-tax'),
+            toggleReal: document.getElementById('toggle-real'),
+            infBox: document.getElementById('inflation-rate-box'),
+            inputInf: document.getElementById('input-inf'),
+            toggleSec24b: document.getElementById('toggle-sec24b'),
+
+            btnReset: document.getElementById('btn-reset'),
+            presetChips: document.querySelectorAll('.preset-chip'),
+
+            verdictBadge: document.getElementById('verdict-badge'),
+            verdictModeTag: document.getElementById('verdict-mode-tag'),
+            verdictHeadline: document.getElementById('verdict-headline'),
+            verdictSubcopy: document.getElementById('verdict-subcopy'),
+            breakevenRate: document.getElementById('breakeven-rate'),
+
+            kpiTenureArrow: document.getElementById('kpi-tenure-arrow'),
+            kpiTenureSaved: document.getElementById('kpi-tenure-saved'),
+            kpiInterestSaved: document.getElementById('kpi-interest-saved'),
+            kpiInterestNote: document.getElementById('kpi-interest-note'),
+            kpiSipWealth: document.getElementById('kpi-sip-wealth'),
+            kpiPrepaySip: document.getElementById('kpi-prepay-sip'),
+
+            svg: document.getElementById('trajectory-svg'),
+            chartWrapper: document.getElementById('chart-wrapper'),
+            tooltip: document.getElementById('chart-tooltip'),
+
+            barIntA: document.getElementById('bar-int-a'),
+            barIntB: document.getElementById('bar-int-b'),
+            barIntAVal: document.getElementById('bar-int-a-val'),
+            barIntBVal: document.getElementById('bar-int-b-val'),
+            barEndYear: document.getElementById('bar-end-year'),
+            barCorpA: document.getElementById('bar-corp-a'),
+            barCorpB: document.getElementById('bar-corp-b'),
+            barCorpAVal: document.getElementById('bar-corp-a-val'),
+            barCorpBVal: document.getElementById('bar-corp-b-val'),
+
+            btnToggleTable: document.getElementById('btn-toggle-table'),
+            tableWrap: document.getElementById('schedule-table-wrap'),
+            tableToggleLabel: document.getElementById('table-toggle-label'),
+            tableToggleChevron: document.getElementById('table-toggle-chevron'),
+            tbody: document.getElementById('schedule-tbody'),
+
+            btnDownloadPng: document.getElementById('btn-download-png'),
+            btnWhatsapp: document.getElementById('btn-whatsapp'),
+            btnCopySummary: document.getElementById('btn-copy-summary'),
+
+            mobileBadge: document.getElementById('mobile-sticky-badge'),
+            mobileAdvantage: document.getElementById('mobile-sticky-advantage'),
+            btnMobileChart: document.getElementById('btn-mobile-chart'),
+
+            themeToggle: document.getElementById('theme-toggle'),
+            themeLabel: document.getElementById('theme-label'),
+            cookieBanner: document.getElementById('cookie-banner'),
+            btnAcceptCookies: document.getElementById('btn-accept-cookies'),
+            toast: document.getElementById('toast'),
+          };
+
+          function clamp(val, min, max) {
+            if (isNaN(val)) return min;
+            return Math.min(max, Math.max(min, val));
+          }
+
+          function parseNumberInput(str) {
+            return Number(String(str).replace(/[^0-9.]/g, ''));
+          }
+
+          function showToast(msg) {
+            el.toast.textContent = msg;
+            el.toast.classList.remove('hidden');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(function () {
+              el.toast.classList.add('hidden');
+            }, 2400);
+          }
+
+          // Load URL Search Params
+          function loadFromUrlParams() {
+            var q = new URLSearchParams(window.location.search);
+            if (q.has('loan')) state.loan = clamp(Number(q.get('loan')), SIM_CONFIG.bounds.loan.min, SIM_CONFIG.bounds.loan.max);
+            if (q.has('rate')) state.rate = clamp(Number(q.get('rate')), SIM_CONFIG.bounds.rate.min, SIM_CONFIG.bounds.rate.max);
+            if (q.has('tenure')) state.tenure = clamp(Math.round(Number(q.get('tenure'))), SIM_CONFIG.bounds.tenure.min, SIM_CONFIG.bounds.tenure.max);
+            if (q.has('surplus')) state.surplus = clamp(Number(q.get('surplus')), SIM_CONFIG.bounds.surplus.min, SIM_CONFIG.bounds.surplus.max);
+            if (q.has('stepup')) state.stepup = clamp(Number(q.get('stepup')), SIM_CONFIG.bounds.stepup.min, SIM_CONFIG.bounds.stepup.max);
+            if (q.has('sip')) state.sip = clamp(Number(q.get('sip')), SIM_CONFIG.bounds.sip.min, SIM_CONFIG.bounds.sip.max);
+            if (q.has('inf')) state.inf = clamp(Number(q.get('inf')), SIM_CONFIG.bounds.inf.min, SIM_CONFIG.bounds.inf.max);
+            if (q.has('tax')) state.tax = q.get('tax') === '1' || q.get('tax') === 'true';
+            if (q.has('real')) state.real = q.get('real') === '1' || q.get('real') === 'true';
+            if (q.has('sec24b')) state.sec24b = q.get('sec24b') === '1' || q.get('sec24b') === 'true';
+          }
+
+          function buildShareUrl() {
+            var base = window.location.origin + window.location.pathname;
+            var q = new URLSearchParams();
+            q.set('loan', Math.round(state.loan));
+            q.set('rate', state.rate.toFixed(2));
+            q.set('tenure', Math.round(state.tenure));
+            q.set('surplus', Math.round(state.surplus));
+            q.set('stepup', state.stepup);
+            q.set('sip', state.sip.toFixed(1));
+            q.set('inf', state.inf.toFixed(1));
+            q.set('tax', state.tax ? '1' : '0');
+            if (state.real) q.set('real', '1');
+            if (state.sec24b) q.set('sec24b', '1');
+            return base + '?' + q.toString();
+          }
+
+          function syncControlsFromState() {
+            el.inputLoan.value = Math.round(state.loan).toLocaleString('en-IN');
+            el.sliderLoan.value = state.loan;
+            el.badgeLoan.textContent = formatLakhsCrores(state.loan);
+
+            el.inputRate.value = state.rate;
+            el.sliderRate.value = state.rate;
+
+            el.inputTenure.value = state.tenure;
+            el.sliderTenure.value = state.tenure;
+            el.displayTotalMonths.textContent = Math.round(state.tenure * 12) + ' monthly EMIs';
+
+            el.inputSurplus.value = Math.round(state.surplus).toLocaleString('en-IN');
+            el.sliderSurplus.value = state.surplus;
+            el.badgeSurplus.textContent = formatLakhsCrores(state.surplus) + '/mo';
+
+            el.inputStepup.value = state.stepup;
+            el.sliderStepup.value = state.stepup;
+
+            el.inputSip.value = state.sip;
+            el.sliderSip.value = state.sip;
+
+            el.toggleTax.checked = state.tax;
+            el.toggleReal.checked = state.real;
+            el.inputInf.value = state.inf;
+            el.toggleSec24b.checked = state.sec24b;
+
+            if (state.real) {
+              el.infBox.classList.remove('hidden');
+            } else {
+              el.infBox.classList.add('hidden');
+            }
+
+            // Highlight active preset chip
+            el.presetChips.forEach(function (chip) {
+              var presetVal = Number(chip.getAttribute('data-loan-preset'));
+              if (presetVal === Math.round(state.loan)) {
+                chip.className = 'preset-chip min-h-[40px] px-2 py-1.5 rounded-xl border border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-xs font-semibold font-mono tabular-nums text-indigo-700 dark:text-indigo-300 transition-colors whitespace-nowrap';
+              } else {
+                chip.className = 'preset-chip min-h-[40px] px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold font-mono tabular-nums text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors whitespace-nowrap';
+              }
+            });
+          }
+
+          function renderChart(res) {
+            var svg = el.svg;
+            var rows = res.yearlyRows;
+            var W = 720;
+            var H = 320;
+            var pad = { top: 20, right: 20, bottom: 38, left: 68 };
+            var plotW = W - pad.left - pad.right;
+            var plotH = H - pad.top - pad.bottom;
+
+            var maxVal = 1;
+            rows.forEach(function (row) {
+              var a = state.real ? row.netWealthAReal : row.netWealthA;
+              var b = state.real ? row.netWealthBReal : row.netWealthB;
+              if (a > maxVal) maxVal = a;
+              if (b > maxVal) maxVal = b;
+            });
+            maxVal *= 1.08;
+
+            var maxYear = Math.max(1, rows[rows.length - 1].year);
+            function xAt(yr) {
+              return pad.left + (yr / maxYear) * plotW;
+            }
+            function yAt(val) {
+              return pad.top + plotH - (val / maxVal) * plotH;
+            }
+
+            var isDark = document.documentElement.classList.contains('dark');
+            var gridStroke = isDark ? '#1e293b' : '#e2e8f0';
+            var axisText = isDark ? '#94a3b8' : '#64748b';
+
+            var ptsA = [];
+            var ptsB = [];
+            rows.forEach(function (row) {
+              var x = xAt(row.year).toFixed(1);
+              var yA = yAt(state.real ? row.netWealthAReal : row.netWealthA).toFixed(1);
+              var yB = yAt(state.real ? row.netWealthBReal : row.netWealthB).toFixed(1);
+              ptsA.push(x + ',' + yA);
+              ptsB.push(x + ',' + yB);
+            });
+
+            var pathA = 'M ' + ptsA.join(' L ');
+            var pathB = 'M ' + ptsB.join(' L ');
+            var areaA = pathA + ' L ' + xAt(maxYear).toFixed(1) + ',' + (pad.top + plotH) + ' L ' + xAt(0).toFixed(1) + ',' + (pad.top + plotH) + ' Z';
+            var areaB = pathB + ' L ' + xAt(maxYear).toFixed(1) + ',' + (pad.top + plotH) + ' L ' + xAt(0).toFixed(1) + ',' + (pad.top + plotH) + ' Z';
+
+            // Y-axis grid ticks (4 steps)
+            var gridHtml = '';
+            for (var t = 0; t <= 4; t++) {
+              var tickVal = (maxVal * t) / 4;
+              var ty = yAt(tickVal);
+              gridHtml += '<line x1="' + pad.left + '" y1="' + ty.toFixed(1) + '" x2="' + (W - pad.right) + '" y2="' + ty.toFixed(1) + '" stroke="' + gridStroke + '" stroke-width="1" />';
+              gridHtml += '<text x="' + (pad.left - 8) + '" y="' + (ty + 4).toFixed(1) + '" text-anchor="end" fill="' + axisText + '" font-size="11" font-family="JetBrains Mono, monospace">' + formatShortLakhs(tickVal) + '</text>';
+            }
+
+            // X-axis labels
+            var xStep = maxYear <= 10 ? 2 : maxYear <= 20 ? 4 : 5;
+            for (var yrTick = 0; yrTick <= maxYear; yrTick += xStep) {
+              var tx = xAt(yrTick);
+              gridHtml += '<text x="' + tx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + axisText + '" font-size="11" font-family="JetBrains Mono, monospace">Yr ' + yrTick + '</text>';
+            }
+
+            // Loan-free vertical marker
+            var freeYr = res.loanFreeMonth / 12;
+            var freeMarkerHtml = '';
+            if (res.monthsSaved > 0 && freeYr < maxYear) {
+              var fx = xAt(freeYr).toFixed(1);
+              var anchorRight = freeYr > maxYear * 0.62;
+              var labelX = anchorRight ? Number(fx) - 6 : Number(fx) + 6;
+              var textAnchor = anchorRight ? 'end' : 'start';
+              freeMarkerHtml =
+                '<line x1="' + fx + '" y1="' + pad.top + '" x2="' + fx + '" y2="' + (pad.top + plotH) + '" stroke="#10B981" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.7" />' +
+                '<text x="' + labelX + '" y="' + (pad.top + 13) + '" text-anchor="' + textAnchor + '" fill="#10B981" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Debt-Free (' + formatMonthsToYrsMos(res.loanFreeMonth) + ')</text>';
+            }
+
+            // End dots
+            var lastRow = rows[rows.length - 1];
+            var endYA = yAt(state.real ? lastRow.netWealthAReal : lastRow.netWealthA).toFixed(1);
+            var endYB = yAt(state.real ? lastRow.netWealthBReal : lastRow.netWealthB).toFixed(1);
+            var endX = xAt(maxYear).toFixed(1);
+
+            svg.innerHTML =
+              '<defs>' +
+              '  <linearGradient id="grad-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/><stop offset="100%" stop-color="#10B981" stop-opacity="0"/></linearGradient>' +
+              '  <linearGradient id="grad-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366F1" stop-opacity="0.18"/><stop offset="100%" stop-color="#6366F1" stop-opacity="0"/></linearGradient>' +
+              '</defs>' +
+              gridHtml +
+              freeMarkerHtml +
+              '<path d="' + areaA + '" fill="url(#grad-a)" />' +
+              '<path d="' + areaB + '" fill="url(#grad-b)" />' +
+              '<path d="' + pathA + '" fill="none" stroke="#10B981" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" />' +
+              '<path d="' + pathB + '" fill="none" stroke="#6366F1" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" />' +
+              '<circle cx="' + endX + '" cy="' + endYA + '" r="4.5" fill="#10B981" stroke="#fff" stroke-width="1.5" />' +
+              '<circle cx="' + endX + '" cy="' + endYB + '" r="4.5" fill="#6366F1" stroke="#fff" stroke-width="1.5" />' +
+              '<line id="hover-line" x1="0" y1="' + pad.top + '" x2="0" y2="' + (pad.top + plotH) + '" stroke="' + axisText + '" stroke-width="1" stroke-dasharray="3 3" visibility="hidden" />' +
+              '<circle id="hover-dot-a" cx="0" cy="0" r="5" fill="#10B981" stroke="#fff" stroke-width="2" visibility="hidden" />' +
+              '<circle id="hover-dot-b" cx="0" cy="0" r="5" fill="#6366F1" stroke="#fff" stroke-width="2" visibility="hidden" />' +
+              '<rect id="chart-hit-rect" x="' + pad.left + '" y="' + pad.top + '" width="' + plotW + '" height="' + plotH + '" fill="transparent" class="cursor-crosshair" />';
+
+            var hitRect = document.getElementById('chart-hit-rect');
+            var hoverLine = document.getElementById('hover-line');
+            var hoverDotA = document.getElementById('hover-dot-a');
+            var hoverDotB = document.getElementById('hover-dot-b');
+
+            function updateTooltipAtClientX(clientX) {
+              var rect = svg.getBoundingClientRect();
+              var svgX = ((clientX - rect.left) / rect.width) * W;
+              var ratio = clamp((svgX - pad.left) / plotW, 0, 1);
+              var yrIdx = Math.round(ratio * maxYear);
+              var row = rows[yrIdx];
+              if (!row) return;
+
+              var cx = xAt(row.year).toFixed(1);
+              var valA = state.real ? row.netWealthAReal : row.netWealthA;
+              var valB = state.real ? row.netWealthBReal : row.netWealthB;
+              var cyA = yAt(valA).toFixed(1);
+              var cyB = yAt(valB).toFixed(1);
+
+              hoverLine.setAttribute('x1', cx);
+              hoverLine.setAttribute('x2', cx);
+              hoverLine.setAttribute('visibility', 'visible');
+              hoverDotA.setAttribute('cx', cx);
+              hoverDotA.setAttribute('cy', cyA);
+              hoverDotA.setAttribute('visibility', 'visible');
+              hoverDotB.setAttribute('cx', cx);
+              hoverDotB.setAttribute('cy', cyB);
+              hoverDotB.setAttribute('visibility', 'visible');
+
+              var defl = state.real ? Math.pow(1 + state.inf / 100, row.year) : 1;
+              var lead = valB - valA;
+              var leadText = lead >= 0 ? 'SIP +' + formatShortLakhs(lead) : 'Prepay +' + formatShortLakhs(Math.abs(lead));
+
+              el.tooltip.innerHTML =
+                '<div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-1 font-bold text-slate-900 dark:text-white">' +
+                '  <span>Year ' + row.year + '</span>' +
+                '  <span class="font-mono ' + (lead >= 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-emerald-600 dark:text-emerald-400') + '">' + leadText + '</span>' +
+                '</div>' +
+                '<div class="flex justify-between"><span class="text-emerald-600 dark:text-emerald-400 font-medium">Path A Net Wealth:</span><span class="font-mono font-semibold text-slate-900 dark:text-white">' + formatLakhsCrores(valA) + '</span></div>' +
+                '<div class="flex justify-between"><span class="text-indigo-600 dark:text-indigo-400 font-medium">Path B Net Wealth:</span><span class="font-mono font-semibold text-slate-900 dark:text-white">' + formatLakhsCrores(valB) + '</span></div>' +
+                '<div class="flex justify-between text-slate-500 dark:text-slate-400 pt-0.5"><span>Prepaid Loan Bal:</span><span class="font-mono">' + formatLakhsCrores(row.prepBalance / defl) + '</span></div>';
+
+              el.tooltip.classList.remove('hidden');
+            }
+
+            function hideTooltip() {
+              hoverLine.setAttribute('visibility', 'hidden');
+              hoverDotA.setAttribute('visibility', 'hidden');
+              hoverDotB.setAttribute('visibility', 'hidden');
+              el.tooltip.classList.add('hidden');
+            }
+
+            hitRect.addEventListener('mousemove', function (e) {
+              updateTooltipAtClientX(e.clientX);
+            });
+            hitRect.addEventListener('touchmove', function (e) {
+              if (e.touches && e.touches[0]) updateTooltipAtClientX(e.touches[0].clientX);
+            }, { passive: true });
+            hitRect.addEventListener('mouseleave', hideTooltip);
+          }
+
+          function renderTable(res) {
+            var rowsHtml = '';
+            for (var i = 1; i < res.yearlyRows.length; i++) {
+              var r = res.yearlyRows[i];
+              var defl = state.real ? Math.pow(1 + state.inf / 100, r.year) : 1;
+              var intSaved = state.real ? r.interestSavedReal : r.interestSavedNominal;
+              rowsHtml +=
+                '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">' +
+                '<td class="py-2 px-3 font-semibold text-slate-900 dark:text-white">Yr ' + r.year + '</td>' +
+                '<td class="py-2 px-3 text-right">' + formatINR(r.stdBalance / defl) + '</td>' +
+                '<td class="py-2 px-3 text-right ' + (r.prepBalance < 1 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : '') + '">' + (r.prepBalance < 1 ? '₹0 (Paid)' : formatINR(r.prepBalance / defl)) + '</td>' +
+                '<td class="py-2 px-3 text-right text-emerald-600 dark:text-emerald-400">' + formatINR(intSaved) + '</td>' +
+                '<td class="py-2 px-3 text-right">' + formatINR(r.postTaxSipA / defl) + '</td>' +
+                '<td class="py-2 px-3 text-right text-indigo-600 dark:text-indigo-400">' + formatINR(r.postTaxSipB / defl) + '</td>' +
+                '</tr>';
+            }
+            el.tbody.innerHTML = rowsHtml;
+          }
+
+          function renderAll() {
+            var res = runSimulation(state);
+            var breakEven = findBreakEvenCagr(state);
+            lastResult = res;
+            lastBreakEven = breakEven;
+
+            el.displayBaseEmi.textContent = formatINR(res.baseEmi) + '/mo';
+
+            // Verdict Banner & Mobile Bar
+            var adv = res.netAdvantage;
+            var absAdv = Math.abs(adv);
+            var sipWins = adv >= 100;
+            var prepayWins = adv <= -100;
+
+            if (sipWins) {
+              el.verdictBadge.textContent = 'Path B · Step-Up SIP Leads';
+              el.verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800';
+              el.verdictHeadline.innerHTML = 'Strategy B (Step-Up SIP) Wins by <span class="whitespace-nowrap">+' + formatINR(absAdv) + '</span>';
+              el.mobileBadge.textContent = 'Strategy B · SIP Wins';
+              el.mobileBadge.className = 'text-[11px] font-bold text-indigo-600 dark:text-indigo-400 truncate';
+              el.mobileAdvantage.textContent = '+' + formatLakhsCrores(absAdv);
+            } else if (prepayWins) {
+              el.verdictBadge.textContent = 'Path A · Loan Prepayment Leads';
+              el.verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+              el.verdictHeadline.innerHTML = 'Strategy A (Prepay Loan) Wins by <span class="whitespace-nowrap">+' + formatINR(absAdv) + '</span>';
+              el.mobileBadge.textContent = 'Strategy A · Prepay Wins';
+              el.mobileBadge.className = 'text-[11px] font-bold text-emerald-600 dark:text-emerald-400 truncate';
+              el.mobileAdvantage.textContent = '+' + formatLakhsCrores(absAdv);
+            } else {
+              el.verdictBadge.textContent = 'Dead Heat · Exact Tie';
+              el.verdictBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+              el.verdictHeadline.textContent = 'Both Strategies Tie (~₹0 Difference)';
+              el.mobileBadge.textContent = 'Exact Tie';
+              el.mobileBadge.className = 'text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate';
+              el.mobileAdvantage.textContent = '₹0';
+            }
+
+            var modeParts = [state.tax ? 'Post-LTCG Tax' : 'Pre-Tax', state.real ? "Today's Rupees (" + state.inf + '% Inf.)' : 'Nominal Rupees'];
+            el.verdictModeTag.textContent = modeParts.join(' · ');
+
+            var freeStr = formatMonthsToYrsMos(res.loanFreeMonth);
+            el.verdictSubcopy.textContent =
+              'Equal cashflow comparison over ' +
+              state.tenure +
+              ' years. Once debt-free in ' +
+              freeStr +
+              ', Strategy A redirects your freed ' +
+              formatINR(res.baseEmi) +
+              ' EMI + extra surplus into the SIP until Year ' +
+              state.tenure +
+              '.';
+
+            el.breakevenRate.textContent = breakEven.toFixed(2) + '% p.a.';
+
+            // KPI Cards
+            el.kpiTenureArrow.textContent = state.tenure + ' Yrs → ' + freeStr;
+            el.kpiTenureSaved.textContent = 'Saves ' + formatMonthsToYrsMos(res.monthsSaved);
+            el.kpiInterestSaved.textContent = formatINR(res.interestSaved);
+            el.kpiInterestNote.textContent = state.real ? 'In today\'s purchasing power (risk-free)' : '100% risk-free, tax-free savings';
+            el.kpiSipWealth.textContent = formatINR(res.postTaxSipB);
+            el.kpiPrepaySip.textContent = 'Path A post-closure SIP: ' + formatINR(res.postTaxSipA);
+
+            // Comparison Bars
+            var maxInt = Math.max(1, res.totalInterestA, res.totalInterestB);
+            el.barIntA.style.width = ((res.totalInterestA / maxInt) * 100).toFixed(1) + '%';
+            el.barIntB.style.width = ((res.totalInterestB / maxInt) * 100).toFixed(1) + '%';
+            el.barIntAVal.textContent = formatLakhsCrores(res.totalInterestA);
+            el.barIntBVal.textContent = formatLakhsCrores(res.totalInterestB);
+
+            var maxCorp = Math.max(1, res.postTaxSipA, res.postTaxSipB);
+            el.barEndYear.textContent = state.tenure;
+            el.barCorpA.style.width = ((res.postTaxSipA / maxCorp) * 100).toFixed(1) + '%';
+            el.barCorpB.style.width = ((res.postTaxSipB / maxCorp) * 100).toFixed(1) + '%';
+            el.barCorpAVal.textContent = formatLakhsCrores(res.postTaxSipA);
+            el.barCorpBVal.textContent = formatLakhsCrores(res.postTaxSipB);
+
+            // Update WhatsApp Share Link
+            var shareUrl = buildShareUrl();
+            var waWinner = sipWins
+              ? 'Step-Up SIP wins by +' + formatLakhsCrores(absAdv)
+              : prepayWins
+              ? 'Loan Prepayment wins by +' + formatLakhsCrores(absAdv)
+              : 'Prepayment and Step-Up SIP tie';
+            var waText =
+              'Home Loan Prepayment vs. Step-Up SIP Lab (mohit-tools.com):\n' +
+              '• Loan: ' + formatLakhsCrores(state.loan) + ' @ ' + state.rate + '% for ' + state.tenure + ' Yrs\n' +
+              '• Extra Surplus: ' + formatINR(state.surplus) + '/mo (' + state.stepup + '% step-up)\n' +
+              '• Verdict: ' + waWinner + ' | Debt-free in ' + freeStr + '\n' +
+              '• Break-even SIP CAGR: ' + breakEven.toFixed(2) + '% p.a.\n' +
+              'Try my numbers: ' + shareUrl;
+            el.btnWhatsapp.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+
+            renderChart(res);
+            renderTable(res);
+          }
+
+          // Bind Inputs
+          function bindInputPair(inputEl, sliderEl, key, isFormattedCurrency) {
+            var bounds = SIM_CONFIG.bounds[key];
+            sliderEl.addEventListener('input', function () {
+              state[key] = Number(sliderEl.value);
+              syncControlsFromState();
+              renderAll();
+            });
+            inputEl.addEventListener('change', function () {
+              var parsed = isFormattedCurrency ? parseNumberInput(inputEl.value) : Number(inputEl.value);
+              state[key] = clamp(parsed, bounds.min, bounds.max);
+              if (key === 'tenure') state[key] = Math.round(state[key]);
+              syncControlsFromState();
+              renderAll();
+            });
+          }
+
+          bindInputPair(el.inputLoan, el.sliderLoan, 'loan', true);
+          bindInputPair(el.inputRate, el.sliderRate, 'rate', false);
+          bindInputPair(el.inputTenure, el.sliderTenure, 'tenure', false);
+          bindInputPair(el.inputSurplus, el.sliderSurplus, 'surplus', true);
+          bindInputPair(el.inputStepup, el.sliderStepup, 'stepup', false);
+          bindInputPair(el.inputSip, el.sliderSip, 'sip', false);
+
+          el.presetChips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              state.loan = Number(chip.getAttribute('data-loan-preset'));
+              syncControlsFromState();
+              renderAll();
+            });
+          });
+
+          el.btnExtraEmi.addEventListener('click', function () {
+            var baseEmi = calcStandardEmi(state.loan, state.rate, state.tenure);
+            state.surplus = clamp(Math.round(baseEmi / 12), SIM_CONFIG.bounds.surplus.min, SIM_CONFIG.bounds.surplus.max);
+            syncControlsFromState();
+            renderAll();
+            showToast('Extra surplus set to 1 Extra EMI/Year (' + formatINR(state.surplus) + '/mo)');
+          });
+
+          el.toggleTax.addEventListener('change', function () {
+            state.tax = el.toggleTax.checked;
+            renderAll();
+          });
+
+          el.toggleReal.addEventListener('change', function () {
+            state.real = el.toggleReal.checked;
+            syncControlsFromState();
+            renderAll();
+          });
+
+          el.inputInf.addEventListener('change', function () {
+            state.inf = clamp(Number(el.inputInf.value), SIM_CONFIG.bounds.inf.min, SIM_CONFIG.bounds.inf.max);
+            syncControlsFromState();
+            renderAll();
+          });
+
+          el.toggleSec24b.addEventListener('change', function () {
+            state.sec24b = el.toggleSec24b.checked;
+            renderAll();
+          });
+
+          el.btnReset.addEventListener('click', function () {
+            state = Object.assign({}, SIM_CONFIG.defaults);
+            syncControlsFromState();
+            renderAll();
+            showToast('Reset to Dec 2026 Indian defaults');
+          });
+
+          // Table Accordion
+          el.btnToggleTable.addEventListener('click', function () {
+            var expanded = el.btnToggleTable.getAttribute('aria-expanded') === 'true';
+            el.btnToggleTable.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            if (expanded) {
+              el.tableWrap.classList.add('hidden');
+              el.tableToggleLabel.textContent = 'Show Table';
+              el.tableToggleChevron.classList.remove('rotate-180');
+            } else {
+              el.tableWrap.classList.remove('hidden');
+              el.tableToggleLabel.textContent = 'Hide Table';
+              el.tableToggleChevron.classList.add('rotate-180');
+            }
+          });
+
+          // Mobile Sticky Chart Scroll
+          el.btnMobileChart.addEventListener('click', function () {
+            document.getElementById('visual-comparison').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          // Copy Summary
+          el.btnCopySummary.addEventListener('click', function () {
+            if (!lastResult) return;
+            var adv = lastResult.netAdvantage;
+            var winner = adv >= 100
+              ? 'Strategy B (Step-Up SIP) Wins by +' + formatINR(adv)
+              : adv <= -100
+              ? 'Strategy A (Prepay Loan) Wins by +' + formatINR(Math.abs(adv))
+              : 'Exact Tie';
+            var summary =
+              'Home Loan Prepayment vs. Step-Up SIP Lab (mohit-tools.com)\n' +
+              'Loan: ' + formatINR(state.loan) + ' @ ' + state.rate + '% for ' + state.tenure + ' Yrs\n' +
+              'Extra Monthly Surplus: ' + formatINR(state.surplus) + ' (' + state.stepup + '% annual step-up)\n' +
+              'Expected SIP Return: ' + state.sip + '% CAGR (' + (state.tax ? '12.5% LTCG + cess deducted' : 'Pre-tax') + ')\n' +
+              'Verdict: ' + winner + '\n' +
+              'Loan-Free Timeline: ' + formatMonthsToYrsMos(lastResult.loanFreeMonth) + ' (Saves ' + formatMonthsToYrsMos(lastResult.monthsSaved) + ')\n' +
+              'Guaranteed Interest Saved: ' + formatINR(lastResult.interestSaved) + '\n' +
+              'Break-Even SIP Return Rate: ' + lastBreakEven.toFixed(2) + '% p.a.\n' +
+              'Interactive Link: ' + buildShareUrl();
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(summary).then(function () {
+                showToast('Summary copied to clipboard');
+              }).catch(function () {
+                showToast('Could not copy automatically');
+              });
+            } else {
+              showToast('Clipboard unavailable');
+            }
+          });
+
+          // Pure Canvas PNG Verdict Card Generator (1080x1350)
+          el.btnDownloadPng.addEventListener('click', function () {
+            if (!lastResult) return;
+            var canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1350;
+            var ctx = canvas.getContext('2d');
+
+            var adv = lastResult.netAdvantage;
+            var sipWins = adv >= 100;
+            var prepayWins = adv <= -100;
+            var accent = prepayWins ? '#10B981' : '#6366F1';
+
+            // Dark Wealth-Tech Background
+            ctx.fillStyle = '#0F172A';
+            ctx.fillRect(0, 0, 1080, 1350);
+
+            // Top Brand Header
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 28px Inter, sans-serif';
+            ctx.fillText('mohit-tools.com  /  Finance Lab', 72, 92);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 44px Inter, sans-serif';
+            ctx.fillText('Home Loan Prepayment vs. Step-Up SIP', 72, 162);
+
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '500 26px Inter, sans-serif';
+            ctx.fillText(
+              (state.tax ? 'Post-12.5% LTCG Tax' : 'Pre-Tax') +
+                '  •  ' +
+                (state.real ? "Today's Purchasing Power (" + state.inf + '% Inf.)' : 'Nominal Rupees'),
+              72,
+              212
+            );
+
+            // Winner Card
+            ctx.fillStyle = '#1E293B';
+            ctx.beginPath();
+            ctx.roundRect(72, 268, 936, 260, 28);
+            ctx.fill();
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = accent;
+            ctx.font = '700 26px Inter, sans-serif';
+            ctx.fillText(
+              sipWins ? 'WINNER: STRATEGY B (STEP-UP SIP)' : prepayWins ? 'WINNER: STRATEGY A (PREPAY LOAN)' : 'RESULT: EXACT TIE',
+              112,
+              332
+            );
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 66px "JetBrains Mono", monospace';
+            ctx.fillText((adv === 0 ? '' : '+') + formatINR(Math.abs(adv)), 112, 420);
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '500 22px Inter, sans-serif';
+            ctx.fillText('Net Advantage (' + state.tenure + ' Yrs Equal Cashflow)  •  Break-Even: ' + lastBreakEven.toFixed(2) + '% p.a.', 112, 480);
+
+            // Metrics Grid
+            var cards = [
+              { label: 'LOAN AMOUNT', val: formatLakhsCrores(state.loan), sub: state.rate + '% p.a. • ' + state.tenure + ' Yrs' },
+              { label: 'EXTRA SURPLUS', val: formatINR(state.surplus) + '/mo', sub: state.stepup + '% Annual Step-Up' },
+              { label: 'YEARS CUT (PATH A)', val: formatMonthsToYrsMos(lastResult.monthsSaved), sub: 'Debt-Free in ' + formatMonthsToYrsMos(lastResult.loanFreeMonth) },
+              { label: 'INTEREST SAVED', val: formatLakhsCrores(lastResult.interestSaved), sub: '100% Risk-Free Savings' },
+              { label: 'PATH A POST-CLOSURE SIP', val: formatLakhsCrores(lastResult.postTaxSipA), sub: 'Freed EMI invested till Yr ' + state.tenure },
+              { label: 'PATH B STEP-UP SIP', val: formatLakhsCrores(lastResult.postTaxSipB), sub: 'At ' + state.sip + '% CAGR' },
+            ];
+
+            cards.forEach(function (c, idx) {
+              var col = idx % 2;
+              var row = Math.floor(idx / 2);
+              var x = 72 + col * 484;
+              var y = 572 + row * 204;
+
+              ctx.fillStyle = '#1E293B';
+              ctx.beginPath();
+              ctx.roundRect(x, y, 452, 176, 22);
+              ctx.fill();
+
+              ctx.fillStyle = '#94A3B8';
+              ctx.font = '700 20px Inter, sans-serif';
+              ctx.fillText(c.label, x + 32, y + 48);
+
+              ctx.fillStyle = '#FFFFFF';
+              ctx.font = '700 40px "JetBrains Mono", monospace';
+              ctx.fillText(c.val, x + 32, y + 106);
+
+              ctx.fillStyle = '#CBD5E1';
+              ctx.font = '500 22px Inter, sans-serif';
+              ctx.fillText(c.sub, x + 32, y + 146);
+            });
+
+            // Footer Watermark
+            ctx.fillStyle = '#64748B';
+            ctx.font = '600 24px Inter, sans-serif';
+            ctx.fillText('Generated 100% locally at mohit-tools.com/tools/home-loan-prepayment-vs-sip/', 72, 1272);
+
+            var link = document.createElement('a');
+            link.download = 'prepay-vs-sip-verdict.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('PNG Verdict Card downloaded');
+          });
+
+          // Theme Toggle
+          function syncThemeLabel() {
+            var isDark = document.documentElement.classList.contains('dark');
+            el.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+          }
+          syncThemeLabel();
+
+          el.themeToggle.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try {
+              localStorage.setItem('mohit_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncThemeLabel();
+            if (lastResult) renderChart(lastResult);
+          });
+
+          // FAQ Accordion
+          document.querySelectorAll('.faq-trigger').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var expanded = btn.getAttribute('aria-expanded') === 'true';
+              var panel = btn.nextElementSibling;
+              var chevron = btn.querySelector('.faq-chevron');
+              btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+              if (expanded) {
+                panel.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+              } else {
+                panel.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+              }
+            });
+          });
+
+          // Cookie Banner
+          try {
+            if (!localStorage.getItem('mohit_cookie_consent')) {
+              el.cookieBanner.classList.remove('hidden');
+            }
+          } catch (e) {}
+          el.btnAcceptCookies.addEventListener('click', function () {
+            try {
+              localStorage.setItem('mohit_cookie_consent', 'accepted');
+            } catch (e) {}
+            el.cookieBanner.classList.add('hidden');
+          });
+
+          // Boot
+          loadFromUrlParams();
+          syncControlsFromState();
+          renderAll();
+        })();
+      }
+    </script>
+  </body>
+</html>
+
