@@ -356,7 +356,7 @@
       <!-- Main Calculator Split Dashboard -->
       <section id="calculator" aria-label="Salary and Tax Calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         <!-- LEFT COLUMN: 5 COLS - INPUT CONTROLS -->
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-6">
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-6">
           <!-- Salary Presets -->
           <div>
             <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -537,14 +537,14 @@
                 type="button"
                 class="min-h-[44px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0"
               >
-                Statutory Cap (₹1,800/mo)
+                <span class="sm:hidden">₹1,800 Cap</span><span class="hidden sm:inline">Statutory Cap (₹1,800/mo)</span>
               </button>
               <button
                 id="pf-mode-basic12"
                 type="button"
                 class="min-h-[44px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0"
               >
-                12% of Full Basic
+                <span class="sm:hidden">12% Basic</span><span class="hidden sm:inline">12% of Full Basic</span>
               </button>
             </div>
             <p id="pf-readout" class="mt-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -584,7 +584,7 @@
             </label>
             <select
               id="pt-state"
-              class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
             >
               <option value="MH">Maharashtra (₹2,500/yr — ₹200/mo, ₹300 in Feb)</option>
               <option value="KA_TG_WB_GJ">Karnataka / Telangana / West Bengal / Gujarat (₹2,400/yr)</option>
@@ -607,7 +607,7 @@
                 aria-selected="true"
                 class="min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
               >
-                Auto-Pick Best
+                <span class="sm:hidden">Auto Best</span><span class="hidden sm:inline">Auto-Pick Best</span>
               </button>
               <button
                 id="regime-new"
@@ -616,7 +616,7 @@
                 aria-selected="false"
                 class="min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
               >
-                New Regime
+                <span class="sm:hidden">New</span><span class="hidden sm:inline">New Regime</span>
               </button>
               <button
                 id="regime-old"
@@ -625,7 +625,7 @@
                 aria-selected="false"
                 class="min-h-[44px] px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
               >
-                Old Regime
+                <span class="sm:hidden">Old</span><span class="hidden sm:inline">Old Regime</span>
               </button>
             </div>
           </div>
@@ -784,7 +784,7 @@
           <!-- 3 Hero Metric Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Card 1: Net Monthly In-Hand Salary (Dominant Focal Anchor) -->
-            <div class="sm:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+            <div class="sm:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Net Monthly In-Hand Salary
@@ -843,7 +843,7 @@
           </div>
 
           <!-- Visual Rupee-Waterfall Bar + Action Toolbar -->
-          <div id="waterfall-section" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+          <div id="waterfall-section" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                 Where Every Rupee of Your CTC Goes
@@ -1012,7 +1012,7 @@
             <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">Step 03</span>
             <h3 class="mt-1.5 font-display text-base font-bold text-slate-900 dark:text-white">Compare Regimes</h3>
             <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Leave Auto-Pick Best on, or expand Old Regime deductions to enter HRA rent receipts, 80C, 80D, and home loan interest.
+              Leave <span class="sm:hidden">Auto Best</span><span class="hidden sm:inline">Auto-Pick Best</span> on, or expand Old Regime deductions to enter HRA rent receipts, 80C, 80D, and home loan interest.
             </p>
           </article>
 
@@ -1038,7 +1038,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6">
             <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
               CTC vs. Gross vs. In-Hand (The Thali Analogy)
             </h3>
@@ -1047,7 +1047,7 @@
             </p>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6">
             <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
               EPF: ₹1,800/mo Cap vs. 12% of Basic
             </h3>
@@ -1056,7 +1056,7 @@
             </p>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6">
             <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
               Gratuity (4.81% of Basic)
             </h3>
@@ -1065,7 +1065,7 @@
             </p>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6">
             <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
               Standard Deduction (₹75,000) &amp; Marginal Relief
             </h3>
@@ -1159,7 +1159,7 @@
           </div>
 
           <!-- Rule of Thumb Box -->
-          <div class="lg:col-span-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-5 sm:p-6">
+          <div class="lg:col-span-4 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 rounded-2xl p-4 sm:p-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">Rule of Thumb</span>
             <h3 class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">
               When Does Old Regime Actually Win?
@@ -1197,7 +1197,7 @@
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl divide-y divide-slate-100 dark:divide-slate-800">
-          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
+          <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
             <span class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400 shrink-0">01.</span>
             <div>
               <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Opt for the ₹1,800/mo Statutory EPF Cap Early in Your Career</h3>
@@ -1207,7 +1207,7 @@
             </div>
           </div>
 
-          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
+          <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
             <span class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400 shrink-0">02.</span>
             <div>
               <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Use Employer NPS under Section 80CCD(2) (Up to 14% in New Regime)</h3>
@@ -1217,7 +1217,7 @@
             </div>
           </div>
 
-          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
+          <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
             <span class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400 shrink-0">03.</span>
             <div>
               <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Claim Tax-Free Reimbursements Offered by HR (Fuel, Telecom, Books, Meal Cards)</h3>
@@ -1227,7 +1227,7 @@
             </div>
           </div>
 
-          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
+          <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
             <span class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400 shrink-0">04.</span>
             <div>
               <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Keep Basic Salary Balanced (40%–45% of Fixed CTC)</h3>
@@ -1237,7 +1237,7 @@
             </div>
           </div>
 
-          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
+          <div class="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5">
             <span class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400 shrink-0">05.</span>
             <div>
               <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Submit Investment &amp; Regime Declarations Before Payroll Cutoffs</h3>
@@ -1261,7 +1261,7 @@
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl divide-y divide-slate-200 dark:divide-slate-800">
-          <details class="group p-5 sm:p-6" open>
+          <details class="group p-4 sm:p-6" open>
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>1. Why is my in-hand salary much lower than CTC ÷ 12?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1273,7 +1273,7 @@
             </p>
           </details>
 
-          <details class="group p-5 sm:p-6">
+          <details class="group p-4 sm:p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>2. How is ₹12.75 Lakh salary completely tax-free in FY 2026–27?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1285,7 +1285,7 @@
             </p>
           </details>
 
-          <details class="group p-5 sm:p-6">
+          <details class="group p-4 sm:p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>3. What happens if my salary is ₹12.85 Lakh—do I lose the entire rebate?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1297,7 +1297,7 @@
             </p>
           </details>
 
-          <details class="group p-5 sm:p-6">
+          <details class="group p-4 sm:p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>4. Should I choose ₹1,800 EPF or 12% of Basic EPF?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1309,7 +1309,7 @@
             </p>
           </details>
 
-          <details class="group p-5 sm:p-6">
+          <details class="group p-4 sm:p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>5. Is annual performance bonus taxed separately?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1321,7 +1321,7 @@
             </p>
           </details>
 
-          <details class="group p-5 sm:p-6">
+          <details class="group p-4 sm:p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>6. Why is ₹300 deducted as Professional Tax in February in Maharashtra?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1333,7 +1333,7 @@
             </p>
           </details>
 
-          <details class="group p-5 sm:p-6">
+          <details class="group p-4 sm:p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>7. Can I switch between New and Old Tax Regime every year?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1345,7 +1345,7 @@
             </p>
           </details>
 
-          <details class="group p-5 sm:p-6">
+          <details class="group p-4 sm:p-6">
             <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               <span>8. Is my salary data stored anywhere when I use this calculator?</span>
               <svg class="faq-chevron w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
