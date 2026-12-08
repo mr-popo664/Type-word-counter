@@ -285,8 +285,9 @@
     if (!footerEl) return;
 
     const tools = window.TOOLS_REGISTRY || [];
-    const col1Tools = tools.slice(0, 4);
-    const col2Tools = tools.slice(4);
+    const mid = Math.ceil(tools.length / 2);
+    const col1Tools = tools.slice(0, mid);
+    const col2Tools = tools.slice(mid);
 
     function buildToolLinks(list) {
       return list
@@ -310,7 +311,7 @@
     footerEl.innerHTML =
       '<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">' +
       '  <div class="grid grid-cols-1 md:grid-cols-12 gap-10">' +
-      '    <div class="md:col-span-5 space-y-4">' +
+      '    <div class="md:col-span-4 space-y-4">' +
       '      <a href="/" class="inline-flex items-center gap-2.5 text-slate-900 dark:text-zinc-100 font-bold text-base tracking-tight">' +
       '        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none" class="w-6 h-6 text-indigo-600 dark:text-indigo-500" aria-hidden="true">' +
       '          <rect x="2" y="2" width="24" height="24" rx="6" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.75"/>' +
