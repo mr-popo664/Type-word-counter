@@ -434,6 +434,47 @@
       iconSvg:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>',
     },
+    {
+      id: 'ctc-to-in-hand-calculator',
+      title: 'CTC to In-Hand Salary & Tax Regime Decoder (FY 2026–27)',
+      shortTitle: 'CTC to In-Hand Calc',
+      category: 'Finance',
+      description:
+        'Convert your Indian offer letter CTC into exact monthly bank credit and compare FY 2026–27 New vs. Old Tax Regimes under the Income Tax Act, 2025 with EPF, HRA, and Gratuity breakdowns.',
+      url: '/tools/ctc-to-in-hand-calculator/',
+      keywords: [
+        'ctc to in hand salary calculator',
+        'fy 2026-27 income tax calculator',
+        'new vs old tax regime india',
+        'in hand salary from ctc',
+        'epf gratuity hra calculator',
+        'income tax act 2025',
+      ],
+      badge: 'FY 2026–27',
+      featured: true,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>',
+    },
+    {
+      id: 'home-loan-prepayment-vs-sip',
+      title: 'Home Loan Prepayment vs. Step-Up SIP Lab',
+      shortTitle: 'Loan Prepay vs SIP',
+      category: 'Finance',
+      description:
+        'Compare Indian home loan prepayment (with post-closure SIP) against a step-up equity mutual fund SIP with FY 2026–27 12.5% LTCG tax, inflation adjustment, and Sec 24(b) toggles.',
+      url: '/tools/home-loan-prepayment-vs-sip/',
+      keywords: [
+        'home loan prepayment vs sip calculator',
+        'step up sip vs loan prepayment',
+        '12.5 ltcg tax sip calculator',
+        'extra emi home loan calculator india',
+        'inflation adjusted sip vs loan',
+      ],
+      badge: 'Post-Tax & Real',
+      featured: true,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>',
+    },
   ];
 
   const TOOL_CATEGORIES = [
@@ -444,6 +485,7 @@
     'Creators',
     'Writing & SEO',
     'Exam & Student Kit',
+    'Finance',
   ];
 
   function filterTools(category, query) {
