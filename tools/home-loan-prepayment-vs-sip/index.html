@@ -129,7 +129,7 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('mohit_theme');
+          var saved = localStorage.getItem('mt_theme');
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (saved === 'dark' || (!saved && prefersDark)) {
             document.documentElement.classList.add('dark');
@@ -2006,7 +2006,7 @@
           el.themeToggle.addEventListener('click', function () {
             var isDark = document.documentElement.classList.toggle('dark');
             try {
-              localStorage.setItem('mohit_theme', isDark ? 'dark' : 'light');
+              localStorage.setItem('mt_theme', isDark ? 'dark' : 'light');
             } catch (e) {}
             syncThemeLabel();
             if (lastResult) renderChart(lastResult);
