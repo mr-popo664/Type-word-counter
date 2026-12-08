@@ -457,7 +457,7 @@
     },
     {
       id: 'home-loan-prepayment-vs-sip',
-      title: 'Home Loan Prepayment vs. Step-Up SIP Lab',
+      title: 'Home Loan Prepayment vs. Step-Up SIP Calculator',
       shortTitle: 'Loan Prepay vs SIP',
       category: 'Finance',
       description:
