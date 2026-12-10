@@ -272,7 +272,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 antialiased selection:bg-amber-200 selection:text-slate-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-100 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 antialiased selection:bg-amber-200 selection:text-slate-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-100 min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- Sticky Navigation Bar (3-zone contract, <=56px mobile height) -->
   <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-sm">
@@ -284,13 +284,6 @@
           class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
         >
           mohit-tools.com
-        </a>
-        <span class="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">/</span>
-        <a
-          href="https://mohit-tools.com/"
-          class="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
-        >
-          ← All Tools
         </a>
       </div>
 
@@ -339,8 +332,6 @@
     <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
       <div class="space-y-2 max-w-3xl">
         <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-          <a href="https://mohit-tools.com/" class="sm:hidden text-amber-700 dark:text-amber-400 hover:underline">← All Tools</a>
-          <span class="sm:hidden" aria-hidden="true">·</span>
           <span>NEC Table 310.16 &amp; Chapter 9 Table 8</span>
           <span aria-hidden="true">·</span>
           <span>Copper &amp; AA-8000 Aluminum</span>
@@ -472,7 +463,7 @@
     <section id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start print-full-width">
 
       <!-- Left Control Column (5 cols on lg) -->
-      <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5 print-break-avoid">
+      <div class="lg:col-span-5 min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5 print-break-avoid">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
           <h2 class="font-display text-base font-bold text-slate-900 dark:text-slate-50">
             Circuit Parameters
@@ -613,7 +604,7 @@
               id="mat-cu"
               data-material="cu"
               aria-pressed="true"
-              class="mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              class="mat-btn h-10 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
               Copper (Cu)
             </button>
@@ -622,9 +613,9 @@
               id="mat-al"
               data-material="al"
               aria-pressed="false"
-              class="mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              class="mat-btn h-10 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
-              Aluminum (Al / AA-8000)
+              <span class="sm:hidden">Aluminum (Al)</span><span class="hidden sm:inline">Aluminum (Al / AA-8000)</span>
             </button>
           </div>
         </div>
@@ -744,7 +735,7 @@
       </div>
 
       <!-- Right Results Dashboard Column (7 cols on lg) -->
-      <div class="lg:col-span-7 space-y-6">
+      <div class="lg:col-span-7 min-w-0 space-y-6">
 
         <!-- 90°C Termination Warning (Conditional) -->
         <div id="warning-90c" class="hidden p-4 rounded-xl border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-100 text-xs sm:text-sm leading-relaxed">
@@ -755,7 +746,7 @@
         </div>
 
         <!-- Hero Recommendation Card -->
-        <div id="hero-result-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5 print-break-avoid">
+        <div id="hero-result-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5 print-break-avoid">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div class="space-y-1.5">
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -772,7 +763,7 @@
             </div>
 
             <!-- NEC Pass / Warning Badge -->
-            <div id="hero-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            <div id="hero-status-badge" class="inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide sm:whitespace-nowrap shrink-0 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
               <span aria-hidden="true">✓</span>
               <span id="hero-status-text">NEC Compliant · Within 3.0%</span>
             </div>
@@ -817,7 +808,7 @@
         <!-- Visual Wire Cross-Section & Voltage Drop Gauge (Pure HTML/SVG) -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-break-avoid">
           <!-- Relative Wire Cross-Section SVG -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="font-display text-sm font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap">
                 Conductor Cross-Section
@@ -835,7 +826,7 @@
           </div>
 
           <!-- Voltage Drop Limit Gauge -->
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between">
               <h3 class="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
                 Voltage Drop Limit Scale
@@ -887,7 +878,8 @@
             </span>
           </div>
 
-          <div class="overflow-x-auto">
+          <div id="comparison-mobile" class="sm:hidden divide-y divide-slate-200 dark:divide-slate-800"></div>
+          <div class="hidden sm:block overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[640px]">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -907,7 +899,7 @@
         </div>
 
         <!-- Copper vs. Aluminum Alternative Callout -->
-        <div id="metal-alt-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 print-break-avoid">
+        <div id="metal-alt-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 print-break-avoid">
           <div class="space-y-1">
             <div id="metal-alt-title" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Aluminum (AA-8000) Equivalent
@@ -967,6 +959,7 @@
             </span>
           </div>
 
+          <p class="sm:hidden text-[11px] text-slate-500 dark:text-slate-400">Swipe horizontally across table to view all 11 NEC columns &rarr;</p>
           <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
             <table class="w-full text-left border-collapse min-w-[780px]">
               <thead>
@@ -1142,13 +1135,7 @@
           <a href="https://mohit-tools.com/" class="font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
             Home
           </a>
-          <button
-            id="btn-privacy-policy"
-            type="button"
-            class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
-          >
-            Privacy Policy
-          </button>
+          <a href="https://mohit-tools.com/privacy-policy.html" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Privacy Policy</a>
           <a href="#guide-section" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
             NEC Guide
           </a>
@@ -1650,18 +1637,6 @@
       els.cookieDecline.addEventListener('click', function () { dismissCookieBanner('declined'); });
       initCookieBanner();
 
-      // --- Privacy Policy Modal ---
-      els.btnPrivacyPolicy.addEventListener('click', function () {
-        if (typeof els.privacyModal.showModal === 'function') {
-          els.privacyModal.showModal();
-        }
-      });
-      els.privacyModalClose.addEventListener('click', function () { els.privacyModal.close(); });
-      els.privacyModalDone.addEventListener('click', function () { els.privacyModal.close(); });
-      els.privacyModal.addEventListener('click', function (e) {
-        if (e.target === els.privacyModal) els.privacyModal.close();
-      });
-
       // --- Toast Helper ---
       var toastTimer = null;
       function showToast(message) {
@@ -1766,11 +1741,11 @@
         var isCu = state.material === 'cu';
         els.matCu.setAttribute('aria-pressed', String(isCu));
         els.matAl.setAttribute('aria-pressed', String(!isCu));
-        els.matCu.className = 'mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+        els.matCu.className = 'mat-btn h-10 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
           (isCu
             ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-700'
             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100');
-        els.matAl.className = 'mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+        els.matAl.className = 'mat-btn h-10 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
           (!isCu
             ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-700'
             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100');
@@ -1933,13 +1908,13 @@
 
         // Status Badge
         if (result.exceedsMax || rec.vdPercent > 5.0 || !rec.passesAmpacity) {
-          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide sm:whitespace-nowrap shrink-0 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
           els.heroStatusText.textContent = result.exceedsMax ? 'Exceeds Single 500 kcmil' : 'Over NEC Limit';
         } else if (rec.vdPercent > 3.0) {
-          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide sm:whitespace-nowrap shrink-0 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
           els.heroStatusText.textContent = 'NEC Pass · 3–5% Feeder Range';
         } else {
-          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide sm:whitespace-nowrap shrink-0 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
           els.heroStatusText.textContent = 'NEC Compliant · Within ' + params.maxVdTarget.toFixed(1) + '%';
         }
 
@@ -2050,6 +2025,46 @@
             '</tr>';
         });
         els.comparisonTbody.innerHTML = rowsHtml;
+        var elCompMobile = document.getElementById('comparison-mobile');
+        if (elCompMobile) {
+          var mRows = '';
+          result.neighbors.forEach(function (row) {
+            var isRec = row.size === rec.size && !result.exceedsMax;
+            var sText = '';
+            var sClass = '';
+            if (!row.passesAmpacity && !row.passesVd) {
+              sText = 'Too Small & Over ' + params.maxVdTarget + '%';
+              sClass = 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800';
+            } else if (!row.passesAmpacity) {
+              sText = 'Ampacity Too Low';
+              sClass = 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800';
+            } else if (!row.passesVd) {
+              sText = 'Over ' + params.maxVdTarget + '% Drop';
+              sClass = 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800';
+            } else if (isRec) {
+              sText = 'Optimal';
+              sClass = 'text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800';
+            } else {
+              sText = 'Ultra-Low Drop';
+              sClass = 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+            }
+            var cardBg = isRec ? 'bg-amber-50/70 dark:bg-amber-950/25' : 'bg-white dark:bg-slate-900';
+            mRows +=
+              '<div class="p-4 space-y-2 ' + cardBg + '">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div class="font-mono font-bold text-sm text-slate-900 dark:text-slate-50">' + row.size + ' <span class="text-xs font-normal text-slate-500 dark:text-slate-400">(' + row.mm2.toFixed(2) + ' mm²)</span></div>' +
+                  '<span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold ' + sClass + '">' + sText + '</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-slate-600 dark:text-slate-300">' +
+                  '<div>Ampacity: <strong class="text-slate-900 dark:text-slate-100">' + row.effectiveAmpacity.toFixed(1).replace(/\.0$/, '') + ' A</strong></div>' +
+                  '<div>Drop: <strong class="text-slate-900 dark:text-slate-100">' + row.vdPercent.toFixed(2) + '% (' + row.vdVolts.toFixed(2) + ' V)</strong></div>' +
+                  '<div>At Load: <strong class="text-slate-900 dark:text-slate-100">' + row.loadVolts.toFixed(1) + ' V</strong></div>' +
+                  '<div>Loss: <strong class="text-slate-900 dark:text-slate-100">' + Math.round(row.powerLossW) + ' W</strong></div>' +
+                '</div>' +
+              '</div>';
+          });
+          elCompMobile.innerHTML = mRows;
+        }
 
         // Opposite Metal Alternative Callout
         var altMat = params.material === 'cu' ? 'al' : 'cu';
