@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWG Wire Gauge &amp; NEC Voltage Drop Calculator (Copper &amp; Aluminum) | Mohit Tools</title>
+  <meta
+    name="description"
+    content="Calculate the right US AWG wire size for NEC ampacity (60°C, 75°C, 90°C) and voltage drop across 12V, 24V, 120V, 240V, and 480V circuits. Includes EV charger, solar, and subpanel presets. 100% free and browser-local."
+  />
+  <link rel="canonical" href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" />
+
+  <!-- Open Graph / Social Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta property="og:url" content="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" />
+  <meta property="og:title" content="AWG Wire Gauge &amp; NEC Voltage Drop Calculator (Copper &amp; Aluminum) | Mohit Tools" />
+  <meta
+    property="og:description"
+    content="Calculate the right US AWG wire size for NEC ampacity (60°C, 75°C, 90°C) and voltage drop across 12V, 24V, 120V, 240V, and 480V circuits. Includes EV charger, solar, and subpanel presets. 100% free and browser-local."
+  />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AWG Wire Gauge &amp; NEC Voltage Drop Calculator (Copper &amp; Aluminum) | Mohit Tools" />
+  <meta
+    name="twitter:description"
+    content="Calculate the right US AWG wire size for NEC ampacity (60°C, 75°C, 90°C) and voltage drop across 12V, 24V, 120V, 240V, and 480V circuits. Includes EV charger, solar, and subpanel presets."
+  />
+
+  <!-- Structured Data: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AWG Wire Gauge & NEC Voltage Drop Calculator",
+    "url": "https://mohit-tools.com/tools/awg-wire-gauge-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
+    "description": "Calculate the right US AWG wire size for NEC ampacity (60°C, 75°C, 90°C) and voltage drop across 12V, 24V, 120V, 240V, and 480V circuits. Includes EV charger, solar, and subpanel presets.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mohit Tools",
+      "url": "https://mohit-tools.com/"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What wire size do I need for a 48A or 40A Level 2 EV charger?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under NEC 625.41, EV chargers are continuous loads requiring 125% sizing. A 48A charger needs a 60A circuit, typically wired with 6 AWG copper THHN/THWN-2 in conduit (rated 65A at 75°C) or 4 AWG copper NM-B Romex (55A at 60°C is insufficient for 60A). A 40A charger needs a 50A circuit, wired with 8 AWG copper THHN in conduit (50A at 75°C) or 6 AWG copper NM-B Romex (55A at 60°C)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the NEC require multiplying continuous loads like EV chargers by 125%?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A continuous load runs at maximum current for 3 hours or more (such as EV charging, electric water heaters, and solar inverter output). Standard thermal-magnetic breakers and conductors heat up during sustained multi-hour runs, so NEC 210.19(A)(1) and 215.2(A)(1) require sizing the conductor ampacity and overcurrent device to 125% of the continuous load to prevent nuisance tripping and insulation degradation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the maximum allowable voltage drop under the National Electrical Code (NEC)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The NEC provides informational recommendations (Informational Notes in NEC 210.19(A) and 215.2(A)(2)) rather than a strict mandate for general circuits: keep branch circuit voltage drop at or below 3.0%, and keep the combined feeder plus branch circuit voltage drop at or below 5.0%. Sensitive electronics, fire pumps, and certain local jurisdictions may enforce 3% or 5% strictly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I use Aluminum wire instead of Copper for a subpanel feeder?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For feeders of 50A to 200A+ over medium or long runs (such as detached garages, workshops, and 100A–200A subpanels), modern AA-8000 series aluminum SER or XHHW-2 cable is significantly less expensive than copper while remaining NEC-compliant. Aluminum must be upsized (typically 1 to 2 AWG sizes larger than copper for the same ampacity) and terminated strictly on dual-rated AL/CU lugs torqued to manufacturer specs with anti-oxidant compound if required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the 90°C ampacity column for THHN wire on a standard residential breaker?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually no. Under NEC 110.14(C), final conductor ampacity is limited by the lowest temperature rating of any connected terminal, breaker, or lug. Standard residential breakers and panelboards are rated 75°C (or 60°C for some equipment 100A or less). You may use the 90°C column of NEC Table 310.16 as the starting base for ambient temperature and conduit fill derating, provided the final derated value does not exceed the 75°C terminal limit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert US AWG wire sizes to metric square millimeters (mm²)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "American Wire Gauge (AWG) uses a logarithmic diameter scale where each 3-step decrease roughly doubles cross-sectional area, while metric IEC conductors use cross-sectional area in mm². Common NEC Chapter 9 Table 8 equivalents include 14 AWG (2.08 mm²), 12 AWG (3.31 mm²), 10 AWG (5.26 mm²), 8 AWG (8.37 mm²), 6 AWG (13.30 mm²), 4 AWG (21.15 mm²), 2 AWG (33.62 mm²), and 1/0 AWG (53.49 mm²)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mohit_tools_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Plus Jakarta Sans (Display/UI), DM Sans (Prose), JetBrains Mono (Tabular Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            copper: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+              700: '#92400e',
+              900: '#78350f'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    /* Custom Precision Range Slider */
+    input[type="range"].precision-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    html.dark input[type="range"].precision-slider {
+      background: #1e293b;
+    }
+    input[type="range"].precision-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d97706;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    input[type="range"].precision-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    html.dark input[type="range"].precision-slider::-webkit-slider-thumb {
+      border-color: #0f172a;
+      background: #f59e0b;
+    }
+    input[type="range"].precision-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d97706;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* Smooth accordion chevron rotation */
+    details[open] summary .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print / Save PDF Styling */
+    @media print {
+      header,
+      #preset-section,
+      #action-toolbar,
+      #cookie-banner,
+      #guide-section,
+      #faq-section,
+      #privacy-modal,
+      footer .no-print,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      .print-full-width {
+        grid-template-columns: 1fr !important;
+      }
+      .dark\:bg-slate-900,
+      .dark\:bg-slate-950,
+      .dark\:bg-slate-800 {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+      #print-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 antialiased selection:bg-amber-200 selection:text-slate-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-100 min-h-screen flex flex-col">
+
+  <!-- Sticky Navigation Bar (3-zone contract, <=56px mobile height) -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4 sm:gap-8">
+      <!-- Zone 1: Brand Wordmark -->
+      <div class="flex items-center gap-3 min-w-0">
+        <a
+          href="https://mohit-tools.com/"
+          class="font-display font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+        >
+          mohit-tools.com
+        </a>
+        <span class="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">/</span>
+        <a
+          href="https://mohit-tools.com/"
+          class="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+        >
+          ← All Tools
+        </a>
+      </div>
+
+      <!-- Zone 2: Quiet Metadata + Section Anchors -->
+      <nav aria-label="Page sections" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+        <a href="#calculator" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0">Calculator</a>
+        <a href="#nec-reference" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0">NEC Table 310.16</a>
+        <a href="#guide-section" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0">Sizing Guide</a>
+        <a href="#faq-section" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors whitespace-nowrap shrink-0">FAQs</a>
+      </nav>
+
+      <!-- Zone 3: Local Status Text & Theme Toggle -->
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+        <span class="hidden lg:inline text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
+          100% Browser-Local · NEC Reference
+        </span>
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print-only Header -->
+  <div id="print-header" class="hidden max-w-7xl mx-auto px-6 pt-4 pb-3 border-b border-slate-300">
+    <p class="text-xs font-mono text-slate-500">mohit-tools.com/tools/awg-wire-gauge-calculator/</p>
+    <h2 class="text-xl font-bold text-slate-900">AWG Wire Gauge &amp; NEC Voltage Drop Sizing Report</h2>
+  </div>
+
+  <!-- Main Application Shell -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- Page Title & Action Toolbar -->
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+      <div class="space-y-2 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <a href="https://mohit-tools.com/" class="sm:hidden text-amber-700 dark:text-amber-400 hover:underline">← All Tools</a>
+          <span class="sm:hidden" aria-hidden="true">·</span>
+          <span>NEC Table 310.16 &amp; Chapter 9 Table 8</span>
+          <span aria-hidden="true">·</span>
+          <span>Copper &amp; AA-8000 Aluminum</span>
+          <span aria-hidden="true">·</span>
+          <span>100% Browser-Local</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 text-balance">
+          AWG Wire Gauge &amp; NEC Voltage Drop Calculator
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          Size US electrical conductors simultaneously for NEC ampacity (60°C, 75°C, 90°C), 125% continuous load rules, ambient/conduit derating, and two-way voltage drop.
+        </p>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div id="action-toolbar" class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button
+          id="btn-copy-link"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <span>Copy Shareable Link</span>
+        </button>
+
+        <button
+          id="btn-print"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
+
+        <button
+          id="btn-reset"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-lg border border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1-Click US Presets Strip -->
+    <section id="preset-section" aria-label="Common US Circuit Presets" class="space-y-2.5">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Quick-Fill US Circuit Presets
+        </h2>
+        <div id="solar-dc-toggle-wrap" class="hidden items-center gap-1.5 text-xs">
+          <span class="text-slate-500 dark:text-slate-400">RV/Solar System:</span>
+          <div class="inline-flex rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5">
+            <button type="button" data-solar-v="12" class="solar-v-btn px-2 py-0.5 rounded font-mono font-semibold text-xs transition-colors">12V DC</button>
+            <button type="button" data-solar-v="24" class="solar-v-btn px-2 py-0.5 rounded font-mono font-semibold text-xs transition-colors">24V DC</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <button
+          type="button"
+          data-preset="ev48"
+          class="preset-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500/70 dark:hover:border-amber-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">Level 2 EV Charger (48A)</div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5 truncate">240V · 60A Breaker · Cu 75 ft</div>
+        </button>
+
+        <button
+          type="button"
+          data-preset="ev40"
+          class="preset-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500/70 dark:hover:border-amber-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">Level 2 EV Charger (40A)</div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5 truncate">240V · 50A Breaker · Cu 50 ft</div>
+        </button>
+
+        <button
+          type="button"
+          data-preset="sub100"
+          class="preset-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500/70 dark:hover:border-amber-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">100A Subpanel Feeder</div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5 truncate">240V · 100A · Al 120 ft</div>
+        </button>
+
+        <button
+          type="button"
+          data-preset="main200"
+          class="preset-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500/70 dark:hover:border-amber-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">200A Main / Subpanel</div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5 truncate">240V · 200A · Al 100 ft</div>
+        </button>
+
+        <button
+          type="button"
+          data-preset="solar12"
+          class="preset-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500/70 dark:hover:border-amber-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">12V / 24V RV &amp; Solar</div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5 truncate">12V DC · 30A Cont · Cu 25 ft</div>
+        </button>
+
+        <button
+          type="button"
+          data-preset="landscape"
+          class="preset-btn text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500/70 dark:hover:border-amber-500/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">Landscape Lighting</div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5 truncate">12V · 15A · 5% Drop · Cu 150 ft</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Primary Calculator Split Workspace -->
+    <section id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start print-full-width">
+
+      <!-- Left Control Column (5 cols on lg) -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5 print-break-avoid">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="font-display text-base font-bold text-slate-900 dark:text-slate-50">
+            Circuit Parameters
+          </h2>
+          <span id="active-preset-label" class="text-xs font-medium text-amber-700 dark:text-amber-400">
+            Level 2 EV Charger (48A)
+          </span>
+        </div>
+
+        <!-- 1. System Voltage & Phase -->
+        <div class="space-y-1.5">
+          <label for="input-system" class="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+            System Voltage &amp; Phase
+          </label>
+          <select
+            id="input-system"
+            class="w-full h-11 px-3.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+          >
+            <option value="12_dc">12V DC</option>
+            <option value="24_dc">24V DC</option>
+            <option value="48_dc">48V DC</option>
+            <option value="120_1p">120V AC (1-Phase)</option>
+            <option value="208_1p">208V AC (1-Phase)</option>
+            <option value="208_3p">208V AC (3-Phase)</option>
+            <option value="240_1p" selected>240V AC (1-Phase Split)</option>
+            <option value="277_1p">277V AC (1-Phase)</option>
+            <option value="480_3p">480V AC (3-Phase)</option>
+            <option value="custom">Custom Voltage…</option>
+          </select>
+
+          <!-- Custom Voltage Controls -->
+          <div id="custom-voltage-panel" class="hidden grid grid-cols-2 gap-3 pt-2">
+            <div>
+              <label for="input-custom-v" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                Voltage (V)
+              </label>
+              <input
+                id="input-custom-v"
+                type="number"
+                min="1"
+                max="1000"
+                step="0.5"
+                value="240"
+                class="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+            <div>
+              <label for="input-custom-phase" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                Phase / Type
+              </label>
+              <select
+                id="input-custom-phase"
+                class="w-full h-10 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              >
+                <option value="1p">1-Phase AC</option>
+                <option value="3p">3-Phase AC</option>
+                <option value="dc">DC</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Load Current (Amps) + Slider -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="input-amps" class="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              Load Current (Amps)
+            </label>
+            <div class="relative w-32">
+              <input
+                id="input-amps"
+                type="number"
+                min="1"
+                max="400"
+                step="0.5"
+                value="48"
+                class="w-full h-10 pl-3 pr-8 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-mono font-semibold tabular-nums text-sm text-right focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">A</span>
+            </div>
+          </div>
+          <input
+            id="input-amps-slider"
+            type="range"
+            min="1"
+            max="400"
+            step="1"
+            value="48"
+            aria-label="Load current slider in Amps"
+            class="w-full precision-slider"
+          />
+          <div class="flex justify-between text-[11px] font-mono tabular-nums text-slate-400">
+            <span>1A</span>
+            <span>100A</span>
+            <span>200A</span>
+            <span>300A</span>
+            <span>400A</span>
+          </div>
+          <p id="error-amps" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400" role="alert"></p>
+        </div>
+
+        <!-- 3. One-Way Wire Distance (Feet) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="input-length" class="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              One-Way Run Length in Feet
+            </label>
+            <span class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              Loop: <span id="loop-length-readout">150</span> ft
+            </span>
+          </div>
+          <div class="relative">
+            <input
+              id="input-length"
+              type="number"
+              min="1"
+              max="5000"
+              step="1"
+              value="75"
+              class="w-full h-11 pl-3.5 pr-14 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-mono font-semibold tabular-nums text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 pointer-events-none">feet</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Enter one-way panel-to-load distance; 2-way circuit loop resistance is applied automatically.
+          </p>
+          <p id="error-length" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400" role="alert"></p>
+        </div>
+
+        <!-- 4. Conductor Material Toggle -->
+        <div class="space-y-1.5">
+          <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200" id="label-material">
+            Conductor Material
+          </span>
+          <div role="group" aria-labelledby="label-material" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              id="mat-cu"
+              data-material="cu"
+              aria-pressed="true"
+              class="mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            >
+              Copper (Cu)
+            </button>
+            <button
+              type="button"
+              id="mat-al"
+              data-material="al"
+              aria-pressed="false"
+              class="mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            >
+              Aluminum (Al / AA-8000)
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Insulation / Terminal Temp Rating -->
+        <div class="space-y-1.5">
+          <label for="input-temp" class="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+            Insulation / Terminal Temp Rating
+          </label>
+          <select
+            id="input-temp"
+            class="w-full h-11 px-3.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500"
+          >
+            <option value="60">60°C (TW, UF-B / Legacy)</option>
+            <option value="75" selected>75°C (THWN, XHHW, Standard Breakers — Recommended)</option>
+            <option value="90">90°C (THHN, THWN-2, XHHW-2 Derating Base)</option>
+          </select>
+        </div>
+
+        <!-- 6. Continuous Load (NEC 125% Rule) -->
+        <div class="flex items-start justify-between gap-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <div class="space-y-0.5">
+            <label for="input-continuous" class="block text-sm font-semibold text-slate-800 dark:text-slate-200 cursor-pointer">
+              Continuous Load (3+ Hours)
+            </label>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              NEC 125% rule: sizes ampacity for <span id="design-amps-inline" class="font-mono tabular-nums font-semibold text-slate-700 dark:text-slate-300">60.0 A</span>, voltage drop at <span id="operating-amps-inline" class="font-mono tabular-nums">48.0 A</span>.
+            </p>
+          </div>
+          <button
+            id="input-continuous"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            aria-label="Continuous Load 125% NEC Rule"
+            class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 bg-amber-600"
+          >
+            <span
+              id="continuous-knob"
+              class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"
+            ></span>
+          </button>
+        </div>
+
+        <!-- 7. Max Allowable Voltage Drop Target -->
+        <div class="space-y-1.5">
+          <span class="block text-sm font-semibold text-slate-800 dark:text-slate-200" id="label-vd-target">
+            Max Allowable Voltage Drop Target
+          </span>
+          <div role="group" aria-labelledby="label-vd-target" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              id="vd-3"
+              data-vd="3"
+              aria-pressed="true"
+              class="vd-btn min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            >
+              3.0% (NEC Branch Circuit)
+            </button>
+            <button
+              type="button"
+              id="vd-5"
+              data-vd="5"
+              aria-pressed="false"
+              class="vd-btn min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            >
+              5.0% (Feeder + Branch)
+            </button>
+          </div>
+        </div>
+
+        <!-- 8. Collapsible Ambient Temp & Conduit Fill Derating (NEC 310.15) -->
+        <details id="derating-details" class="border border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/70 dark:bg-slate-950/60">
+          <summary class="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer text-sm font-semibold text-slate-800 dark:text-slate-200 list-none select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-xl">
+            <span class="flex items-center gap-2">
+              <span>Ambient Temp &amp; Conduit Fill Derating (NEC 310.15)</span>
+            </span>
+            <span class="flex items-center gap-2 shrink-0">
+              <span id="derating-summary-factor" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">1.00×</span>
+              <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="px-4 pb-4 pt-2 space-y-3.5 border-t border-slate-200 dark:border-slate-800">
+            <div class="space-y-1">
+              <label for="input-ambient" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Ambient Temperature
+              </label>
+              <select
+                id="input-ambient"
+                class="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              >
+                <option value="30" selected>≤30°C / 86°F (Standard 1.00×)</option>
+                <option value="35">31–35°C / 87–95°F (Cu 0.91× / Al 0.94×)</option>
+                <option value="40">36–40°C / 96–104°F (Cu 0.82× / Al 0.88×)</option>
+                <option value="45">41–45°C / 105–113°F (Cu 0.71× / Al 0.82×)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label for="input-conduit" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Current-Carrying Conductors in Raceway
+              </label>
+              <select
+                id="input-conduit"
+                class="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              >
+                <option value="3" selected>1–3 conductors (1.00×)</option>
+                <option value="6">4–6 conductors (0.80×)</option>
+                <option value="9">7–9 conductors (0.70×)</option>
+              </select>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Right Results Dashboard Column (7 cols on lg) -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- 90°C Termination Warning (Conditional) -->
+        <div id="warning-90c" class="hidden p-4 rounded-xl border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-100 text-xs sm:text-sm leading-relaxed">
+          <div class="font-semibold mb-0.5">NEC 110.14(C) Terminal Temperature Rating Notice</div>
+          <p>
+            90°C ampacity is valid for conduit/ambient derating math, but standard circuit breakers and panel lugs are typically rated <strong>75°C</strong> (or 60°C for ≤100A legacy gear). Verify all terminations at both ends are 90°C-rated before sizing directly from the 90°C column.
+          </p>
+        </div>
+
+        <!-- Hero Recommendation Card -->
+        <div id="hero-result-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5 print-break-avoid">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Recommended Conductor Size
+              </div>
+              <div class="flex flex-wrap items-baseline gap-3">
+                <div id="hero-wire-size" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 font-mono tabular-nums">
+                  6 AWG
+                </div>
+                <div id="hero-metal-metric" class="text-sm sm:text-base font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                  Copper · 13.30 mm² · 26,240 cmil
+                </div>
+              </div>
+            </div>
+
+            <!-- NEC Pass / Warning Badge -->
+            <div id="hero-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <span aria-hidden="true">✓</span>
+              <span id="hero-status-text">NEC Compliant · Within 3.0%</span>
+            </div>
+          </div>
+
+          <!-- Governing Criteria Banner -->
+          <div id="governing-banner" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-200">
+            <span id="governing-text">Governed by Ampacity — 6 AWG meets the 60.0 A continuous design load with 1.47% voltage drop.</span>
+          </div>
+
+          <!-- 4-Column Key Telemetry Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Voltage Drop</div>
+              <div id="metric-vd-pct" class="mt-1 text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-50">1.47%</div>
+              <div id="metric-vd-volts" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">3.54 V lost</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Voltage at Load</div>
+              <div id="metric-load-v" class="mt-1 text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-50">236.5 V</div>
+              <div id="metric-source-v" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">of 240 V source</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Effective Ampacity</div>
+              <div id="metric-ampacity" class="mt-1 text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-50">65 A</div>
+              <div id="metric-req-amps" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">Req: 60.0 A</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Conductor Loss</div>
+              <div id="metric-loss-w" class="mt-1 text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-slate-50">170 W</div>
+              <div id="metric-ohm-kft" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">0.491 Ω/kft</div>
+            </div>
+          </div>
+
+          <!-- Extra NEC Notes (240.4(D) / 310.12 Residential 83% note) -->
+          <div id="nec-extra-notes" class="hidden text-xs text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/60 px-3.5 py-2.5 rounded-lg"></div>
+        </div>
+
+        <!-- Visual Wire Cross-Section & Voltage Drop Gauge (Pure HTML/SVG) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-break-avoid">
+          <!-- Relative Wire Cross-Section SVG -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-sm font-bold text-slate-900 dark:text-slate-50 whitespace-nowrap">
+                Conductor Cross-Section
+              </h3>
+              <span id="svg-cmil-label" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">26,240 cmil</span>
+            </div>
+            <div class="flex items-center justify-center py-2">
+              <svg id="wire-cross-section-svg" viewBox="0 0 320 120" class="w-full max-w-[320px] h-28" role="img" aria-label="Relative conductor cross section comparison">
+                <!-- Populated dynamically by JS -->
+              </svg>
+            </div>
+            <p id="svg-cross-caption" class="text-xs text-slate-500 dark:text-slate-400 text-center">
+              Proportional copper conductor diameter scaled by circular mils.
+            </p>
+          </div>
+
+          <!-- Voltage Drop Limit Gauge -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm font-bold text-slate-900 dark:text-slate-50">
+                Voltage Drop Limit Scale
+              </h3>
+              <span id="gauge-vd-readout" class="text-xs font-mono font-bold tabular-nums text-emerald-700 dark:text-emerald-400">1.47% / 3.0% Max</span>
+            </div>
+
+            <div class="space-y-3 py-2">
+              <!-- Bar -->
+              <div class="relative h-5 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 flex border border-slate-200 dark:border-slate-700">
+                <div class="h-full bg-emerald-500/85" style="width: 37.5%" title="0% to 3.0% Branch Circuit Optimal"></div>
+                <div class="h-full bg-amber-400/90" style="width: 25%" title="3.0% to 5.0% Feeder + Branch Limit"></div>
+                <div class="h-full bg-rose-500/85" style="width: 37.5%" title="Over 5.0% Excessive Voltage Drop"></div>
+                <!-- Marker -->
+                <div
+                  id="gauge-marker"
+                  class="absolute top-0 bottom-0 w-1 bg-slate-950 dark:bg-white shadow-sm transition-all duration-200"
+                  style="left: 18%"
+                ></div>
+              </div>
+              <!-- Axis Ticks -->
+              <div class="relative h-5 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                <span class="absolute left-0">0%</span>
+                <span class="absolute -translate-x-1/2 font-semibold text-emerald-700 dark:text-emerald-400" style="left: 37.5%">3.0%</span>
+                <span class="absolute -translate-x-1/2 font-semibold text-amber-700 dark:text-amber-400" style="left: 62.5%">5.0%</span>
+                <span class="absolute right-0">8%+</span>
+              </div>
+            </div>
+
+            <p id="gauge-caption" class="text-xs text-slate-500 dark:text-slate-400">
+              Within NEC 210.19(A) 3.0% branch circuit recommendation.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3-Size Neighbor Comparison Table -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden print-break-avoid">
+          <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-base font-bold text-slate-900 dark:text-slate-50">
+                3-Size Neighbor Comparison
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Compare 1 size smaller, the recommended optimal gauge, and 1 size larger side-by-side.
+              </p>
+            </div>
+            <span id="table-meta-summary" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              75°C · Copper · 75 ft
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3 px-4">Wire Size</th>
+                  <th class="py-3 px-4">Derated Ampacity</th>
+                  <th class="py-3 px-4">Voltage Drop</th>
+                  <th class="py-3 px-4">Voltage at Load</th>
+                  <th class="py-3 px-4">Power Loss</th>
+                  <th class="py-3 px-4">NEC Status</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                <!-- Populated dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Copper vs. Aluminum Alternative Callout -->
+        <div id="metal-alt-card" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 print-break-avoid">
+          <div class="space-y-1">
+            <div id="metal-alt-title" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Aluminum (AA-8000) Equivalent
+            </div>
+            <div id="metal-alt-body" class="text-sm font-medium text-slate-800 dark:text-slate-100">
+              In Aluminum: <span class="font-mono font-bold">4 AWG (21.15 mm²)</span> · 1.52% drop (3.66 V) · 65 A ampacity
+            </div>
+            <p id="metal-alt-note" class="text-xs text-slate-500 dark:text-slate-400">
+              Requires AL/CU-rated lugs and torque verification per NEC 110.14.
+            </p>
+          </div>
+          <button
+            id="btn-switch-metal"
+            type="button"
+            class="h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 no-print"
+          >
+            Switch to Aluminum
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Full NEC Table 310.16 & Chapter 9 Reference Drawer -->
+    <section id="nec-reference" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden no-print">
+      <details id="nec-drawer-details">
+        <summary class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-4 cursor-pointer list-none select-none hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-slate-50">
+              Full NEC Table 310.16 &amp; Chapter 9 Table 8 Reference (14 AWG – 500 kcmil)
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              30°C ambient ampacities, circular mils, metric mm², and 75°C DC resistance (Ω/kft) for all 18 standard US conductor sizes.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400 shrink-0">
+            <span>View Full Reference Table</span>
+            <svg class="chevron-icon w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
+        </summary>
+
+        <div class="border-t border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="relative w-full sm:max-w-xs">
+              <label for="nec-table-search" class="sr-only">Filter NEC Table 310.16</label>
+              <input
+                id="nec-table-search"
+                type="search"
+                placeholder="Filter by AWG, kcmil, or mm²..."
+                class="w-full h-10 pl-3.5 pr-3.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+            <span id="nec-table-count" class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              Showing 18 of 18 conductor sizes
+            </span>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-2.5 px-3">Size (AWG / kcmil)</th>
+                  <th class="py-2.5 px-3">Area (cmil)</th>
+                  <th class="py-2.5 px-3">Metric (mm²)</th>
+                  <th class="py-2.5 px-3">Cu 60°C</th>
+                  <th class="py-2.5 px-3">Cu 75°C</th>
+                  <th class="py-2.5 px-3">Cu 90°C</th>
+                  <th class="py-2.5 px-3">Cu Ω/kft</th>
+                  <th class="py-2.5 px-3">Al 60°C</th>
+                  <th class="py-2.5 px-3">Al 75°C</th>
+                  <th class="py-2.5 px-3">Al 90°C</th>
+                  <th class="py-2.5 px-3">Al Ω/kft</th>
+                </tr>
+              </thead>
+              <tbody id="nec-full-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm font-mono tabular-nums">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            * NEC 240.4(D) small conductor OCPD limits apply unless otherwise permitted: Copper 14 AWG (15A max), 12 AWG (20A max), 10 AWG (30A max); Aluminum 12 AWG (15A max), 10 AWG (25A max).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Editorial Beginner's Guide -->
+    <section id="guide-section" class="border-t border-slate-200 dark:border-slate-800 pt-10 space-y-8">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 text-balance">
+          Beginner's Guide: How to Size US AWG Wire &amp; Calculate Voltage Drop
+        </h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          Plain-English NEC fundamentals for homeowners, DIYers, EV owners, and apprentice electricians.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+            01. Why AWG Numbers Work Backward
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            In the American Wire Gauge (AWG) system, smaller gauge numbers mean <strong>thicker</strong> wire with lower electrical resistance. A 14 AWG wire is relatively thin (2.08 mm², rated for 15A lighting circuits), whereas 6 AWG is much thicker (13.30 mm², typical for a 48A EV charger).
+          </p>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            Once wire grows thicker than 1 AWG, sizes step through "aught" gauges—<strong>1/0, 2/0, 3/0, and 4/0 AWG</strong>—before switching to <strong>kcmil</strong> (thousands of circular mils, such as 250 kcmil and 500 kcmil) for heavy service feeders.
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+            02. The 3% Branch vs. 5% Total NEC Voltage Drop Rule
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            Every foot of wire has resistance. Because current travels out to the load and back to the panel, a 100-foot run has <strong>200 feet of conductor</strong> in a 1-phase or DC circuit. The NEC recommends keeping voltage drop at or below <strong>3.0%</strong> on individual branch circuits and <strong>5.0%</strong> total across feeder plus branch wiring.
+          </p>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            Voltage drop hits 12V and 24V DC systems hardest: a 1.17V loss barely matters on a 240V circuit (0.49%), but on a 12V RV battery circuit it equals nearly 10% lost voltage—often forcing an upsize from 8 AWG to 2 AWG.
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+            03. 60°C, 75°C &amp; 90°C Ratings + The 125% Continuous Rule
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            Residential <strong>NM-B (Romex)</strong> cable is restricted to the <strong>60°C column</strong> of NEC Table 310.16 even though its internal conductors use 90°C insulation. Individual <strong>THHN/THWN-2</strong> wires in conduit can use the <strong>75°C column</strong> when connected to standard 75°C-rated breakers.
+          </p>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            For loads running continuously for 3+ hours—like Level 2 EV chargers, solar inverters, and space heaters—NEC rules require multiplying current by <strong>125%</strong> for ampacity and breaker selection (a 48A EV charger requires a 60A breaker and 60A+ wire).
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-3">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
+            04. Copper vs. Aluminum Wire &amp; Safe Terminations
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            Copper carries more current per square millimeter and fits inside standard 15A–60A branch-circuit receptacles and EVSE terminals (most EV chargers require copper-only lugs). For <strong>100A–200A subpanel feeders</strong>, modern <strong>AA-8000 series aluminum</strong> SER or XHHW-2 saves substantial cost.
+          </p>
+          <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+            When installing aluminum feeders, always verify that every lug and breaker terminal is stamped <strong>AL/CU</strong>, apply UL-listed anti-oxidant compound where specified by the manufacturer, and tighten connections using a calibrated torque wrench.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions (6 High-Intent US FAQs) -->
+    <section id="faq-section" class="border-t border-slate-200 dark:border-slate-800 pt-10 pb-4 space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 text-balance">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Answers to the most common US National Electrical Code wire sizing questions.
+        </p>
+      </div>
+
+      <div class="space-y-3 max-w-4xl">
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group" open>
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>What wire size do I need for a 48A or 40A Level 2 EV charger?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            Under NEC 625.41, EV chargers are continuous loads requiring 125% sizing. A <strong>48A hardwired charger</strong> needs a 60A circuit, typically wired with <strong>6 AWG copper THHN/THWN-2</strong> in conduit (65A at 75°C) or 4 AWG copper NM-B Romex (6 AWG NM-B is only rated 55A at 60°C). A <strong>40A charger</strong> needs a 50A circuit, wired with <strong>8 AWG copper THHN</strong> in conduit (50A at 75°C) or 6 AWG copper NM-B Romex (55A at 60°C).
+          </div>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>Why does the NEC require multiplying continuous loads like EV chargers by 125%?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            A continuous load draws full current for 3 hours or more (such as EV charging, electric water heating, or solar inverter export). Standard breakers and wire terminals accumulate heat over multi-hour runs, so NEC 210.19(A)(1) and 215.2(A)(1) require sizing ampacity and overcurrent protection to 125% of the continuous current—meaning an 80% maximum continuous load on the breaker.
+          </div>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>What is the maximum allowable voltage drop under the National Electrical Code (NEC)?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            NEC Informational Notes in 210.19(A) and 215.2(A)(2) recommend keeping voltage drop at or below <strong>3.0% on branch circuits</strong> and <strong>5.0% combined</strong> across feeder plus branch circuits. While advisory for most general wiring, some local amendments, energy codes, and sensitive equipment manuals treat 3% or 5% as mandatory.
+          </div>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>When should I use Aluminum wire instead of Copper for a subpanel feeder?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            For 50A to 200A+ subpanel feeders (like detached garages, workshops, or ADUs), modern AA-8000 aluminum SER or XHHW-2 cable offers major material savings over copper. Just upsize the aluminum gauge by 1 to 2 AWG sizes compared to copper, and terminate on AL/CU-rated lugs torqued to specification.
+          </div>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>Can I use the 90°C ampacity column for THHN wire on a standard residential breaker?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            Typically no. Per NEC 110.14(C), final conductor ampacity cannot exceed the temperature rating of the connected breaker or terminal—almost always <strong>75°C</strong> (or 60°C on older ≤100A equipment). You can use the 90°C column of Table 310.16 as your starting value when applying ambient temperature or conduit fill derating multipliers, as long as the final ampacity does not exceed the 75°C rating.
+          </div>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>How do I convert US AWG wire sizes to metric square millimeters (mm²)?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            AWG uses an inverse logarithmic diameter scale, while IEC metric sizing uses exact cross-sectional area in mm². Key NEC Chapter 9 Table 8 equivalents: <strong>14 AWG = 2.08 mm²</strong>, <strong>12 AWG = 3.31 mm²</strong>, <strong>10 AWG = 5.26 mm²</strong>, <strong>8 AWG = 8.37 mm²</strong>, <strong>6 AWG = 13.30 mm²</strong>, <strong>4 AWG = 21.15 mm²</strong>, <strong>2 AWG = 33.62 mm²</strong>, and <strong>1/0 AWG = 53.49 mm²</strong>.
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <a href="https://mohit-tools.com/" class="font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+            Home
+          </a>
+          <button
+            id="btn-privacy-policy"
+            type="button"
+            class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+          >
+            Privacy Policy
+          </button>
+          <a href="#guide-section" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+            NEC Guide
+          </a>
+          <a href="#faq-section" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+            FAQs
+          </a>
+        </div>
+
+        <a
+          href="https://www.buymeacoffee.com/crushedcorsair"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="no-print inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-display font-bold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+        >
+          <span aria-hidden="true">☕</span>
+          <span>Buy Me a Coffee</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-4xl">
+        <strong>Disclaimer:</strong> For estimation and educational reference only; always verify final conductor sizing with a licensed electrician and your local AHJ (Authority Having Jurisdiction). All calculations execute 100% locally in your browser with zero tracking.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast-notification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold"
+  >
+    Copied!
+  </div>
+
+  <!-- Minimal Cookie Consent Bar (AdSense compliant, persisted in localStorage) -->
+  <div
+    id="cookie-banner"
+    role="region"
+    aria-label="Cookie consent"
+    class="hidden fixed bottom-0 inset-x-0 z-50 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm shadow-lg"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        This site stores your theme preference locally and may use cookies for standard analytics or AdSense ad delivery. Your wire sizing inputs stay 100% in your browser.
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="cookie-decline"
+          type="button"
+          class="h-9 px-3.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors whitespace-nowrap"
+        >
+          Decline
+        </button>
+        <button
+          id="cookie-accept"
+          type="button"
+          class="h-9 px-4 rounded-lg bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-amber-400 text-xs font-semibold transition-colors whitespace-nowrap"
+        >
+          Accept
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Dialog -->
+  <dialog
+    id="privacy-modal"
+    aria-labelledby="privacy-modal-title"
+    class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 max-w-lg w-[calc(100%-2rem)] shadow-xl backdrop:bg-slate-950/60"
+  >
+    <div class="p-6 space-y-4">
+      <div class="flex items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-3">
+        <h2 id="privacy-modal-title" class="font-display text-lg font-bold">Privacy Policy</h2>
+        <button
+          id="privacy-modal-close"
+          type="button"
+          aria-label="Close privacy policy"
+          class="h-8 w-8 inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="text-sm text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed">
+        <p>
+          <strong>Zero Server-Side Calculation Tracking:</strong> All NEC ampacity lookups, derating multipliers, and voltage drop calculations run exclusively inside your browser using client-side JavaScript. No circuit parameters are transmitted to or stored on any server.
+        </p>
+        <p>
+          <strong>Local Storage:</strong> Your light/dark theme choice and cookie consent selection are saved strictly in your browser's <code>localStorage</code>. Shareable links encode parameters only in the URL query string when you click "Copy Shareable Link".
+        </p>
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button
+          id="privacy-modal-done"
+          type="button"
+          class="h-9 px-4 rounded-lg bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 text-xs font-semibold"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Pure NEC Calculation Engine (Tested directly via node:test) -->
+  <script id="nec-engine">
+    (function (root) {
+      'use strict';
+
+      // Exact verified NEC Table 310.16 (30°C ambient) & Chapter 9 Table 8 (75°C DC Ω/kft)
+      var NEC_WIRE_DATA = [
+        { size: '14 AWG',   cmil: 4110,   mm2: 2.08,   cuAmp: { 60: 15,  75: 20,  90: 25  }, cuMaxOcpd: 15,   alAmp: null,                         alMaxOcpd: null, cuOhmKft: 3.14,   alOhmKft: null   },
+        { size: '12 AWG',   cmil: 6530,   mm2: 3.31,   cuAmp: { 60: 20,  75: 25,  90: 30  }, cuMaxOcpd: 20,   alAmp: { 60: 15,  75: 20,  90: 25  }, alMaxOcpd: 15,   cuOhmKft: 1.98,   alOhmKft: 3.25   },
+        { size: '10 AWG',   cmil: 10380,  mm2: 5.26,   cuAmp: { 60: 30,  75: 35,  90: 40  }, cuMaxOcpd: 30,   alAmp: { 60: 25,  75: 30,  90: 35  }, alMaxOcpd: 25,   cuOhmKft: 1.24,   alOhmKft: 2.04   },
+        { size: '8 AWG',    cmil: 16510,  mm2: 8.37,   cuAmp: { 60: 40,  75: 50,  90: 55  }, cuMaxOcpd: null, alAmp: { 60: 30,  75: 40,  90: 45  }, alMaxOcpd: null, cuOhmKft: 0.778,  alOhmKft: 1.28   },
+        { size: '6 AWG',    cmil: 26240,  mm2: 13.30,  cuAmp: { 60: 55,  75: 65,  90: 75  }, cuMaxOcpd: null, alAmp: { 60: 40,  75: 50,  90: 55  }, alMaxOcpd: null, cuOhmKft: 0.491,  alOhmKft: 0.808  },
+        { size: '4 AWG',    cmil: 41740,  mm2: 21.15,  cuAmp: { 60: 70,  75: 85,  90: 95  }, cuMaxOcpd: null, alAmp: { 60: 55,  75: 65,  90: 75  }, alMaxOcpd: null, cuOhmKft: 0.308,  alOhmKft: 0.508  },
+        { size: '3 AWG',    cmil: 52620,  mm2: 26.67,  cuAmp: { 60: 85,  75: 100, 90: 115 }, cuMaxOcpd: null, alAmp: { 60: 65,  75: 75,  90: 85  }, alMaxOcpd: null, cuOhmKft: 0.245,  alOhmKft: 0.403  },
+        { size: '2 AWG',    cmil: 66360,  mm2: 33.62,  cuAmp: { 60: 95,  75: 115, 90: 130 }, cuMaxOcpd: null, alAmp: { 60: 75,  75: 90,  90: 100 }, alMaxOcpd: null, cuOhmKft: 0.194,  alOhmKft: 0.319  },
+        { size: '1 AWG',    cmil: 83690,  mm2: 42.41,  cuAmp: { 60: 110, 75: 130, 90: 145 }, cuMaxOcpd: null, alAmp: { 60: 85,  75: 100, 90: 115 }, alMaxOcpd: null, cuOhmKft: 0.154,  alOhmKft: 0.253  },
+        { size: '1/0 AWG',  cmil: 105600, mm2: 53.49,  cuAmp: { 60: 125, 75: 150, 90: 170 }, cuMaxOcpd: null, alAmp: { 60: 100, 75: 120, 90: 135 }, alMaxOcpd: null, cuOhmKft: 0.122,  alOhmKft: 0.201  },
+        { size: '2/0 AWG',  cmil: 133100, mm2: 67.43,  cuAmp: { 60: 145, 75: 175, 90: 195 }, cuMaxOcpd: null, alAmp: { 60: 115, 75: 135, 90: 150 }, alMaxOcpd: null, cuOhmKft: 0.0967, alOhmKft: 0.159  },
+        { size: '3/0 AWG',  cmil: 167800, mm2: 85.01,  cuAmp: { 60: 165, 75: 200, 90: 225 }, cuMaxOcpd: null, alAmp: { 60: 130, 75: 155, 90: 175 }, alMaxOcpd: null, cuOhmKft: 0.0766, alOhmKft: 0.126  },
+        { size: '4/0 AWG',  cmil: 211600, mm2: 107.2,  cuAmp: { 60: 195, 75: 230, 90: 260 }, cuMaxOcpd: null, alAmp: { 60: 150, 75: 180, 90: 205 }, alMaxOcpd: null, cuOhmKft: 0.0608, alOhmKft: 0.100  },
+        { size: '250 kcmil',cmil: 250000, mm2: 126.7,  cuAmp: { 60: 215, 75: 255, 90: 290 }, cuMaxOcpd: null, alAmp: { 60: 170, 75: 205, 90: 230 }, alMaxOcpd: null, cuOhmKft: 0.0515, alOhmKft: 0.0847 },
+        { size: '300 kcmil',cmil: 300000, mm2: 152.0,  cuAmp: { 60: 240, 75: 285, 90: 320 }, cuMaxOcpd: null, alAmp: { 60: 190, 75: 230, 90: 255 }, alMaxOcpd: null, cuOhmKft: 0.0429, alOhmKft: 0.0707 },
+        { size: '350 kcmil',cmil: 350000, mm2: 177.3,  cuAmp: { 60: 260, 75: 310, 90: 350 }, cuMaxOcpd: null, alAmp: { 60: 210, 75: 250, 90: 280 }, alMaxOcpd: null, cuOhmKft: 0.0367, alOhmKft: 0.0605 },
+        { size: '400 kcmil',cmil: 400000, mm2: 202.7,  cuAmp: { 60: 280, 75: 335, 90: 380 }, cuMaxOcpd: null, alAmp: { 60: 225, 75: 270, 90: 305 }, alMaxOcpd: null, cuOhmKft: 0.0321, alOhmKft: 0.0529 },
+        { size: '500 kcmil',cmil: 500000, mm2: 253.4,  cuAmp: { 60: 320, 75: 380, 90: 430 }, cuMaxOcpd: null, alAmp: { 60: 260, 75: 310, 90: 350 }, alMaxOcpd: null, cuOhmKft: 0.0258, alOhmKft: 0.0424 }
+      ];
+
+      var AMBIENT_FACTORS = {
+        '30': { cu: 1.00, al: 1.00 },
+        '35': { cu: 0.91, al: 0.94 },
+        '40': { cu: 0.82, al: 0.88 },
+        '45': { cu: 0.71, al: 0.82 }
+      };
+
+      var CONDUIT_FACTORS = {
+        '3': 1.00,
+        '6': 0.80,
+        '9': 0.70
+      };
+
+      function getTempFactor(ambientKey, material) {
+        var entry = AMBIENT_FACTORS[String(ambientKey)] || AMBIENT_FACTORS['30'];
+        return material === 'al' ? entry.al : entry.cu;
+      }
+
+      function getConduitFactor(conduitKey) {
+        return CONDUIT_FACTORS[String(conduitKey)] || 1.00;
+      }
+
+      function evaluateConductor(wire, params) {
+        var mat = params.material === 'al' ? 'al' : 'cu';
+        var ampMap = mat === 'al' ? wire.alAmp : wire.cuAmp;
+        var ohmKft = mat === 'al' ? wire.alOhmKft : wire.cuOhmKft;
+        if (!ampMap || ohmKft === null) return null;
+
+        var tempRating = Number(params.tempRating) || 75;
+        var baseAmpacity = ampMap[tempRating] || ampMap[75];
+        var tempFactor = getTempFactor(params.ambient, mat);
+        var conduitFactor = getConduitFactor(params.conduit);
+        var deratedAmpacity = baseAmpacity * tempFactor * conduitFactor;
+
+        var maxOcpd = mat === 'al' ? wire.alMaxOcpd : wire.cuMaxOcpd;
+        var ocpdCapped = maxOcpd !== null && deratedAmpacity > maxOcpd;
+        var effectiveAmpacity = maxOcpd !== null ? Math.min(deratedAmpacity, maxOcpd) : deratedAmpacity;
+
+        var loadAmps = params.amps;
+        var requiredAmps = params.continuous ? loadAmps * 1.25 : loadAmps;
+        var lengthFt = params.lengthFt;
+        var sourceVolts = params.voltage;
+        var isThreePhase = params.phase === '3p';
+        var factor = isThreePhase ? 1.732 : 2;
+
+        var vdVolts = (factor * lengthFt * loadAmps * ohmKft) / 1000;
+        var vdPercent = (vdVolts / sourceVolts) * 100;
+        var loadVolts = Math.max(0, sourceVolts - vdVolts);
+        var powerLossW = isThreePhase ? 1.732 * vdVolts * loadAmps : vdVolts * loadAmps;
+
+        var passesAmpacity = effectiveAmpacity >= requiredAmps - 1e-9;
+        var passesVd = vdPercent <= params.maxVdTarget + 1e-9;
+
+        return {
+          size: wire.size,
+          cmil: wire.cmil,
+          mm2: wire.mm2,
+          material: mat,
+          ohmKft: ohmKft,
+          baseAmpacity: baseAmpacity,
+          deratedAmpacity: deratedAmpacity,
+          effectiveAmpacity: effectiveAmpacity,
+          maxOcpd: maxOcpd,
+          ocpdCapped: ocpdCapped,
+          requiredAmps: requiredAmps,
+          vdVolts: vdVolts,
+          vdPercent: vdPercent,
+          loadVolts: loadVolts,
+          powerLossW: powerLossW,
+          passesAmpacity: passesAmpacity,
+          passesVd: passesVd,
+          passesBoth: passesAmpacity && passesVd
+        };
+      }
+
+      function calculateWireRecommendation(rawParams) {
+        var params = {
+          voltage: Math.max(1, Number(rawParams.voltage) || 240),
+          phase: rawParams.phase === '3p' ? '3p' : (rawParams.phase === 'dc' ? 'dc' : '1p'),
+          amps: Math.max(0.1, Number(rawParams.amps) || 48),
+          lengthFt: Math.max(0.5, Number(rawParams.lengthFt) || 75),
+          material: rawParams.material === 'al' ? 'al' : 'cu',
+          tempRating: [60, 75, 90].indexOf(Number(rawParams.tempRating)) !== -1 ? Number(rawParams.tempRating) : 75,
+          continuous: Boolean(rawParams.continuous),
+          maxVdTarget: Number(rawParams.maxVdTarget) === 5 ? 5 : 3,
+          ambient: String(rawParams.ambient || '30'),
+          conduit: String(rawParams.conduit || '3')
+        };
+
+        var evaluations = [];
+        for (var i = 0; i < NEC_WIRE_DATA.length; i++) {
+          var ev = evaluateConductor(NEC_WIRE_DATA[i], params);
+          if (ev) evaluations.push(ev);
+        }
+
+        var ampacityOnlyIndex = -1;
+        var recommendedIndex = -1;
+
+        for (var j = 0; j < evaluations.length; j++) {
+          if (ampacityOnlyIndex === -1 && evaluations[j].passesAmpacity) {
+            ampacityOnlyIndex = j;
+          }
+          if (recommendedIndex === -1 && evaluations[j].passesBoth) {
+            recommendedIndex = j;
+          }
+        }
+
+        var exceedsMax = recommendedIndex === -1;
+        var displayIndex = exceedsMax ? evaluations.length - 1 : recommendedIndex;
+        var recommended = evaluations[displayIndex];
+        var ampacityMin = ampacityOnlyIndex !== -1 ? evaluations[ampacityOnlyIndex] : null;
+
+        var governingReason = 'ampacity';
+        if (exceedsMax) {
+          governingReason = 'exceeds';
+        } else if (ampacityMin && recommendedIndex > ampacityOnlyIndex) {
+          governingReason = 'voltage_drop';
+        }
+
+        // 3-Size Neighbor Comparison window
+        var startIdx = displayIndex - 1;
+        if (startIdx < 0) startIdx = 0;
+        if (startIdx + 3 > evaluations.length) {
+          startIdx = Math.max(0, evaluations.length - 3);
+        }
+        var neighbors = evaluations.slice(startIdx, startIdx + 3);
+
+        return {
+          params: params,
+          tempFactor: getTempFactor(params.ambient, params.material),
+          conduitFactor: getConduitFactor(params.conduit),
+          combinedFactor: getTempFactor(params.ambient, params.material) * getConduitFactor(params.conduit),
+          requiredAmps: params.continuous ? params.amps * 1.25 : params.amps,
+          recommended: recommended,
+          ampacityMin: ampacityMin,
+          exceedsMax: exceedsMax,
+          governingReason: governingReason,
+          neighbors: neighbors,
+          evaluations: evaluations
+        };
+      }
+
+      root.NECWireCalculator = {
+        NEC_WIRE_DATA: NEC_WIRE_DATA,
+        AMBIENT_FACTORS: AMBIENT_FACTORS,
+        CONDUIT_FACTORS: CONDUIT_FACTORS,
+        getTempFactor: getTempFactor,
+        getConduitFactor: getConduitFactor,
+        evaluateConductor: evaluateConductor,
+        calculateWireRecommendation: calculateWireRecommendation
+      };
+    })(typeof globalThis !== 'undefined' ? globalThis : window);
+  </script>
+
+  <!-- UI Controller & Event Hydration -->
+  <script>
+    (function () {
+      'use strict';
+
+      var calcApi = window.NECWireCalculator;
+
+      var PRESETS = {
+        ev48: {
+          label: 'Level 2 EV Charger (48A)',
+          system: '240_1p',
+          voltage: 240,
+          phase: '1p',
+          amps: 48,
+          lengthFt: 75,
+          material: 'cu',
+          tempRating: 75,
+          continuous: true,
+          maxVdTarget: 3,
+          ambient: '30',
+          conduit: '3'
+        },
+        ev40: {
+          label: 'Level 2 EV Charger (40A)',
+          system: '240_1p',
+          voltage: 240,
+          phase: '1p',
+          amps: 40,
+          lengthFt: 50,
+          material: 'cu',
+          tempRating: 75,
+          continuous: true,
+          maxVdTarget: 3,
+          ambient: '30',
+          conduit: '3'
+        },
+        sub100: {
+          label: '100A Subpanel Feeder',
+          system: '240_1p',
+          voltage: 240,
+          phase: '1p',
+          amps: 100,
+          lengthFt: 120,
+          material: 'al',
+          tempRating: 75,
+          continuous: false,
+          maxVdTarget: 3,
+          ambient: '30',
+          conduit: '3'
+        },
+        main200: {
+          label: '200A Main / Subpanel',
+          system: '240_1p',
+          voltage: 240,
+          phase: '1p',
+          amps: 200,
+          lengthFt: 100,
+          material: 'al',
+          tempRating: 75,
+          continuous: false,
+          maxVdTarget: 3,
+          ambient: '30',
+          conduit: '3'
+        },
+        solar12: {
+          label: '12V / 24V RV & Solar',
+          system: '12_dc',
+          voltage: 12,
+          phase: 'dc',
+          amps: 30,
+          lengthFt: 25,
+          material: 'cu',
+          tempRating: 75,
+          continuous: true,
+          maxVdTarget: 3,
+          ambient: '30',
+          conduit: '3'
+        },
+        landscape: {
+          label: 'Landscape Lighting',
+          system: '12_dc',
+          voltage: 12,
+          phase: 'dc',
+          amps: 15,
+          lengthFt: 150,
+          material: 'cu',
+          tempRating: 60,
+          continuous: false,
+          maxVdTarget: 5,
+          ambient: '30',
+          conduit: '3'
+        }
+      };
+
+      var SYSTEM_MAP = {
+        '12_dc': { voltage: 12, phase: 'dc' },
+        '24_dc': { voltage: 24, phase: 'dc' },
+        '48_dc': { voltage: 48, phase: 'dc' },
+        '120_1p': { voltage: 120, phase: '1p' },
+        '208_1p': { voltage: 208, phase: '1p' },
+        '208_3p': { voltage: 208, phase: '3p' },
+        '240_1p': { voltage: 240, phase: '1p' },
+        '277_1p': { voltage: 277, phase: '1p' },
+        '480_3p': { voltage: 480, phase: '3p' }
+      };
+
+      var state = Object.assign({ activePreset: 'ev48' }, PRESETS.ev48);
+
+      // DOM References
+      var els = {
+        themeToggle: document.getElementById('theme-toggle'),
+        themeLabel: document.getElementById('theme-label'),
+        inputSystem: document.getElementById('input-system'),
+        customVoltagePanel: document.getElementById('custom-voltage-panel'),
+        inputCustomV: document.getElementById('input-custom-v'),
+        inputCustomPhase: document.getElementById('input-custom-phase'),
+        inputAmps: document.getElementById('input-amps'),
+        inputAmpsSlider: document.getElementById('input-amps-slider'),
+        errorAmps: document.getElementById('error-amps'),
+        inputLength: document.getElementById('input-length'),
+        errorLength: document.getElementById('error-length'),
+        loopLengthReadout: document.getElementById('loop-length-readout'),
+        matCu: document.getElementById('mat-cu'),
+        matAl: document.getElementById('mat-al'),
+        inputTemp: document.getElementById('input-temp'),
+        inputContinuous: document.getElementById('input-continuous'),
+        continuousKnob: document.getElementById('continuous-knob'),
+        designAmpsInline: document.getElementById('design-amps-inline'),
+        operatingAmpsInline: document.getElementById('operating-amps-inline'),
+        vd3: document.getElementById('vd-3'),
+        vd5: document.getElementById('vd-5'),
+        inputAmbient: document.getElementById('input-ambient'),
+        inputConduit: document.getElementById('input-conduit'),
+        deratingSummaryFactor: document.getElementById('derating-summary-factor'),
+        activePresetLabel: document.getElementById('active-preset-label'),
+        solarDcToggleWrap: document.getElementById('solar-dc-toggle-wrap'),
+        warning90c: document.getElementById('warning-90c'),
+        heroWireSize: document.getElementById('hero-wire-size'),
+        heroMetalMetric: document.getElementById('hero-metal-metric'),
+        heroStatusBadge: document.getElementById('hero-status-badge'),
+        heroStatusText: document.getElementById('hero-status-text'),
+        governingBanner: document.getElementById('governing-banner'),
+        governingText: document.getElementById('governing-text'),
+        metricVdPct: document.getElementById('metric-vd-pct'),
+        metricVdVolts: document.getElementById('metric-vd-volts'),
+        metricLoadV: document.getElementById('metric-load-v'),
+        metricSourceV: document.getElementById('metric-source-v'),
+        metricAmpacity: document.getElementById('metric-ampacity'),
+        metricReqAmps: document.getElementById('metric-req-amps'),
+        metricLossW: document.getElementById('metric-loss-w'),
+        metricOhmKft: document.getElementById('metric-ohm-kft'),
+        necExtraNotes: document.getElementById('nec-extra-notes'),
+        svgCrossSection: document.getElementById('wire-cross-section-svg'),
+        svgCmilLabel: document.getElementById('svg-cmil-label'),
+        svgCrossCaption: document.getElementById('svg-cross-caption'),
+        gaugeVdReadout: document.getElementById('gauge-vd-readout'),
+        gaugeMarker: document.getElementById('gauge-marker'),
+        gaugeCaption: document.getElementById('gauge-caption'),
+        tableMetaSummary: document.getElementById('table-meta-summary'),
+        comparisonTbody: document.getElementById('comparison-tbody'),
+        metalAltTitle: document.getElementById('metal-alt-title'),
+        metalAltBody: document.getElementById('metal-alt-body'),
+        metalAltNote: document.getElementById('metal-alt-note'),
+        btnSwitchMetal: document.getElementById('btn-switch-metal'),
+        necTableSearch: document.getElementById('nec-table-search'),
+        necTableCount: document.getElementById('nec-table-count'),
+        necFullTbody: document.getElementById('nec-full-tbody'),
+        btnCopyLink: document.getElementById('btn-copy-link'),
+        btnPrint: document.getElementById('btn-print'),
+        btnReset: document.getElementById('btn-reset'),
+        toast: document.getElementById('toast-notification'),
+        cookieBanner: document.getElementById('cookie-banner'),
+        cookieAccept: document.getElementById('cookie-accept'),
+        cookieDecline: document.getElementById('cookie-decline'),
+        btnPrivacyPolicy: document.getElementById('btn-privacy-policy'),
+        privacyModal: document.getElementById('privacy-modal'),
+        privacyModalClose: document.getElementById('privacy-modal-close'),
+        privacyModalDone: document.getElementById('privacy-modal-done')
+      };
+
+      // --- Theme Management ---
+      function syncThemeUI() {
+        var isDark = document.documentElement.classList.contains('dark');
+        els.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      }
+      syncThemeUI();
+
+      els.themeToggle.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeUI();
+        renderAll();
+      });
+
+      // --- Cookie Consent ---
+      function initCookieBanner() {
+        try {
+          var consent = localStorage.getItem('mohit_tools_cookie_consent');
+          if (!consent) {
+            els.cookieBanner.classList.remove('hidden');
+          }
+        } catch (e) {
+          els.cookieBanner.classList.remove('hidden');
+        }
+      }
+      function dismissCookieBanner(choice) {
+        try {
+          localStorage.setItem('mohit_tools_cookie_consent', choice);
+        } catch (e) {}
+        els.cookieBanner.classList.add('hidden');
+      }
+      els.cookieAccept.addEventListener('click', function () { dismissCookieBanner('accepted'); });
+      els.cookieDecline.addEventListener('click', function () { dismissCookieBanner('declined'); });
+      initCookieBanner();
+
+      // --- Privacy Policy Modal ---
+      els.btnPrivacyPolicy.addEventListener('click', function () {
+        if (typeof els.privacyModal.showModal === 'function') {
+          els.privacyModal.showModal();
+        }
+      });
+      els.privacyModalClose.addEventListener('click', function () { els.privacyModal.close(); });
+      els.privacyModalDone.addEventListener('click', function () { els.privacyModal.close(); });
+      els.privacyModal.addEventListener('click', function (e) {
+        if (e.target === els.privacyModal) els.privacyModal.close();
+      });
+
+      // --- Toast Helper ---
+      var toastTimer = null;
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.remove('opacity-0', 'translate-y-2');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+          els.toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      // --- Query Parameter Hydration ---
+      function hydrateFromUrl() {
+        var qs = new URLSearchParams(window.location.search);
+        if (!qs.toString()) return;
+
+        var customFlag = false;
+        var vParam = qs.get('v');
+        var phParam = qs.get('ph');
+
+        if (vParam !== null && !isNaN(Number(vParam)) && Number(vParam) > 0) {
+          var vNum = Number(vParam);
+          var matchedKey = null;
+          Object.keys(SYSTEM_MAP).forEach(function (key) {
+            var item = SYSTEM_MAP[key];
+            if (item.voltage === vNum) {
+              if (!phParam || item.phase === phParam) {
+                if (!matchedKey) matchedKey = key;
+              }
+            }
+          });
+          if (matchedKey && (!phParam || SYSTEM_MAP[matchedKey].phase === phParam)) {
+            state.system = matchedKey;
+            state.voltage = SYSTEM_MAP[matchedKey].voltage;
+            state.phase = SYSTEM_MAP[matchedKey].phase;
+          } else {
+            state.system = 'custom';
+            state.voltage = vNum;
+            state.phase = (phParam === '3p' || phParam === 'dc') ? phParam : '1p';
+            customFlag = true;
+          }
+          state.activePreset = null;
+        }
+
+        if (qs.get('a') !== null && !isNaN(Number(qs.get('a'))) && Number(qs.get('a')) > 0) {
+          state.amps = Number(qs.get('a'));
+          state.activePreset = null;
+        }
+        if (qs.get('len') !== null && !isNaN(Number(qs.get('len'))) && Number(qs.get('len')) > 0) {
+          state.lengthFt = Number(qs.get('len'));
+          state.activePreset = null;
+        }
+        if (qs.get('mat') === 'al' || qs.get('mat') === 'cu') {
+          state.material = qs.get('mat');
+          state.activePreset = null;
+        }
+        if (qs.get('temp') && ['60', '75', '90'].indexOf(qs.get('temp')) !== -1) {
+          state.tempRating = Number(qs.get('temp'));
+          state.activePreset = null;
+        }
+        if (qs.get('cont') !== null) {
+          var c = qs.get('cont');
+          state.continuous = (c === '1' || c === 'true');
+          state.activePreset = null;
+        }
+        if (qs.get('vd') === '5' || qs.get('vd') === '3') {
+          state.maxVdTarget = Number(qs.get('vd'));
+          state.activePreset = null;
+        }
+        if (qs.get('amb') && ['30', '35', '40', '45'].indexOf(qs.get('amb')) !== -1) {
+          state.ambient = qs.get('amb');
+        }
+        if (qs.get('cond') && ['3', '6', '9'].indexOf(qs.get('cond')) !== -1) {
+          state.conduit = qs.get('cond');
+        }
+        if (customFlag) {
+          state.label = 'Custom Circuit';
+        } else if (!state.activePreset) {
+          state.label = 'Shared Configuration';
+        }
+      }
+
+      // --- Sync Form Controls From State ---
+      function syncControlsFromState() {
+        els.inputSystem.value = state.system;
+        if (state.system === 'custom') {
+          els.customVoltagePanel.classList.remove('hidden');
+          els.inputCustomV.value = state.voltage;
+          els.inputCustomPhase.value = state.phase;
+        } else {
+          els.customVoltagePanel.classList.add('hidden');
+        }
+
+        els.inputAmps.value = state.amps;
+        els.inputAmpsSlider.value = Math.min(400, Math.max(1, state.amps));
+        els.inputLength.value = state.lengthFt;
+        els.loopLengthReadout.textContent = (state.lengthFt * 2).toFixed(0);
+
+        // Material segmented styling
+        var isCu = state.material === 'cu';
+        els.matCu.setAttribute('aria-pressed', String(isCu));
+        els.matAl.setAttribute('aria-pressed', String(!isCu));
+        els.matCu.className = 'mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+          (isCu
+            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-700'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100');
+        els.matAl.className = 'mat-btn h-10 px-3 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+          (!isCu
+            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-700'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100');
+
+        els.inputTemp.value = String(state.tempRating);
+
+        // Continuous switch
+        els.inputContinuous.setAttribute('aria-checked', String(state.continuous));
+        if (state.continuous) {
+          els.inputContinuous.classList.remove('bg-slate-300', 'dark:bg-slate-700');
+          els.inputContinuous.classList.add('bg-amber-600');
+          els.continuousKnob.classList.add('translate-x-5');
+          els.continuousKnob.classList.remove('translate-x-0');
+        } else {
+          els.inputContinuous.classList.add('bg-slate-300', 'dark:bg-slate-700');
+          els.inputContinuous.classList.remove('bg-amber-600');
+          els.continuousKnob.classList.remove('translate-x-5');
+          els.continuousKnob.classList.add('translate-x-0');
+        }
+
+        // VD Target segmented styling
+        var is3 = state.maxVdTarget === 3;
+        els.vd3.setAttribute('aria-pressed', String(is3));
+        els.vd5.setAttribute('aria-pressed', String(!is3));
+        els.vd3.className = 'vd-btn min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+          (is3
+            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-700'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100');
+        els.vd5.className = 'vd-btn min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+          (!is3
+            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-50 shadow-sm border border-slate-200 dark:border-slate-700'
+            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100');
+
+        els.inputAmbient.value = state.ambient;
+        els.inputConduit.value = state.conduit;
+
+        // Preset highlights
+        var presetButtons = document.querySelectorAll('.preset-btn');
+        presetButtons.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-preset') === state.activePreset;
+          if (isActive) {
+            btn.classList.add('border-amber-500', 'dark:border-amber-500', 'ring-1', 'ring-amber-500/40');
+          } else {
+            btn.classList.remove('border-amber-500', 'dark:border-amber-500', 'ring-1', 'ring-amber-500/40');
+          }
+        });
+
+        // Show 12V/24V solar quick toggle when RV/Solar preset active
+        if (state.activePreset === 'solar12') {
+          els.solarDcToggleWrap.classList.remove('hidden');
+          els.solarDcToggleWrap.classList.add('flex');
+          document.querySelectorAll('.solar-v-btn').forEach(function (b) {
+            var active = Number(b.getAttribute('data-solar-v')) === state.voltage;
+            b.className = 'solar-v-btn px-2 py-0.5 rounded font-mono font-semibold text-xs transition-colors ' +
+              (active ? 'bg-amber-500 text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
+          });
+        } else {
+          els.solarDcToggleWrap.classList.add('hidden');
+          els.solarDcToggleWrap.classList.remove('flex');
+        }
+
+        els.activePresetLabel.textContent = state.label || 'Custom Configuration';
+      }
+
+      function renderWireCrossSectionSvg(result) {
+        var isDark = document.documentElement.classList.contains('dark');
+        var rec = result.recommended;
+        var ampMin = result.ampacityMin;
+        var isCu = result.params.material === 'cu';
+
+        var metalFill = isCu ? '#d97706' : '#94a3b8';
+        var metalStroke = isCu ? '#92400e' : '#475569';
+        var textColor = isDark ? '#f8fafc' : '#0f172a';
+        var mutedColor = isDark ? '#94a3b8' : '#64748b';
+        var ringBg = isDark ? '#1e293b' : '#e2e8f0';
+
+        // Radius proportional to sqrt(cmil), scaled to max radius 38px at 500 kcmil
+        function radiusFor(cmil) {
+          var r = 6 + (Math.sqrt(cmil) / Math.sqrt(500000)) * 34;
+          return Math.max(7, Math.min(40, r));
+        }
+
+        var recR = radiusFor(rec.cmil);
+        els.svgCmilLabel.textContent = rec.cmil.toLocaleString('en-US') + ' cmil';
+
+        if (ampMin && ampMin.size !== rec.size && !result.exceedsMax) {
+          var minR = radiusFor(ampMin.cmil);
+          els.svgCrossSection.innerHTML =
+            '<g>' +
+              '<circle cx="90" cy="52" r="' + (minR + 6).toFixed(1) + '" fill="' + ringBg + '" />' +
+              '<circle cx="90" cy="52" r="' + minR.toFixed(1) + '" fill="' + metalFill + '" fill-opacity="0.45" stroke="' + metalStroke + '" stroke-width="1.5" stroke-dasharray="3 2" />' +
+              '<text x="90" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="' + mutedColor + '">' + ampMin.size + ' (Ampacity)</text>' +
+            '</g>' +
+            '<path d="M148 52 L172 52 M166 47 L172 52 L166 57" stroke="' + mutedColor + '" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<g>' +
+              '<circle cx="230" cy="52" r="' + (recR + 7).toFixed(1) + '" fill="' + ringBg + '" />' +
+              '<circle cx="230" cy="52" r="' + recR.toFixed(1) + '" fill="' + metalFill + '" stroke="' + metalStroke + '" stroke-width="2" />' +
+              '<text x="230" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="' + textColor + '">' + rec.size + ' (Selected)</text>' +
+            '</g>';
+          els.svgCrossCaption.textContent = 'Upsized from ' + ampMin.size + ' (' + ampMin.mm2.toFixed(2) + ' mm²) to ' + rec.size + ' (' + rec.mm2.toFixed(2) + ' mm²) for voltage drop.';
+        } else {
+          els.svgCrossSection.innerHTML =
+            '<g>' +
+              '<circle cx="160" cy="50" r="' + (recR + 8).toFixed(1) + '" fill="' + ringBg + '" />' +
+              '<circle cx="160" cy="50" r="' + recR.toFixed(1) + '" fill="' + metalFill + '" stroke="' + metalStroke + '" stroke-width="2" />' +
+              '<text x="160" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="' + textColor + '">' + rec.size + ' · ' + rec.mm2.toFixed(2) + ' mm²</text>' +
+            '</g>';
+          els.svgCrossCaption.textContent = (isCu ? 'Copper' : 'Aluminum') + ' conductor cross-section scaled proportionally to 500 kcmil.';
+        }
+      }
+
+      function renderAll() {
+        syncControlsFromState();
+
+        // Validate inputs cleanly without silently swallowing invalid entries
+        var validAmps = !isNaN(state.amps) && state.amps > 0;
+        var validLength = !isNaN(state.lengthFt) && state.lengthFt > 0;
+
+        if (!validAmps) {
+          els.errorAmps.textContent = 'Enter a load current greater than 0 Amps.';
+          els.errorAmps.classList.remove('hidden');
+          return;
+        } else {
+          els.errorAmps.classList.add('hidden');
+        }
+
+        if (!validLength) {
+          els.errorLength.textContent = 'Enter a one-way run length greater than 0 feet.';
+          els.errorLength.classList.remove('hidden');
+          return;
+        } else {
+          els.errorLength.classList.add('hidden');
+        }
+
+        var result = calcApi.calculateWireRecommendation(state);
+        var rec = result.recommended;
+        var params = result.params;
+        var metalName = params.material === 'al' ? 'Aluminum (AA-8000)' : 'Copper';
+
+        // Inline continuous readout & derating factor
+        els.designAmpsInline.textContent = result.requiredAmps.toFixed(1) + ' A';
+        els.operatingAmpsInline.textContent = params.amps.toFixed(1) + ' A';
+        els.deratingSummaryFactor.textContent = result.combinedFactor.toFixed(2) + '×';
+
+        // 90°C Warning
+        if (params.tempRating === 90) {
+          els.warning90c.classList.remove('hidden');
+        } else {
+          els.warning90c.classList.add('hidden');
+        }
+
+        // Hero values
+        if (result.exceedsMax) {
+          els.heroWireSize.textContent = 'Exceeds 500 kcmil';
+          els.heroMetalMetric.textContent = 'Parallel conductors or higher voltage required (500 kcmil shown below)';
+        } else {
+          els.heroWireSize.textContent = rec.size;
+          els.heroMetalMetric.textContent = metalName + ' · ' + rec.mm2.toFixed(2) + ' mm² · ' + rec.cmil.toLocaleString('en-US') + ' cmil';
+        }
+
+        // Status Badge
+        if (result.exceedsMax || rec.vdPercent > 5.0 || !rec.passesAmpacity) {
+          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+          els.heroStatusText.textContent = result.exceedsMax ? 'Exceeds Single 500 kcmil' : 'Over NEC Limit';
+        } else if (rec.vdPercent > 3.0) {
+          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+          els.heroStatusText.textContent = 'NEC Pass · 3–5% Feeder Range';
+        } else {
+          els.heroStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold tracking-wide whitespace-nowrap shrink-0 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+          els.heroStatusText.textContent = 'NEC Compliant · Within ' + params.maxVdTarget.toFixed(1) + '%';
+        }
+
+        // Governing Banner
+        if (result.governingReason === 'exceeds') {
+          els.governingBanner.className = 'p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-sm text-rose-900 dark:text-rose-100';
+          els.governingText.textContent = 'No single conductor up to 500 kcmil satisfies both ' + result.requiredAmps.toFixed(1) + ' A ampacity and ≤' + params.maxVdTarget.toFixed(1) + '% voltage drop. Consider parallel runs (NEC 310.10(G)) or higher system voltage.';
+        } else if (result.governingReason === 'voltage_drop') {
+          els.governingBanner.className = 'p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70 text-sm text-amber-950 dark:text-amber-100';
+          els.governingText.textContent = 'Governed by Voltage Drop — Upsized from ' + result.ampacityMin.size + ' (ampacity min) to ' + rec.size + ' to keep voltage drop under ' + params.maxVdTarget.toFixed(1) + '%.';
+        } else {
+          els.governingBanner.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-200';
+          els.governingText.textContent = 'Governed by Ampacity — ' + rec.size + ' meets the ' + result.requiredAmps.toFixed(1) + ' A design load with ' + rec.vdPercent.toFixed(2) + '% voltage drop.';
+        }
+
+        // Key Metrics
+        els.metricVdPct.textContent = rec.vdPercent.toFixed(2) + '%';
+        els.metricVdVolts.textContent = rec.vdVolts.toFixed(2) + ' V lost';
+        els.metricLoadV.textContent = rec.loadVolts.toFixed(1) + ' V';
+        els.metricSourceV.textContent = 'of ' + params.voltage + ' V (' + (params.phase === '3p' ? '3-Ph' : params.phase === 'dc' ? 'DC' : '1-Ph') + ')';
+        els.metricAmpacity.textContent = rec.effectiveAmpacity.toFixed(1).replace(/\.0$/, '') + ' A';
+        els.metricReqAmps.textContent = 'Req: ' + result.requiredAmps.toFixed(1).replace(/\.0$/, '') + ' A';
+        els.metricLossW.textContent = rec.powerLossW >= 1000 ? (rec.powerLossW / 1000).toFixed(2) + ' kW' : Math.round(rec.powerLossW) + ' W';
+        els.metricOhmKft.textContent = rec.ohmKft + ' Ω/kft';
+
+        // Extra NEC Notes (240.4(D) cap or 200A residential 83% rule)
+        var notes = [];
+        if (rec.ocpdCapped) {
+          notes.push('NEC 240.4(D) limits maximum overcurrent protection on ' + rec.size + ' ' + metalName + ' to ' + rec.maxOcpd + ' A (table/derated ampacity: ' + rec.deratedAmpacity.toFixed(1) + ' A).');
+        }
+        if (params.material === 'al' && params.amps >= 195 && params.amps <= 205 && params.voltage === 240) {
+          notes.push('Note: General NEC Table 310.16 requires 250 kcmil Aluminum (205 A) for a 200 A feeder. For 1-family dwelling main service feeders, NEC 310.12 permits 4/0 AWG Aluminum under the 83% rule.');
+        }
+        if (notes.length > 0) {
+          els.necExtraNotes.textContent = notes.join(' ');
+          els.necExtraNotes.classList.remove('hidden');
+        } else {
+          els.necExtraNotes.classList.add('hidden');
+        }
+
+        // Visual SVG & Voltage Drop Gauge
+        renderWireCrossSectionSvg(result);
+
+        var clampedPct = Math.min(8, Math.max(0, rec.vdPercent));
+        var markerLeft = (clampedPct / 8) * 100;
+        els.gaugeMarker.style.left = 'calc(' + markerLeft.toFixed(1) + '% - 2px)';
+        els.gaugeVdReadout.textContent = rec.vdPercent.toFixed(2) + '% / ' + params.maxVdTarget.toFixed(1) + '% Max';
+
+        if (rec.vdPercent <= 3.0) {
+          els.gaugeVdReadout.className = 'text-xs font-mono font-bold tabular-nums text-emerald-700 dark:text-emerald-400';
+          els.gaugeCaption.textContent = 'Within NEC 210.19(A) 3.0% branch circuit recommendation.';
+        } else if (rec.vdPercent <= 5.0) {
+          els.gaugeVdReadout.className = 'text-xs font-mono font-bold tabular-nums text-amber-700 dark:text-amber-400';
+          els.gaugeCaption.textContent = 'Within NEC 215.2(A)(2) 5.0% feeder + branch limit, but exceeds 3.0% branch target.';
+        } else {
+          els.gaugeVdReadout.className = 'text-xs font-mono font-bold tabular-nums text-rose-700 dark:text-rose-400';
+          els.gaugeCaption.textContent = 'Exceeds 5.0% NEC total voltage drop guideline.';
+        }
+
+        // 3-Size Neighbor Comparison Table
+        els.tableMetaSummary.textContent = params.tempRating + '°C · ' + (params.material === 'cu' ? 'Copper' : 'Aluminum') + ' · ' + params.lengthFt + ' ft';
+        var rowsHtml = '';
+        result.neighbors.forEach(function (row) {
+          var isRec = row.size === rec.size && !result.exceedsMax;
+          var statusText = '';
+          var statusClass = '';
+
+          if (!row.passesAmpacity && !row.passesVd) {
+            statusText = 'Too Small & Over ' + params.maxVdTarget + '%';
+            statusClass = 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800';
+          } else if (!row.passesAmpacity) {
+            statusText = 'Ampacity Too Low';
+            statusClass = 'text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800';
+          } else if (!row.passesVd) {
+            statusText = 'Over ' + params.maxVdTarget + '% Drop';
+            statusClass = 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800';
+          } else if (isRec) {
+            statusText = 'Optimal';
+            statusClass = 'text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800';
+          } else {
+            statusText = 'Ultra-Low Drop';
+            statusClass = 'text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+          }
+
+          var rowBg = isRec
+            ? 'bg-amber-50/70 dark:bg-amber-950/25'
+            : 'bg-white dark:bg-slate-900';
+
+          rowsHtml +=
+            '<tr class="' + rowBg + '">' +
+              '<td class="py-3.5 px-4 font-mono tabular-nums">' +
+                '<div class="font-bold text-slate-900 dark:text-slate-50">' + row.size + (isRec ? ' <span class="text-[11px] font-sans font-semibold text-amber-700 dark:text-amber-400">(Recommended)</span>' : '') + '</div>' +
+                '<div class="text-xs text-slate-500 dark:text-slate-400">' + row.mm2.toFixed(2) + ' mm²</div>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 font-mono tabular-nums">' +
+                '<div class="font-semibold text-slate-900 dark:text-slate-100">' + row.effectiveAmpacity.toFixed(1).replace(/\.0$/, '') + ' A</div>' +
+                (row.ocpdCapped ? '<div class="text-[11px] text-slate-500 dark:text-slate-400">240.4(D) cap</div>' : '') +
+              '</td>' +
+              '<td class="py-3.5 px-4 font-mono tabular-nums">' +
+                '<div class="font-semibold text-slate-900 dark:text-slate-100">' + row.vdPercent.toFixed(2) + '%</div>' +
+                '<div class="text-xs text-slate-500 dark:text-slate-400">' + row.vdVolts.toFixed(2) + ' V</div>' +
+              '</td>' +
+              '<td class="py-3.5 px-4 font-mono tabular-nums font-medium text-slate-800 dark:text-slate-200">' + row.loadVolts.toFixed(1) + ' V</td>' +
+              '<td class="py-3.5 px-4 font-mono tabular-nums text-slate-700 dark:text-slate-300">' + Math.round(row.powerLossW) + ' W</td>' +
+              '<td class="py-3.5 px-4">' +
+                '<span class="inline-flex items-center px-2.5 py-1 rounded-md border text-xs font-semibold whitespace-nowrap ' + statusClass + '">' + statusText + '</span>' +
+              '</td>' +
+            '</tr>';
+        });
+        els.comparisonTbody.innerHTML = rowsHtml;
+
+        // Opposite Metal Alternative Callout
+        var altMat = params.material === 'cu' ? 'al' : 'cu';
+        var altLabel = altMat === 'al' ? 'Aluminum (AA-8000)' : 'Copper';
+        var altParams = Object.assign({}, params, { material: altMat });
+        var altResult = calcApi.calculateWireRecommendation(altParams);
+
+        els.metalAltTitle.textContent = altLabel + ' Alternative';
+        els.btnSwitchMetal.textContent = 'Switch to ' + (altMat === 'al' ? 'Aluminum' : 'Copper');
+        els.btnSwitchMetal.setAttribute('data-switch-mat', altMat);
+
+        if (altResult.exceedsMax) {
+          els.metalAltBody.textContent = 'In ' + altLabel + ': Exceeds single 500 kcmil conductor limit (' + altResult.recommended.vdPercent.toFixed(2) + '% drop at 500 kcmil).';
+        } else {
+          var altRec = altResult.recommended;
+          els.metalAltBody.innerHTML =
+            'In ' + altLabel + ': <span class="font-mono font-bold text-slate-900 dark:text-slate-50">' + altRec.size + ' (' + altRec.mm2.toFixed(2) + ' mm²)</span> · ' +
+            '<span class="font-mono tabular-nums">' + altRec.vdPercent.toFixed(2) + '% drop (' + altRec.vdVolts.toFixed(2) + ' V)</span> · ' +
+            '<span class="font-mono tabular-nums">' + altRec.effectiveAmpacity.toFixed(1).replace(/\.0$/, '') + ' A ampacity</span>';
+        }
+        els.metalAltNote.textContent = altMat === 'al'
+          ? 'Requires AL/CU-rated terminals, torque verification, and anti-oxidant compound where specified.'
+          : 'Copper allows smaller conduit fill and is required by most EVSE and branch device terminals.';
+      }
+
+      // --- Full NEC Reference Table Render & Filter ---
+      function renderNecReferenceTable(filterText) {
+        var q = (filterText || '').trim().toLowerCase();
+        var filtered = calcApi.NEC_WIRE_DATA.filter(function (row) {
+          if (!q) return true;
+          return row.size.toLowerCase().indexOf(q) !== -1 ||
+            String(row.mm2).indexOf(q) !== -1 ||
+            String(row.cmil).indexOf(q) !== -1 ||
+            String(row.cuAmp[75]).indexOf(q) !== -1 ||
+            (row.alAmp && String(row.alAmp[75]).indexOf(q) !== -1);
+        });
+
+        els.necTableCount.textContent = 'Showing ' + filtered.length + ' of ' + calcApi.NEC_WIRE_DATA.length + ' conductor sizes';
+
+        function fmtOhm(val) {
+          if (val === null || val === undefined) return '—';
+          if (val < 0.1) return val.toFixed(4);
+          if (val < 1) return val.toFixed(3);
+          return val.toFixed(2);
+        }
+
+        var html = '';
+        filtered.forEach(function (w) {
+          html +=
+            '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">' +
+              '<td class="py-2.5 px-3 font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">' + w.size + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">' + w.cmil.toLocaleString('en-US') + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">' + w.mm2.toFixed(2) + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">' + w.cuAmp[60] + 'A</td>' +
+              '<td class="py-2.5 px-3 font-semibold text-amber-700 dark:text-amber-400">' + w.cuAmp[75] + 'A</td>' +
+              '<td class="py-2.5 px-3 text-slate-800 dark:text-slate-200">' + w.cuAmp[90] + 'A</td>' +
+              '<td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">' + fmtOhm(w.cuOhmKft) + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-700 dark:text-slate-300">' + (w.alAmp ? w.alAmp[60] + 'A' : '—') + '</td>' +
+              '<td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-slate-100">' + (w.alAmp ? w.alAmp[75] + 'A' : '—') + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-700 dark:text-slate-300">' + (w.alAmp ? w.alAmp[90] + 'A' : '—') + '</td>' +
+              '<td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">' + fmtOhm(w.alOhmKft) + '</td>' +
+            '</tr>';
+        });
+        if (!filtered.length) {
+          html = '<tr><td colspan="11" class="py-6 text-center font-sans text-sm text-slate-500 dark:text-slate-400">No conductor sizes match "' + filterText.replace(/</g, '&lt;') + '".</td></tr>';
+        }
+        els.necFullTbody.innerHTML = html;
+      }
+
+      // --- Event Listeners ---
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset');
+          if (!PRESETS[key]) return;
+          state = Object.assign({ activePreset: key }, PRESETS[key]);
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.solar-v-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = Number(btn.getAttribute('data-solar-v'));
+          state.voltage = v;
+          state.system = v === 24 ? '24_dc' : '12_dc';
+          renderAll();
+        });
+      });
+
+      els.inputSystem.addEventListener('change', function () {
+        var val = els.inputSystem.value;
+        state.system = val;
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        if (val === 'custom') {
+          state.voltage = Number(els.inputCustomV.value) || 240;
+          state.phase = els.inputCustomPhase.value || '1p';
+        } else if (SYSTEM_MAP[val]) {
+          state.voltage = SYSTEM_MAP[val].voltage;
+          state.phase = SYSTEM_MAP[val].phase;
+        }
+        renderAll();
+      });
+
+      els.inputCustomV.addEventListener('input', function () {
+        var v = Number(els.inputCustomV.value);
+        if (v > 0) {
+          state.voltage = v;
+          state.activePreset = null;
+          state.label = 'Custom Configuration';
+          renderAll();
+        }
+      });
+
+      els.inputCustomPhase.addEventListener('change', function () {
+        state.phase = els.inputCustomPhase.value;
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        renderAll();
+      });
+
+      els.inputAmps.addEventListener('input', function () {
+        state.amps = Number(els.inputAmps.value);
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        renderAll();
+      });
+
+      els.inputAmpsSlider.addEventListener('input', function () {
+        state.amps = Number(els.inputAmpsSlider.value);
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        renderAll();
+      });
+
+      els.inputLength.addEventListener('input', function () {
+        state.lengthFt = Number(els.inputLength.value);
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        renderAll();
+      });
+
+      [els.matCu, els.matAl].forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.material = btn.getAttribute('data-material');
+          state.activePreset = null;
+          state.label = 'Custom Configuration';
+          renderAll();
+        });
+      });
+
+      els.btnSwitchMetal.addEventListener('click', function () {
+        state.material = els.btnSwitchMetal.getAttribute('data-switch-mat') || (state.material === 'cu' ? 'al' : 'cu');
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        renderAll();
+      });
+
+      els.inputTemp.addEventListener('change', function () {
+        state.tempRating = Number(els.inputTemp.value);
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        renderAll();
+      });
+
+      els.inputContinuous.addEventListener('click', function () {
+        state.continuous = !state.continuous;
+        state.activePreset = null;
+        state.label = 'Custom Configuration';
+        renderAll();
+      });
+
+      [els.vd3, els.vd5].forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.maxVdTarget = Number(btn.getAttribute('data-vd'));
+          state.activePreset = null;
+          state.label = 'Custom Configuration';
+          renderAll();
+        });
+      });
+
+      els.inputAmbient.addEventListener('change', function () {
+        state.ambient = els.inputAmbient.value;
+        renderAll();
+      });
+
+      els.inputConduit.addEventListener('change', function () {
+        state.conduit = els.inputConduit.value;
+        renderAll();
+      });
+
+      els.necTableSearch.addEventListener('input', function () {
+        renderNecReferenceTable(els.necTableSearch.value);
+      });
+
+      // Shareable Link
+      els.btnCopyLink.addEventListener('click', function () {
+        var params = new URLSearchParams();
+        params.set('v', String(state.voltage));
+        params.set('ph', state.phase);
+        params.set('a', String(state.amps));
+        params.set('len', String(state.lengthFt));
+        params.set('mat', state.material);
+        params.set('temp', String(state.tempRating));
+        params.set('cont', state.continuous ? '1' : '0');
+        params.set('vd', String(state.maxVdTarget));
+        if (state.ambient !== '30') params.set('amb', state.ambient);
+        if (state.conduit !== '3') params.set('cond', state.conduit);
+
+        var shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+        try {
+          window.history.replaceState(null, '', '?' + params.toString());
+        } catch (e) {}
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            showToast('Copied!');
+          }).catch(function () {
+            fallbackCopy(shareUrl);
+          });
+        } else {
+          fallbackCopy(shareUrl);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied!');
+        } catch (e) {
+          showToast('Link updated in address bar');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Print / Save PDF
+      els.btnPrint.addEventListener('click', function () {
+        window.print();
+      });
+
+      // Reset
+      els.btnReset.addEventListener('click', function () {
+        state = Object.assign({ activePreset: 'ev48' }, PRESETS.ev48);
+        try {
+          if (window.location.search) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        } catch (e) {}
+        renderAll();
+        showToast('Reset to defaults');
+      });
+
+      // Initial Boot
+      hydrateFromUrl();
+      renderAll();
+      renderNecReferenceTable('');
+    })();
+  </script>
+</body>
+</html>
+
