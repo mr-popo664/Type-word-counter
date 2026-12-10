@@ -959,8 +959,8 @@
             </span>
           </div>
 
-          <p class="sm:hidden text-[11px] text-slate-500 dark:text-slate-400">Swipe horizontally across table to view all 11 NEC columns &rarr;</p>
-          <div class="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+          <div id="nec-full-mobile" class="sm:hidden space-y-2.5"></div>
+          <div class="hidden sm:block overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
             <table class="w-full text-left border-collapse min-w-[780px]">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -2132,6 +2132,43 @@
           html = '<tr><td colspan="11" class="py-6 text-center font-sans text-sm text-slate-500 dark:text-slate-400">No conductor sizes match "' + filterText.replace(/</g, '&lt;') + '".</td></tr>';
         }
         els.necFullTbody.innerHTML = html;
+        var elNecMobile = document.getElementById('nec-full-mobile');
+        if (elNecMobile) {
+          var mHtml = '';
+          filtered.forEach(function (w) {
+            var alBlock = w.alAmp
+              ? '<div class="font-mono text-xs tabular-nums text-slate-800 dark:text-slate-200">' +
+                  w.alAmp[60] + 'A / <strong class="text-slate-900 dark:text-slate-50">' + w.alAmp[75] + 'A</strong> / ' + w.alAmp[90] + 'A' +
+                '</div>' +
+                '<div class="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">' + fmtOhm(w.alOhmKft) + ' Ω/kft</div>'
+              : '<div class="text-xs text-slate-400 dark:text-slate-500">Not rated</div>';
+
+            mHtml +=
+              '<div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2.5">' +
+                '<div class="flex items-baseline justify-between gap-2">' +
+                  '<span class="font-mono font-bold text-sm text-slate-900 dark:text-slate-50">' + w.size + '</span>' +
+                  '<span class="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">' + w.mm2.toFixed(2) + ' mm² · ' + w.cmil.toLocaleString('en-US') + ' cmil</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">' +
+                  '<div class="space-y-0.5">' +
+                    '<div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Copper (60/75/90°C)</div>' +
+                    '<div class="font-mono text-xs tabular-nums text-slate-800 dark:text-slate-200">' +
+                      w.cuAmp[60] + 'A / <strong class="text-amber-700 dark:text-amber-400">' + w.cuAmp[75] + 'A</strong> / ' + w.cuAmp[90] + 'A' +
+                    '</div>' +
+                    '<div class="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">' + fmtOhm(w.cuOhmKft) + ' Ω/kft</div>' +
+                  '</div>' +
+                  '<div class="space-y-0.5">' +
+                    '<div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Aluminum (60/75/90°C)</div>' +
+                    alBlock +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          });
+          if (!filtered.length) {
+            mHtml = '<div class="p-4 text-center text-sm text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 rounded-xl">No conductor sizes match "' + filterText.replace(/</g, '&lt;') + '".</div>';
+          }
+          elNecMobile.innerHTML = mHtml;
+        }
       }
 
       // --- Event Listeners ---
