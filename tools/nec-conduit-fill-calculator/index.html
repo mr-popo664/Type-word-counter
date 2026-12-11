@@ -685,53 +685,218 @@
       </div>
     </section>
 
-    <!-- Practical US Conduit Sizing Guide -->
-    <section id="guide-section" aria-labelledby="guide-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-5">
-      <div class="space-y-1 border-b border-slate-200 dark:border-slate-800 pb-3">
-        <h2 id="guide-heading" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-          NEC Chapter 9 Conduit Sizing Guide for Electricians &amp; DIYers
+    <!-- Practical US Conduit Sizing Guide (AdSense & SEO Editorial Depth) -->
+    <section id="guide-section" aria-labelledby="guide-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-8">
+      <div class="space-y-1.5 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          Engineering Reference &amp; Code Walkthrough
+        </p>
+        <h2 id="guide-heading" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+          Complete NEC Chapter 9 Conduit Sizing Guide for Electricians &amp; DIYers
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          Key National Electrical Code rules that determine whether an installation passes inspection and pulls smoothly.
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+          Proper raceway sizing prevents insulation abrasion during wire pulls, controls conductor heat buildup, and ensures your installation passes municipal electrical inspection on the first visit. Below is the exact step-by-step NEC methodology used by this calculator.
         </p>
       </div>
 
+      <!-- Part 1: Core NEC Chapter 9 Rules -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
         <article class="space-y-2">
           <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
-            01. Table 1 Fill Limits (53% / 31% / 40%)
+            1. NEC Table 1 Fill Limits (53% / 31% / 40%)
           </h3>
           <p>
-            NEC Chapter 9 Table 1 restricts conductor cross-sectional fill based on conductor count: <strong>53%</strong> for 1 wire, <strong>31%</strong> for 2 wires, and <strong>40%</strong> for 3 or more wires. Two conductors have the lowest limit (31%) because two equal round wires can wedge side-by-side across an interior bend.
+            NEC Chapter 9 Table 1 caps total conductor cross-sectional area as a percentage of the raceway&rsquo;s internal area: <strong>53%</strong> for 1 conductor, <strong>31%</strong> for 2 conductors, and <strong>40%</strong> for 3 or more conductors. Two conductors have the strictest limit (31%) because two equal round wires can align side-by-side across an interior bend and lock up against the pipe wall.
           </p>
         </article>
 
         <article class="space-y-2">
           <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
-            02. Mixed Wire Sizes &amp; Grounding Conductors
+            2. Mixed Wire Sizes &amp; Equipment Grounds (Note 3)
           </h3>
           <p>
-            Annex C fill charts only work when every wire is identical. Whenever you combine hots, smaller neutrals, or an equipment grounding conductor (EGC), you must sum each conductor's exact area from Table 5 (insulated) or Table 8 (bare copper) and compare against Table 4's allowable fill area.
+            NEC Annex C lookup tables only apply when every conductor in the pipe has the exact same gauge and insulation. Whenever you combine ungrounded hots, a reduced neutral, or an equipment grounding conductor (EGC), Note 3 requires summing each conductor&rsquo;s individual area from Table 5 (insulated) or Table 8 (bare copper) against Table 4&rsquo;s allowable fill area.
           </p>
         </article>
 
         <article class="space-y-2">
           <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
-            03. Nipple 60% Fill &amp; Note 9 Romex Sleeves
+            3. Conduit Nipples (60% Fill) &amp; Note 9 Romex Sleeves
           </h3>
           <p>
-            Short raceway nipples <strong>24 inches or less</strong> between panels or boxes qualify for <strong>60% fill</strong> under Note 4 and skip 310.15(C)(1) bundling derating. When sleeving flat NM-B Romex through conduit under Note 9, treat each cable as one circular wire using its widest (major) diameter.
+            Per Chapter 9 Note 4, short raceway nipples <strong>24 inches or less</strong> between panelboards, gutters, or junction boxes allow up to <strong>60% fill</strong> and are exempt from 310.15(C)(1) bundling derating. When sleeving flat NM-B Romex or UF-B cable for physical protection under Note 9, treat each cable as one round conductor using its widest (major) cross-sectional diameter.
           </p>
         </article>
 
         <article class="space-y-2">
           <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
-            04. Avoiding Jam Ratio &amp; Derating Traps
+            4. Jam Ratio (2.80–3.20) &amp; Practical Pull Tension
           </h3>
           <p>
-            A Jam Ratio (<span class="font-mono-tabular">Conduit ID / Largest Wire OD</span>) between <strong>2.80 and 3.20</strong> during 3-wire pulls risks triangular wedging in 90&deg; sweeps. Also remember that pulling 4 or more current-carrying conductors (such as two 20A circuits sharing a raceway) triggers NEC 310.15(C)(1) ampacity derating to 80% or lower.
+            Jam Ratio (<span class="font-mono-tabular">Conduit ID &divide; Largest Wire OD</span>) predicts whether three conductors will wedge into a flat triangular formation inside 90&deg; sweeps. Ratios between <strong>2.80 and 3.20</strong> carry high jam risk per Note 2. Even when legally compliant at 39% fill, experienced installers often step up one trade size on runs with three or four bends to stay below 35% practical fill.
           </p>
         </article>
+      </div>
+
+      <!-- Part 2: Worked Real-World US Calculation Examples -->
+      <div class="space-y-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="space-y-1">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+            Step-by-Step Worked Examples (Manual NEC Math)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            How to verify mixed-conductor runs manually using NEC Chapter 9 Table 4 and Table 5.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-display font-bold text-slate-900 dark:text-white">Example A: 48A Level 2 EV Charger (60A Breaker)</h4>
+              <span class="font-mono-tabular text-xs font-semibold text-emerald-700 dark:text-emerald-400">Result: 3/4&quot; EMT</span>
+            </div>
+            <p>
+              A hardwired 48A EVSE on a 240V circuit requires two <strong>6 AWG THHN</strong> hots, one <strong>6 AWG THHN</strong> neutral (if required by unit), and one <strong>10 AWG THHN</strong> ground in EMT:
+            </p>
+            <ul class="space-y-1 font-mono-tabular text-xs bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+              <li>&bull; 3 &times; 6 AWG THHN (0.0507 in&sup2; each) = 0.1521 in&sup2;</li>
+              <li>&bull; 1 &times; 10 AWG THHN (0.0211 in&sup2;) = 0.0211 in&sup2;</li>
+              <li>&bull; Total Wire Area (4 wires &rarr; 40% rule) = <strong>0.1732 in&sup2;</strong></li>
+              <li>&bull; 1/2&quot; EMT 40% max = 0.1220 in&sup2; (Fails &mdash; 57.0% fill)</li>
+              <li>&bull; 3/4&quot; EMT 40% max = <strong>0.2132 in&sup2;</strong> (Passes &mdash; 32.5% fill)</li>
+              <li>&bull; Jam Ratio = 0.824&quot; &divide; 0.254&quot; = <strong>3.24</strong> (Safely above 3.20)</li>
+            </ul>
+          </article>
+
+          <article class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-display font-bold text-slate-900 dark:text-white">Example B: 100A Subpanel Underground Feeder</h4>
+              <span class="font-mono-tabular text-xs font-semibold text-emerald-700 dark:text-emerald-400">Result: 1-1/4&quot; PVC 40</span>
+            </div>
+            <p>
+              Feeding a detached garage 100A subpanel underground requires three <strong>3 AWG THHN</strong> conductors (L1, L2, Neutral) plus one <strong>8 AWG THHN</strong> equipment ground in PVC Schedule 40:
+            </p>
+            <ul class="space-y-1 font-mono-tabular text-xs bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+              <li>&bull; 3 &times; 3 AWG THHN (0.0973 in&sup2; each) = 0.2919 in&sup2;</li>
+              <li>&bull; 1 &times; 8 AWG THHN (0.0366 in&sup2;) = 0.0366 in&sup2;</li>
+              <li>&bull; Total Wire Area (4 wires &rarr; 40% rule) = <strong>0.3285 in&sup2;</strong></li>
+              <li>&bull; 1&quot; PVC Sch 40 40% max = 0.3328 in&sup2; (39.5% &mdash; tight pull)</li>
+              <li>&bull; 1-1/4&quot; PVC Sch 40 40% max = <strong>0.5812 in&sup2;</strong> (22.6% &mdash; easy pull)</li>
+              <li>&bull; Note: Switching to thicker-wall PVC Sch 80 drops 1&quot; max to 0.2752 in&sup2;, requiring 1-1/4&quot;.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Part 3: Choosing the Right Conduit Type -->
+      <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+          How Raceway Wall Thickness &amp; Material Affect Wire Capacity
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1">
+            <h4 class="font-display font-bold text-slate-900 dark:text-white">EMT (NEC Art. 358)</h4>
+            <p>Thin-wall galvanized steel tubing for indoor garages, basements, and commercial walls. Offers generous internal area and easy field bending, but cannot be direct-buried in earth.</p>
+          </div>
+          <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1">
+            <h4 class="font-display font-bold text-slate-900 dark:text-white">PVC Sch 40 &amp; 80 (Art. 352)</h4>
+            <p>Standard for underground trenches (typically 18&quot; cover under NEC Table 300.5). Where PVC emerges above grade and faces physical damage, NEC 352.10(F) requires thicker-wall <strong>Schedule 80</strong>, which reduces internal area by ~15–28%.</p>
+          </div>
+          <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1">
+            <h4 class="font-display font-bold text-slate-900 dark:text-white">RMC &amp; IMC (Art. 344 / 342)</h4>
+            <p>Heavy-duty threaded steel raceways for severe physical exposure, service masts, and shallow 6&quot; trenches. IMC has slightly thinner walls than RMC, giving ~6–9% more interior wire space.</p>
+          </div>
+          <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1">
+            <h4 class="font-display font-bold text-slate-900 dark:text-white">FMC &amp; LFMC (Art. 348 / 350)</h4>
+            <p>Flexible metallic and liquidtight whips for HVAC condensers, transformers, and vibrating motors. Keep runs short because corrugated interiors increase pulling friction.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 4: NEC Table 310.15(C)(1) Bundling Adjustment Reference -->
+      <div class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+              NEC Table 310.15(C)(1) Bundling Ampacity Adjustment Factors
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Conduit fill limits how many wires fit physically; 310.15(C)(1) reduces allowable current when 4 or more current-carrying conductors share a raceway longer than 24 inches.
+            </p>
+          </div>
+          <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline shrink-0">
+            Open AWG Ampacity Calculator &rarr;
+          </a>
+        </div>
+
+        <!-- Mobile Stacked Cards (sm:hidden) -->
+        <div class="sm:hidden grid grid-cols-2 gap-2 text-xs font-mono-tabular">
+          <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <span class="block text-slate-500 dark:text-slate-400">1–3 Conductors</span>
+            <strong class="text-emerald-700 dark:text-emerald-400">100% Ampacity</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <span class="block text-slate-500 dark:text-slate-400">4–6 Conductors</span>
+            <strong class="text-amber-700 dark:text-amber-400">80% Ampacity</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <span class="block text-slate-500 dark:text-slate-400">7–9 Conductors</span>
+            <strong class="text-amber-700 dark:text-amber-400">70% Ampacity</strong>
+          </div>
+          <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <span class="block text-slate-500 dark:text-slate-400">10–20 Conductors</span>
+            <strong class="text-rose-600 dark:text-rose-400">50% Ampacity</strong>
+          </div>
+        </div>
+
+        <!-- Desktop Table (hidden sm:block) -->
+        <div class="hidden sm:block overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                <th class="py-2 pr-4 font-semibold">Current-Carrying Conductors</th>
+                <th class="py-2 px-4 font-semibold">Ampacity Adjustment Factor</th>
+                <th class="py-2 pl-4 font-semibold">Typical Real-World Circuit Scenario</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr>
+                <td class="py-2 pr-4 font-mono-tabular font-semibold text-slate-900 dark:text-white">1 – 3</td>
+                <td class="py-2 px-4 font-mono-tabular font-bold text-emerald-700 dark:text-emerald-400">100% (No Derate)</td>
+                <td class="py-2 pl-4 text-slate-600 dark:text-slate-300">Single 120V/240V branch circuit or 3-phase feeder + equipment ground (EGC excluded)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-mono-tabular font-semibold text-slate-900 dark:text-white">4 – 6</td>
+                <td class="py-2 px-4 font-mono-tabular font-bold text-amber-700 dark:text-amber-400">80%</td>
+                <td class="py-2 pl-4 text-slate-600 dark:text-slate-300">Two 120V circuits (2 hots + 2 neutrals) sharing one EMT home run (apply to 90&deg;C THHN column)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-mono-tabular font-semibold text-slate-900 dark:text-white">7 – 9</td>
+                <td class="py-2 px-4 font-mono-tabular font-bold text-amber-700 dark:text-amber-400">70%</td>
+                <td class="py-2 pl-4 text-slate-600 dark:text-slate-300">Three or four multi-wire branch circuits sharing a 1&quot; home-run raceway</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-4 font-mono-tabular font-semibold text-slate-900 dark:text-white">10 – 20</td>
+                <td class="py-2 px-4 font-mono-tabular font-bold text-rose-600 dark:text-rose-400">50%</td>
+                <td class="py-2 pl-4 text-slate-600 dark:text-slate-300">Dense commercial control or lighting raceway (often better split into two separate conduits)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Part 5: 5 Common NEC Conduit Inspection Failures -->
+      <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+          5 Common NEC Conduit Inspection Mistakes to Avoid
+        </h3>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Exceeding 360&deg; of Total Bends:</strong> NEC 358.26 (EMT) and 352.26 (PVC) prohibit more than four 90&deg; bends (360&deg; total, including offsets) between pull boxes or conduit bodies.</li>
+          <li><strong>Omitting the Equipment Grounding Conductor:</strong> Even when an EGC does not count toward 310.15(C)(1) heat derating, Chapter 9 Note 3 strictly counts its physical cross-section toward the 40% fill limit.</li>
+          <li><strong>Using 60% Nipple Fill on 26-Inch Pipes:</strong> Note 4&rsquo;s 60% fill allowance stops strictly at <strong>24.0 inches</strong>; a 25-inch raceway reverts immediately to the 40% (or 31%) Table 1 limit.</li>
+          <li><strong>Installing NM-B Romex Outdoors or Underground:</strong> Standard indoor NM-B cable is not rated for wet locations (NEC 300.9); underground or exterior conduit runs require wet-rated conductors such as <strong>THWN-2</strong> or <strong>XHHW-2</strong>.</li>
+          <li><strong>Using Nominal Pipe ID Instead of NEC Table 4 Area:</strong> Trade sizes like &ldquo;3/4 inch&rdquo; are nominal labels, not exact inside diameters&mdash;always use NEC Table 4 internal areas (e.g., 0.533 in&sup2; for EMT vs. 0.409 in&sup2; for PVC Sch 80).</li>
+        </ul>
       </div>
     </section>
 
