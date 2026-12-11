@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEC Conduit Fill Calculator (EMT, PVC &amp; Rigid) | Mohit Tools</title>
+  <meta name="description" content="Free US NEC conduit fill calculator for EMT, PVC Schedule 40/80, RMC, IMC, FMC &amp; LFMC. Check 40% fill limits, jam ratio, Note 7/9 rules, and mixed wire sizes." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" />
+  <link rel="alternate" hreflang="en-US" href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta property="og:url" content="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" />
+  <meta property="og:title" content="NEC Conduit Fill Calculator (EMT, PVC &amp; Rigid) | Mohit Tools" />
+  <meta property="og:description" content="Free US NEC conduit fill calculator for EMT, PVC Schedule 40/80, RMC, IMC, FMC &amp; LFMC. Check 40% fill limits, jam ratio, Note 7/9 rules, and mixed wire sizes." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEC Conduit Fill Calculator (EMT, PVC &amp; Rigid) | Mohit Tools" />
+  <meta name="twitter:description" content="Free US NEC conduit fill calculator for EMT, PVC Schedule 40/80, RMC, IMC, FMC &amp; LFMC. Check 40% fill limits, jam ratio, Note 7/9 rules, and mixed wire sizes." />
+
+  <!-- Theme Flash Prevention -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('mohit_tools_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- JSON-LD Structured Data: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NEC Conduit Fill Calculator (EMT, PVC & Rigid)",
+    "url": "https://mohit-tools.com/tools/nec-conduit-fill-calculator/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": "en-US",
+    "description": "Free US NEC conduit fill calculator for EMT, PVC Schedule 40/80, RMC, IMC, FMC & LFMC. Check 40% fill limits, jam ratio, Note 7/9 rules, and mixed wire sizes.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mohit Tools",
+      "url": "https://mohit-tools.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- JSON-LD Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many 12 AWG THHN wires fit in 3/4\" EMT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under NEC Chapter 9 Table 4 and Table 5, 3/4\" EMT has an allowable 40% fill area of 0.2132 in² (40% of 0.533 in²). Each 12 AWG THHN conductor has an area of 0.0133 in², allowing up to 16 conductors of 12 AWG THHN in 3/4\" EMT (0.2132 / 0.0133 = 16.03). Note that installing more than 3 current-carrying conductors requires NEC 310.15(C)(1) ampacity derating."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does the NEC use 53% (1 wire), 31% (2 wires), and 40% (3+ wires) fill limits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "NEC Chapter 9 Table 1 sets 53% for 1 wire, 31% for 2 wires, and 40% for 3 or more wires to prevent wire jamming and insulation damage during pulls while leaving airspace for heat dissipation. Two equal-diameter wires create the worst packing geometry inside a round pipe (especially when side-by-side at ~50% ID), so the 31% cap prevents binding around bends."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the NEC Chapter 9 Note 4 conduit nipple 60% fill rule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Per NEC Chapter 9 Notes to Tables Note 4, where conduit or tubing nipples not exceeding 24 inches (600 mm) in length are installed between boxes, cabinets, and similar enclosures, the nipple is permitted to be filled to 60% of its total cross-sectional area, and NEC 310.15(C)(1) bundling adjustment factors do not apply."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is conduit Jam Ratio (2.8 to 3.2) and how do you avoid it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Conduit Jam Ratio is the raceway inside diameter divided by the outer diameter of the largest conductor (ID / OD). Per NEC Chapter 9 Note 2, when three conductors are pulled around bends and the ratio falls between 2.8 and 3.2, the middle wire can wedge between the outer two wires and lock up in the bend. Avoid it by stepping up one trade size or using slightly larger/smaller cable outer diameters."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do bare or insulated equipment grounding conductors count toward conduit fill?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Per NEC Chapter 9 Notes to Tables Note 3, equipment grounding conductors (both bare and insulated) and grounded conductors MUST be included when calculating total conduit fill area. Bare stranded copper grounds use the smaller Table 8 dimensions, and equipment grounding conductors generally do not count as current-carrying conductors for 310.15(C)(1) ampacity derating."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate conduit fill for Romex (NM-B) or multiconductor cables under NEC Note 9?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under NEC Chapter 9 Note 9, a multiconductor cable (including flat/elliptical cables such as NM-B Romex or UF-B where permitted) is treated as a single conductor using the cable's major (widest) cross-sectional diameter to compute a circular area: Area = (pi / 4) × D_major². Each multiconductor cable counts as 1 conductor when applying Table 1 (53% for 1 cable, 31% for 2, 40% for 3+)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .text-balance {
+      text-wrap: balance;
+    }
+    @media print {
+      header, footer, #cookie-banner, #preset-strip, #action-toolbar, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+    html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+      transition: none !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 antialiased overflow-x-hidden selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
+
+  <!-- Top Sticky Navbar (56px / h-14, 3 zones) -->
+  <header class="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4 md:gap-8">
+      <!-- Zone 1: Brand wordmark -->
+      <a href="https://mohit-tools.com/" class="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">
+        mohit-tools.com
+      </a>
+
+      <!-- Zone 2: Section Anchor Links -->
+      <nav aria-label="Page sections" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#calculator" class="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors">Calculator</a>
+        <a href="#all-conduits" class="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors">All Conduits</a>
+        <a href="#fill-chart" class="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors">Max Chart</a>
+        <a href="#guide-section" class="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors">Sizing Guide</a>
+        <a href="#faq-section" class="hover:text-slate-900 dark:hover:text-white hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors">FAQs</a>
+      </nav>
+
+      <!-- Zone 3: Local Badge Text + Theme Toggle -->
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden lg:inline text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
+          100% Browser-Local · NEC Ch. 9
+        </span>
+        <button id="theme-toggle" type="button" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden dark:block w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="block dark:hidden w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
+
+    <!-- Page Title & Quick-Fill Presets -->
+    <section id="calculator" aria-labelledby="page-heading" class="space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <p class="text-xs sm:text-sm font-medium text-emerald-700 dark:text-emerald-400">
+            US National Electrical Code · Chapter 9 Tables 1, 4, 5 &amp; 8
+          </p>
+          <h1 id="page-heading" class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white text-balance">
+            NEC Conduit Fill Calculator (EMT, PVC &amp; Rigid)
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Size US electrical raceways for single or mixed conductor pulls, check 53% / 31% / 40% fill limits, evaluate Note 2 jam ratio, and verify 60% nipple allowances locally in your browser.
+          </p>
+        </div>
+
+        <!-- Toolbar Actions -->
+        <div id="action-toolbar" class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-copy-link" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+            </svg>
+            <span id="copy-link-label">Copy Shareable Link</span>
+          </button>
+          <button id="btn-copy-bom" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+            </svg>
+            <span id="copy-bom-label">Copy Inspector Summary</span>
+          </button>
+          <button id="btn-print" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
+            </svg>
+            <span>Print / PDF</span>
+          </button>
+          <button id="btn-reset" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Quick-Fill US Presets -->
+      <div id="preset-strip" class="space-y-2">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Quick-Fill US Jobsite Presets</p>
+        <div id="presets-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2" role="group" aria-label="Quick-fill jobsite presets">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Main Calculator Split Layout (5 / 7 columns with min-w-0) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Raceway & Conductor Builder (5 cols) -->
+        <div class="lg:col-span-5 min-w-0 space-y-5">
+
+          <!-- Raceway Settings Card -->
+          <section aria-labelledby="raceway-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h2 id="raceway-heading" class="font-display text-base font-bold text-slate-900 dark:text-white">
+                1. Raceway Configuration
+              </h2>
+              <span class="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">NEC Table 4</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label for="conduit-type" class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">
+                  Conduit / Tubing Type
+                </label>
+                <select id="conduit-type" class="w-full min-h-[42px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                  <option value="EMT">EMT (Electrical Metallic Tubing)</option>
+                  <option value="PVC40">PVC Schedule 40</option>
+                  <option value="PVC80">PVC Schedule 80</option>
+                  <option value="RMC">RMC (Rigid Metal Conduit)</option>
+                  <option value="IMC">IMC (Intermediate Metal Conduit)</option>
+                  <option value="FMC">FMC (Flexible Metal Conduit)</option>
+                  <option value="LFMC">LFMC (Liquidtight Flexible Metal)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="trade-size" class="block text-sm font-medium text-slate-700 dark:text-slate-200 mb-1.5">
+                  Trade Size
+                </label>
+                <select id="trade-size" class="w-full min-h-[42px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm font-mono-tabular focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                  <option value="AUTO">Auto-Select Minimum Compliant Size</option>
+                  <option value='1/2"'>1/2"</option>
+                  <option value='3/4"'>3/4"</option>
+                  <option value='1"'>1"</option>
+                  <option value='1-1/4"'>1-1/4"</option>
+                  <option value='1-1/2"'>1-1/2"</option>
+                  <option value='2"'>2"</option>
+                  <option value='2-1/2"'>2-1/2"</option>
+                  <option value='3"'>3"</option>
+                  <option value='3-1/2"'>3-1/2"</option>
+                  <option value='4"'>4"</option>
+                </select>
+              </div>
+
+              <!-- NEC Note 4 Nipple Switch -->
+              <div class="pt-1">
+                <label for="nipple-toggle" class="flex items-start justify-between gap-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+                  <div class="space-y-0.5 min-w-0">
+                    <span class="block text-sm font-medium text-slate-900 dark:text-slate-100">
+                      NEC Nipple &le; 24 in. (60% Fill)
+                    </span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400">
+                      Chapter 9 Note 4: Applies 60% max fill &amp; exempts 310.15(C)(1) bundling derating.
+                    </span>
+                  </div>
+                  <input id="nipple-toggle" type="checkbox" class="mt-0.5 h-5 w-5 rounded border-slate-300 dark:border-slate-700 text-emerald-600 focus:ring-emerald-500 shrink-0 cursor-pointer" />
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Multi-Wire Conductor Builder Card -->
+          <section aria-labelledby="conductors-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+              <div>
+                <h2 id="conductors-heading" class="font-display text-base font-bold text-slate-900 dark:text-white">
+                  2. Conductors &amp; Cables
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Mix gauges, grounds, and Note 9 cables
+                </p>
+              </div>
+              <button id="btn-add-conductor" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white dark:text-slate-950 text-xs sm:text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span>Add Conductor Row</span>
+              </button>
+            </div>
+
+            <div id="conductor-rows" class="space-y-3" aria-live="polite">
+              <!-- Dynamic conductor rows injected here -->
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
+              <span>Total Conductors / Cables: <strong id="total-wire-count" class="font-mono-tabular text-slate-900 dark:text-white">0</strong></span>
+              <span>Combined Area: <strong id="footer-wire-area" class="font-mono-tabular text-slate-900 dark:text-white">0.0000 in²</strong></span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Results Dashboard & Visual Cross-Section (7 cols) -->
+        <div class="lg:col-span-7 min-w-0 space-y-5">
+
+          <!-- Hero Recommendation & Compliance Card -->
+          <section aria-labelledby="results-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-5 print-break-avoid">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+              <div class="space-y-1">
+                <p id="results-kicker" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Minimum Compliant Raceway Size
+                </p>
+                <div class="flex flex-wrap items-baseline gap-2.5">
+                  <h2 id="results-heading" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-mono-tabular">
+                    3/4" EMT
+                  </h2>
+                  <span id="fill-pct-headline" class="font-mono-tabular text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                    32.5% Fill
+                  </span>
+                </div>
+                <p id="conduit-spec-line" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono-tabular">
+                  ID 0.824 in · Total Area 0.5330 in² · 4 Wires
+                </p>
+              </div>
+
+              <!-- Compliance + Pull Difficulty Status Group -->
+              <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0">
+                <div id="compliance-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border">
+                  <!-- Populated by JS -->
+                </div>
+                <div id="pull-difficulty-text" class="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Column Key Telemetry Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Total Wire Area</p>
+                <p id="metric-wire-area" class="mt-1 text-lg sm:text-xl font-bold font-mono-tabular text-slate-900 dark:text-white">0.1732 <span class="text-xs font-normal text-slate-500">in²</span></p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Max Allowed Fill</p>
+                <p id="metric-max-area" class="mt-1 text-lg sm:text-xl font-bold font-mono-tabular text-slate-900 dark:text-white">0.2132 <span class="text-xs font-normal text-slate-500">in²</span></p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Spare Fill Area</p>
+                <p id="metric-spare-area" class="mt-1 text-lg sm:text-xl font-bold font-mono-tabular text-emerald-700 dark:text-emerald-400">+0.0400 <span class="text-xs font-normal text-slate-500">in²</span></p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Active NEC Rule</p>
+                <p id="metric-nec-rule" class="mt-1 text-base sm:text-lg font-bold font-mono-tabular text-slate-900 dark:text-white">40% (3+ wires)</p>
+              </div>
+            </div>
+
+            <!-- Fill Meter + Live Proportional SVG Cross-Section -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center pt-1">
+              <!-- Meter & Breakdown (7 cols) -->
+              <div class="md:col-span-7 space-y-4 min-w-0">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-xs font-medium">
+                    <span class="text-slate-600 dark:text-slate-300">Conduit Fill Utilization</span>
+                    <span id="meter-fraction-label" class="font-mono-tabular text-slate-900 dark:text-white">32.5% / 40.0% limit</span>
+                  </div>
+                  <!-- Progress Bar with 31%, 40%, 53% ticks -->
+                  <div class="relative pt-1 pb-5">
+                    <div class="h-3.5 w-full rounded-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden">
+                      <div id="fill-bar" class="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-200" style="width: 32.5%"></div>
+                    </div>
+                    <!-- Reference ticks -->
+                    <div class="absolute top-0 left-[31%] -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                      <div class="w-px h-5 bg-slate-400 dark:bg-slate-500"></div>
+                      <span class="mt-0.5 text-[10px] font-mono-tabular text-slate-500 dark:text-slate-400">31%</span>
+                    </div>
+                    <div class="absolute top-0 left-[40%] -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                      <div class="w-px h-5 bg-slate-700 dark:bg-slate-300"></div>
+                      <span class="mt-0.5 text-[10px] font-mono-tabular font-semibold text-slate-700 dark:text-slate-200">40%</span>
+                    </div>
+                    <div class="absolute top-0 left-[53%] -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                      <div class="w-px h-5 bg-slate-400 dark:bg-slate-500"></div>
+                      <span class="mt-0.5 text-[10px] font-mono-tabular text-slate-500 dark:text-slate-400">53%</span>
+                    </div>
+                    <div id="nipple-tick" class="hidden absolute top-0 left-[60%] -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                      <div class="w-px h-5 bg-amber-600 dark:bg-amber-400"></div>
+                      <span class="mt-0.5 text-[10px] font-mono-tabular font-semibold text-amber-700 dark:text-amber-400">60%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Wire Breakdown Summary -->
+                <div class="space-y-1.5">
+                  <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Conductor Area Breakdown</p>
+                  <ul id="wire-breakdown-list" class="space-y-1 text-xs text-slate-600 dark:text-slate-300 font-mono-tabular">
+                    <!-- Populated by JS -->
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Live SVG Cross-Section (5 cols) -->
+              <div class="md:col-span-5 flex flex-col items-center justify-center p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <svg id="conduit-svg" viewBox="0 0 240 240" class="w-48 h-48 sm:w-52 sm:h-52" role="img" aria-label="Proportional cross-section of conduit and conductors">
+                  <!-- Rendered dynamically by JS -->
+                </svg>
+                <p id="svg-caption" class="mt-2 text-[11px] font-mono-tabular text-slate-500 dark:text-slate-400 text-center">
+                  Proportional cross-section · Dashed ring = 40% limit
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Jam Ratio (Note 2) & Ampacity Bundling Notice (310.15(C)(1)) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- NEC Chapter 9 Note 2 Jam Ratio Card -->
+            <section id="jam-ratio-card" aria-labelledby="jam-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="jam-heading" class="font-display text-sm font-bold text-slate-900 dark:text-white">
+                  Jam Ratio (NEC Ch. 9 Note 2)
+                </h3>
+                <span id="jam-status-label" class="text-xs font-semibold">
+                  <!-- Populated by JS -->
+                </span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="jam-value" class="text-2xl font-bold font-mono-tabular text-slate-900 dark:text-white">3.24</span>
+                <span id="jam-formula" class="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">(0.824" / 0.254")</span>
+              </div>
+              <p id="jam-explanation" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <!-- Populated by JS -->
+              </p>
+            </section>
+
+            <!-- NEC 310.15(C)(1) Bundling Notice + Cross-Tool CTA -->
+            <section id="bundling-card" aria-labelledby="bundling-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 id="bundling-heading" class="font-display text-sm font-bold text-slate-900 dark:text-white">
+                    Ampacity Adjustment (310.15(C)(1))
+                  </h3>
+                  <span id="bundling-factor-label" class="text-xs font-semibold font-mono-tabular">
+                    <!-- Populated by JS -->
+                  </span>
+                </div>
+                <p id="bundling-text" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <!-- Populated by JS -->
+                </p>
+              </div>
+              <div class="pt-1">
+                <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 min-h-[40px] rounded-lg border border-emerald-600/30 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                  <span>Check Ampacity &amp; Voltage Drop &rarr; AWG Wire Calculator</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 7 Conduit Types Side-by-Side Comparison -->
+    <section id="all-conduits" aria-labelledby="all-conduits-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div>
+          <h2 id="all-conduits-heading" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            All 7 NEC Conduit Types Side-by-Side Comparison
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Minimum compliant trade size across EMT, PVC Sch 40/80, RMC, IMC, FMC &amp; LFMC for your current wire load.
+          </p>
+        </div>
+        <span id="comparison-rule-summary" class="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
+          <!-- Populated by JS -->
+        </span>
+      </div>
+
+      <!-- Mobile Stacked Cards (sm:hidden) -->
+      <div id="conduit-comparison-mobile" class="sm:hidden space-y-2.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Desktop Table (hidden sm:block) -->
+      <div class="hidden sm:block overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <th class="py-2.5 pr-4 font-semibold">Raceway Type</th>
+              <th class="py-2.5 px-4 font-semibold">Min Trade Size</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Inside Dia.</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Total Area</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Max Allowed Fill</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Actual Fill</th>
+              <th class="py-2.5 pl-4 font-semibold text-right">Jam Ratio</th>
+            </tr>
+          </thead>
+          <tbody id="conduit-comparison-desktop" class="divide-y divide-slate-200 dark:divide-slate-800">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- All Trade Sizes Table (1/2" - 4") for Active Conduit Type -->
+    <section id="trade-sizes-section" aria-labelledby="trade-sizes-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div>
+          <h2 id="trade-sizes-heading" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            All Trade Sizes (1/2"–4") for <span id="trade-table-conduit-name">EMT</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Click any trade size row to inspect that exact pipe diameter in the calculator above.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mobile Stacked Cards (sm:hidden) -->
+      <div id="trade-sizes-mobile" class="sm:hidden space-y-2.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Desktop Table (hidden sm:block) -->
+      <div class="hidden sm:block overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              <th class="py-2.5 pr-4 font-semibold">Trade Size</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Inside Dia. (in)</th>
+              <th class="py-2.5 px-4 font-semibold text-right">100% Area (in²)</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Max Allowed (in²)</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Fill %</th>
+              <th class="py-2.5 pl-4 font-semibold text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="trade-sizes-desktop" class="divide-y divide-slate-200 dark:divide-slate-800">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Expandable "Max Wires in Conduit" Quick Chart (NEC Note 7 0.8 Rounding) -->
+    <section id="fill-chart" aria-labelledby="fill-chart-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 id="fill-chart-heading" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            Max Wires in Conduit Quick Chart (NEC Note 7)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Maximum identical conductors per raceway (40% fill, rounded up when decimal &ge; 0.8 per NEC Ch. 9 Note 7).
+          </p>
+        </div>
+        <button id="toggle-quick-chart" type="button" aria-expanded="false" aria-controls="quick-chart-panel" class="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+          <span id="toggle-chart-label">Show Quick Chart</span>
+          <svg id="toggle-chart-icon" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="quick-chart-panel" class="hidden space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="chart-insulation" class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
+            Chart Insulation Type:
+          </label>
+          <select id="chart-insulation" class="min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="THHN">THHN / THWN / THWN-2</option>
+            <option value="XHHW">XHHW / XHHW-2</option>
+            <option value="RHH">RHH / RHW / RHW-2</option>
+            <option value="BARE">Bare Copper Ground (Table 8)</option>
+          </select>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Showing raceway: <strong id="chart-conduit-label" class="text-slate-800 dark:text-slate-200">EMT</strong>
+          </span>
+        </div>
+
+        <!-- Mobile Stacked Cards (sm:hidden) -->
+        <div id="quick-chart-mobile" class="sm:hidden space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Desktop Matrix Table (hidden sm:block) -->
+        <div class="hidden sm:block overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                <th class="py-2 pr-3 font-semibold">AWG / kcmil</th>
+                <th class="py-2 px-2 font-semibold text-right">1/2"</th>
+                <th class="py-2 px-2 font-semibold text-right">3/4"</th>
+                <th class="py-2 px-2 font-semibold text-right">1"</th>
+                <th class="py-2 px-2 font-semibold text-right">1-1/4"</th>
+                <th class="py-2 px-2 font-semibold text-right">1-1/2"</th>
+                <th class="py-2 px-2 font-semibold text-right">2"</th>
+                <th class="py-2 px-2 font-semibold text-right">2-1/2"</th>
+                <th class="py-2 px-2 font-semibold text-right">3"</th>
+                <th class="py-2 px-2 font-semibold text-right">3-1/2"</th>
+                <th class="py-2 pl-2 font-semibold text-right">4"</th>
+              </tr>
+            </thead>
+            <tbody id="quick-chart-desktop" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono-tabular">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical US Conduit Sizing Guide -->
+    <section id="guide-section" aria-labelledby="guide-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-5">
+      <div class="space-y-1 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h2 id="guide-heading" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+          NEC Chapter 9 Conduit Sizing Guide for Electricians &amp; DIYers
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Key National Electrical Code rules that determine whether an installation passes inspection and pulls smoothly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <article class="space-y-2">
+          <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+            01. Table 1 Fill Limits (53% / 31% / 40%)
+          </h3>
+          <p>
+            NEC Chapter 9 Table 1 restricts conductor cross-sectional fill based on conductor count: <strong>53%</strong> for 1 wire, <strong>31%</strong> for 2 wires, and <strong>40%</strong> for 3 or more wires. Two conductors have the lowest limit (31%) because two equal round wires can wedge side-by-side across an interior bend.
+          </p>
+        </article>
+
+        <article class="space-y-2">
+          <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+            02. Mixed Wire Sizes &amp; Grounding Conductors
+          </h3>
+          <p>
+            Annex C fill charts only work when every wire is identical. Whenever you combine hots, smaller neutrals, or an equipment grounding conductor (EGC), you must sum each conductor's exact area from Table 5 (insulated) or Table 8 (bare copper) and compare against Table 4's allowable fill area.
+          </p>
+        </article>
+
+        <article class="space-y-2">
+          <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+            03. Nipple 60% Fill &amp; Note 9 Romex Sleeves
+          </h3>
+          <p>
+            Short raceway nipples <strong>24 inches or less</strong> between panels or boxes qualify for <strong>60% fill</strong> under Note 4 and skip 310.15(C)(1) bundling derating. When sleeving flat NM-B Romex through conduit under Note 9, treat each cable as one circular wire using its widest (major) diameter.
+          </p>
+        </article>
+
+        <article class="space-y-2">
+          <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">
+            04. Avoiding Jam Ratio &amp; Derating Traps
+          </h3>
+          <p>
+            A Jam Ratio (<span class="font-mono-tabular">Conduit ID / Largest Wire OD</span>) between <strong>2.80 and 3.20</strong> during 3-wire pulls risks triangular wedging in 90&deg; sweeps. Also remember that pulling 4 or more current-carrying conductors (such as two 20A circuits sharing a raceway) triggers NEC 310.15(C)(1) ampacity derating to 80% or lower.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6-Question FAQ Accordion -->
+    <section id="faq-section" aria-labelledby="faq-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4">
+      <div class="space-y-1 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h2 id="faq-heading" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+          Frequently Asked Questions (NEC Conduit Fill)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Common US electrical code questions covering EMT, PVC, jam ratio, nipples, grounds, and Romex sleeves.
+        </p>
+      </div>
+
+      <div id="faq-list" class="divide-y divide-slate-200 dark:divide-slate-800">
+        <!-- Populated dynamically from FAQ_ITEMS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
+          <a href="https://mohit-tools.com/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Home</a>
+          <a href="https://mohit-tools.com/privacy-policy.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Privacy Policy</a>
+          <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">AWG Wire Calculator</a>
+          <a href="#guide-section" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Sizing Guide</a>
+          <a href="#faq-section" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">FAQs</a>
+        </nav>
+
+        <a href="https://www.buymeacoffee.com/crushedcorsair" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[40px] rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+          <span>Buy Me a Coffee</span>
+        </a>
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Educational &amp; engineering reference tool based on US National Electrical Code (NEC) Chapter 9 Tables 1, 4, 5, and 8. Always verify local Authority Having Jurisdiction (AHJ) amendments and manufacturer specifications before installation. All calculations execute 100% locally in your browser with zero server-side tracking of your circuit inputs.
+      </p>
+    </div>
+  </footer>
+
+  <!-- AdSense Cookie Consent Banner -->
+  <aside id="cookie-banner" role="dialog" aria-label="Cookie consent" class="hidden fixed bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:max-w-md z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 shadow-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-snug">
+        We use cookies for analytics and Google AdSense ads. Calculator inputs stay 100% local in your browser.
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="cookie-decline" type="button" class="px-3 py-1.5 min-h-[34px] rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          Decline
+        </button>
+        <button id="cookie-accept" type="button" class="px-3 py-1.5 min-h-[34px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+          Accept
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Pure NEC Chapter 9 Engineering Engine (Testable standalone module) -->
+  <script id="nec-engine">
+    (function (root) {
+      'use strict';
+
+      var TRADE_SIZES = ['1/2"', '3/4"', '1"', '1-1/4"', '1-1/2"', '2"', '2-1/2"', '3"', '3-1/2"', '4"'];
+
+      var CONDUIT_DATA = {
+        EMT: {
+          name: 'EMT',
+          fullName: 'EMT (Electrical Metallic Tubing)',
+          sizes: {
+            '1/2"':   { id: 0.622, area: 0.304 },
+            '3/4"':   { id: 0.824, area: 0.533 },
+            '1"':     { id: 1.049, area: 0.864 },
+            '1-1/4"': { id: 1.380, area: 1.496 },
+            '1-1/2"': { id: 1.610, area: 2.036 },
+            '2"':     { id: 2.067, area: 3.356 },
+            '2-1/2"': { id: 2.731, area: 5.858 },
+            '3"':     { id: 3.356, area: 8.846 },
+            '3-1/2"': { id: 3.834, area: 11.545 },
+            '4"':     { id: 4.334, area: 14.753 }
+          }
+        },
+        PVC40: {
+          name: 'PVC Sch 40',
+          fullName: 'PVC Schedule 40',
+          sizes: {
+            '1/2"':   { id: 0.602, area: 0.285 },
+            '3/4"':   { id: 0.804, area: 0.508 },
+            '1"':     { id: 1.029, area: 0.832 },
+            '1-1/4"': { id: 1.360, area: 1.453 },
+            '1-1/2"': { id: 1.590, area: 1.986 },
+            '2"':     { id: 2.047, area: 3.291 },
+            '2-1/2"': { id: 2.445, area: 4.695 },
+            '3"':     { id: 3.042, area: 7.268 },
+            '3-1/2"': { id: 3.521, area: 9.737 },
+            '4"':     { id: 3.998, area: 12.554 }
+          }
+        },
+        PVC80: {
+          name: 'PVC Sch 80',
+          fullName: 'PVC Schedule 80',
+          sizes: {
+            '1/2"':   { id: 0.526, area: 0.217 },
+            '3/4"':   { id: 0.722, area: 0.409 },
+            '1"':     { id: 0.936, area: 0.688 },
+            '1-1/4"': { id: 1.255, area: 1.237 },
+            '1-1/2"': { id: 1.476, area: 1.711 },
+            '2"':     { id: 1.913, area: 2.874 },
+            '2-1/2"': { id: 2.290, area: 4.119 },
+            '3"':     { id: 2.864, area: 6.442 },
+            '3-1/2"': { id: 3.326, area: 8.688 },
+            '4"':     { id: 3.786, area: 11.258 }
+          }
+        },
+        RMC: {
+          name: 'RMC',
+          fullName: 'RMC (Rigid Metal Conduit)',
+          sizes: {
+            '1/2"':   { id: 0.632, area: 0.314 },
+            '3/4"':   { id: 0.836, area: 0.549 },
+            '1"':     { id: 1.063, area: 0.887 },
+            '1-1/4"': { id: 1.394, area: 1.526 },
+            '1-1/2"': { id: 1.624, area: 2.071 },
+            '2"':     { id: 2.083, area: 3.408 },
+            '2-1/2"': { id: 2.489, area: 4.866 },
+            '3"':     { id: 3.090, area: 7.499 },
+            '3-1/2"': { id: 3.570, area: 10.010 },
+            '4"':     { id: 4.050, area: 12.882 }
+          }
+        },
+        IMC: {
+          name: 'IMC',
+          fullName: 'IMC (Intermediate Metal Conduit)',
+          sizes: {
+            '1/2"':   { id: 0.660, area: 0.342 },
+            '3/4"':   { id: 0.864, area: 0.586 },
+            '1"':     { id: 1.105, area: 0.959 },
+            '1-1/4"': { id: 1.448, area: 1.647 },
+            '1-1/2"': { id: 1.683, area: 2.225 },
+            '2"':     { id: 2.150, area: 3.631 },
+            '2-1/2"': { id: 2.557, area: 5.135 },
+            '3"':     { id: 3.176, area: 7.922 },
+            '3-1/2"': { id: 3.671, area: 10.584 },
+            '4"':     { id: 4.166, area: 13.631 }
+          }
+        },
+        FMC: {
+          name: 'FMC',
+          fullName: 'FMC (Flexible Metal Conduit)',
+          sizes: {
+            '1/2"':   { id: 0.635, area: 0.317 },
+            '3/4"':   { id: 0.825, area: 0.535 },
+            '1"':     { id: 1.020, area: 0.817 },
+            '1-1/4"': { id: 1.275, area: 1.277 },
+            '1-1/2"': { id: 1.538, area: 1.858 },
+            '2"':     { id: 2.040, area: 3.269 },
+            '2-1/2"': { id: 2.500, area: 4.909 },
+            '3"':     { id: 3.000, area: 7.069 },
+            '3-1/2"': { id: 3.500, area: 9.621 },
+            '4"':     { id: 4.000, area: 12.566 }
+          }
+        },
+        LFMC: {
+          name: 'LFMC',
+          fullName: 'LFMC (Liquidtight Flexible Metal)',
+          sizes: {
+            '1/2"':   { id: 0.632, area: 0.314 },
+            '3/4"':   { id: 0.830, area: 0.541 },
+            '1"':     { id: 1.054, area: 0.873 },
+            '1-1/4"': { id: 1.395, area: 1.528 },
+            '1-1/2"': { id: 1.588, area: 1.981 },
+            '2"':     { id: 2.033, area: 3.246 },
+            '2-1/2"': { id: 2.493, area: 4.881 },
+            '3"':     { id: 3.085, area: 7.475 },
+            '3-1/2"': { id: 3.520, area: 9.731 },
+            '4"':     { id: 4.020, area: 12.692 }
+          }
+        }
+      };
+
+      var WIRE_GAUGES_ALL = [
+        '14 AWG', '12 AWG', '10 AWG', '8 AWG', '6 AWG', '4 AWG', '3 AWG', '2 AWG', '1 AWG',
+        '1/0 AWG', '2/0 AWG', '3/0 AWG', '4/0 AWG',
+        '250 kcmil', '300 kcmil', '350 kcmil', '400 kcmil', '500 kcmil'
+      ];
+
+      var WIRE_GAUGES_BARE = [
+        '14 AWG', '12 AWG', '10 AWG', '8 AWG', '6 AWG', '4 AWG', '3 AWG', '2 AWG', '1 AWG',
+        '1/0 AWG', '2/0 AWG', '3/0 AWG', '4/0 AWG'
+      ];
+
+      var WIRE_DATA = {
+        THHN: {
+          label: 'THHN / THWN / THWN-2',
+          shortLabel: 'THHN',
+          insulated: true,
+          gauges: {
+            '14 AWG':    { od: 0.111, area: 0.0097 },
+            '12 AWG':    { od: 0.130, area: 0.0133 },
+            '10 AWG':    { od: 0.164, area: 0.0211 },
+            '8 AWG':     { od: 0.216, area: 0.0366 },
+            '6 AWG':     { od: 0.254, area: 0.0507 },
+            '4 AWG':     { od: 0.324, area: 0.0824 },
+            '3 AWG':     { od: 0.352, area: 0.0973 },
+            '2 AWG':     { od: 0.384, area: 0.1158 },
+            '1 AWG':     { od: 0.446, area: 0.1562 },
+            '1/0 AWG':   { od: 0.486, area: 0.1855 },
+            '2/0 AWG':   { od: 0.532, area: 0.2223 },
+            '3/0 AWG':   { od: 0.584, area: 0.2679 },
+            '4/0 AWG':   { od: 0.642, area: 0.3237 },
+            '250 kcmil': { od: 0.711, area: 0.3970 },
+            '300 kcmil': { od: 0.766, area: 0.4608 },
+            '350 kcmil': { od: 0.817, area: 0.5242 },
+            '400 kcmil': { od: 0.864, area: 0.5863 },
+            '500 kcmil': { od: 0.949, area: 0.7073 }
+          }
+        },
+        XHHW: {
+          label: 'XHHW / XHHW-2',
+          shortLabel: 'XHHW',
+          insulated: true,
+          gauges: {
+            '14 AWG':    { od: 0.133, area: 0.0139 },
+            '12 AWG':    { od: 0.152, area: 0.0181 },
+            '10 AWG':    { od: 0.176, area: 0.0243 },
+            '8 AWG':     { od: 0.236, area: 0.0437 },
+            '6 AWG':     { od: 0.274, area: 0.0590 },
+            '4 AWG':     { od: 0.322, area: 0.0814 },
+            '3 AWG':     { od: 0.350, area: 0.0962 },
+            '2 AWG':     { od: 0.382, area: 0.1146 },
+            '1 AWG':     { od: 0.442, area: 0.1534 },
+            '1/0 AWG':   { od: 0.482, area: 0.1825 },
+            '2/0 AWG':   { od: 0.528, area: 0.2190 },
+            '3/0 AWG':   { od: 0.580, area: 0.2642 },
+            '4/0 AWG':   { od: 0.638, area: 0.3197 },
+            '250 kcmil': { od: 0.705, area: 0.3904 },
+            '300 kcmil': { od: 0.760, area: 0.4536 },
+            '350 kcmil': { od: 0.811, area: 0.5166 },
+            '400 kcmil': { od: 0.858, area: 0.5782 },
+            '500 kcmil': { od: 0.943, area: 0.6984 }
+          }
+        },
+        RHH: {
+          label: 'RHH / RHW / RHW-2 (Outer Covering)',
+          shortLabel: 'RHH/RHW',
+          insulated: true,
+          gauges: {
+            '14 AWG':    { od: 0.193, area: 0.0293 },
+            '12 AWG':    { od: 0.212, area: 0.0353 },
+            '10 AWG':    { od: 0.236, area: 0.0437 },
+            '8 AWG':     { od: 0.326, area: 0.0835 },
+            '6 AWG':     { od: 0.364, area: 0.1041 },
+            '4 AWG':     { od: 0.412, area: 0.1333 },
+            '3 AWG':     { od: 0.440, area: 0.1521 },
+            '2 AWG':     { od: 0.472, area: 0.1750 },
+            '1 AWG':     { od: 0.582, area: 0.2660 },
+            '1/0 AWG':   { od: 0.622, area: 0.3039 },
+            '2/0 AWG':   { od: 0.668, area: 0.3505 },
+            '3/0 AWG':   { od: 0.720, area: 0.4072 },
+            '4/0 AWG':   { od: 0.778, area: 0.4754 },
+            '250 kcmil': { od: 0.895, area: 0.6291 },
+            '300 kcmil': { od: 0.950, area: 0.7088 },
+            '350 kcmil': { od: 1.001, area: 0.7870 },
+            '400 kcmil': { od: 1.048, area: 0.8626 },
+            '500 kcmil': { od: 1.133, area: 1.0082 }
+          }
+        },
+        BARE: {
+          label: 'Bare Stranded Copper Ground (Table 8)',
+          shortLabel: 'Bare Cu',
+          insulated: false,
+          gauges: {
+            '14 AWG':  { od: 0.073, area: 0.0042 },
+            '12 AWG':  { od: 0.092, area: 0.0066 },
+            '10 AWG':  { od: 0.116, area: 0.0106 },
+            '8 AWG':   { od: 0.146, area: 0.0168 },
+            '6 AWG':   { od: 0.184, area: 0.0266 },
+            '4 AWG':   { od: 0.232, area: 0.0424 },
+            '3 AWG':   { id: 0, od: 0.260, area: 0.0531 },
+            '2 AWG':   { od: 0.292, area: 0.0670 },
+            '1 AWG':   { od: 0.332, area: 0.0867 },
+            '1/0 AWG': { od: 0.373, area: 0.1093 },
+            '2/0 AWG': { od: 0.419, area: 0.1379 },
+            '3/0 AWG': { od: 0.470, area: 0.1735 },
+            '4/0 AWG': { od: 0.528, area: 0.2189 }
+          }
+        },
+        CUSTOM: {
+          label: 'Custom / Elliptical Cable (Note 9)',
+          shortLabel: 'Note 9 Cable',
+          insulated: true,
+          gauges: {}
+        }
+      };
+
+      function getFillLimitFraction(totalCount, isNipple) {
+        if (isNipple) return 0.60;
+        if (totalCount <= 1) return 0.53;
+        if (totalCount === 2) return 0.31;
+        return 0.40;
+      }
+
+      function getFillRuleLabel(totalCount, isNipple) {
+        if (isNipple) return '60% (Nipple <= 24")';
+        if (totalCount === 0) return '40% (Default)';
+        if (totalCount === 1) return '53% (1 wire)';
+        if (totalCount === 2) return '31% (2 wires)';
+        return '40% (3+ wires)';
+      }
+
+      function getConductorMetrics(row) {
+        var qty = Math.max(0, Math.floor(Number(row.qty) || 0));
+        var type = WIRE_DATA[row.insulation] ? row.insulation : 'THHN';
+        if (type === 'CUSTOM') {
+          var majorOd = Math.max(0.05, Number(row.customOd) || 0.48);
+          var area = (Math.PI / 4) * majorOd * majorOd;
+          return {
+            qty: qty,
+            insulation: 'CUSTOM',
+            gauge: majorOd.toFixed(2) + '" OD',
+            shortLabel: 'Note 9 (' + majorOd.toFixed(2) + '")',
+            od: majorOd,
+            unitArea: area,
+            totalArea: qty * area,
+            insulated: true
+          };
+        }
+        var specGroup = WIRE_DATA[type];
+        var gauge = specGroup.gauges[row.gauge] ? row.gauge : '12 AWG';
+        var spec = specGroup.gauges[gauge];
+        return {
+          qty: qty,
+          insulation: type,
+          gauge: gauge,
+          shortLabel: gauge + ' ' + specGroup.shortLabel,
+          od: spec.od,
+          unitArea: spec.area,
+          totalArea: qty * spec.area,
+          insulated: specGroup.insulated
+        };
+      }
+
+      function getBundlingFactor(insulatedCount, isNipple) {
+        if (isNipple) {
+          return { applies: false, factor: 100, reason: 'Exempt under NEC Ch. 9 Note 4 (conduit nipple <= 24 in.).' };
+        }
+        if (insulatedCount < 4) {
+          return { applies: false, factor: 100, reason: 'No bundling derating required (1–3 insulated conductors).' };
+        }
+        var factor = 80;
+        if (insulatedCount >= 41) factor = 35;
+        else if (insulatedCount >= 31) factor = 40;
+        else if (insulatedCount >= 21) factor = 45;
+        else if (insulatedCount >= 10) factor = 50;
+        else if (insulatedCount >= 7) factor = 70;
+        return {
+          applies: true,
+          factor: factor,
+          reason: insulatedCount + ' insulated conductors in raceway require a ' + factor + '% ampacity adjustment factor per NEC Table 310.15(C)(1).'
+        };
+      }
+
+      function evaluateJamRatio(conduitId, maxWireOd, totalCount) {
+        if (!totalCount || totalCount === 0 || maxWireOd <= 0) {
+          return { ratio: null, status: 'none', label: 'No Wires', message: 'Add conductors to calculate Jam Ratio.' };
+        }
+        var ratio = conduitId / maxWireOd;
+        if (totalCount < 3) {
+          return {
+            ratio: ratio,
+            status: 'na',
+            label: 'N/A (< 3 wires)',
+            message: 'Jamming only applies when pulling 3 or more conductors around bends (NEC Ch. 9 Note 2).'
+          };
+        }
+        if (ratio >= 2.80 && ratio <= 3.20) {
+          return {
+            ratio: ratio,
+            status: 'warning',
+            label: 'Jam Risk (2.80–3.20)',
+            message: 'Jam Ratio falls inside the 2.80–3.20 critical zone. Three conductors may wedge inside bends; consider stepping up one trade size.'
+          };
+        }
+        return {
+          ratio: ratio,
+          status: 'safe',
+          label: 'Safe Zone',
+          message: 'Outside the 2.80–3.20 jam danger zone per NEC Chapter 9 Note 2.'
+        };
+      }
+
+      function calculateForConduit(rows, conduitType, requestedTradeSize, isNipple) {
+        var conduit = CONDUIT_DATA[conduitType] || CONDUIT_DATA.EMT;
+        var parsedRows = rows.map(getConductorMetrics).filter(function (r) { return r.qty > 0; });
+
+        var totalCount = 0;
+        var insulatedCount = 0;
+        var totalWireArea = 0;
+        var maxWireOd = 0;
+
+        for (var i = 0; i < parsedRows.length; i++) {
+          totalCount += parsedRows[i].qty;
+          if (parsedRows[i].insulated) {
+            insulatedCount += parsedRows[i].qty;
+          }
+          totalWireArea += parsedRows[i].totalArea;
+          if (parsedRows[i].od > maxWireOd) {
+            maxWireOd = parsedRows[i].od;
+          }
+        }
+
+        var limitFraction = getFillLimitFraction(totalCount, isNipple);
+        var limitPct = limitFraction * 100;
+        var ruleLabel = getFillRuleLabel(totalCount, isNipple);
+
+        // Evaluate all trade sizes for this conduit type
+        var sizeEvaluations = [];
+        var minCompliantSize = null;
+
+        for (var j = 0; j < TRADE_SIZES.length; j++) {
+          var sizeName = TRADE_SIZES[j];
+          var dims = conduit.sizes[sizeName];
+          var maxAllowedArea = dims.area * limitFraction;
+          var fillPct = dims.area > 0 ? (totalWireArea / dims.area) * 100 : 0;
+          var spareArea = maxAllowedArea - totalWireArea;
+          var isCompliant = totalCount > 0 ? totalWireArea <= maxAllowedArea + 1e-9 : true;
+          var jam = evaluateJamRatio(dims.id, maxWireOd, totalCount);
+
+          if (isCompliant && !minCompliantSize) {
+            minCompliantSize = sizeName;
+          }
+
+          sizeEvaluations.push({
+            tradeSize: sizeName,
+            id: dims.id,
+            conduitArea: dims.area,
+            maxAllowedArea: maxAllowedArea,
+            fillPct: fillPct,
+            spareArea: spareArea,
+            isCompliant: isCompliant,
+            jam: jam
+          });
+        }
+
+        var activeSizeName = requestedTradeSize === 'AUTO'
+          ? (minCompliantSize || '4"')
+          : (conduit.sizes[requestedTradeSize] ? requestedTradeSize : (minCompliantSize || '4"'));
+
+        var activeEval = null;
+        for (var k = 0; k < sizeEvaluations.length; k++) {
+          if (sizeEvaluations[k].tradeSize === activeSizeName) {
+            activeEval = sizeEvaluations[k];
+            break;
+          }
+        }
+
+        var pullStatus = 'easy';
+        var pullLabel = 'Easy Pull (<= 35%)';
+        if (totalCount === 0) {
+          pullStatus = 'empty';
+          pullLabel = 'Add Wires';
+        } else if (!activeEval.isCompliant) {
+          pullStatus = 'over';
+          pullLabel = 'Over NEC Limit';
+        } else if (activeEval.fillPct > 35) {
+          pullStatus = 'tight';
+          pullLabel = 'Tight Pull (> 35%)';
+        }
+
+        var bundling = getBundlingFactor(insulatedCount, isNipple);
+
+        return {
+          conduitType: conduitType,
+          conduitName: conduit.name,
+          conduitFullName: conduit.fullName,
+          requestedTradeSize: requestedTradeSize,
+          activeTradeSize: activeSizeName,
+          minCompliantSize: minCompliantSize,
+          exceedsMaxTradeSize: totalCount > 0 && !minCompliantSize,
+          isAuto: requestedTradeSize === 'AUTO',
+          isNipple: !!isNipple,
+          parsedRows: parsedRows,
+          totalCount: totalCount,
+          insulatedCount: insulatedCount,
+          totalWireArea: totalWireArea,
+          maxWireOd: maxWireOd,
+          limitFraction: limitFraction,
+          limitPct: limitPct,
+          ruleLabel: ruleLabel,
+          activeEval: activeEval,
+          pullStatus: pullStatus,
+          pullLabel: pullLabel,
+          bundling: bundling,
+          sizeEvaluations: sizeEvaluations
+        };
+      }
+
+      // NEC Chapter 9 Note 7: round up when decimal >= 0.8
+      function applyNote7Rounding(rawCount) {
+        if (rawCount <= 0) return 0;
+        var floored = Math.floor(rawCount + 1e-9);
+        var decimal = rawCount - floored;
+        return decimal >= 0.8 - 1e-9 ? Math.ceil(rawCount - 1e-9) : floored;
+      }
+
+      function maxSameWiresInConduit(conduitType, tradeSize, insulation, gauge) {
+        var conduit = CONDUIT_DATA[conduitType];
+        var wireSpec = WIRE_DATA[insulation] && WIRE_DATA[insulation].gauges[gauge];
+        if (!conduit || !wireSpec) return 0;
+        var cArea = conduit.sizes[tradeSize].area;
+        var wArea = wireSpec.area;
+        if (wArea <= 0) return 0;
+
+        // Check 3+ wires (40% fill) with Note 7 0.8 rounding
+        var raw40 = (cArea * 0.40) / wArea;
+        var count40 = applyNote7Rounding(raw40);
+        if (count40 >= 3) return count40;
+
+        // Check 2 wires (31% fill)
+        var raw31 = (cArea * 0.31) / wArea;
+        if (applyNote7Rounding(raw31) >= 2) return 2;
+
+        // Check 1 wire (53% fill)
+        if (cArea * 0.53 >= wArea) return 1;
+        return 0;
+      }
+
+      var api = {
+        TRADE_SIZES: TRADE_SIZES,
+        CONDUIT_DATA: CONDUIT_DATA,
+        WIRE_GAUGES_ALL: WIRE_GAUGES_ALL,
+        WIRE_GAUGES_BARE: WIRE_GAUGES_BARE,
+        WIRE_DATA: WIRE_DATA,
+        getFillLimitFraction: getFillLimitFraction,
+        getFillRuleLabel: getFillRuleLabel,
+        getConductorMetrics: getConductorMetrics,
+        getBundlingFactor: getBundlingFactor,
+        evaluateJamRatio: evaluateJamRatio,
+        calculateForConduit: calculateForConduit,
+        applyNote7Rounding: applyNote7Rounding,
+        maxSameWiresInConduit: maxSameWiresInConduit
+      };
+
+      if (typeof module !== 'undefined' && module.exports) {
+        module.exports = api;
+      } else {
+        root.NECEngine = api;
+      }
+    })(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+
+  <!-- UI Controller, SVG Renderer, Presets, URL State & Accessibility -->
+  <script>
+    (function () {
+      'use strict';
+
+      var E = window.NECEngine;
+
+      var PRESETS = [
+        {
+          id: 'ev-charger',
+          title: '48A EV Charger (60A)',
+          subtitle: '3×6 + 1×10 THHN · EMT',
+          conduitType: 'EMT',
+          tradeSize: 'AUTO',
+          isNipple: false,
+          rows: [
+            { qty: 3, insulation: 'THHN', gauge: '6 AWG', customOd: 0.48 },
+            { qty: 1, insulation: 'THHN', gauge: '10 AWG', customOd: 0.48 }
+          ]
+        },
+        {
+          id: 'branch-20a',
+          title: '20A Branch Circuit',
+          subtitle: '3×12 AWG THHN · EMT',
+          conduitType: 'EMT',
+          tradeSize: 'AUTO',
+          isNipple: false,
+          rows: [
+            { qty: 3, insulation: 'THHN', gauge: '12 AWG', customOd: 0.48 }
+          ]
+        },
+        {
+          id: 'subpanel-100a',
+          title: '100A Subpanel Feeder',
+          subtitle: '3×3 + 1×8 THHN · PVC 40',
+          conduitType: 'PVC40',
+          tradeSize: 'AUTO',
+          isNipple: false,
+          rows: [
+            { qty: 3, insulation: 'THHN', gauge: '3 AWG', customOd: 0.48 },
+            { qty: 1, insulation: 'THHN', gauge: '8 AWG', customOd: 0.48 }
+          ]
+        },
+        {
+          id: 'feeder-200a',
+          title: '200A Feeder Run',
+          subtitle: '3×3/0 + 1×6 THHN · PVC 40',
+          conduitType: 'PVC40',
+          tradeSize: 'AUTO',
+          isNipple: false,
+          rows: [
+            { qty: 3, insulation: 'THHN', gauge: '3/0 AWG', customOd: 0.48 },
+            { qty: 1, insulation: 'THHN', gauge: '6 AWG', customOd: 0.48 }
+          ]
+        },
+        {
+          id: 'home-run',
+          title: 'Multi-Circuit Home Run',
+          subtitle: '6×12 + 1×12 THHN · EMT',
+          conduitType: 'EMT',
+          tradeSize: 'AUTO',
+          isNipple: false,
+          rows: [
+            { qty: 6, insulation: 'THHN', gauge: '12 AWG', customOd: 0.48 },
+            { qty: 1, insulation: 'THHN', gauge: '12 AWG', customOd: 0.48 }
+          ]
+        },
+        {
+          id: 'romex-sleeve',
+          title: '12/2 Romex Sleeve',
+          subtitle: '1×0.48" Note 9 · EMT',
+          conduitType: 'EMT',
+          tradeSize: 'AUTO',
+          isNipple: false,
+          rows: [
+            { qty: 1, insulation: 'CUSTOM', gauge: '12 AWG', customOd: 0.48 }
+          ]
+        }
+      ];
+
+      var FAQ_ITEMS = [
+        {
+          q: 'How many 12 AWG THHN wires fit in 3/4" EMT?',
+          a: 'Under NEC Chapter 9 Table 4 and Table 5, 3/4" EMT has an allowable 40% fill area of 0.2132 in² (40% of 0.533 in²). Each 12 AWG THHN conductor occupies 0.0133 in², permitting up to 16 conductors of 12 AWG THHN (0.2132 / 0.0133 = 16.03). Keep in mind that carrying more than 3 current-carrying conductors triggers NEC 310.15(C)(1) ampacity derating.'
+        },
+        {
+          q: 'Why does the NEC use 53% (1 wire), 31% (2 wires), and 40% (3+ wires) fill limits?',
+          a: 'NEC Chapter 9 Table 1 assigns 53% for 1 wire, 31% for 2 wires, and 40% for 3 or more wires to prevent jamming during pulls and preserve air space for heat dissipation. Two equal-sized wires have the least favorable geometry inside a round bend, so the stricter 31% rule prevents side-by-side wedging.'
+        },
+        {
+          q: 'What is the NEC Chapter 9 Note 4 conduit nipple 60% fill rule?',
+          a: 'When conduit or tubing nipples do not exceed 24 inches in length between enclosures, cabinets, or boxes, NEC Chapter 9 Note 4 allows up to 60% cross-sectional fill and exempts those conductors from NEC 310.15(C)(1) bundling ampacity adjustment factors.'
+        },
+        {
+          q: 'What is conduit Jam Ratio (2.8 to 3.2) and how do you avoid it?',
+          a: 'Conduit Jam Ratio equals Conduit Inside Diameter divided by Largest Conductor Outside Diameter (ID / OD). Per NEC Chapter 9 Note 2, if three conductors are pulled around bends and the ratio falls between 2.80 and 3.20, the center conductor can wedge between the outer two. Stepping up one trade size eliminates the jam risk.'
+        },
+        {
+          q: 'Do bare or insulated equipment grounding conductors count toward conduit fill?',
+          a: 'Yes. Per NEC Chapter 9 Note 3, every equipment grounding conductor (bare or insulated) and neutral conductor counts toward total conduit fill area. Bare stranded copper uses Table 8 dimensions, and equipment grounding conductors do not count as current-carrying conductors for 310.15(C)(1) derating.'
+        },
+        {
+          q: 'How do you calculate conduit fill for Romex (NM-B) or multiconductor cables under NEC Note 9?',
+          a: 'Per NEC Chapter 9 Note 9, a multiconductor or flat/elliptical cable (such as NM-B Romex where permitted by local code) is treated as a single circular conductor using its major (widest) diameter: Area = (pi / 4) × D_major². Each cable counts as 1 conductor under Table 1 (53% for 1 cable, 31% for 2, 40% for 3+).'
+        }
+      ];
+
+      var CONDUCTOR_PALETTE = [
+        { fill: '#059669', stroke: '#065f46', text: '#ffffff' },
+        { fill: '#2563eb', stroke: '#1e40af', text: '#ffffff' },
+        { fill: '#d97706', stroke: '#92400e', text: '#ffffff' },
+        { fill: '#64748b', stroke: '#334155', text: '#ffffff' },
+        { fill: '#7c3aed', stroke: '#5b21b6', text: '#ffffff' }
+      ];
+
+      var state = {
+        activePresetId: 'ev-charger',
+        conduitType: 'EMT',
+        tradeSize: 'AUTO',
+        isNipple: false,
+        rows: JSON.parse(JSON.stringify(PRESETS[0].rows)),
+        chartOpen: false,
+        chartInsulation: 'THHN'
+      };
+
+      // DOM References
+      var els = {
+        presetsContainer: document.getElementById('presets-container'),
+        conduitType: document.getElementById('conduit-type'),
+        tradeSize: document.getElementById('trade-size'),
+        nippleToggle: document.getElementById('nipple-toggle'),
+        conductorRows: document.getElementById('conductor-rows'),
+        btnAddConductor: document.getElementById('btn-add-conductor'),
+        totalWireCount: document.getElementById('total-wire-count'),
+        footerWireArea: document.getElementById('footer-wire-area'),
+        resultsKicker: document.getElementById('results-kicker'),
+        resultsHeading: document.getElementById('results-heading'),
+        fillPctHeadline: document.getElementById('fill-pct-headline'),
+        conduitSpecLine: document.getElementById('conduit-spec-line'),
+        complianceBadge: document.getElementById('compliance-badge'),
+        pullDifficultyText: document.getElementById('pull-difficulty-text'),
+        metricWireArea: document.getElementById('metric-wire-area'),
+        metricMaxArea: document.getElementById('metric-max-area'),
+        metricSpareArea: document.getElementById('metric-spare-area'),
+        metricNecRule: document.getElementById('metric-nec-rule'),
+        meterFractionLabel: document.getElementById('meter-fraction-label'),
+        fillBar: document.getElementById('fill-bar'),
+        nippleTick: document.getElementById('nipple-tick'),
+        wireBreakdownList: document.getElementById('wire-breakdown-list'),
+        conduitSvg: document.getElementById('conduit-svg'),
+        svgCaption: document.getElementById('svg-caption'),
+        jamRatioCard: document.getElementById('jam-ratio-card'),
+        jamStatusLabel: document.getElementById('jam-status-label'),
+        jamValue: document.getElementById('jam-value'),
+        jamFormula: document.getElementById('jam-formula'),
+        jamExplanation: document.getElementById('jam-explanation'),
+        bundlingCard: document.getElementById('bundling-card'),
+        bundlingFactorLabel: document.getElementById('bundling-factor-label'),
+        bundlingText: document.getElementById('bundling-text'),
+        comparisonRuleSummary: document.getElementById('comparison-rule-summary'),
+        conduitComparisonMobile: document.getElementById('conduit-comparison-mobile'),
+        conduitComparisonDesktop: document.getElementById('conduit-comparison-desktop'),
+        tradeTableConduitName: document.getElementById('trade-table-conduit-name'),
+        tradeSizesMobile: document.getElementById('trade-sizes-mobile'),
+        tradeSizesDesktop: document.getElementById('trade-sizes-desktop'),
+        toggleQuickChart: document.getElementById('toggle-quick-chart'),
+        toggleChartLabel: document.getElementById('toggle-chart-label'),
+        toggleChartIcon: document.getElementById('toggle-chart-icon'),
+        quickChartPanel: document.getElementById('quick-chart-panel'),
+        chartInsulation: document.getElementById('chart-insulation'),
+        chartConduitLabel: document.getElementById('chart-conduit-label'),
+        quickChartMobile: document.getElementById('quick-chart-mobile'),
+        quickChartDesktop: document.getElementById('quick-chart-desktop'),
+        faqList: document.getElementById('faq-list'),
+        btnCopyLink: document.getElementById('btn-copy-link'),
+        copyLinkLabel: document.getElementById('copy-link-label'),
+        btnCopyBom: document.getElementById('btn-copy-bom'),
+        copyBomLabel: document.getElementById('copy-bom-label'),
+        btnPrint: document.getElementById('btn-print'),
+        btnReset: document.getElementById('btn-reset'),
+        themeToggle: document.getElementById('theme-toggle'),
+        cookieBanner: document.getElementById('cookie-banner'),
+        cookieAccept: document.getElementById('cookie-accept'),
+        cookieDecline: document.getElementById('cookie-decline')
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Parse URL query state if shared
+      function loadStateFromUrl() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var c = params.get('c');
+          var s = params.get('s');
+          var n = params.get('n');
+          var w = params.get('w');
+          if (c && E.CONDUIT_DATA[c]) {
+            state.conduitType = c;
+            state.activePresetId = null;
+          }
+          if (s && (s === 'AUTO' || E.CONDUIT_DATA[state.conduitType].sizes[s])) {
+            state.tradeSize = s;
+          }
+          if (n === '1') {
+            state.isNipple = true;
+            state.activePresetId = null;
+          }
+          if (w) {
+            var parsed = w.split(',').map(function (token) {
+              var parts = token.split(':');
+              var qty = Math.max(1, Math.min(99, parseInt(parts[0], 10) || 1));
+              var ins = E.WIRE_DATA[parts[1]] ? parts[1] : 'THHN';
+              if (ins === 'CUSTOM') {
+                var od = Math.max(0.05, Math.min(3.5, parseFloat(parts[2]) || 0.48));
+                return { qty: qty, insulation: 'CUSTOM', gauge: '12 AWG', customOd: od };
+              }
+              var g = decodeURIComponent(parts[2] || '12 AWG');
+              if (!E.WIRE_DATA[ins].gauges[g]) g = '12 AWG';
+              return { qty: qty, insulation: ins, gauge: g, customOd: 0.48 };
+            });
+            if (parsed.length > 0) {
+              state.rows = parsed;
+              state.activePresetId = null;
+            }
+          }
+        } catch (err) {}
+      }
+
+      function buildShareUrl() {
+        var params = new URLSearchParams();
+        params.set('c', state.conduitType);
+        params.set('s', state.tradeSize);
+        if (state.isNipple) params.set('n', '1');
+        var wireTokens = state.rows.map(function (r) {
+          if (r.insulation === 'CUSTOM') {
+            return (Number(r.qty) || 1) + ':CUSTOM:' + (Number(r.customOd) || 0.48).toFixed(2);
+          }
+          return (Number(r.qty) || 1) + ':' + r.insulation + ':' + encodeURIComponent(r.gauge);
+        });
+        params.set('w', wireTokens.join(','));
+        return window.location.origin + window.location.pathname + '?' + params.toString();
+      }
+
+      function renderPresets() {
+        els.presetsContainer.innerHTML = PRESETS.map(function (p) {
+          var active = state.activePresetId === p.id;
+          var cls = active
+            ? 'border-emerald-600 dark:border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40 text-slate-900 dark:text-white'
+            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700';
+          return (
+            '<button type="button" data-preset="' + p.id + '" aria-pressed="' + (active ? 'true' : 'false') + '" class="text-left p-2.5 rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ' + cls + '">' +
+              '<span class="block text-xs font-bold leading-snug">' + escapeHtml(p.title) + '</span>' +
+              '<span class="block mt-0.5 text-[11px] font-mono-tabular text-slate-500 dark:text-slate-400">' + escapeHtml(p.subtitle) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderConductorRows() {
+        if (state.rows.length === 0) {
+          els.conductorRows.innerHTML =
+            '<div class="p-4 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">' +
+              'No conductors added. Click "Add Conductor Row" or select a preset above.' +
+            '</div>';
+          return;
+        }
+
+        els.conductorRows.innerHTML = state.rows.map(function (row, idx) {
+          var metrics = E.getConductorMetrics(row);
+          var isCustom = row.insulation === 'CUSTOM';
+          var gaugeList = row.insulation === 'BARE' ? E.WIRE_GAUGES_BARE : E.WIRE_GAUGES_ALL;
+          var gaugeOptions = gaugeList.map(function (g) {
+            return '<option value="' + escapeHtml(g) + '"' + (row.gauge === g ? ' selected' : '') + '>' + escapeHtml(g) + '</option>';
+          }).join('');
+
+          var insOptions = Object.keys(E.WIRE_DATA).map(function (key) {
+            return '<option value="' + key + '"' + (row.insulation === key ? ' selected' : '') + '>' + escapeHtml(E.WIRE_DATA[key].label) + '</option>';
+          }).join('');
+
+          var palette = CONDUCTOR_PALETTE[idx % CONDUCTOR_PALETTE.length];
+
+          return (
+            '<div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5" data-row-index="' + idx + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background:' + palette.fill + '"></span>' +
+                  '<span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Wire Group ' + (idx + 1) + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-3">' +
+                  '<span class="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">' + metrics.totalArea.toFixed(4) + ' in²</span>' +
+                  '<button type="button" data-remove-row="' + idx + '" aria-label="Remove wire group ' + (idx + 1) + '" class="text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 px-1.5 py-1 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500">' +
+                    'Remove' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid grid-cols-12 gap-2">' +
+                '<div class="col-span-3">' +
+                  '<label for="qty-' + idx + '" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Qty</label>' +
+                  '<input id="qty-' + idx + '" type="number" min="1" max="99" step="1" value="' + row.qty + '" data-field="qty" data-idx="' + idx + '" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm font-mono-tabular focus:outline-none focus:ring-2 focus:ring-emerald-500" />' +
+                '</div>' +
+                '<div class="col-span-9">' +
+                  '<label for="ins-' + idx + '" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Insulation / Type</label>' +
+                  '<select id="ins-' + idx + '" data-field="insulation" data-idx="' + idx + '" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">' +
+                    insOptions +
+                  '</select>' +
+                '</div>' +
+                (isCustom
+                  ? '<div class="col-span-12">' +
+                      '<label for="od-' + idx + '" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Major Cable Diameter (in) — e.g. 0.48" for 12/2 Romex</label>' +
+                      '<input id="od-' + idx + '" type="number" min="0.05" max="3.50" step="0.01" value="' + row.customOd + '" data-field="customOd" data-idx="' + idx + '" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm font-mono-tabular focus:outline-none focus:ring-2 focus:ring-emerald-500" />' +
+                    '</div>'
+                  : '<div class="col-span-12">' +
+                      '<label for="gauge-' + idx + '" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Wire Size (AWG / kcmil)</label>' +
+                      '<select id="gauge-' + idx + '" data-field="gauge" data-idx="' + idx + '" class="w-full min-h-[38px] px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm font-mono-tabular focus:outline-none focus:ring-2 focus:ring-emerald-500">' +
+                        gaugeOptions +
+                      '</select>' +
+                    '</div>'
+                ) +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Deterministic circle packing inside conduit cross-section SVG
+      function packConductorsInCircle(conductors, conduitId) {
+        var cx = 120;
+        var cy = 120;
+        var innerSvgR = 84;
+        var scale = (innerSvgR * 2) / conduitId; // px per inch
+
+        // Sort largest wires first for compact packing
+        var items = conductors.slice().sort(function (a, b) { return b.od - a.od; });
+        var placed = [];
+
+        function collides(x, y, r) {
+          var distFromCenter = Math.hypot(x - cx, y - cy);
+          if (distFromCenter + r > innerSvgR - 1.5) return true;
+          for (var i = 0; i < placed.length; i++) {
+            var dx = x - placed[i].x;
+            var dy = y - placed[i].y;
+            if (Math.hypot(dx, dy) < r + placed[i].r + 0.8) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        for (var i = 0; i < items.length; i++) {
+          var r = Math.max(4, (items[i].od * scale) / 2);
+          var found = false;
+
+          if (items.length === 1) {
+            placed.push({ x: cx, y: cy, r: r, item: items[i] });
+            found = true;
+          } else {
+            // Spiral search from bottom-center upward (gravity settle)
+            var baseY = cy + innerSvgR - r - 2;
+            for (var rad = 0; rad <= innerSvgR * 1.9 && !found; rad += 2.2) {
+              var steps = Math.max(12, Math.floor((2 * Math.PI * Math.max(rad, 4)) / 5));
+              for (var s = 0; s < steps; s++) {
+                var angle = (s / steps) * Math.PI * 2 + Math.PI / 2;
+                var tx = cx + Math.cos(angle) * rad * 0.72;
+                var ty = (rad === 0 ? baseY : baseY - rad * 0.68 + Math.sin(angle) * rad * 0.45);
+                if (!collides(tx, ty, r)) {
+                  placed.push({ x: tx, y: ty, r: r, item: items[i] });
+                  found = true;
+                  break;
+                }
+              }
+            }
+            if (!found) {
+              // Fallback concentric ring
+              var fallbackAngle = (i / items.length) * Math.PI * 2;
+              var fallbackDist = Math.max(0, innerSvgR - r - 3);
+              placed.push({
+                x: cx + Math.cos(fallbackAngle) * fallbackDist * 0.55,
+                y: cy + Math.sin(fallbackAngle) * fallbackDist * 0.55,
+                r: r,
+                item: items[i]
+              });
+            }
+          }
+        }
+        return placed;
+      }
+
+      function renderConduitSvg(result) {
+        var cx = 120;
+        var cy = 120;
+        var outerWallR = 104;
+        var innerBoreR = 84;
+        var limitRingR = innerBoreR * Math.sqrt(result.limitFraction);
+
+        var isDark = document.documentElement.classList.contains('dark');
+        var wallFill = isDark ? '#1e293b' : '#cbd5e1';
+        var wallStroke = isDark ? '#475569' : '#94a3b8';
+        var boreFill = isDark ? '#020617' : '#ffffff';
+        var limitStroke = result.activeEval.isCompliant
+          ? (isDark ? '#34d399' : '#059669')
+          : (isDark ? '#fb7185' : '#e11d48');
+
+        // Expand individual wires (cap visual draw at 45 circles to stay crisp)
+        var individual = [];
+        for (var i = 0; i < result.parsedRows.length; i++) {
+          var row = result.parsedRows[i];
+          var palette = CONDUCTOR_PALETTE[i % CONDUCTOR_PALETTE.length];
+          for (var q = 0; q < row.qty; q++) {
+            if (individual.length < 45) {
+              var shortTag = row.insulation === 'CUSTOM'
+                ? 'Cbl'
+                : row.gauge.replace(' AWG', '').replace(' kcmil', 'k');
+              individual.push({
+                od: row.od,
+                label: shortTag,
+                palette: palette
+              });
+            }
+          }
+        }
+
+        var placed = packConductorsInCircle(individual, result.activeEval.id);
+
+        var circlesSvg = placed.map(function (p) {
+          var fontSize = p.r >= 16 ? 10 : (p.r >= 10 ? 8 : 0);
+          var textEl = fontSize > 0
+            ? '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + fontSize * 0.35).toFixed(1) + '" text-anchor="middle" fill="' + p.item.palette.text + '" font-family="JetBrains Mono, monospace" font-weight="700" font-size="' + fontSize + '">' + escapeHtml(p.item.label) + '</text>'
+            : '';
+          return (
+            '<g>' +
+              '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + p.r.toFixed(1) + '" fill="' + p.item.palette.fill + '" stroke="' + p.item.palette.stroke + '" stroke-width="1.2" />' +
+              textEl +
+            '</g>'
+          );
+        }).join('');
+
+        els.conduitSvg.innerHTML =
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + outerWallR + '" fill="' + wallFill + '" stroke="' + wallStroke + '" stroke-width="2" />' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + innerBoreR + '" fill="' + boreFill + '" stroke="' + wallStroke + '" stroke-width="1.5" />' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + limitRingR.toFixed(1) + '" fill="none" stroke="' + limitStroke + '" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.85" />' +
+          circlesSvg;
+
+        els.svgCaption.textContent =
+          result.activeTradeSize + ' ' + result.conduitName + ' (ID ' + result.activeEval.id.toFixed(3) + '") · Dashed ring = ' + result.limitPct.toFixed(0) + '% NEC limit';
+      }
+
+      function renderResults() {
+        var res = E.calculateForConduit(state.rows, state.conduitType, state.tradeSize, state.isNipple);
+        var active = res.activeEval;
+
+        els.totalWireCount.textContent = String(res.totalCount);
+        els.footerWireArea.textContent = res.totalWireArea.toFixed(4) + ' in²';
+
+        // Headline & Kicker
+        els.resultsKicker.textContent = res.isAuto
+          ? (res.exceedsMaxTradeSize ? 'Exceeds 4" Max Trade Size Capacity' : 'Minimum Compliant Raceway Size')
+          : 'Selected Raceway Inspection';
+
+        els.resultsHeading.textContent = res.activeTradeSize + ' ' + res.conduitName;
+        els.conduitSpecLine.textContent =
+          'ID ' + active.id.toFixed(3) + ' in · Total Area ' + active.conduitArea.toFixed(4) + ' in² · ' +
+          res.totalCount + (res.totalCount === 1 ? ' Wire' : ' Wires');
+
+        var fillPctStr = active.fillPct.toFixed(1) + '%';
+        els.fillPctHeadline.textContent = fillPctStr + ' Fill';
+
+        // Semantic Status Colors (never hue-only: paired with explicit text)
+        if (res.totalCount === 0) {
+          els.fillPctHeadline.className = 'font-mono-tabular text-lg sm:text-xl font-bold text-slate-500 dark:text-slate-400';
+          els.complianceBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300';
+          els.complianceBadge.textContent = 'Add Conductors';
+          els.pullDifficultyText.textContent = 'Waiting for conductor input';
+        } else if (!active.isCompliant) {
+          els.fillPctHeadline.className = 'font-mono-tabular text-lg sm:text-xl font-bold text-rose-600 dark:text-rose-400';
+          els.complianceBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300';
+          els.complianceBadge.textContent = 'NEC Violation · Over Limit';
+          els.pullDifficultyText.textContent = res.minCompliantSize
+            ? ('Pull Difficulty: Over NEC Limit (Upgrade to ' + res.minCompliantSize + ')')
+            : 'Pull Difficulty: Over 4" Max Limit (Split into parallel runs)';
+        } else if (res.pullStatus === 'tight') {
+          els.fillPctHeadline.className = 'font-mono-tabular text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400';
+          els.complianceBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300';
+          els.complianceBadge.textContent = 'NEC Compliant';
+          els.pullDifficultyText.textContent = 'Pull Difficulty: Tight Pull (35%–' + res.limitPct.toFixed(0) + '%)';
+        } else {
+          els.fillPctHeadline.className = 'font-mono-tabular text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400';
+          els.complianceBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300';
+          els.complianceBadge.textContent = 'NEC Compliant';
+          els.pullDifficultyText.textContent = 'Pull Difficulty: Easy Pull (<= 35%)';
+        }
+
+        // Metrics Strip
+        els.metricWireArea.innerHTML = res.totalWireArea.toFixed(4) + ' <span class="text-xs font-normal text-slate-500">in²</span>';
+        els.metricMaxArea.innerHTML = active.maxAllowedArea.toFixed(4) + ' <span class="text-xs font-normal text-slate-500">in²</span>';
+
+        var spareSign = active.spareArea >= 0 ? '+' : '';
+        els.metricSpareArea.innerHTML = spareSign + active.spareArea.toFixed(4) + ' <span class="text-xs font-normal text-slate-500">in²</span>';
+        els.metricSpareArea.className = 'mt-1 text-lg sm:text-xl font-bold font-mono-tabular ' +
+          (active.spareArea >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400');
+
+        els.metricNecRule.textContent = res.ruleLabel;
+
+        // Fill Progress Bar
+        els.meterFractionLabel.textContent = active.fillPct.toFixed(1) + '% / ' + res.limitPct.toFixed(0) + '% limit';
+        var barWidth = Math.min(100, Math.max(0, active.fillPct));
+        els.fillBar.style.width = barWidth.toFixed(1) + '%';
+        if (!active.isCompliant && res.totalCount > 0) {
+          els.fillBar.className = 'h-full rounded-full bg-rose-600 dark:bg-rose-500 transition-all duration-200';
+        } else if (res.pullStatus === 'tight') {
+          els.fillBar.className = 'h-full rounded-full bg-amber-500 dark:bg-amber-400 transition-all duration-200';
+        } else {
+          els.fillBar.className = 'h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-200';
+        }
+
+        if (res.isNipple) {
+          els.nippleTick.classList.remove('hidden');
+        } else {
+          els.nippleTick.classList.add('hidden');
+        }
+
+        // Wire Breakdown List
+        if (res.parsedRows.length === 0) {
+          els.wireBreakdownList.innerHTML = '<li class="text-slate-400">No active conductors.</li>';
+        } else {
+          els.wireBreakdownList.innerHTML = res.parsedRows.map(function (r, idx) {
+            var pal = CONDUCTOR_PALETTE[idx % CONDUCTOR_PALETTE.length];
+            return (
+              '<li class="flex items-center justify-between gap-2">' +
+                '<span class="flex items-center gap-2 min-w-0">' +
+                  '<span class="inline-block w-2 h-2 rounded-full shrink-0" style="background:' + pal.fill + '"></span>' +
+                  '<span class="truncate">' + r.qty + ' &times; ' + escapeHtml(r.shortLabel) + '</span>' +
+                '</span>' +
+                '<span class="shrink-0">' + r.totalArea.toFixed(4) + ' in²</span>' +
+              '</li>'
+            );
+          }).join('');
+        }
+
+        // Jam Ratio Card
+        var jam = active.jam;
+        if (jam.ratio === null) {
+          els.jamValue.textContent = '—';
+          els.jamFormula.textContent = '';
+        } else {
+          els.jamValue.textContent = jam.ratio.toFixed(2);
+          els.jamFormula.textContent = '(' + active.id.toFixed(3) + '" / ' + res.maxWireOd.toFixed(3) + '")';
+        }
+        els.jamStatusLabel.textContent = jam.label;
+        els.jamExplanation.textContent = jam.message;
+
+        if (jam.status === 'warning') {
+          els.jamRatioCard.className = 'bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 rounded-xl p-4 space-y-2.5';
+          els.jamStatusLabel.className = 'text-xs font-bold text-amber-700 dark:text-amber-400';
+        } else {
+          els.jamRatioCard.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2.5';
+          els.jamStatusLabel.className = jam.status === 'safe'
+            ? 'text-xs font-semibold text-emerald-700 dark:text-emerald-400'
+            : 'text-xs font-semibold text-slate-500 dark:text-slate-400';
+        }
+
+        // Bundling Notice Card (NEC 310.15(C)(1))
+        if (res.bundling.applies) {
+          els.bundlingCard.className = 'bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 rounded-xl p-4 space-y-2.5 flex flex-col justify-between';
+          els.bundlingFactorLabel.className = 'text-xs font-bold font-mono-tabular text-amber-700 dark:text-amber-400';
+          els.bundlingFactorLabel.textContent = res.bundling.factor + '% Derate (' + res.insulatedCount + ' wires)';
+        } else {
+          els.bundlingCard.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2.5 flex flex-col justify-between';
+          els.bundlingFactorLabel.className = 'text-xs font-semibold font-mono-tabular text-emerald-700 dark:text-emerald-400';
+          els.bundlingFactorLabel.textContent = '100% (' + res.insulatedCount + ' insulated)';
+        }
+        els.bundlingText.textContent = res.bundling.reason;
+
+        // Render SVG Cross-Section
+        renderConduitSvg(res);
+
+        // Render All 7 Conduits Comparison
+        renderConduitComparison(res);
+
+        // Render Trade Sizes Table (1/2" - 4")
+        renderTradeSizesTable(res);
+
+        // Render Quick Chart if open
+        renderQuickChart();
+
+        return res;
+      }
+
+      function renderConduitComparison(currentResult) {
+        els.comparisonRuleSummary.textContent =
+          currentResult.totalWireArea.toFixed(4) + ' in² load · ' + currentResult.ruleLabel;
+
+        var types = Object.keys(E.CONDUIT_DATA);
+        var mobileHtml = [];
+        var desktopHtml = [];
+
+        for (var i = 0; i < types.length; i++) {
+          var t = types[i];
+          var comp = E.calculateForConduit(state.rows, t, 'AUTO', state.isNipple);
+          var ev = comp.activeEval;
+          var isSelected = t === state.conduitType;
+          var overMax = comp.exceedsMaxTradeSize;
+          var minLabel = overMax ? '> 4" (Over)' : comp.activeTradeSize;
+          var jamStr = ev.jam.ratio ? ev.jam.ratio.toFixed(2) : '—';
+          var jamWarn = ev.jam.status === 'warning';
+
+          var rowBg = isSelected ? 'bg-emerald-50/50 dark:bg-emerald-950/20' : '';
+          var sizeColor = overMax
+            ? 'text-rose-600 dark:text-rose-400'
+            : (isSelected ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-900 dark:text-white');
+
+          desktopHtml.push(
+            '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer ' + rowBg + '" data-select-conduit="' + t + '">' +
+              '<td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-white">' +
+                escapeHtml(comp.conduitFullName) +
+                (isSelected ? ' <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">(Active)</span>' : '') +
+              '</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular font-bold ' + sizeColor + '">' + escapeHtml(minLabel) + '</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right text-slate-600 dark:text-slate-300">' + ev.id.toFixed(3) + '"</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right text-slate-600 dark:text-slate-300">' + ev.conduitArea.toFixed(3) + ' in²</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right text-slate-600 dark:text-slate-300">' + ev.maxAllowedArea.toFixed(3) + ' in²</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right font-semibold ' + (overMax ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white') + '">' + ev.fillPct.toFixed(1) + '%</td>' +
+              '<td class="py-2.5 pl-4 font-mono-tabular text-right ' + (jamWarn ? 'font-bold text-amber-600 dark:text-amber-400' : 'text-slate-600 dark:text-slate-300') + '">' +
+                jamStr + (jamWarn ? ' (Risk)' : '') +
+              '</td>' +
+            '</tr>'
+          );
+
+          mobileHtml.push(
+            '<button type="button" data-select-conduit="' + t + '" class="w-full text-left p-3 rounded-lg border transition-colors ' +
+              (isSelected ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950') + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-sm font-bold text-slate-900 dark:text-white">' + escapeHtml(comp.conduitName) + '</span>' +
+                '<span class="font-mono-tabular text-sm font-bold ' + sizeColor + '">' + escapeHtml(minLabel) + ' · ' + ev.fillPct.toFixed(1) + '%</span>' +
+              '</div>' +
+              '<div class="mt-1 flex items-center justify-between text-xs font-mono-tabular text-slate-500 dark:text-slate-400">' +
+                '<span>ID ' + ev.id.toFixed(3) + '" · Max ' + ev.maxAllowedArea.toFixed(3) + ' in²</span>' +
+                '<span class="' + (jamWarn ? 'font-bold text-amber-600 dark:text-amber-400' : '') + '">Jam: ' + jamStr + '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }
+
+        els.conduitComparisonDesktop.innerHTML = desktopHtml.join('');
+        els.conduitComparisonMobile.innerHTML = mobileHtml.join('');
+      }
+
+      function renderTradeSizesTable(res) {
+        els.tradeTableConduitName.textContent = res.conduitFullName;
+
+        var mobileHtml = [];
+        var desktopHtml = [];
+
+        for (var i = 0; i < res.sizeEvaluations.length; i++) {
+          var ev = res.sizeEvaluations[i];
+          var isActive = ev.tradeSize === res.activeTradeSize;
+          var isMin = ev.tradeSize === res.minCompliantSize;
+          var statusText = !ev.isCompliant
+            ? 'Over Limit'
+            : (isMin ? 'Min Compliant' : (ev.fillPct > 35 ? 'Tight Pull' : 'Compliant'));
+          var statusCls = !ev.isCompliant
+            ? 'text-rose-600 dark:text-rose-400 font-semibold'
+            : (isMin ? 'text-emerald-700 dark:text-emerald-400 font-bold' : 'text-slate-600 dark:text-slate-300');
+
+          var rowBg = isActive ? 'bg-emerald-50/50 dark:bg-emerald-950/25' : '';
+
+          desktopHtml.push(
+            '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer ' + rowBg + '" data-select-size="' + escapeHtml(ev.tradeSize) + '">' +
+              '<td class="py-2.5 pr-4 font-mono-tabular font-bold text-slate-900 dark:text-white">' +
+                escapeHtml(ev.tradeSize) +
+                (isActive ? ' <span class="font-sans text-xs font-semibold text-emerald-600 dark:text-emerald-400">(Inspecting)</span>' : '') +
+              '</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right text-slate-600 dark:text-slate-300">' + ev.id.toFixed(3) + '</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right text-slate-600 dark:text-slate-300">' + ev.conduitArea.toFixed(3) + '</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right text-slate-600 dark:text-slate-300">' + ev.maxAllowedArea.toFixed(4) + '</td>' +
+              '<td class="py-2.5 px-4 font-mono-tabular text-right font-semibold text-slate-900 dark:text-white">' + ev.fillPct.toFixed(1) + '%</td>' +
+              '<td class="py-2.5 pl-4 text-right text-xs ' + statusCls + '">' + statusText + '</td>' +
+            '</tr>'
+          );
+
+          mobileHtml.push(
+            '<button type="button" data-select-size="' + escapeHtml(ev.tradeSize) + '" class="w-full text-left p-3 rounded-lg border transition-colors ' +
+              (isActive ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950') + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono-tabular text-sm font-bold text-slate-900 dark:text-white">' + escapeHtml(ev.tradeSize) + ' ' + escapeHtml(res.conduitName) + '</span>' +
+                '<span class="text-xs ' + statusCls + '">' + statusText + '</span>' +
+              '</div>' +
+              '<div class="mt-1 flex items-center justify-between text-xs font-mono-tabular text-slate-500 dark:text-slate-400">' +
+                '<span>Max ' + ev.maxAllowedArea.toFixed(3) + ' in²</span>' +
+                '<span>Fill: ' + ev.fillPct.toFixed(1) + '%</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }
+
+        els.tradeSizesDesktop.innerHTML = desktopHtml.join('');
+        els.tradeSizesMobile.innerHTML = mobileHtml.join('');
+      }
+
+      function renderQuickChart() {
+        if (!state.chartOpen) return;
+        var ins = state.chartInsulation;
+        var conduitType = state.conduitType;
+        var gauges = ins === 'BARE' ? E.WIRE_GAUGES_BARE : E.WIRE_GAUGES_ALL;
+
+        els.chartConduitLabel.textContent = E.CONDUIT_DATA[conduitType].fullName;
+
+        var desktopRows = [];
+        var mobileCards = [];
+
+        for (var i = 0; i < gauges.length; i++) {
+          var g = gauges[i];
+          var cells = E.TRADE_SIZES.map(function (sz) {
+            var maxW = E.maxSameWiresInConduit(conduitType, sz, ins, g);
+            return '<td class="py-2 px-2 text-right ' + (maxW === 0 ? 'text-slate-400 dark:text-slate-600' : 'text-slate-900 dark:text-slate-100') + '">' + maxW + '</td>';
+          }).join('');
+
+          desktopRows.push(
+            '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
+              '<td class="py-2 pr-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">' + escapeHtml(g) + '</td>' +
+              cells +
+            '</tr>'
+          );
+
+          var summaryPairs = ['1/2"', '3/4"', '1"', '1-1/4"', '1-1/2"', '2"'].map(function (sz) {
+            return '<span>' + sz + ': <strong class="text-slate-900 dark:text-white">' + E.maxSameWiresInConduit(conduitType, sz, ins, g) + '</strong></span>';
+          }).join('');
+
+          mobileCards.push(
+            '<div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">' +
+              '<p class="text-xs font-bold font-mono-tabular text-slate-900 dark:text-white">' + escapeHtml(g) + '</p>' +
+              '<div class="mt-1.5 grid grid-cols-3 gap-1.5 text-[11px] font-mono-tabular text-slate-600 dark:text-slate-300">' +
+                summaryPairs +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        els.quickChartDesktop.innerHTML = desktopRows.join('');
+        els.quickChartMobile.innerHTML = mobileCards.join('');
+      }
+
+      function renderFaq() {
+        els.faqList.innerHTML = FAQ_ITEMS.map(function (item, idx) {
+          return (
+            '<div class="py-3">' +
+              '<button type="button" data-faq-toggle="' + idx + '" aria-expanded="false" aria-controls="faq-panel-' + idx + '" class="w-full flex items-center justify-between gap-4 text-left py-1.5 text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded">' +
+                '<span>' + escapeHtml(item.q) + '</span>' +
+                '<svg class="w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" data-faq-icon="' + idx + '" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+                  '<path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />' +
+                '</svg>' +
+              '</button>' +
+              '<div id="faq-panel-' + idx + '" class="hidden pt-2 pr-6 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' +
+                escapeHtml(item.a) +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function syncInputsFromState() {
+        els.conduitType.value = state.conduitType;
+        els.tradeSize.value = state.tradeSize;
+        els.nippleToggle.checked = state.isNipple;
+        renderPresets();
+        renderConductorRows();
+        renderResults();
+      }
+
+      function copyTextWithFeedback(text, labelEl, originalText, doneText) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            labelEl.textContent = doneText;
+            setTimeout(function () { labelEl.textContent = originalText; }, 1800);
+          }).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'absolute';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          labelEl.textContent = doneText;
+          setTimeout(function () { labelEl.textContent = originalText; }, 1800);
+        }
+      }
+
+      function buildInspectorSummary() {
+        var res = E.calculateForConduit(state.rows, state.conduitType, state.tradeSize, state.isNipple);
+        var ev = res.activeEval;
+        var lines = [
+          'NEC CONDUIT FILL INSPECTION SUMMARY (Mohit Tools)',
+          '--------------------------------------------------',
+          'Raceway: ' + res.activeTradeSize + ' ' + res.conduitFullName,
+          'Inside Diameter: ' + ev.id.toFixed(3) + ' in | Total Area: ' + ev.conduitArea.toFixed(4) + ' in²',
+          'NEC Fill Rule: ' + res.ruleLabel,
+          'Max Allowable Fill: ' + ev.maxAllowedArea.toFixed(4) + ' in²',
+          'Total Wire Area: ' + res.totalWireArea.toFixed(4) + ' in² (' + ev.fillPct.toFixed(1) + '% Fill)',
+          'Status: ' + (ev.isCompliant ? 'NEC COMPLIANT' : 'NEC VIOLATION - OVER LIMIT') + ' | ' + res.pullLabel,
+          'Jam Ratio (Note 2): ' + (ev.jam.ratio ? ev.jam.ratio.toFixed(2) + ' (' + ev.jam.label + ')' : ev.jam.label),
+          'Ampacity Bundling (310.15(C)(1)): ' + res.bundling.reason,
+          '',
+          'Conductors:'
+        ];
+        for (var i = 0; i < res.parsedRows.length; i++) {
+          var r = res.parsedRows[i];
+          lines.push('  - ' + r.qty + ' x ' + r.shortLabel + ' (' + r.totalArea.toFixed(4) + ' in²)');
+        }
+        lines.push('');
+        lines.push('Share Link: ' + buildShareUrl());
+        return lines.join('\n');
+      }
+
+      // Event Bindings
+      els.presetsContainer.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        var presetId = btn.getAttribute('data-preset');
+        var found = PRESETS.find(function (p) { return p.id === presetId; });
+        if (!found) return;
+        state.activePresetId = found.id;
+        state.conduitType = found.conduitType;
+        state.tradeSize = found.tradeSize;
+        state.isNipple = found.isNipple;
+        state.rows = JSON.parse(JSON.stringify(found.rows));
+        syncInputsFromState();
+      });
+
+      els.conduitType.addEventListener('change', function () {
+        state.conduitType = els.conduitType.value;
+        state.activePresetId = null;
+        renderPresets();
+        renderResults();
+      });
+
+      els.tradeSize.addEventListener('change', function () {
+        state.tradeSize = els.tradeSize.value;
+        state.activePresetId = null;
+        renderPresets();
+        renderResults();
+      });
+
+      els.nippleToggle.addEventListener('change', function () {
+        state.isNipple = els.nippleToggle.checked;
+        state.activePresetId = null;
+        renderPresets();
+        renderResults();
+      });
+
+      els.btnAddConductor.addEventListener('click', function () {
+        state.rows.push({ qty: 1, insulation: 'THHN', gauge: '12 AWG', customOd: 0.48 });
+        state.activePresetId = null;
+        renderPresets();
+        renderConductorRows();
+        renderResults();
+      });
+
+      els.conductorRows.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-remove-row]');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-remove-row'), 10);
+        if (!isNaN(idx)) {
+          state.rows.splice(idx, 1);
+          state.activePresetId = null;
+          renderPresets();
+          renderConductorRows();
+          renderResults();
+        }
+      });
+
+      els.conductorRows.addEventListener('input', function (e) {
+        var el = e.target;
+        var field = el.getAttribute('data-field');
+        var idx = parseInt(el.getAttribute('data-idx'), 10);
+        if (!field || isNaN(idx) || !state.rows[idx]) return;
+
+        if (field === 'qty') {
+          state.rows[idx].qty = Math.max(0, Math.min(99, parseInt(el.value, 10) || 0));
+        } else if (field === 'customOd') {
+          state.rows[idx].customOd = Math.max(0.05, Math.min(3.50, parseFloat(el.value) || 0.48));
+        }
+        state.activePresetId = null;
+        renderPresets();
+        // Update row subtotal without destroying input focus
+        var rowCard = els.conductorRows.querySelector('[data-row-index="' + idx + '"]');
+        if (rowCard) {
+          var m = E.getConductorMetrics(state.rows[idx]);
+          var areaBadge = rowCard.querySelector('.font-mono-tabular');
+          if (areaBadge) areaBadge.textContent = m.totalArea.toFixed(4) + ' in²';
+        }
+        renderResults();
+      });
+
+      els.conductorRows.addEventListener('change', function (e) {
+        var el = e.target;
+        var field = el.getAttribute('data-field');
+        var idx = parseInt(el.getAttribute('data-idx'), 10);
+        if (!field || isNaN(idx) || !state.rows[idx]) return;
+
+        if (field === 'insulation') {
+          state.rows[idx].insulation = el.value;
+          if (el.value === 'BARE' && !E.WIRE_DATA.BARE.gauges[state.rows[idx].gauge]) {
+            state.rows[idx].gauge = '10 AWG';
+          }
+          state.activePresetId = null;
+          renderPresets();
+          renderConductorRows();
+          renderResults();
+        } else if (field === 'gauge') {
+          state.rows[idx].gauge = el.value;
+          state.activePresetId = null;
+          renderPresets();
+          renderConductorRows();
+          renderResults();
+        }
+      });
+
+      // Click conduit comparison row to switch active conduit type
+      function handleConduitSelect(e) {
+        var target = e.target.closest('[data-select-conduit]');
+        if (!target) return;
+        state.conduitType = target.getAttribute('data-select-conduit');
+        state.activePresetId = null;
+        els.conduitType.value = state.conduitType;
+        renderPresets();
+        renderResults();
+      }
+      els.conduitComparisonDesktop.addEventListener('click', handleConduitSelect);
+      els.conduitComparisonMobile.addEventListener('click', handleConduitSelect);
+
+      // Click trade size row to inspect specific trade size
+      function handleSizeSelect(e) {
+        var target = e.target.closest('[data-select-size]');
+        if (!target) return;
+        state.tradeSize = target.getAttribute('data-select-size');
+        state.activePresetId = null;
+        els.tradeSize.value = state.tradeSize;
+        renderPresets();
+        renderResults();
+      }
+      els.tradeSizesDesktop.addEventListener('click', handleSizeSelect);
+      els.tradeSizesMobile.addEventListener('click', handleSizeSelect);
+
+      // Quick Chart Expand / Collapse
+      els.toggleQuickChart.addEventListener('click', function () {
+        state.chartOpen = !state.chartOpen;
+        els.toggleQuickChart.setAttribute('aria-expanded', state.chartOpen ? 'true' : 'false');
+        els.toggleChartLabel.textContent = state.chartOpen ? 'Hide Quick Chart' : 'Show Quick Chart';
+        els.toggleChartIcon.style.transform = state.chartOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        if (state.chartOpen) {
+          els.quickChartPanel.classList.remove('hidden');
+          renderQuickChart();
+        } else {
+          els.quickChartPanel.classList.add('hidden');
+        }
+      });
+
+      els.chartInsulation.addEventListener('change', function () {
+        state.chartInsulation = els.chartInsulation.value;
+        renderQuickChart();
+      });
+
+      // FAQ Accordion
+      els.faqList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-faq-toggle]');
+        if (!btn) return;
+        var idx = btn.getAttribute('data-faq-toggle');
+        var panel = document.getElementById('faq-panel-' + idx);
+        var icon = els.faqList.querySelector('[data-faq-icon="' + idx + '"]');
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        if (expanded) {
+          panel.classList.add('hidden');
+          if (icon) icon.style.transform = 'rotate(0deg)';
+        } else {
+          panel.classList.remove('hidden');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+        }
+      });
+
+      // Toolbar Actions
+      els.btnCopyLink.addEventListener('click', function () {
+        var url = buildShareUrl();
+        try { window.history.replaceState(null, '', url); } catch (e) {}
+        copyTextWithFeedback(url, els.copyLinkLabel, 'Copy Shareable Link', 'Link Copied');
+      });
+
+      els.btnCopyBom.addEventListener('click', function () {
+        copyTextWithFeedback(buildInspectorSummary(), els.copyBomLabel, 'Copy Inspector Summary', 'Summary Copied');
+      });
+
+      els.btnPrint.addEventListener('click', function () {
+        window.print();
+      });
+
+      els.btnReset.addEventListener('click', function () {
+        var def = PRESETS[0];
+        state.activePresetId = def.id;
+        state.conduitType = def.conduitType;
+        state.tradeSize = def.tradeSize;
+        state.isNipple = def.isNipple;
+        state.rows = JSON.parse(JSON.stringify(def.rows));
+        try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        syncInputsFromState();
+      });
+
+      // Theme Toggle
+      els.themeToggle.addEventListener('click', function () {
+        document.documentElement.classList.add('theme-switching');
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        renderResults();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            document.documentElement.classList.remove('theme-switching');
+          });
+        });
+      });
+
+      // Cookie Consent Banner
+      function initCookieBanner() {
+        try {
+          var consent = localStorage.getItem('mohit_tools_cookie_consent');
+          if (!consent) {
+            els.cookieBanner.classList.remove('hidden');
+          }
+        } catch (e) {}
+      }
+
+      els.cookieAccept.addEventListener('click', function () {
+        try { localStorage.setItem('mohit_tools_cookie_consent', 'accepted'); } catch (e) {}
+        els.cookieBanner.classList.add('hidden');
+      });
+
+      els.cookieDecline.addEventListener('click', function () {
+        try { localStorage.setItem('mohit_tools_cookie_consent', 'declined'); } catch (e) {}
+        els.cookieBanner.classList.add('hidden');
+      });
+
+      // Initial Boot
+      loadStateFromUrl();
+      renderFaq();
+      syncInputsFromState();
+      initCookieBanner();
+    })();
+  </script>
+</body>
+</html>
+
