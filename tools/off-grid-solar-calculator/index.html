@@ -1544,7 +1544,8 @@
         id="guide-section"
         class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-5 sm:p-8 space-y-8"
       >
-        <header class="space-y-2 max-w-4xl mx-auto">
+        <header class="space-y-2.5 max-w-4xl mx-auto">
+          <span class="inline-block px-2.5 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-[11px] font-bold uppercase tracking-wider shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none">Off-Grid Engineering Handbook</span>
           <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
             Off-Grid Solar Engineering Guide: Sizing Formulas, Worked Builds &amp; Battery Physics
           </h2>
@@ -1555,59 +1556,49 @@
 
         <!-- Guide Part 1: Step-by-Step Sizing Formulas -->
         <section class="space-y-4 max-w-4xl mx-auto">
-          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-            01. Step-by-Step Off-Grid Solar Sizing Formulas
-          </h3>
-          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">01</span><span>Step-by-Step Off-Grid Solar Sizing Formulas</span></h3>
+          <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
             Every off-grid electrical design flows backwards from your daily load energy requirement. Separating native DC appliances (such as 12V/24V compressor fridges, roof fans, and diesel heaters) from AC inverter appliances (laptops, induction cooktops, microwaves, and well pumps) prevents under-sizing your battery bank. An inverter typically operates at roughly 90% DC-to-AC conversion efficiency while drawing ~15W of continuous no-load standby power whenever switched on for 12 hours a day (~180 Wh/day overhead).
           </p>
 
           <div
             class="grid grid-cols-1 md:grid-cols-2 gap-4"
           >
-            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+            <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/35 dark:bg-slate-950 p-4 space-y-2 shadow-2xs dark:shadow-none">
               <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">
                 Formula 1: Total Daily Battery Drain
               </div>
-              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
-                Daily Wh = DC Wh + AC Wh + (AC Wh &times; 0.111 + 180 Wh)
-              </p>
+              <p class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-md px-3 py-2">Daily Wh = DC Wh + AC Wh + (AC Wh &times; 0.111 + 180 Wh)</p>
               <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Pure DC systems avoid inverter conversion losses and idle draw completely, saving 250–600 Wh every day.
               </p>
             </div>
 
-            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+            <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/35 dark:bg-slate-950 p-4 space-y-2 shadow-2xs dark:shadow-none">
               <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">
                 Formula 2: Solar Array Wattage
               </div>
-              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
-                Array W = Daily Wh &divide; (Peak Sun Hours &times; (1 &minus; Loss))
-              </p>
+              <p class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-md px-3 py-2">Array W = Daily Wh &divide; (Peak Sun Hours &times; (1 &minus; Loss))</p>
               <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Default system derating of 15% (0.85 factor) accounts for panel cell heating, wiring voltage drop, dust, and MPPT conversion losses.
               </p>
             </div>
 
-            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+            <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/35 dark:bg-slate-950 p-4 space-y-2 shadow-2xs dark:shadow-none">
               <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                 Formula 3: Battery Bank Amp-Hours (Ah)
               </div>
-              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
-                Ah = (Daily Wh &times; Autonomy Days) &divide; (DoD &times; Eff &times; V)
-              </p>
+              <p class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-md px-3 py-2">Ah = (Daily Wh &times; Autonomy Days) &divide; (DoD &times; Eff &times; V)</p>
               <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 LiFePO4 uses 80% Depth of Discharge and 95% round-trip efficiency (0.76 combined factor), while AGM uses 50% DoD and 80% efficiency (0.40 combined factor).
               </p>
             </div>
 
-            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+            <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/35 dark:bg-slate-950 p-4 space-y-2 shadow-2xs dark:shadow-none">
               <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                 Formula 4: MPPT Amps &amp; Cold-Weather Voc
               </div>
-              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
-                Voc_cold = Series Voc &times; [1 + (&minus;0.0028 &times; (T_min&deg;C &minus; 25))]
-              </p>
+              <p class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-md px-3 py-2">Voc_cold = Series Voc &times; [1 + (&minus;0.0028 &times; (T_min&deg;C &minus; 25))]</p>
               <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 NEC 690.8 requires a 125% continuous current multiplier for MPPT Amps. Cold morning temperatures raise Voc sharply—exceeding 100V, 150V, or 250V permanently damages MPPT MOSFETs.
               </p>
@@ -1617,22 +1608,20 @@
 
         <!-- Guide Part 2: Two Worked Real-World Examples -->
         <section class="space-y-4 max-w-4xl mx-auto">
-          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-            02. Two Worked Real-World Builds: Camper Van vs. Off-Grid Winter Cabin
-          </h3>
-          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3 pt-7 border-t border-slate-200 dark:border-slate-800"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">02</span><span>Two Worked Real-World Builds: Camper Van vs. Off-Grid Winter Cabin</span></h3>
+          <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
             Comparing a lightweight 12V camper van against a year-round cabin illustrates how winter Peak Sun Hours and inductive motor surges drive component selection far more than average daily energy alone.
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-2.5">
+            <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[4px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/25 dark:bg-slate-950/60 p-4 sm:p-5 space-y-3 shadow-2xs dark:shadow-none">
               <h4 class="font-display font-bold text-slate-900 dark:text-slate-100">
                 Example A: Camper Van 12V LiFePO4 (US Southwest)
               </h4>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 A weekend Sprinter or Transit build runs a 45W 12V fridge (8 hrs = 360 Wh), roof vent (250 Wh), Starlink Mini (240 Wh), and LEDs/USB (150 Wh) for 1,000 Wh DC, plus a 65W AC laptop (4 hrs = 260 Wh). Adding 10% conversion loss (28.9 Wh) and 180 Wh inverter standby yields <strong class="font-mono tabular-nums">1,469 Wh/day</strong>.
               </p>
-              <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-4">
+              <ul class="text-xs sm:text-sm text-slate-800 dark:text-slate-300 space-y-1.5 list-disc marker:text-amber-600 dark:marker:text-amber-400 pl-4 leading-relaxed">
                 <li><strong>Solar Array:</strong> 1,469 &divide; (5.8 PSH &times; 0.85) = 298W &rarr; <strong>2 &times; 200W panels (400W)</strong>.</li>
                 <li><strong>Battery Bank:</strong> (1,469 &times; 2 days) &divide; (0.80 &times; 0.95 &times; 12V) = <strong>323 Ah</strong> &rarr; 2 &times; 12V 200Ah LiFePO4 (400Ah total).</li>
                 <li><strong>MPPT &amp; Cold Voc:</strong> (400W &divide; 12V) &times; 1.25 = 41.7A &rarr; <strong>50A MPPT</strong>. At 20&deg;F (&minus;7&deg;C), 2S1P cold Voc is <strong>52.9V</strong> (well under 100V).</li>
@@ -1640,14 +1629,14 @@
               </ul>
             </div>
 
-            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-2.5">
+            <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[4px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/25 dark:bg-slate-950/60 p-4 sm:p-5 space-y-3 shadow-2xs dark:shadow-none">
               <h4 class="font-display font-bold text-slate-900 dark:text-slate-100">
                 Example B: Off-Grid Cabin 24V/48V Winter Build
               </h4>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 A northern cabin operating in Winter Worst-Month (3.0 PSH, 0&deg;F / &minus;18&deg;C) runs a full AC fridge (120W &times; 8h, 600W surge), pressure water pump (500W &times; 0.5h, 1,200W surge), microwave (1,100W &times; 0.3h), Wi-Fi/TV (450 Wh), and DC lighting (360 Wh), totaling roughly <strong class="font-mono tabular-nums">2,566 Wh/day</strong> after inverter overhead.
               </p>
-              <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-4">
+              <ul class="text-xs sm:text-sm text-slate-800 dark:text-slate-300 space-y-1.5 list-disc marker:text-amber-600 dark:marker:text-amber-400 pl-4 leading-relaxed">
                 <li><strong>Solar Array:</strong> 2,566 &divide; (3.0 PSH &times; 0.85) = 1,006W &rarr; <strong>3 &times; 400W (1,200W) or 4 &times; 400W (1,600W)</strong> for overcast recovery.</li>
                 <li><strong>Battery Bank (3 Days):</strong> At 24V, (2,566 &times; 3) &divide; (0.80 &times; 0.95 &times; 24V) = <strong>422 Ah (10.1 kWh)</strong>; at 48V, just <strong>211 Ah</strong> (2 &times; 48V 100Ah server racks).</li>
                 <li><strong>Inverter Surge:</strong> Microwave (1,100W) + Fridge (120W) + Pump surge requires a <strong>3,000W Pure Sine Inverter</strong> (2,262W continuous with 1.25x safety margin).</li>
@@ -1659,10 +1648,8 @@
 
         <!-- Guide Part 3: LiFePO4 vs AGM Comparison -->
         <section class="space-y-4 max-w-4xl mx-auto">
-          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-            03. LiFePO4 vs. AGM Lead-Acid Batteries &amp; Low-Temperature BMS Warning
-          </h3>
-          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3 pt-7 border-t border-slate-200 dark:border-slate-800"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">03</span><span>LiFePO4 vs. AGM Lead-Acid Batteries &amp; Low-Temperature BMS Warning</span></h3>
+          <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
             Although AGM batteries carry a lower upfront purchase price, their 50% Depth of Discharge limit and 300–500 cycle lifespan make them dramatically more expensive per usable kilowatt-hour delivered over time. Furthermore, AGM batteries suffer from the Peukert effect: pulling high inverter currents (like a 1,500W microwave on a 12V bank) temporarily collapses their effective capacity and triggers premature low-voltage inverter shutdowns.
           </p>
 
@@ -1670,37 +1657,37 @@
           <div class="hidden sm:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  <th class="py-2.5 pr-4">Battery Metric</th>
+                <tr class="bg-amber-100/90 dark:bg-slate-950 border-y-2 border-black dark:border-slate-800 text-xs font-bold text-slate-950 dark:text-slate-300">
+                  <th class="py-3 px-3">Battery Metric</th>
                   <th class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400">LiFePO4 (Lithium Iron Phosphate)</th>
                   <th class="py-2.5 pl-3 text-slate-700 dark:text-slate-300">AGM / Sealed Lead-Acid</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
-                <tr>
-                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Usable Depth of Discharge (DoD)</td>
+                <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="py-3 px-3 font-medium text-slate-900 dark:text-slate-100">Usable Depth of Discharge (DoD)</td>
                   <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">80% – 100% (80% design target)</td>
-                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">50% maximum for cycle longevity</td>
+                  <td class="py-3 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">50% maximum for cycle longevity</td>
                 </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Cycle Life (to 80% capacity)</td>
+                <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="py-3 px-3 font-medium text-slate-900 dark:text-slate-100">Cycle Life (to 80% capacity)</td>
                   <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">3,000 – 5,000+ cycles</td>
-                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">300 – 500 cycles</td>
+                  <td class="py-3 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">300 – 500 cycles</td>
                 </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Round-Trip Charge Efficiency</td>
+                <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="py-3 px-3 font-medium text-slate-900 dark:text-slate-100">Round-Trip Charge Efficiency</td>
                   <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">95% (accepts fast bulk charge)</td>
-                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">80% (slow 3–4 hr absorption stage)</td>
+                  <td class="py-3 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">80% (slow 3–4 hr absorption stage)</td>
                 </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Weight per 1.28 kWh Usable</td>
+                <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="py-3 px-3 font-medium text-slate-900 dark:text-slate-100">Weight per 1.28 kWh Usable</td>
                   <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">~24–28 lbs (11–13 kg)</td>
-                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">~125–140 lbs (57–64 kg)</td>
+                  <td class="py-3 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">~125–140 lbs (57–64 kg)</td>
                 </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Sub-Freezing Charging (&lt; 32&deg;F / 0&deg;C)</td>
+                <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                  <td class="py-3 px-3 font-medium text-slate-900 dark:text-slate-100">Sub-Freezing Charging (&lt; 32&deg;F / 0&deg;C)</td>
                   <td class="py-2.5 px-3 text-amber-700 dark:text-amber-400">Requires Low-Temp BMS cutoff or self-heating</td>
-                  <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Charges below 0&deg;C with temp-compensated voltage</td>
+                  <td class="py-3 px-3 text-slate-600 dark:text-slate-300">Charges below 0&deg;C with temp-compensated voltage</td>
                 </tr>
               </tbody>
             </table>
@@ -1730,43 +1717,37 @@
             </div>
           </div>
 
-          <div class="rounded-lg border border-amber-300 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/30 p-4 text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
+          <div class="rounded-xl border-2 border-black dark:border-amber-800/70 bg-amber-100/80 dark:bg-amber-950/30 p-4 text-xs sm:text-sm text-slate-950 dark:text-amber-200 leading-relaxed shadow-[2px_2px_0px_0px_#000000] dark:shadow-none">
             <strong>Critical Cold-Weather BMS Warning:</strong> Never charge a standard LiFePO4 battery when its internal cell temperature is below 32&deg;F (0&deg;C). Doing so causes irreversible metallic lithium plating on the anode. For winter vans, cabins, or northern climates, always choose LiFePO4 packs with an integrated Low-Temperature Charge Cutoff BMS, install internal heating pads, or pair with an MPPT controller wired to a smart battery temperature sensor.
           </div>
         </section>
 
         <!-- Guide Part 4: Series vs Parallel & MPPT vs PWM -->
         <section class="space-y-4 max-w-4xl mx-auto">
-          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-            04. Series vs. Parallel Solar Wiring &amp; MPPT vs. PWM Controllers
-          </h3>
-          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3 pt-7 border-t border-slate-200 dark:border-slate-800"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">04</span><span>Series vs. Parallel Solar Wiring &amp; MPPT vs. PWM Controllers</span></h3>
+          <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
             When wiring two or more solar panels, <strong>series strings</strong> add panel voltages together while keeping current (Amps) equal to a single panel. Higher array voltage minimizes I&sup2;R cable losses across long RV or cabin roof runs and wakes up the MPPT controller earlier during overcast mornings. Conversely, <strong>parallel strings</strong> keep voltage low while summing current—useful on shaded camper van roofs where partial tree shade on one panel would otherwise drag down an entire series string, or when keeping Voc safely under a 100V MPPT limit. Large 48V residential arrays commonly use hybrid series-parallel (such as 2S2P or 3S4P) to balance high charging efficiency with safe sub-150V cold-weather Voc headroom.
           </p>
-          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
             Always pair off-grid arrays above 200W with an <strong>MPPT (Maximum Power Point Tracking)</strong> charge controller rather than a legacy PWM controller. PWM acts as a simple switch that pulls high-voltage solar panels (such as 37V Voc residential 400W panels) down to battery voltage (~13.5V), wasting up to 45% to 60% of available wattage. An MPPT DC-to-DC converter tracks the panel's true power peak and steps high PV voltage down into extra charging Amps, harvesting 20% to 35% more energy in cool weather and enabling 400W residential panels to charge 12V, 24V, and 48V banks cleanly.
           </p>
         </section>
 
         <!-- Guide Part 5: Cable Gauge, Fusing, Winter Tilt & Peak Sun Hours -->
         <section class="space-y-4 max-w-4xl mx-auto">
-          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-            05. DC Cable Sizing, Overcurrent Fusing &amp; Winter Solar Optimization
-          </h3>
-          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3 pt-7 border-t border-slate-200 dark:border-slate-800"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">05</span><span>DC Cable Sizing, Overcurrent Fusing &amp; Winter Solar Optimization</span></h3>
+          <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
             In low-voltage off-grid builds, high DC currents create both fire hazards and severe voltage drop if conductors are undersized. A 3,000W inverter running on a 12V battery bank draws nearly <strong class="font-mono tabular-nums">284A</strong> at full load (3,000W &divide; 12V &divide; 0.88 inverter efficiency), requiring a <strong class="font-mono tabular-nums">360A</strong> Class T main battery fuse within 7 inches of the positive battery terminal and heavy 4/0 AWG marine copper cable. By stepping that identical 3,000W system up to 48V, peak inverter current drops 4x to <strong class="font-mono tabular-nums">71A</strong>, allowing compact 4 AWG cables, cooler terminals, and significantly less voltage sag during motor startups. Always verify every battery-to-inverter, MPPT-to-busbar, and PV home-run conductor with our <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">AWG Wire Gauge Calculator</a> so round-trip DC voltage drop stays below 2% to 3%.
           </p>
-          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+          <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
             Finally, remember that Peak Sun Hours (PSH) represent equivalent hours at 1,000 W/m&sup2; standard test irradiance—not total daylight hours from sunrise to sunset. A winter day in Seattle, Toronto, or London may have 8.5 hours of daylight yet deliver only 1.1 to 2.1 Peak Sun Hours due to low sun elevation and heavy cloud cover. Tilting fixed cabin arrays steeper (approximately Latitude + 15&deg;) sheds snow and captures low December/June winter sun, while adding a 25% to 50% solar array buffer or dual-fuel backup generator prevents chronic undercharging during multi-day storms.
           </p>
         </section>
 
         <!-- Guide Part 6: Regional Peak Sun Hours Reference Table -->
      <section class="space-y-4 max-w-4xl mx-auto">
-       <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-         06. Regional Peak Sun Hours (PSH) &amp; Tilt Guide: US, Canada, Australia &amp; UK
-       </h3>
-       <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+       <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3 pt-7 border-t border-slate-200 dark:border-slate-800"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">06</span><span>Regional Peak Sun Hours (PSH) &amp; Tilt Guide: US, Canada, Australia &amp; UK</span></h3>
+       <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
          Solar irradiance varies dramatically by latitude and season. Use the reference table below to compare <strong>Annual Average</strong> versus <strong>Winter Worst-Month</strong> Peak Sun Hours across major Western regions, along with optimal fixed-array tilt angles for year-round energy harvest.
        </p>
 
@@ -1774,49 +1755,49 @@
        <div class="hidden sm:block overflow-x-auto">
          <table class="w-full text-left border-collapse text-sm">
            <thead>
-             <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
-               <th class="py-2.5 pr-4">Region</th>
+             <tr class="bg-amber-100/90 dark:bg-slate-950 border-y-2 border-black dark:border-slate-800 text-xs font-bold text-slate-950 dark:text-slate-300">
+               <th class="py-3 px-3">Region</th>
                <th class="py-2.5 px-3 text-right">Annual PSH</th>
                <th class="py-2.5 px-3 text-right">Winter PSH</th>
                <th class="py-2.5 px-3">Year-Round Tilt</th>
-               <th class="py-2.5 pl-3">Sizing &amp; Climate Note</th>
+               <th class="py-3 px-3">Sizing &amp; Climate Note</th>
              </tr>
            </thead>
            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
-             <tr>
-               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">US Southwest (AZ, SoCal, TX, NM)</td>
+             <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+               <td class="py-3 px-3 font-semibold text-slate-900 dark:text-slate-100">US Southwest (AZ, SoCal, TX, NM)</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">5.8 hrs</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">4.4 hrs</td>
                <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">30&deg; – 35&deg; South</td>
-               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">High summer roof heat derates panel output by ~10–15%</td>
+               <td class="py-3 px-3 text-slate-600 dark:text-slate-300">High summer roof heat derates panel output by ~10–15%</td>
              </tr>
-             <tr>
-               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">Australia (QLD, WA, NSW, VIC)</td>
+             <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+               <td class="py-3 px-3 font-semibold text-slate-900 dark:text-slate-100">Australia (QLD, WA, NSW, VIC)</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">5.2 hrs</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">3.9 hrs</td>
                <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">25&deg; – 38&deg; North</td>
-               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Worst solar month occurs in June; face arrays true North</td>
+               <td class="py-3 px-3 text-slate-600 dark:text-slate-300">Worst solar month occurs in June; face arrays true North</td>
              </tr>
-             <tr>
-               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">US Midwest &amp; Southeast</td>
+             <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+               <td class="py-3 px-3 font-semibold text-slate-900 dark:text-slate-100">US Midwest &amp; Southeast</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">4.5 hrs</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">3.0 hrs</td>
                <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">35&deg; – 42&deg; South</td>
-               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Size cabins for 3 days autonomy to bridge multi-day storms</td>
+               <td class="py-3 px-3 text-slate-600 dark:text-slate-300">Size cabins for 3 days autonomy to bridge multi-day storms</td>
              </tr>
-             <tr>
-               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">US Northeast, PNW &amp; S. Canada</td>
+             <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+               <td class="py-3 px-3 font-semibold text-slate-900 dark:text-slate-100">US Northeast, PNW &amp; S. Canada</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">3.8 hrs</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">2.1 hrs</td>
                <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">45&deg; – 55&deg; South</td>
-               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Steep tilt sheds snow; verify cold Voc down to &minus;25&deg;C</td>
+               <td class="py-3 px-3 text-slate-600 dark:text-slate-300">Steep tilt sheds snow; verify cold Voc down to &minus;25&deg;C</td>
              </tr>
-             <tr>
-               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">UK &amp; Northern Europe</td>
+             <tr class="even:bg-slate-50/90 dark:even:bg-slate-950/50 hover:bg-amber-50/60 dark:hover:bg-slate-800/40 transition-colors">
+               <td class="py-3 px-3 font-semibold text-slate-900 dark:text-slate-100">UK &amp; Northern Europe</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">2.6 hrs</td>
                <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">1.1 hrs</td>
                <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">50&deg; – 60&deg; South</td>
-               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Winter van builds need alternator DC-DC or shore backup</td>
+               <td class="py-3 px-3 text-slate-600 dark:text-slate-300">Winter van builds need alternator DC-DC or shore backup</td>
              </tr>
            </tbody>
          </table>
@@ -1854,14 +1835,12 @@
 
      <!-- Guide Part 7: Backup Generator & Alternator DC-to-DC Charging -->
      <section class="space-y-4 max-w-4xl mx-auto">
-       <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-         07. Sizing a Backup Generator or Alternator DC-to-DC Charger
-       </h3>
-       <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+       <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3 pt-7 border-t border-slate-200 dark:border-slate-800"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">07</span><span>Sizing a Backup Generator or Alternator DC-to-DC Charger</span></h3>
+       <p class="text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-7">
          In northern latitudes or wooded campsites where winter Peak Sun Hours drop below 2.0 hours/day, oversizing solar panels alone becomes expensive and space-prohibitive. Adding a secondary charging source lets you recharge your battery bank rapidly during multi-day storms while keeping array size practical.
        </p>
        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-         <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+         <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/35 dark:bg-slate-950 p-4 space-y-2 shadow-2xs dark:shadow-none">
            <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">
              Camper Van &amp; RV: DC-to-DC Alternator Charger
            </div>
@@ -1869,7 +1848,7 @@
              Never connect a LiFePO4 battery directly to a vehicle starter battery via a simple voltage-sensitive relay—lithium's low internal resistance can overheat stock alternators. Instead, use an isolated <strong>30A to 60A DC-to-DC charger</strong> (sized under 40% of your alternator's rated output), which harvests <strong class="font-mono tabular-nums">400W to 800W</strong> per hour of highway driving.
            </p>
          </div>
-         <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+         <div class="rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 dark:border-t-amber-400 bg-amber-50/35 dark:bg-slate-950 p-4 space-y-2 shadow-2xs dark:shadow-none">
            <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
              Off-Grid Cabin: Inverter Generator + AC Charger
            </div>
@@ -1882,29 +1861,33 @@
 
      <!-- Guide Part 8: 6 Common Off-Grid Solar & Battery Mistakes -->
      <section class="space-y-4 max-w-4xl mx-auto">
-       <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
-         08. 6 Common Off-Grid Solar &amp; Battery Wiring Mistakes to Avoid
-       </h3>
-       <ul class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 space-y-2 list-disc pl-5 leading-relaxed">
-         <li>
-           <strong>Placing the Main Fuse Too Far from the Battery Terminal:</strong> Install a high-interrupt <strong>Class T</strong> (for LiFePO4) or <strong>MRBF</strong> terminal fuse within <strong>7 inches (18 cm)</strong> of the positive battery post so an accidental short never melts unprotected cable insulation.
-         </li>
-         <li>
-           <strong>Wiring Parallel Batteries with Unequal Cable Lengths:</strong> In parallel banks, connect the main positive lead to Battery #1 and the main negative lead to the opposite end of the bank (diagonal wiring) with identical cable lengths so every battery shares charge and discharge current evenly.
-         </li>
-         <li>
-           <strong>Parallel-Only Panels on a 24V or 48V Battery Bank:</strong> An MPPT controller is a buck (step-down) converter—panel operating voltage (<span class="font-mono tabular-nums">Vmp</span>) must stay higher than battery charging voltage (<strong class="font-mono tabular-nums">28.8V</strong> for 24V, <strong class="font-mono tabular-nums">57.6V</strong> for 48V) or charging will never start.
-         </li>
-         <li>
-           <strong>Ignoring Cold-Weather Voc Spikes:</strong> A 3-panel series string of 400W panels (<span class="font-mono tabular-nums">3 &times; 37.2V = 111.6V</span> at 25&deg;C) climbs past <strong class="font-mono tabular-nums">127V</strong> at &minus;20&deg;C (&minus;4&deg;F), which stays safe on a 150V MPPT but destroys a 100V controller on the first freezing morning.
-         </li>
-         <li>
-           <strong>Forgetting Inductive Motor Surge Multipliers:</strong> Well pumps, residential refrigerators, and air compressors draw <strong>3x to 5x</strong> their running wattage for 0.5–2 seconds during startup. Always enter realistic surge watts in the appliance table above.
-         </li>
-         <li>
-           <strong>Omitting a Dual-Pole PV Disconnect &amp; Conduit Protection:</strong> NEC 690.13 requires a readily accessible DC disconnect between the solar array and MPPT controller, and exposed rooftop or interior DC conductors must run inside appropriately sized raceway—verify pipe fill with our <a href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">NEC Conduit Fill Calculator</a>.
-         </li>
-       </ul>
+       <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-950 dark:text-slate-100 flex items-center gap-3 pt-7 border-t border-slate-200 dark:border-slate-800"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none shrink-0">08</span><span>6 Common Off-Grid Solar &amp; Battery Wiring Mistakes to Avoid</span></h3>
+       <div class="grid grid-cols-1 gap-3">
+  <div class="flex items-start gap-3 rounded-xl border border-slate-300 dark:border-slate-800 border-l-[4px] border-l-amber-400 dark:border-l-amber-400 bg-amber-50/30 dark:bg-slate-950/70 p-3.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-relaxed">
+    <span class="inline-flex items-center justify-center w-6 h-6 mt-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shrink-0 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300">1</span>
+    <div class="min-w-0"><strong>Placing the Main Fuse Too Far from the Battery Terminal:</strong> Install a high-interrupt <strong>Class T</strong> (for LiFePO4) or <strong>MRBF</strong> terminal fuse within <strong>7 inches (18 cm)</strong> of the positive battery post so an accidental short never melts unprotected cable insulation.</div>
+  </div>
+  <div class="flex items-start gap-3 rounded-xl border border-slate-300 dark:border-slate-800 border-l-[4px] border-l-amber-400 dark:border-l-amber-400 bg-amber-50/30 dark:bg-slate-950/70 p-3.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-relaxed">
+    <span class="inline-flex items-center justify-center w-6 h-6 mt-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shrink-0 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300">2</span>
+    <div class="min-w-0"><strong>Wiring Parallel Batteries with Unequal Cable Lengths:</strong> In parallel banks, connect the main positive lead to Battery #1 and the main negative lead to the opposite end of the bank (diagonal wiring) with identical cable lengths so every battery shares charge and discharge current evenly.</div>
+  </div>
+  <div class="flex items-start gap-3 rounded-xl border border-slate-300 dark:border-slate-800 border-l-[4px] border-l-amber-400 dark:border-l-amber-400 bg-amber-50/30 dark:bg-slate-950/70 p-3.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-relaxed">
+    <span class="inline-flex items-center justify-center w-6 h-6 mt-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shrink-0 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300">3</span>
+    <div class="min-w-0"><strong>Parallel-Only Panels on a 24V or 48V Battery Bank:</strong> An MPPT controller is a buck (step-down) converter—panel operating voltage (<span class="font-mono tabular-nums">Vmp</span>) must stay higher than battery charging voltage (<strong class="font-mono tabular-nums">28.8V</strong> for 24V, <strong class="font-mono tabular-nums">57.6V</strong> for 48V) or charging will never start.</div>
+  </div>
+  <div class="flex items-start gap-3 rounded-xl border border-slate-300 dark:border-slate-800 border-l-[4px] border-l-amber-400 dark:border-l-amber-400 bg-amber-50/30 dark:bg-slate-950/70 p-3.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-relaxed">
+    <span class="inline-flex items-center justify-center w-6 h-6 mt-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shrink-0 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300">4</span>
+    <div class="min-w-0"><strong>Ignoring Cold-Weather Voc Spikes:</strong> A 3-panel series string of 400W panels (<span class="font-mono tabular-nums">3 &times; 37.2V = 111.6V</span> at 25&deg;C) climbs past <strong class="font-mono tabular-nums">127V</strong> at &minus;20&deg;C (&minus;4&deg;F), which stays safe on a 150V MPPT but destroys a 100V controller on the first freezing morning.</div>
+  </div>
+  <div class="flex items-start gap-3 rounded-xl border border-slate-300 dark:border-slate-800 border-l-[4px] border-l-amber-400 dark:border-l-amber-400 bg-amber-50/30 dark:bg-slate-950/70 p-3.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-relaxed">
+    <span class="inline-flex items-center justify-center w-6 h-6 mt-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shrink-0 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300">5</span>
+    <div class="min-w-0"><strong>Forgetting Inductive Motor Surge Multipliers:</strong> Well pumps, residential refrigerators, and air compressors draw <strong>3x to 5x</strong> their running wattage for 0.5–2 seconds during startup. Always enter realistic surge watts in the appliance table above.</div>
+  </div>
+  <div class="flex items-start gap-3 rounded-xl border border-slate-300 dark:border-slate-800 border-l-[4px] border-l-amber-400 dark:border-l-amber-400 bg-amber-50/30 dark:bg-slate-950/70 p-3.5 text-sm sm:text-[15px] text-slate-800 dark:text-slate-300 leading-relaxed">
+    <span class="inline-flex items-center justify-center w-6 h-6 mt-0.5 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-extrabold shrink-0 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300">6</span>
+    <div class="min-w-0"><strong>Omitting a Dual-Pole PV Disconnect &amp; Conduit Protection:</strong> NEC 690.13 requires a readily accessible DC disconnect between the solar array and MPPT controller, and exposed rooftop or interior DC conductors must run inside appropriately sized raceway—verify pipe fill with our <a href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">NEC Conduit Fill Calculator</a>.</div>
+  </div>
+</div>
      </section>
       </article>
 
