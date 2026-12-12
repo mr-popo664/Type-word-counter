@@ -1,0 +1,3810 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Off-Grid Solar System Size Calculator (Panels, LiFePO4 &amp; Inverter) | Mohit Tools</title>
+    <meta
+      name="description"
+      content="Free off-grid solar, LiFePO4 battery &amp; inverter sizing calculator for RVs, camper vans, cabins &amp; home backup. Calculate solar panels, Ah, MPPT amps &amp; cold Voc."
+    />
+    <link rel="canonical" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
+
+    <!-- Multi-Region English Hreflang Targeting -->
+    <link rel="alternate" hreflang="en-US" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
+    <link rel="alternate" hreflang="en-CA" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
+    <link rel="alternate" hreflang="en-AU" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
+    <link rel="alternate" hreflang="en-GB" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
+    <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohit Tools" />
+    <meta property="og:url" content="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
+    <meta
+      property="og:title"
+      content="Off-Grid Solar System Size Calculator (Panels, LiFePO4 &amp; Inverter) | Mohit Tools"
+    />
+    <meta
+      property="og:description"
+      content="Free off-grid solar, LiFePO4 battery &amp; inverter sizing calculator for RVs, camper vans, cabins &amp; home backup. Calculate solar panels, Ah, MPPT amps &amp; cold Voc."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Off-Grid Solar System Size Calculator (Panels, LiFePO4 &amp; Inverter) | Mohit Tools"
+    />
+    <meta
+      name="twitter:description"
+      content="Free off-grid solar, LiFePO4 battery &amp; inverter sizing calculator for RVs, camper vans, cabins &amp; home backup. Calculate solar panels, Ah, MPPT amps &amp; cold Voc."
+    />
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Off-Grid Solar System Size Calculator (Panels, LiFePO4 & Inverter)",
+        "url": "https://mohit-tools.com/tools/off-grid-solar-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Free off-grid solar, LiFePO4 battery & inverter sizing calculator for RVs, camper vans, cabins & home backup. Calculate solar panels, Ah, MPPT amps & cold Voc.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mohit Tools",
+          "url": "https://mohit-tools.com/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many solar panels and LiFePO4 batteries do I need to run off-grid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start by summing your daily DC and AC Watt-hours, adding 10% inverter conversion loss plus roughly 180 Wh/day of standby draw if you run an inverter. Divide total daily Watt-hours by your location's Peak Sun Hours and 0.85 (to account for 15% wiring, heat, and dust losses) to find minimum solar array wattage. For LiFePO4 storage, multiply daily Watt-hours by your desired days of autonomy (typically 2 to 3 days), divide by 0.80 Depth of Discharge and 0.95 round-trip efficiency, then divide by your bank voltage (12V, 24V, or 48V) to obtain required Amp-hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is LiFePO4 better than AGM for off-grid solar battery banks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LiFePO4 (Lithium Iron Phosphate) batteries deliver 80% to 100% usable Depth of Discharge compared to only 50% for AGM lead-acid batteries, meaning a 100Ah LiFePO4 provides nearly 1.6x to 2x more usable energy per rated Amp-hour. LiFePO4 also achieves 95% round-trip charging efficiency (versus 80% for AGM), lasts 3,000 to 5,000+ cycles instead of 300 to 500, weighs roughly half as much, and holds steady voltage under heavy inverter surges without Peukert capacity loss."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I choose a 12V, 24V, or 48V off-grid solar battery system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use 12V for compact camper vans and small RVs with inverter loads under 2,000W and solar arrays under 1,500W, where native 12V DC appliances are common. Step up to 24V for mid-size overland rigs, tiny homes, and seasonal cabins with 2,000W to 4,000W inverters. Choose 48V for off-grid homes, workshops, and whole-house backup over 3,500W because higher voltage cuts DC current by 2x to 4x, enabling smaller copper cables, lower voltage drop, and higher MPPT watt capacity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you size an MPPT solar charge controller (125% rule & cold-weather Voc limit)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MPPT sizing has two strict limits: current (Amps) and cold-weather open-circuit voltage (Voc). Per NEC 690.8 continuous-duty guidance, divide total solar array watts by battery bank voltage and multiply by 1.25 to select the controller's Amp rating. For voltage, solar panel Voc rises as ambient temperature drops (typically -0.28% per °C below 25°C). Multiply string Voc by the cold-temperature factor for your lowest morning temperature and confirm the cold Voc stays below your MPPT's maximum input limit (such as 100V, 150V, or 250V)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size pure sine wave inverter do I need for surge loads like fridges or pumps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Size a pure sine wave inverter to handle both continuous AC demand with 25% headroom (Sum of simultaneous AC running watts x 1.25) and the locked-rotor startup surge of inductive motors such as refrigerators, well pumps, sump pumps, or air compressors. Peak surge equals the highest single appliance surge wattage plus remaining continuous AC loads. Most quality low-frequency or hybrid pure sine wave inverters sustain 2x their continuous rating for brief motor starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Annual Average and Winter Worst-Month Peak Sun Hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Annual Average Peak Sun Hours (PSH) reflects the 12-month mean solar irradiance and works well for three-season campers and summer cabins. Winter Worst-Month PSH reflects the shortest, lowest-angle daylight month (December in the Northern Hemisphere, June in Australia), when irradiance can drop by 40% to 75%. Year-round cabins and emergency home backup systems must size solar arrays using Winter Worst-Month PSH to avoid chronic winter battery depletion."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-83D8V0E26W');
+    </script>
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Theme Flash-Prevention Script (runs before first paint) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('mohit_tools_theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, DM Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      .text-balance {
+        text-wrap: balance;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      @media print {
+        header,
+        #cookie-banner,
+        #toolbar-actions,
+        #preset-bar,
+        #quick-add-row,
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+        .print-break-inside-avoid {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="min-h-screen overflow-x-hidden bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-amber-200 selection:text-slate-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-100"
+  >
+    <!-- Minimal Sticky Navigation Bar (56px / 3 Zones) -->
+    <header
+      class="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur"
+    >
+      <div
+        class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 md:gap-8"
+      >
+        <!-- Left Zone: Brand -->
+        <a
+          href="https://mohit-tools.com/"
+          class="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+        >
+          mohit-tools.com
+        </a>
+
+        <!-- Center Zone: Smooth Anchor Links -->
+        <nav
+          aria-label="Primary sections"
+          class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300"
+        >
+          <a
+            href="#calculator"
+            class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            Calculator
+          </a>
+          <a
+            href="#system-diagram"
+            class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            System Diagram
+          </a>
+          <a
+            href="#voltage-compare"
+            class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            12V vs 24V vs 48V
+          </a>
+          <a
+            href="#guide-section"
+            class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            Sizing Guide
+          </a>
+          <a
+            href="#faq-section"
+            class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            FAQs
+          </a>
+        </nav>
+
+        <!-- Right Zone: Browser-Local Marker + Theme Toggle -->
+        <div class="flex items-center gap-3 shrink-0">
+          <span
+            class="hidden lg:inline text-xs font-medium text-emerald-700 dark:text-emerald-400 whitespace-nowrap"
+          >
+            100% Browser-Local
+          </span>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle light and dark theme"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium hover:border-amber-500/70 dark:hover:border-amber-400/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 whitespace-nowrap shrink-0"
+          >
+            <svg
+              id="theme-icon-sun"
+              class="w-4 h-4 hidden dark:inline text-amber-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.66l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+            <svg
+              id="theme-icon-moon"
+              class="w-4 h-4 inline dark:hidden text-slate-600"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+              />
+            </svg>
+            <span id="theme-toggle-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 sm:space-y-14">
+      <!-- Page Hero Header -->
+      <section class="space-y-3">
+        <div
+          class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500 dark:text-slate-400"
+        >
+          <span class="text-amber-700 dark:text-amber-400 font-semibold">Mohit Tools</span>
+          <span aria-hidden="true">·</span>
+          <span>Off-Grid Electrical Sizing</span>
+          <span aria-hidden="true">·</span>
+          <span>US, Canada, Australia &amp; UK Sun Hours</span>
+          <span aria-hidden="true">·</span>
+          <span>NEC 690.8 MPPT &amp; Cold Voc Checked</span>
+        </div>
+
+        <h1
+          class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white text-balance max-w-4xl"
+        >
+          Off-Grid Solar System Size Calculator (Panels, LiFePO4 &amp; Inverter)
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+          Size your solar array, LiFePO4 or AGM battery bank, cold-weather MPPT charge controller, and pure sine wave inverter using verified off-grid electrical formulas—with automatic 12V high-current advisories and cable fuse calculations.
+        </p>
+      </section>
+
+      <!-- Calculator Workspace -->
+      <section id="calculator" aria-label="Off-grid solar sizing calculator" class="space-y-6">
+        <!-- 6 Quick-Fill Western Jobsite & Build Presets -->
+        <div
+          id="preset-bar"
+          class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-3"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+                Quick-Fill Build Presets
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Load a real-world off-grid profile or customize individual loads below.
+              </p>
+            </div>
+            <span
+              id="active-preset-name"
+              class="text-xs font-medium text-amber-700 dark:text-amber-400"
+            >
+              Active: Camper Van / RV Weekend
+            </span>
+          </div>
+
+          <div
+            id="presets-container"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
+            role="group"
+            aria-label="Off-grid solar build presets"
+          ></div>
+        </div>
+
+        <!-- Split Grid: Left Inputs / Right Results Dashboard -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Column: Load Builder & Site Parameters -->
+          <div class="lg:col-span-7 min-w-0 space-y-6">
+            <!-- Card 1: Dynamic Appliance Load Builder -->
+            <div
+              class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-5"
+            >
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h2 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+                    1. Appliance Load Builder
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    Separate DC direct loads from AC inverter loads for accurate conversion loss &amp; surge sizing.
+                  </p>
+                </div>
+                <button
+                  id="add-appliance-btn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 shrink-0"
+                >
+                  <svg
+                    class="w-4 h-4 shrink-0"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>Add Appliance</span>
+                </button>
+              </div>
+
+              <!-- 1-Click Quick-Add Chips -->
+              <div id="quick-add-row" class="space-y-1.5">
+                <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Quick-add common loads:
+                </span>
+                <div id="quick-add-chips" class="flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Optional Direct Daily Wh Override -->
+              <div
+                class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-3"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    for="direct-override-toggle"
+                    class="inline-flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200"
+                  >
+                    <input
+                      id="direct-override-toggle"
+                      type="checkbox"
+                      class="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-amber-600 focus:ring-amber-500"
+                    />
+                    <span>Direct Daily Wh Override (bypass appliance rows)</span>
+                  </label>
+                  <span
+                    id="override-status-text"
+                    class="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400"
+                  >
+                    Using appliance table
+                  </span>
+                </div>
+
+                <div
+                  id="direct-override-panel"
+                  class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"
+                >
+                  <div>
+                    <label
+                      for="direct-wh-input"
+                      class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1"
+                    >
+                      Total Daily Battery Drain (Wh/day)
+                    </label>
+                    <input
+                      id="direct-wh-input"
+                      type="number"
+                      min="0"
+                      max="200000"
+                      step="50"
+                      value="2500"
+                      class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    />
+                  </div>
+                  <div class="flex items-end">
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                      Solar array and battery bank size directly from this daily Wh figure; inverter sizing still uses AC loads below.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Appliance Rows Container -->
+              <div id="appliance-list-wrapper" class="space-y-3">
+                <!-- Desktop Header -->
+                <div
+                  class="hidden md:grid md:grid-cols-12 gap-2 px-2 pb-1 border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400"
+                >
+                  <div class="col-span-3">Appliance</div>
+                  <div class="col-span-2">Type</div>
+                  <div class="col-span-1 text-right">Qty</div>
+                  <div class="col-span-2 text-right">Run (W)</div>
+                  <div class="col-span-1 text-right">Surge</div>
+                  <div class="col-span-1 text-right">Hrs/d</div>
+                  <div class="col-span-2 text-right">Wh/day</div>
+                </div>
+
+                <div id="appliance-rows" class="space-y-2.5"></div>
+              </div>
+
+              <!-- Subtotal Bar -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm"
+              >
+                <span class="text-slate-600 dark:text-slate-300">
+                  Appliance Table Subtotal:
+                  <strong
+                    id="table-appliance-count"
+                    class="font-mono tabular-nums text-slate-900 dark:text-slate-100"
+                    >5</strong
+                  >
+                  loads
+                </span>
+                <div class="flex flex-wrap items-center gap-3 font-mono tabular-nums">
+                  <span class="text-slate-600 dark:text-slate-400">
+                    DC: <strong id="subtotal-dc-wh" class="text-slate-900 dark:text-slate-100">0</strong> Wh
+                  </span>
+                  <span class="text-slate-600 dark:text-slate-400">
+                    AC: <strong id="subtotal-ac-wh" class="text-slate-900 dark:text-slate-100">0</strong> Wh
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Solar Site, Battery Bank & MPPT Parameters -->
+            <div
+              class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-6"
+            >
+              <div>
+                <h2 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+                  2. Solar Site, Battery &amp; Array Parameters
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Tune Peak Sun Hours, battery chemistry, days of autonomy, and cold-weather Voc limits.
+                </p>
+              </div>
+
+              <!-- Region & Season Mode -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="min-w-0">
+                  <label
+                    for="region-select"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Region Peak Sun Hours (PSH)
+                  </label>
+                  <select
+                    id="region-select"
+                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="us_sw">US Southwest (AZ, SoCal, TX, NM)</option>
+                    <option value="australia">Australia (QLD, WA, NSW, VIC Avg)</option>
+                    <option value="us_mw_se">US Midwest &amp; Southeast</option>
+                    <option value="us_ne_ca">US Northeast, Pacific NW &amp; Southern Canada</option>
+                    <option value="uk_eu">UK &amp; Northern Europe</option>
+                    <option value="custom">Custom Peak Sun Hours</option>
+                  </select>
+                </div>
+
+                <div class="min-w-0">
+                  <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Season Mode
+                  </span>
+                  <div
+                    class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
+                    role="group"
+                    aria-label="Season solar irradiance mode"
+                  >
+                    <button
+                      id="season-annual-btn"
+                      type="button"
+                      data-season="annual"
+                      class="px-2.5 py-2 rounded-md text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    >
+                      Annual Average
+                    </button>
+                    <button
+                      id="season-winter-btn"
+                      type="button"
+                      data-season="winter"
+                      class="px-2.5 py-2 rounded-md text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    >
+                      Winter Worst-Month
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active PSH & Custom Input -->
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5"
+              >
+                <div class="text-xs text-slate-600 dark:text-slate-300">
+                  Effective Solar Window:
+                  <strong
+                    id="effective-psh-display"
+                    class="font-mono tabular-nums text-amber-700 dark:text-amber-400 text-sm ml-1"
+                    >5.8 hrs/day</strong
+                  >
+                </div>
+
+                <div id="custom-psh-wrap" class="hidden flex items-center gap-2">
+                  <label
+                    for="custom-psh-input"
+                    class="text-xs font-medium text-slate-600 dark:text-slate-300"
+                    >Custom PSH (0.8–8.5):</label
+                  >
+                  <input
+                    id="custom-psh-input"
+                    type="number"
+                    min="0.8"
+                    max="8.5"
+                    step="0.1"
+                    value="4.5"
+                    class="w-20 px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  />
+                </div>
+              </div>
+
+              <!-- Battery Voltage, Chemistry, Autonomy -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div class="sm:col-span-4 min-w-0">
+                  <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Battery Voltage
+                  </span>
+                  <div
+                    class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
+                    role="group"
+                    aria-label="Battery bank voltage"
+                  >
+                    <button
+                      type="button"
+                      data-voltage="12"
+                      class="voltage-btn py-2 rounded-md font-mono tabular-nums text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    >
+                      12V
+                    </button>
+                    <button
+                      type="button"
+                      data-voltage="24"
+                      class="voltage-btn py-2 rounded-md font-mono tabular-nums text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    >
+                      24V
+                    </button>
+                    <button
+                      type="button"
+                      data-voltage="48"
+                      class="voltage-btn py-2 rounded-md font-mono tabular-nums text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    >
+                      48V
+                    </button>
+                  </div>
+                </div>
+
+                <div class="sm:col-span-5 min-w-0">
+                  <label
+                    for="chemistry-select"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Battery Chemistry
+                  </label>
+                  <select
+                    id="chemistry-select"
+                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="lifepo4">LiFePO4 (80% DoD · 95% Eff)</option>
+                    <option value="agm">AGM / Lead-Acid (50% DoD · 80% Eff)</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-3 min-w-0">
+                  <label
+                    for="autonomy-select"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Days of Autonomy
+                  </label>
+                  <select
+                    id="autonomy-select"
+                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="1">1 Day</option>
+                    <option value="2">2 Days</option>
+                    <option value="3">3 Days</option>
+                    <option value="4">4 Days</option>
+                    <option value="5">5 Days</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Panel Spec, Min Cold Temp, Topology, Losses -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="min-w-0">
+                  <label
+                    for="panel-select"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Solar Panel Wattage &amp; Voc
+                  </label>
+                  <select
+                    id="panel-select"
+                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="100">100W (Voc 22.5V)</option>
+                    <option value="200">200W (Voc 24.3V)</option>
+                    <option value="300">300W (Voc 38.4V)</option>
+                    <option value="400">400W (Voc 37.2V)</option>
+                    <option value="450">450W (Voc 41.5V)</option>
+                    <option value="550">550W (Voc 49.6V)</option>
+                  </select>
+                </div>
+
+                <div class="min-w-0">
+                  <label
+                    for="temp-select"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Lowest Expected Morning Temp (Cold Voc)
+                  </label>
+                  <select
+                    id="temp-select"
+                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="0">32°F (0°C)</option>
+                    <option value="-7">20°F (-7°C)</option>
+                    <option value="-10">14°F (-10°C)</option>
+                    <option value="-18">0°F (-18°C)</option>
+                    <option value="-20">-4°F (-20°C)</option>
+                    <option value="-25">-13°F (-25°C)</option>
+                    <option value="-30">-22°F (-30°C)</option>
+                  </select>
+                </div>
+
+                <div class="min-w-0">
+                  <label
+                    for="topology-select"
+                    class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+                  >
+                    Array Wiring Topology
+                  </label>
+                  <select
+                    id="topology-select"
+                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  >
+                    <option value="auto">Auto-Recommend Series/Parallel</option>
+                    <option value="series">All Series (1P)</option>
+                    <option value="2s">2S Parallel</option>
+                    <option value="parallel">All Parallel (1S)</option>
+                  </select>
+                </div>
+
+                <div class="min-w-0">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label
+                      for="derating-range"
+                      class="text-xs font-semibold text-slate-700 dark:text-slate-300"
+                    >
+                      System Derating / Losses
+                    </label>
+                    <span
+                      id="derating-value-label"
+                      class="text-xs font-mono tabular-nums font-semibold text-amber-700 dark:text-amber-400"
+                      >15%</span
+                    >
+                  </div>
+                  <input
+                    id="derating-range"
+                    type="range"
+                    min="10"
+                    max="30"
+                    step="1"
+                    value="15"
+                    class="w-full accent-amber-600 dark:accent-amber-400 cursor-pointer"
+                  />
+                  <div
+                    class="flex justify-between text-[11px] font-mono tabular-nums text-slate-400 mt-0.5"
+                  >
+                    <span>10%</span>
+                    <span>15% default</span>
+                    <span>30%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Sizing Results Dashboard -->
+          <div class="lg:col-span-5 min-w-0 space-y-4 lg:sticky lg:top-20">
+            <!-- Toolbar Actions -->
+            <div
+              id="toolbar-actions"
+              class="flex flex-wrap items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5"
+            >
+              <button
+                id="copy-link-btn"
+                type="button"
+                class="flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500/60 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                Copy Shareable Link
+              </button>
+              <button
+                id="copy-bom-btn"
+                type="button"
+                class="flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                Copy Equipment BOM
+              </button>
+              <button
+                id="print-btn"
+                type="button"
+                class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-slate-400 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                Print / PDF
+              </button>
+              <button
+                id="reset-btn"
+                type="button"
+                class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-rose-500/60 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                Reset
+              </button>
+            </div>
+            <p
+              id="toolbar-feedback"
+              role="status"
+              aria-live="polite"
+              class="hidden text-xs font-medium text-emerald-700 dark:text-emerald-400 px-1"
+            ></p>
+
+            <!-- Results Dashboard Card -->
+            <div
+              data-testid="results-dashboard"
+              class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-5 print-break-inside-avoid"
+            >
+              <!-- Daily Energy Split -->
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    Total Daily Battery Drain
+                  </span>
+                  <span
+                    id="res-daily-kwh"
+                    class="text-xs font-mono tabular-nums font-medium text-slate-500 dark:text-slate-400"
+                  >
+                    0.00 kWh/day
+                  </span>
+                </div>
+                <div
+                  id="res-daily-wh"
+                  class="font-display font-mono tabular-nums text-3xl sm:text-4xl font-bold text-amber-600 dark:text-amber-400"
+                >
+                  0 Wh/day
+                </div>
+
+                <div
+                  class="grid grid-cols-3 gap-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-center"
+                >
+                  <div class="min-w-0">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">DC Direct</div>
+                    <div
+                      id="res-dc-wh"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5"
+                    >
+                      0 Wh
+                    </div>
+                  </div>
+                  <div class="min-w-0 border-x border-slate-200 dark:border-slate-800 px-1">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">AC Loads</div>
+                    <div
+                      id="res-ac-wh"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5"
+                    >
+                      0 Wh
+                    </div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Inv. Overhead</div>
+                    <div
+                      id="res-overhead-wh"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5"
+                    >
+                      0 Wh
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Core Equipment Sizing Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Solar Array -->
+                <div
+                  class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5 min-w-0"
+                >
+                  <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                    Recommended Solar Array
+                  </div>
+                  <div
+                    id="res-array-main"
+                    class="font-mono tabular-nums text-xl font-bold text-slate-900 dark:text-slate-100"
+                  >
+                    0 W
+                  </div>
+                  <div
+                    id="res-array-panels"
+                    class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300"
+                  >
+                    0 x 200W panels
+                  </div>
+                  <div
+                    id="res-array-meta"
+                    class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400"
+                  >
+                    Min: 0 W · Topology: —
+                  </div>
+                </div>
+
+                <!-- Battery Bank -->
+                <div
+                  class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5 min-w-0"
+                >
+                  <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                    Battery Bank Size
+                  </div>
+                  <div
+                    id="res-battery-main"
+                    class="font-mono tabular-nums text-xl font-bold text-slate-900 dark:text-slate-100"
+                  >
+                    12V · 0 Ah
+                  </div>
+                  <div
+                    id="res-battery-kwh"
+                    class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300"
+                  >
+                    0.00 kWh nameplate (0.00 kWh usable)
+                  </div>
+                  <div
+                    id="res-battery-config"
+                    class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"
+                  >
+                    —
+                  </div>
+                </div>
+
+                <!-- MPPT Charge Controller -->
+                <div
+                  class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5 min-w-0"
+                >
+                  <div class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    MPPT Charge Controller
+                  </div>
+                  <div
+                    id="res-mppt-main"
+                    class="font-mono tabular-nums text-xl font-bold text-slate-900 dark:text-slate-100"
+                  >
+                    0A
+                  </div>
+                  <div
+                    id="res-mppt-min"
+                    class="font-mono tabular-nums text-xs text-slate-600 dark:text-slate-400"
+                  >
+                    NEC 125% min: 0.0 A
+                  </div>
+                  <div
+                    id="res-mppt-voc"
+                    class="font-mono tabular-nums text-xs font-semibold text-emerald-700 dark:text-emerald-400"
+                  >
+                    Cold Voc: 0.0 V (SAFE)
+                  </div>
+                </div>
+
+                <!-- Pure Sine Wave Inverter -->
+                <div
+                  class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5 min-w-0"
+                >
+                  <div class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Pure Sine Wave Inverter
+                  </div>
+                  <div
+                    id="res-inverter-main"
+                    class="font-mono tabular-nums text-xl font-bold text-slate-900 dark:text-slate-100"
+                  >
+                    0 W
+                  </div>
+                  <div
+                    id="res-inverter-cont"
+                    class="font-mono tabular-nums text-xs text-slate-600 dark:text-slate-400"
+                  >
+                    Cont. (1.25x): 0 W
+                  </div>
+                  <div
+                    id="res-inverter-surge"
+                    class="font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400"
+                  >
+                    Peak Surge: 0 W
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cold Voc Tier Verification Strip -->
+              <div
+                id="voc-tiers-box"
+                class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-2"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold text-slate-700 dark:text-slate-300">
+                    Cold-Weather MPPT Voltage Check (<span id="voc-temp-label" class="font-mono tabular-nums">20°F</span>)
+                  </span>
+                  <span id="voc-string-summary" class="font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                    —
+                  </span>
+                </div>
+                <div id="voc-tier-badges" class="grid grid-cols-3 gap-2 text-center font-mono tabular-nums text-[11px]"></div>
+              </div>
+
+              <!-- Dynamic 12V High-Current Engineering Alert -->
+              <div
+                id="voltage-warning-alert"
+                role="alert"
+                class="hidden rounded-lg border border-amber-300 dark:border-amber-700/70 bg-amber-50 dark:bg-amber-950/40 p-3.5 text-xs text-amber-950 dark:text-amber-200 space-y-1.5"
+              >
+                <div class="font-semibold flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <span>High-Current 12V Warning — Consider 24V or 48V</span>
+                </div>
+                <p id="voltage-warning-body" class="leading-relaxed"></p>
+              </div>
+
+              <!-- Dynamic Cold Voc / Low Vmp Alert -->
+              <div
+                id="voc-danger-alert"
+                role="alert"
+                class="hidden rounded-lg border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-3.5 text-xs text-rose-950 dark:text-rose-200 space-y-1.5"
+              >
+                <div class="font-semibold flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="voc-danger-title">Cold-Weather MPPT Over-Voltage Alert</span>
+                </div>
+                <p id="voc-danger-body" class="leading-relaxed"></p>
+              </div>
+
+              <!-- Prominent Cross-Tool Wiring & Protection Card -->
+              <div
+                class="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/25 p-4 space-y-3"
+              >
+                <div>
+                  <h3 class="font-display text-sm font-bold text-slate-900 dark:text-slate-100">
+                    DC Protection, Fuses &amp; Cable Sizing
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">
+                    Calculated DC fault currents &amp; overcurrent protection for this build:
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-center bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-900 rounded-lg p-2.5">
+                  <div class="min-w-0">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Peak DC Amps</div>
+                    <div
+                      id="res-peak-dc-amps"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5"
+                    >
+                      0 A
+                    </div>
+                  </div>
+                  <div class="min-w-0 border-x border-slate-200 dark:border-slate-800 px-1">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Main Fuse</div>
+                    <div
+                      id="res-main-fuse"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 mt-0.5"
+                    >
+                      0 A
+                    </div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">MPPT Breaker</div>
+                    <div
+                      id="res-mppt-breaker"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5"
+                    >
+                      0 A
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <a
+                    href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/"
+                    class="inline-flex items-center justify-center text-center px-3.5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  >
+                    Size Battery &amp; Solar Cables &rarr; AWG Wire Gauge Calculator
+                  </a>
+                  <a
+                    href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/"
+                    class="inline-flex items-center justify-center text-center px-3.5 py-2 rounded-lg border border-emerald-600/40 dark:border-emerald-500/40 bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  >
+                    Size Conduit &rarr; NEC Conduit Fill Calculator
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live SVG Off-Grid System Architecture Diagram -->
+      <section
+        id="system-diagram"
+        aria-label="Live off-grid system architecture diagram"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4 print-break-inside-avoid"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
+              Live Off-Grid System Architecture Diagram
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Power flow, string configuration, overcurrent protection, and inverter capacity update live as you edit loads.
+            </p>
+          </div>
+          <span
+            id="diagram-topology-summary"
+            class="text-xs font-mono tabular-nums font-semibold text-amber-700 dark:text-amber-400"
+          >
+            2S1P · 12V Bus
+          </span>
+        </div>
+
+        <!-- Desktop Horizontal SVG Diagram -->
+        <div class="hidden sm:block w-full">
+          <svg
+            id="svg-diagram-desktop"
+            viewBox="0 0 1140 220"
+            class="w-full h-auto"
+            role="img"
+            aria-label="Off-grid solar wiring block diagram showing solar panels, MPPT charge controller, battery bank with main fuse, pure sine wave inverter, and AC/DC loads"
+          >
+            <defs>
+              <marker
+                id="arrow-amber"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" class="fill-amber-600 dark:fill-amber-400" />
+              </marker>
+              <marker
+                id="arrow-emerald"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1 L 10 5 L 0 9 z" class="fill-emerald-600 dark:fill-emerald-400" />
+              </marker>
+            </defs>
+
+            <!-- Connectors with generous 66px clearance -->
+            <line
+              x1="180"
+              y1="108"
+              x2="244"
+              y2="108"
+              class="stroke-amber-600 dark:stroke-amber-400"
+              stroke-width="2.5"
+              marker-end="url(#arrow-amber)"
+            />
+            <line
+              x1="414"
+              y1="108"
+              x2="478"
+              y2="108"
+              class="stroke-emerald-600 dark:stroke-emerald-400"
+              stroke-width="2.5"
+              marker-end="url(#arrow-emerald)"
+            />
+            <line
+              x1="648"
+              y1="108"
+              x2="712"
+              y2="108"
+              class="stroke-emerald-600 dark:stroke-emerald-400"
+              stroke-width="2.5"
+              marker-end="url(#arrow-emerald)"
+            />
+            <line
+              x1="882"
+              y1="108"
+              x2="946"
+              y2="108"
+              class="stroke-amber-600 dark:stroke-amber-400"
+              stroke-width="2.5"
+              marker-end="url(#arrow-amber)"
+            />
+
+            <!-- Flow Labels Above Arrows -->
+            <text
+              id="svg-d-flow1"
+              x="213"
+              y="92"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[10.5px]"
+            >
+              PV DC
+            </text>
+            <text
+              id="svg-d-flow2"
+              x="447"
+              y="92"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[10.5px]"
+            >
+              30A Brk
+            </text>
+            <text
+              id="svg-d-flow3"
+              x="681"
+              y="92"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[10.5px]"
+            >
+              100A Fuse
+            </text>
+            <text
+              id="svg-d-flow4"
+              x="915"
+              y="92"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[10.5px]"
+            >
+              AC/DC
+            </text>
+
+            <!-- Node 1: Solar Panels -->
+            <rect
+              x="10"
+              y="32"
+              width="168"
+              height="152"
+              rx="10"
+              class="fill-amber-50/70 dark:fill-slate-950 stroke-amber-500 dark:stroke-amber-500/70"
+              stroke-width="1.5"
+            />
+            <text
+              x="94"
+              y="58"
+              text-anchor="middle"
+              class="fill-amber-700 dark:fill-amber-400 font-display text-[12px] font-bold"
+            >
+              SOLAR PANELS
+            </text>
+            <text
+              id="svg-d-panels-w"
+              x="94"
+              y="88"
+              text-anchor="middle"
+              class="fill-slate-900 dark:fill-slate-100 font-mono text-[18px] font-bold"
+            >
+              400 W
+            </text>
+            <text
+              id="svg-d-panels-count"
+              x="94"
+              y="112"
+              text-anchor="middle"
+              class="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px]"
+            >
+              2 x 200W (2S1P)
+            </text>
+            <text
+              id="svg-d-panels-voc"
+              x="94"
+              y="138"
+              text-anchor="middle"
+              class="fill-emerald-700 dark:fill-emerald-400 font-mono text-[11.5px] font-semibold"
+            >
+              Cold Voc: 51.3V
+            </text>
+            <text
+              id="svg-d-panels-psh"
+              x="94"
+              y="162"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[11px]"
+            >
+              5.8 PSH · 15% Loss
+            </text>
+
+            <!-- Node 2: MPPT Controller -->
+            <rect
+              x="246"
+              y="32"
+              width="166"
+              height="152"
+              rx="10"
+              class="fill-slate-50 dark:fill-slate-950 stroke-slate-300 dark:stroke-slate-700"
+              stroke-width="1.5"
+            />
+            <text
+              x="329"
+              y="58"
+              text-anchor="middle"
+              class="fill-slate-700 dark:fill-slate-300 font-display text-[12px] font-bold"
+            >
+              MPPT CONTROLLER
+            </text>
+            <text
+              id="svg-d-mppt-amps"
+              x="329"
+              y="88"
+              text-anchor="middle"
+              class="fill-slate-900 dark:fill-slate-100 font-mono text-[18px] font-bold"
+            >
+              50A
+            </text>
+            <text
+              id="svg-d-mppt-volts"
+              x="329"
+              y="112"
+              text-anchor="middle"
+              class="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px]"
+            >
+              100V Max Input
+            </text>
+            <text
+              id="svg-d-mppt-nec"
+              x="329"
+              y="138"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[11px]"
+            >
+              Min 125%: 41.7A
+            </text>
+            <text
+              id="svg-d-mppt-status"
+              x="329"
+              y="162"
+              text-anchor="middle"
+              class="fill-emerald-700 dark:fill-emerald-400 font-mono text-[11px] font-semibold"
+            >
+              Voc Status: SAFE
+            </text>
+
+            <!-- Node 3: Battery Bank -->
+            <rect
+              x="480"
+              y="32"
+              width="166"
+              height="152"
+              rx="10"
+              class="fill-emerald-50/70 dark:fill-slate-950 stroke-emerald-500 dark:stroke-emerald-500/70"
+              stroke-width="1.5"
+            />
+            <text
+              x="563"
+              y="58"
+              text-anchor="middle"
+              class="fill-emerald-700 dark:fill-emerald-400 font-display text-[12px] font-bold"
+            >
+              BATTERY BANK
+            </text>
+            <text
+              id="svg-d-bat-ah"
+              x="563"
+              y="88"
+              text-anchor="middle"
+              class="fill-slate-900 dark:fill-slate-100 font-mono text-[17px] font-bold"
+            >
+              12V · 297 Ah
+            </text>
+            <text
+              id="svg-d-bat-chem"
+              x="563"
+              y="112"
+              text-anchor="middle"
+              class="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px]"
+            >
+              LiFePO4 (3.56 kWh)
+            </text>
+            <text
+              id="svg-d-bat-auto"
+              x="563"
+              y="138"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[11px]"
+            >
+              2 Days Autonomy
+            </text>
+            <text
+              id="svg-d-bat-fuse"
+              x="563"
+              y="162"
+              text-anchor="middle"
+              class="fill-emerald-700 dark:fill-emerald-400 font-mono text-[11px] font-semibold"
+            >
+              Main Fuse: 80A
+            </text>
+
+            <!-- Node 4: Pure Sine Inverter -->
+            <rect
+              x="714"
+              y="32"
+              width="166"
+              height="152"
+              rx="10"
+              class="fill-slate-50 dark:fill-slate-950 stroke-slate-300 dark:stroke-slate-700"
+              stroke-width="1.5"
+            />
+            <text
+              x="797"
+              y="58"
+              text-anchor="middle"
+              class="fill-slate-700 dark:fill-slate-300 font-display text-[12px] font-bold"
+            >
+              PURE SINE INVERTER
+            </text>
+            <text
+              id="svg-d-inv-w"
+              x="797"
+              y="88"
+              text-anchor="middle"
+              class="fill-slate-900 dark:fill-slate-100 font-mono text-[18px] font-bold"
+            >
+              600 W
+            </text>
+            <text
+              id="svg-d-inv-surge"
+              x="797"
+              y="112"
+              text-anchor="middle"
+              class="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px]"
+            >
+              Peak Surge: 65 W
+            </text>
+            <text
+              id="svg-d-inv-dc"
+              x="797"
+              y="138"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[11px]"
+            >
+              Peak DC: 56.8A
+            </text>
+            <text
+              id="svg-d-inv-eff"
+              x="797"
+              y="162"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[11px]"
+            >
+              120V/230V AC Bus
+            </text>
+
+            <!-- Node 5: AC & DC Loads -->
+            <rect
+              x="948"
+              y="32"
+              width="180"
+              height="152"
+              rx="10"
+              class="fill-amber-50/70 dark:fill-slate-950 stroke-amber-500 dark:stroke-amber-500/70"
+              stroke-width="1.5"
+            />
+            <text
+              x="1038"
+              y="58"
+              text-anchor="middle"
+              class="fill-amber-700 dark:fill-amber-400 font-display text-[12px] font-bold"
+            >
+              AC &amp; DC LOADS
+            </text>
+            <text
+              id="svg-d-load-kwh"
+              x="1038"
+              y="88"
+              text-anchor="middle"
+              class="fill-slate-900 dark:fill-slate-100 font-mono text-[18px] font-bold"
+            >
+              1.35 kWh/d
+            </text>
+            <text
+              id="svg-d-load-dc"
+              x="1038"
+              y="112"
+              text-anchor="middle"
+              class="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px]"
+            >
+              DC: 880 Wh/d
+            </text>
+            <text
+              id="svg-d-load-ac"
+              x="1038"
+              y="138"
+              text-anchor="middle"
+              class="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px]"
+            >
+              AC: 260 Wh/d
+            </text>
+            <text
+              id="svg-d-load-ovh"
+              x="1038"
+              y="162"
+              text-anchor="middle"
+              class="fill-slate-500 dark:fill-slate-400 font-mono text-[11px]"
+            >
+              Loss+Idle: 209 Wh
+            </text>
+          </svg>
+        </div>
+
+        <!-- Mobile Stacked Vertical Diagram (Zero Tiny SVG Text on 320px-639px) -->
+        <div id="diagram-mobile-stack" class="sm:hidden space-y-2.5"></div>
+      </section>
+
+      <!-- 12V vs 24V vs 48V Comparison Matrix -->
+      <section
+        id="voltage-compare"
+        aria-label="12V vs 24V vs 48V comparison for your exact load"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-4 print-break-inside-avoid"
+      >
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
+            12V vs. 24V vs. 48V Comparison for Your Load
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            See how higher battery bus voltage slashes MPPT amperage, inverter DC current, and main fuse size for the exact same Watt-hours.
+          </p>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden sm:block overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr
+                class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400"
+              >
+                <th class="py-2.5 pr-4">System Voltage</th>
+                <th class="py-2.5 px-3 text-right">Battery Bank (Ah)</th>
+                <th class="py-2.5 px-3 text-right">MPPT Rating</th>
+                <th class="py-2.5 px-3 text-right">Peak Inverter DC Amps</th>
+                <th class="py-2.5 px-3 text-right">Main Battery Fuse</th>
+                <th class="py-2.5 pl-3">Suitability Rating</th>
+                <th class="py-2.5 pl-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody
+              id="voltage-compare-tbody"
+              class="divide-y divide-slate-200 dark:divide-slate-800"
+            ></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Stacked Cards -->
+        <div id="voltage-compare-mobile" class="sm:hidden space-y-3"></div>
+      </section>
+
+      <!-- Comprehensive Educational Engineering Guide -->
+      <article
+        id="guide-section"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-8 space-y-8"
+      >
+        <header class="space-y-2 max-w-3xl">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+            Off-Grid Solar Engineering Guide: Sizing Formulas, Worked Builds &amp; Battery Physics
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            A dependable off-grid solar installation starts with real electrical math rather than rough rules of thumb. Below are the exact equations used by this calculator, two complete worked builds, and critical safety checks for cold weather and lithium batteries.
+          </p>
+        </header>
+
+        <!-- Guide Part 1: Step-by-Step Sizing Formulas -->
+        <section class="space-y-4 max-w-4xl">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+            01. Step-by-Step Off-Grid Solar Sizing Formulas
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            Every off-grid electrical design flows backwards from your daily load energy requirement. Separating native DC appliances (such as 12V/24V compressor fridges, roof fans, and diesel heaters) from AC inverter appliances (laptops, induction cooktops, microwaves, and well pumps) prevents under-sizing your battery bank. An inverter typically operates at roughly 90% DC-to-AC conversion efficiency while drawing ~15W of continuous no-load standby power whenever switched on for 12 hours a day (~180 Wh/day overhead).
+          </p>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+              <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                Formula 1: Total Daily Battery Drain
+              </div>
+              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
+                Daily Wh = DC Wh + AC Wh + (AC Wh &times; 0.111 + 180 Wh)
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Pure DC systems avoid inverter conversion losses and idle draw completely, saving 250–600 Wh every day.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+              <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">
+                Formula 2: Solar Array Wattage
+              </div>
+              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
+                Array W = Daily Wh &divide; (Peak Sun Hours &times; (1 &minus; Loss))
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Default system derating of 15% (0.85 factor) accounts for panel cell heating, wiring voltage drop, dust, and MPPT conversion losses.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                Formula 3: Battery Bank Amp-Hours (Ah)
+              </div>
+              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
+                Ah = (Daily Wh &times; Autonomy Days) &divide; (DoD &times; Eff &times; V)
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                LiFePO4 uses 80% Depth of Discharge and 95% round-trip efficiency (0.76 combined factor), while AGM uses 50% DoD and 80% efficiency (0.40 combined factor).
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                Formula 4: MPPT Amps &amp; Cold-Weather Voc
+              </div>
+              <p class="font-mono tabular-nums text-xs sm:text-sm text-slate-900 dark:text-slate-100">
+                Voc_cold = Series Voc &times; [1 + (&minus;0.0028 &times; (T_min&deg;C &minus; 25))]
+              </p>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                NEC 690.8 requires a 125% continuous current multiplier for MPPT Amps. Cold morning temperatures raise Voc sharply—exceeding 100V, 150V, or 250V permanently damages MPPT MOSFETs.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guide Part 2: Two Worked Real-World Examples -->
+        <section class="space-y-4 max-w-4xl">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+            02. Two Worked Real-World Builds: Camper Van vs. Off-Grid Winter Cabin
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            Comparing a lightweight 12V camper van against a year-round cabin illustrates how winter Peak Sun Hours and inductive motor surges drive component selection far more than average daily energy alone.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-2.5">
+              <h4 class="font-display font-bold text-slate-900 dark:text-slate-100">
+                Example A: Camper Van 12V LiFePO4 (US Southwest)
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A weekend Sprinter or Transit build runs a 45W 12V fridge (8 hrs = 360 Wh), roof vent (250 Wh), Starlink Mini (240 Wh), and LEDs/USB (150 Wh) for 1,000 Wh DC, plus a 65W AC laptop (4 hrs = 260 Wh). Adding 10% conversion loss (28.9 Wh) and 180 Wh inverter standby yields <strong class="font-mono tabular-nums">1,469 Wh/day</strong>.
+              </p>
+              <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-4">
+                <li><strong>Solar Array:</strong> 1,469 &divide; (5.8 PSH &times; 0.85) = 298W &rarr; <strong>2 &times; 200W panels (400W)</strong>.</li>
+                <li><strong>Battery Bank:</strong> (1,469 &times; 2 days) &divide; (0.80 &times; 0.95 &times; 12V) = <strong>323 Ah</strong> &rarr; 2 &times; 12V 200Ah LiFePO4 (400Ah total).</li>
+                <li><strong>MPPT &amp; Cold Voc:</strong> (400W &divide; 12V) &times; 1.25 = 41.7A &rarr; <strong>50A MPPT</strong>. At 20&deg;F (&minus;7&deg;C), 2S1P cold Voc is <strong>52.9V</strong> (well under 100V).</li>
+                <li><strong>Inverter:</strong> Laptop needs 81W continuous &rarr; compact <strong>600W Pure Sine Inverter</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-2.5">
+              <h4 class="font-display font-bold text-slate-900 dark:text-slate-100">
+                Example B: Off-Grid Cabin 24V/48V Winter Build
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A northern cabin operating in Winter Worst-Month (3.0 PSH, 0&deg;F / &minus;18&deg;C) runs a full AC fridge (120W &times; 8h, 600W surge), pressure water pump (500W &times; 0.5h, 1,200W surge), microwave (1,100W &times; 0.3h), Wi-Fi/TV (450 Wh), and DC lighting (360 Wh), totaling roughly <strong class="font-mono tabular-nums">2,566 Wh/day</strong> after inverter overhead.
+              </p>
+              <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1 list-disc pl-4">
+                <li><strong>Solar Array:</strong> 2,566 &divide; (3.0 PSH &times; 0.85) = 1,006W &rarr; <strong>3 &times; 400W (1,200W) or 4 &times; 400W (1,600W)</strong> for overcast recovery.</li>
+                <li><strong>Battery Bank (3 Days):</strong> At 24V, (2,566 &times; 3) &divide; (0.80 &times; 0.95 &times; 24V) = <strong>422 Ah (10.1 kWh)</strong>; at 48V, just <strong>211 Ah</strong> (2 &times; 48V 100Ah server racks).</li>
+                <li><strong>Inverter Surge:</strong> Microwave (1,100W) + Fridge (120W) + Pump surge requires a <strong>3,000W Pure Sine Inverter</strong> (2,262W continuous with 1.25x safety margin).</li>
+                <li><strong>Cold Voc (2S2P):</strong> 2 &times; 37.2V &times; 1.12 = <strong>83.4V</strong> at 0&deg;F—safe for a 150V MPPT controller.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guide Part 3: LiFePO4 vs AGM Comparison -->
+        <section class="space-y-4 max-w-4xl">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+            03. LiFePO4 vs. AGM Lead-Acid Batteries &amp; Low-Temperature BMS Warning
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            Although AGM batteries carry a lower upfront purchase price, their 50% Depth of Discharge limit and 300–500 cycle lifespan make them dramatically more expensive per usable kilowatt-hour delivered over time. Furthermore, AGM batteries suffer from the Peukert effect: pulling high inverter currents (like a 1,500W microwave on a 12V bank) temporarily collapses their effective capacity and triggers premature low-voltage inverter shutdowns.
+          </p>
+
+          <!-- Desktop Comparison Table -->
+          <div class="hidden sm:block overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <th class="py-2.5 pr-4">Battery Metric</th>
+                  <th class="py-2.5 px-3 text-emerald-700 dark:text-emerald-400">LiFePO4 (Lithium Iron Phosphate)</th>
+                  <th class="py-2.5 pl-3 text-slate-700 dark:text-slate-300">AGM / Sealed Lead-Acid</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Usable Depth of Discharge (DoD)</td>
+                  <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">80% – 100% (80% design target)</td>
+                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">50% maximum for cycle longevity</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Cycle Life (to 80% capacity)</td>
+                  <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">3,000 – 5,000+ cycles</td>
+                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">300 – 500 cycles</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Round-Trip Charge Efficiency</td>
+                  <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">95% (accepts fast bulk charge)</td>
+                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">80% (slow 3–4 hr absorption stage)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Weight per 1.28 kWh Usable</td>
+                  <td class="py-2.5 px-3 font-mono tabular-nums text-emerald-700 dark:text-emerald-400">~24–28 lbs (11–13 kg)</td>
+                  <td class="py-2.5 pl-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">~125–140 lbs (57–64 kg)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-4 font-medium text-slate-900 dark:text-slate-100">Sub-Freezing Charging (&lt; 32&deg;F / 0&deg;C)</td>
+                  <td class="py-2.5 px-3 text-amber-700 dark:text-amber-400">Requires Low-Temp BMS cutoff or self-heating</td>
+                  <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Charges below 0&deg;C with temp-compensated voltage</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Stacked Cards for LiFePO4 vs AGM -->
+          <div class="sm:hidden space-y-2.5">
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+              <div class="font-semibold text-slate-900 dark:text-slate-100">Usable Depth of Discharge</div>
+              <div><span class="text-emerald-700 dark:text-emerald-400 font-semibold">LiFePO4:</span> <span class="font-mono tabular-nums">80% – 100%</span></div>
+              <div><span class="text-slate-500 font-semibold">AGM:</span> <span class="font-mono tabular-nums">50% max</span></div>
+            </div>
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+              <div class="font-semibold text-slate-900 dark:text-slate-100">Cycle Life</div>
+              <div><span class="text-emerald-700 dark:text-emerald-400 font-semibold">LiFePO4:</span> <span class="font-mono tabular-nums">3,000 – 5,000+ cycles</span></div>
+              <div><span class="text-slate-500 font-semibold">AGM:</span> <span class="font-mono tabular-nums">300 – 500 cycles</span></div>
+            </div>
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+              <div class="font-semibold text-slate-900 dark:text-slate-100">Round-Trip Efficiency &amp; Weight</div>
+              <div><span class="text-emerald-700 dark:text-emerald-400 font-semibold">LiFePO4:</span> <span class="font-mono tabular-nums">95% · ~26 lbs / kWh</span></div>
+              <div><span class="text-slate-500 font-semibold">AGM:</span> <span class="font-mono tabular-nums">80% · ~130 lbs / usable kWh</span></div>
+            </div>
+            <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+              <div class="font-semibold text-slate-900 dark:text-slate-100">Sub-Freezing Charging (&lt; 32&deg;F / 0&deg;C)</div>
+              <div><span class="text-amber-700 dark:text-amber-400 font-semibold">LiFePO4:</span> Requires Low-Temp BMS cutoff or self-heating</div>
+              <div><span class="text-slate-500 font-semibold">AGM:</span> Charges with temp compensation</div>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-amber-300 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/30 p-4 text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed">
+            <strong>Critical Cold-Weather BMS Warning:</strong> Never charge a standard LiFePO4 battery when its internal cell temperature is below 32&deg;F (0&deg;C). Doing so causes irreversible metallic lithium plating on the anode. For winter vans, cabins, or northern climates, always choose LiFePO4 packs with an integrated Low-Temperature Charge Cutoff BMS, install internal heating pads, or pair with an MPPT controller wired to a smart battery temperature sensor.
+          </div>
+        </section>
+
+        <!-- Guide Part 4: Series vs Parallel & MPPT vs PWM -->
+        <section class="space-y-4 max-w-4xl">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+            04. Series vs. Parallel Solar Wiring &amp; MPPT vs. PWM Controllers
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            When wiring two or more solar panels, <strong>series strings</strong> add panel voltages together while keeping current (Amps) equal to a single panel. Higher array voltage minimizes I&sup2;R cable losses across long RV or cabin roof runs and wakes up the MPPT controller earlier during overcast mornings. Conversely, <strong>parallel strings</strong> keep voltage low while summing current—useful on shaded camper van roofs where partial tree shade on one panel would otherwise drag down an entire series string, or when keeping Voc safely under a 100V MPPT limit. Large 48V residential arrays commonly use hybrid series-parallel (such as 2S2P or 3S4P) to balance high charging efficiency with safe sub-150V cold-weather Voc headroom.
+          </p>
+          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            Always pair off-grid arrays above 200W with an <strong>MPPT (Maximum Power Point Tracking)</strong> charge controller rather than a legacy PWM controller. PWM acts as a simple switch that pulls high-voltage solar panels (such as 37V Voc residential 400W panels) down to battery voltage (~13.5V), wasting up to 45% to 60% of available wattage. An MPPT DC-to-DC converter tracks the panel's true power peak and steps high PV voltage down into extra charging Amps, harvesting 20% to 35% more energy in cool weather and enabling 400W residential panels to charge 12V, 24V, and 48V banks cleanly.
+          </p>
+        </section>
+
+        <!-- Guide Part 5: Cable Gauge, Fusing, Winter Tilt & Peak Sun Hours -->
+        <section class="space-y-4 max-w-4xl">
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+            05. DC Cable Sizing, Overcurrent Fusing &amp; Winter Solar Optimization
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            In low-voltage off-grid builds, high DC currents create both fire hazards and severe voltage drop if conductors are undersized. A 3,000W inverter running on a 12V battery bank draws nearly <strong class="font-mono tabular-nums">284A</strong> at full load (3,000W &divide; 12V &divide; 0.88 inverter efficiency), requiring a <strong class="font-mono tabular-nums">360A</strong> Class T main battery fuse within 7 inches of the positive battery terminal and heavy 4/0 AWG marine copper cable. By stepping that identical 3,000W system up to 48V, peak inverter current drops 4x to <strong class="font-mono tabular-nums">71A</strong>, allowing compact 4 AWG cables, cooler terminals, and significantly less voltage sag during motor startups. Always verify every battery-to-inverter, MPPT-to-busbar, and PV home-run conductor with our <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">AWG Wire Gauge Calculator</a> so round-trip DC voltage drop stays below 2% to 3%.
+          </p>
+          <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            Finally, remember that Peak Sun Hours (PSH) represent equivalent hours at 1,000 W/m&sup2; standard test irradiance—not total daylight hours from sunrise to sunset. A winter day in Seattle, Toronto, or London may have 8.5 hours of daylight yet deliver only 1.1 to 2.1 Peak Sun Hours due to low sun elevation and heavy cloud cover. Tilting fixed cabin arrays steeper (approximately Latitude + 15&deg;) sheds snow and captures low December/June winter sun, while adding a 25% to 50% solar array buffer or dual-fuel backup generator prevents chronic undercharging during multi-day storms.
+          </p>
+        </section>
+      </article>
+
+      <!-- 6-Question Interactive FAQ Accordion -->
+      <section
+        id="faq-section"
+        aria-label="Frequently asked questions"
+        class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-8 space-y-5"
+      >
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Answers to common off-grid solar panel, LiFePO4 battery, MPPT, and inverter sizing questions.
+          </p>
+        </div>
+
+        <div id="faq-list" class="divide-y divide-slate-200 dark:divide-slate-800">
+          <!-- FAQ 1 -->
+          <div class="py-3.5">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left py-1 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+              aria-expanded="true"
+              aria-controls="faq-panel-1"
+            >
+              <span>1. How many solar panels and LiFePO4 batteries do I need to run off-grid?</span>
+              <svg class="faq-chevron w-5 h-5 shrink-0 rotate-180 transition-transform duration-200 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-panel-1" class="pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Start by summing your daily DC and AC Watt-hours, adding 10% inverter conversion loss plus roughly 180 Wh/day of standby draw if you run an inverter. Divide total daily Watt-hours by your location's Peak Sun Hours and 0.85 (to account for 15% wiring, heat, and dust losses) to find minimum solar array wattage. For LiFePO4 storage, multiply daily Watt-hours by your desired days of autonomy (typically 2 to 3 days), divide by 0.80 Depth of Discharge and 0.95 round-trip efficiency, then divide by your bank voltage (12V, 24V, or 48V) to obtain required Amp-hours.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="py-3.5">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left py-1 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+              aria-expanded="false"
+              aria-controls="faq-panel-2"
+            >
+              <span>2. Why is LiFePO4 better than AGM for off-grid solar battery banks?</span>
+              <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform duration-200 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-panel-2" class="hidden pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              LiFePO4 (Lithium Iron Phosphate) batteries deliver 80% to 100% usable Depth of Discharge compared to only 50% for AGM lead-acid batteries, meaning a 100Ah LiFePO4 provides nearly 1.6x to 2x more usable energy per rated Amp-hour. LiFePO4 also achieves 95% round-trip charging efficiency (versus 80% for AGM), lasts 3,000 to 5,000+ cycles instead of 300 to 500, weighs roughly half as much, and holds steady voltage under heavy inverter surges without Peukert capacity loss.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="py-3.5">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left py-1 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+              aria-expanded="false"
+              aria-controls="faq-panel-3"
+            >
+              <span>3. Should I choose a 12V, 24V, or 48V off-grid solar battery system?</span>
+              <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform duration-200 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-panel-3" class="hidden pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Use 12V for compact camper vans and small RVs with inverter loads under 2,000W and solar arrays under 1,500W, where native 12V DC appliances are common. Step up to 24V for mid-size overland rigs, tiny homes, and seasonal cabins with 2,000W to 4,000W inverters. Choose 48V for off-grid homes, workshops, and whole-house backup over 3,500W because higher voltage cuts DC current by 2x to 4x, enabling smaller copper cables, lower voltage drop, and higher MPPT watt capacity.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="py-3.5">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left py-1 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+              aria-expanded="false"
+              aria-controls="faq-panel-4"
+            >
+              <span>4. How do you size an MPPT solar charge controller (125% rule &amp; cold-weather Voc limit)?</span>
+              <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform duration-200 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-panel-4" class="hidden pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              MPPT sizing has two strict limits: current (Amps) and cold-weather open-circuit voltage (Voc). Per NEC 690.8 continuous-duty guidance, divide total solar array watts by battery bank voltage and multiply by 1.25 to select the controller's Amp rating. For voltage, solar panel Voc rises as ambient temperature drops (typically &minus;0.28% per &deg;C below 25&deg;C). Multiply string Voc by the cold-temperature factor for your lowest morning temperature and confirm the cold Voc stays below your MPPT's maximum input limit (such as 100V, 150V, or 250V).
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="py-3.5">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left py-1 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+              aria-expanded="false"
+              aria-controls="faq-panel-5"
+            >
+              <span>5. What size pure sine wave inverter do I need for surge loads like fridges or pumps?</span>
+              <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform duration-200 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-panel-5" class="hidden pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Size a pure sine wave inverter to handle both continuous AC demand with 25% headroom (Sum of simultaneous AC running watts &times; 1.25) and the locked-rotor startup surge of inductive motors such as refrigerators, well pumps, sump pumps, or air compressors. Peak surge equals the highest single appliance surge wattage plus remaining continuous AC loads. Most quality low-frequency or hybrid pure sine wave inverters sustain 2x their continuous rating for brief motor starts.
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="py-3.5">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left py-1 font-display text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 hover:text-amber-600 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+              aria-expanded="false"
+              aria-controls="faq-panel-6"
+            >
+              <span>6. What is the difference between Annual Average and Winter Worst-Month Peak Sun Hours?</span>
+              <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform duration-200 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="faq-panel-6" class="hidden pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Annual Average Peak Sun Hours (PSH) reflects the 12-month mean solar irradiance and works well for three-season campers and summer cabins. Winter Worst-Month PSH reflects the shortest, lowest-angle daylight month (December in the Northern Hemisphere, June in Australia), when irradiance can drop by 40% to 75%. Year-round cabins and emergency home backup systems must size solar arrays using Winter Worst-Month PSH to avoid chronic winter battery depletion.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Standardized Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <nav
+            aria-label="Footer links"
+            class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300"
+          >
+            <a href="https://mohit-tools.com/" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              Home
+            </a>
+            <a
+              href="https://mohit-tools.com/privacy-policy.html"
+              class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/"
+              class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              AWG Wire Calculator
+            </a>
+            <a
+              href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/"
+              class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              NEC Conduit Fill
+            </a>
+            <a href="#guide-section" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              Sizing Guide
+            </a>
+            <a href="#faq-section" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+              FAQs
+            </a>
+          </nav>
+
+          <a
+            href="https://www.buymeacoffee.com/crushedcorsair"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4h2m4 0h2" />
+            </svg>
+            <span>Buy Me a Coffee</span>
+          </a>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-4xl">
+          Educational &amp; Code-Verification Disclaimer: All sizing outputs are for planning and educational estimation. Verify wire gauges, overcurrent protection, DC disconnects, and grounding against NEC Article 690 (US), CEC (Canada), AS/NZS 3000/5033 (Australia), or BS 7671 (UK) and manufacturer datasheets before installation. All calculations run 100% locally in your browser with zero server tracking of your system data.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Minimal Fixed Cookie Consent Banner -->
+    <div
+      id="cookie-banner"
+      role="dialog"
+      aria-label="Cookie consent"
+      class="hidden fixed bottom-0 inset-x-0 z-50 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur px-4 py-2.5 shadow-lg"
+    >
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <p class="text-slate-600 dark:text-slate-300">
+          Mohit Tools uses cookies for analytics &amp; AdSense ads. Calculator inputs stay 100% local in your browser.
+        </p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="cookie-decline-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            Decline
+          </button>
+          <button
+            id="cookie-accept-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-md bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-semibold transition-colors"
+          >
+            Accept
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pure Calculation Engine (Self-Contained, Zero External Dependencies) -->
+    <script id="solar-engine-script">
+      /* SOLAR_ENGINE_START */
+      (function (global) {
+        'use strict';
+
+        var REGIONS = {
+          us_sw: { id: 'us_sw', label: 'US Southwest (AZ, SoCal, TX, NM)', annual: 5.8, winter: 4.4 },
+          australia: { id: 'australia', label: 'Australia (QLD, WA, NSW, VIC Avg)', annual: 5.2, winter: 3.9 },
+          us_mw_se: { id: 'us_mw_se', label: 'US Midwest & Southeast', annual: 4.5, winter: 3.0 },
+          us_ne_ca: { id: 'us_ne_ca', label: 'US Northeast, Pacific NW & Southern Canada', annual: 3.8, winter: 2.1 },
+          uk_eu: { id: 'uk_eu', label: 'UK & Northern Europe', annual: 2.6, winter: 1.1 },
+          custom: { id: 'custom', label: 'Custom Peak Sun Hours', annual: 4.5, winter: 2.5 },
+        };
+
+        var PANELS = {
+          100: { watts: 100, voc: 22.5, label: '100W (Voc 22.5V)' },
+          200: { watts: 200, voc: 24.3, label: '200W (Voc 24.3V)' },
+          300: { watts: 300, voc: 38.4, label: '300W (Voc 38.4V)' },
+          400: { watts: 400, voc: 37.2, label: '400W (Voc 37.2V)' },
+          450: { watts: 450, voc: 41.5, label: '450W (Voc 41.5V)' },
+          550: { watts: 550, voc: 49.6, label: '550W (Voc 49.6V)' },
+        };
+
+        var TEMPS = {
+          '0': { tempC: 0, label: '32°F (0°C)' },
+          '-7': { tempC: -7, label: '20°F (-7°C)' },
+          '-10': { tempC: -10, label: '14°F (-10°C)' },
+          '-18': { tempC: -18, label: '0°F (-18°C)' },
+          '-20': { tempC: -20, label: '-4°F (-20°C)' },
+          '-25': { tempC: -25, label: '-13°F (-25°C)' },
+          '-30': { tempC: -30, label: '-22°F (-30°C)' },
+        };
+
+        var CHEMISTRIES = {
+          lifepo4: { id: 'lifepo4', name: 'LiFePO4', fullName: 'LiFePO4 (Lithium Iron Phosphate)', dod: 0.80, efficiency: 0.95 },
+          agm: { id: 'agm', name: 'AGM / Lead-Acid', fullName: 'AGM / Gel / Flooded Lead-Acid', dod: 0.50, efficiency: 0.80 },
+        };
+
+        var QUICK_ADD_APPLIANCES = [
+          { label: '12V Fridge 45W DC', name: '12V Compressor Fridge', type: 'DC', qty: 1, runningWatts: 45, surgeWatts: 90, hours: 8 },
+          { label: 'Starlink 55W AC', name: 'Starlink Dish', type: 'AC', qty: 1, runningWatts: 55, surgeWatts: 75, hours: 8 },
+          { label: 'Microwave 1100W AC', name: 'Microwave Oven', type: 'AC', qty: 1, runningWatts: 1100, surgeWatts: 1300, hours: 0.3 },
+          { label: 'Well/Sump Pump 750W AC', name: 'Well / Sump Pump', type: 'AC', qty: 1, runningWatts: 750, surgeWatts: 1800, hours: 0.5 },
+          { label: 'Laptop 65W AC', name: 'Work Laptop', type: 'AC', qty: 1, runningWatts: 65, surgeWatts: 65, hours: 4 },
+          { label: 'LED Lights 30W DC', name: 'LED Lighting', type: 'DC', qty: 1, runningWatts: 30, surgeWatts: 30, hours: 5 },
+        ];
+
+        var PRESETS = [
+          {
+            id: 'camper_van',
+            name: 'Camper Van / RV Weekend',
+            meta: '12V LiFePO4 · US Southwest · 2d',
+            voltage: 12,
+            chemistry: 'lifepo4',
+            region: 'us_sw',
+            season: 'annual',
+            autonomy: 2,
+            panelWatts: 200,
+            minTempC: -7,
+            topology: 'auto',
+            derating: 15,
+            appliances: [
+              { name: '12V Compressor Fridge', type: 'DC', qty: 1, runningWatts: 45, surgeWatts: 90, hours: 8 },
+              { name: 'Maxxfan Roof Vent', type: 'DC', qty: 1, runningWatts: 25, surgeWatts: 25, hours: 10 },
+              { name: 'Starlink Mini / Router', type: 'DC', qty: 1, runningWatts: 40, surgeWatts: 50, hours: 6 },
+              { name: 'LED Lights & Phone USB-C', type: 'DC', qty: 1, runningWatts: 30, surgeWatts: 30, hours: 5 },
+              { name: 'Work Laptop', type: 'AC', qty: 1, runningWatts: 65, surgeWatts: 65, hours: 4 },
+            ],
+          },
+          {
+            id: 'fulltime_vanlife',
+            name: 'Full-Time Vanlife / Overlanding',
+            meta: '24V LiFePO4 · US Southwest · 2d',
+            voltage: 24,
+            chemistry: 'lifepo4',
+            region: 'us_sw',
+            season: 'annual',
+            autonomy: 2,
+            panelWatts: 400,
+            minTempC: -10,
+            topology: 'auto',
+            derating: 15,
+            appliances: [
+              { name: '12V/24V Fridge/Freezer', type: 'DC', qty: 1, runningWatts: 55, surgeWatts: 110, hours: 10 },
+              { name: 'Induction Cooktop / Kettle', type: 'AC', qty: 1, runningWatts: 1400, surgeWatts: 1500, hours: 0.5 },
+              { name: 'Starlink Standard', type: 'AC', qty: 1, runningWatts: 65, surgeWatts: 80, hours: 10 },
+              { name: 'Diesel Heater & LEDs', type: 'DC', qty: 1, runningWatts: 35, surgeWatts: 110, hours: 8 },
+              { name: 'Dual Laptops & Monitor', type: 'AC', qty: 1, runningWatts: 120, surgeWatts: 120, hours: 8 },
+            ],
+          },
+          {
+            id: 'offgrid_cabin',
+            name: 'Off-Grid Cabin (Year-Round)',
+            meta: '24V LiFePO4 · Midwest Winter · 3d',
+            voltage: 24,
+            chemistry: 'lifepo4',
+            region: 'us_mw_se',
+            season: 'winter',
+            autonomy: 3,
+            panelWatts: 400,
+            minTempC: -18,
+            topology: 'auto',
+            derating: 15,
+            appliances: [
+              { name: 'Energy Star Full Fridge', type: 'AC', qty: 1, runningWatts: 120, surgeWatts: 600, hours: 8 },
+              { name: 'Pressure Water Pump', type: 'AC', qty: 1, runningWatts: 500, surgeWatts: 1200, hours: 0.5 },
+              { name: 'LED Cabin Lighting', type: 'DC', qty: 1, runningWatts: 60, surgeWatts: 60, hours: 6 },
+              { name: 'Wi-Fi, TV & Device Charging', type: 'AC', qty: 1, runningWatts: 90, surgeWatts: 100, hours: 5 },
+              { name: 'Microwave / Coffee Maker', type: 'AC', qty: 1, runningWatts: 1100, surgeWatts: 1300, hours: 0.3 },
+            ],
+          },
+          {
+            id: 'home_backup',
+            name: 'Home Emergency Backup',
+            meta: '48V LiFePO4 · NE/Canada Winter · 2d',
+            voltage: 48,
+            chemistry: 'lifepo4',
+            region: 'us_ne_ca',
+            season: 'winter',
+            autonomy: 2,
+            panelWatts: 400,
+            minTempC: -20,
+            topology: 'auto',
+            derating: 15,
+            appliances: [
+              { name: 'Kitchen Refrigerator', type: 'AC', qty: 1, runningWatts: 150, surgeWatts: 700, hours: 8 },
+              { name: 'Chest Freezer', type: 'AC', qty: 1, runningWatts: 100, surgeWatts: 500, hours: 7 },
+              { name: 'Gas Furnace Blower Fan', type: 'AC', qty: 1, runningWatts: 550, surgeWatts: 1400, hours: 6 },
+              { name: 'Sump Pump', type: 'AC', qty: 1, runningWatts: 750, surgeWatts: 1800, hours: 0.5 },
+              { name: 'Internet Router, LEDs & Phones', type: 'AC', qty: 1, runningWatts: 85, surgeWatts: 85, hours: 12 },
+            ],
+          },
+          {
+            id: 'australia_bush',
+            name: 'Australia Bush Camp / Shed',
+            meta: '24V LiFePO4 · Australia Avg · 2d',
+            voltage: 24,
+            chemistry: 'lifepo4',
+            region: 'australia',
+            season: 'annual',
+            autonomy: 2,
+            panelWatts: 400,
+            minTempC: 0,
+            topology: 'auto',
+            derating: 15,
+            appliances: [
+              { name: 'Engel / Waeco Camp Fridge', type: 'DC', qty: 1, runningWatts: 50, surgeWatts: 100, hours: 10 },
+              { name: 'Power Tool Chargers', type: 'AC', qty: 1, runningWatts: 180, surgeWatts: 200, hours: 3 },
+              { name: 'Workshop LED Floodlights', type: 'DC', qty: 1, runningWatts: 80, surgeWatts: 80, hours: 4 },
+              { name: 'Air Compressor / Grinder', type: 'AC', qty: 1, runningWatts: 1200, surgeWatts: 2400, hours: 0.3 },
+            ],
+          },
+          {
+            id: 'uk_winter_van',
+            name: 'UK / Northern Europe Winter Van',
+            meta: '12V LiFePO4 · UK/EU Winter · 3d',
+            voltage: 12,
+            chemistry: 'lifepo4',
+            region: 'uk_eu',
+            season: 'winter',
+            autonomy: 3,
+            panelWatts: 200,
+            minTempC: -10,
+            topology: 'auto',
+            derating: 15,
+            appliances: [
+              { name: '12V Compressor Fridge', type: 'DC', qty: 1, runningWatts: 40, surgeWatts: 80, hours: 7 },
+              { name: 'Diesel Night Heater', type: 'DC', qty: 1, runningWatts: 25, surgeWatts: 110, hours: 10 },
+              { name: 'LED Lights & USB Charging', type: 'DC', qty: 1, runningWatts: 25, surgeWatts: 25, hours: 6 },
+              { name: 'Laptop & 5G Router', type: 'AC', qty: 1, runningWatts: 60, surgeWatts: 60, hours: 5 },
+            ],
+          },
+        ];
+
+        var STANDARD_MPPT_SIZES = [20, 30, 40, 50, 60, 80, 100, 150];
+        var STANDARD_INVERTER_SIZES = [0, 600, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 8000, 10000];
+
+        function getEffectivePsh(state) {
+          if (state.region === 'custom') {
+            var val = Number(state.customPsh);
+            if (!isFinite(val)) return 4.5;
+            return Math.min(8.5, Math.max(0.8, val));
+          }
+          var reg = REGIONS[state.region] || REGIONS.us_sw;
+          return state.season === 'winter' ? reg.winter : reg.annual;
+        }
+
+        function buildBatterySuggestion(requiredAh, voltage, chemistry) {
+          if (requiredAh <= 0) return '0 Ah (no loads configured)';
+          if (chemistry === 'lifepo4') {
+            if (voltage === 48) {
+              var racks = Math.ceil(requiredAh / 100);
+              return racks === 1
+                ? '1 x 48V 100Ah Server Rack LiFePO4'
+                : racks + ' x 48V 100Ah Server Rack LiFePO4 in parallel';
+            }
+            if (voltage === 24) {
+              if (requiredAh <= 100) return '1 x 24V 100Ah LiFePO4';
+              if (requiredAh <= 200) return '1 x 24V 200Ah LiFePO4 (or 2 x 100Ah parallel)';
+              if (requiredAh <= 300) return '3 x 24V 100Ah LiFePO4 in parallel';
+              var banks24 = Math.ceil(requiredAh / 200);
+              return banks24 + ' x 24V 200Ah LiFePO4 in parallel';
+            }
+            // 12V LiFePO4
+            if (requiredAh <= 100) return '1 x 12V 100Ah LiFePO4';
+            if (requiredAh <= 200) return '1 x 12V 200Ah LiFePO4 (or 2 x 100Ah parallel)';
+            if (requiredAh <= 300) return '1 x 12V 300Ah LiFePO4 (or 3 x 100Ah parallel)';
+            if (requiredAh <= 400) return '2 x 12V 200Ah LiFePO4 in parallel';
+            if (requiredAh <= 600) return '2 x 12V 300Ah LiFePO4 in parallel';
+            var banks12 = Math.ceil(requiredAh / 300);
+            return banks12 + ' x 12V 300Ah LiFePO4 in parallel';
+          } else {
+            // AGM / Lead-Acid
+            var seriesCount = voltage / 12;
+            var parallelStrings = Math.ceil(requiredAh / 200);
+            var totalModules = seriesCount * parallelStrings;
+            if (seriesCount === 1) {
+              return parallelStrings === 1
+                ? '1 x 12V 200Ah AGM'
+                : parallelStrings + ' x 12V 200Ah AGM in parallel';
+            }
+            return (
+              totalModules +
+              ' x 12V 200Ah AGM (' +
+              seriesCount +
+              'S' +
+              parallelStrings +
+              'P)'
+            );
+          }
+        }
+
+        function resolveStringTopology(panelCount, panelVoc, minTempC, systemVoltage, requestedTopology) {
+          var vocMultiplier = 1 + -0.0028 * (minTempC - 25);
+          var singlePanelColdVoc = panelVoc * vocMultiplier;
+          var singlePanelVmpEst = panelVoc * 0.82;
+
+          if (panelCount <= 0) {
+            return {
+              seriesCount: 0,
+              parallelStrings: 0,
+              effectivePanelCount: 0,
+              topologyLabel: '0P',
+              singlePanelColdVoc: singlePanelColdVoc,
+              stringColdVoc: 0,
+              stringVmpEst: 0,
+              unbalancedNote: '',
+              lowVmpWarning: false,
+              recommendedMaxVocTier: 100,
+              safeUnder100: true,
+              safeUnder150: true,
+              safeUnder250: true,
+            };
+          }
+
+          var seriesCount = 1;
+          var parallelStrings = panelCount;
+          var unbalancedNote = '';
+
+          // Minimum series panels so Vmp exceeds battery charging voltage
+          var minSeriesForVoltage =
+            systemVoltage === 48
+              ? panelVoc < 30
+                ? 3
+                : 2
+              : systemVoltage === 24
+              ? panelVoc < 28
+                ? 2
+                : 1
+              : 1;
+
+          if (requestedTopology === 'series') {
+            seriesCount = panelCount;
+            parallelStrings = 1;
+          } else if (requestedTopology === 'parallel') {
+            seriesCount = 1;
+            parallelStrings = panelCount;
+          } else if (requestedTopology === '2s') {
+            if (panelCount === 1) {
+              seriesCount = 1;
+              parallelStrings = 1;
+            } else {
+              seriesCount = 2;
+              parallelStrings = Math.ceil(panelCount / 2);
+              if (panelCount % 2 !== 0) {
+                unbalancedNote =
+                  panelCount +
+                  ' panels is odd; add 1 panel (' +
+                  (panelCount + 1) +
+                  ' total) for balanced 2S' +
+                  parallelStrings +
+                  'P strings.';
+              }
+            }
+          } else {
+            // Auto-recommend optimal series/parallel factor
+            var candidates = [];
+            for (var s = 1; s <= panelCount; s++) {
+              if (panelCount % s === 0) {
+                candidates.push({ s: s, p: panelCount / s });
+              }
+            }
+
+            var pick = null;
+            // Prefer balanced strings >= minSeriesForVoltage and cold Voc <= 95V (fits 100V MPPT)
+            for (var i = candidates.length - 1; i >= 0; i--) {
+              if (
+                candidates[i].s >= minSeriesForVoltage &&
+                candidates[i].s * singlePanelColdVoc <= 95
+              ) {
+                pick = candidates[i];
+                break;
+              }
+            }
+            // Otherwise prefer cold Voc <= 142V (fits 150V MPPT)
+            if (!pick) {
+              for (var j = candidates.length - 1; j >= 0; j--) {
+                if (
+                  candidates[j].s >= minSeriesForVoltage &&
+                  candidates[j].s * singlePanelColdVoc <= 142
+                ) {
+                  pick = candidates[j];
+                  break;
+                }
+              }
+            }
+            // Otherwise prefer cold Voc <= 240V (fits 250V MPPT)
+            if (!pick) {
+              for (var k = candidates.length - 1; k >= 0; k--) {
+                if (
+                  candidates[k].s >= minSeriesForVoltage &&
+                  candidates[k].s * singlePanelColdVoc <= 240
+                ) {
+                  pick = candidates[k];
+                  break;
+                }
+              }
+            }
+            // If panelCount is prime and All-Series > 240V (e.g., 11 panels), choose safest S in 2S/3S/4S
+            if (!pick) {
+              var targetS = Math.max(
+                minSeriesForVoltage,
+                Math.min(4, Math.floor(142 / singlePanelColdVoc) || minSeriesForVoltage)
+              );
+              seriesCount = targetS;
+              parallelStrings = Math.ceil(panelCount / targetS);
+              if (seriesCount * parallelStrings !== panelCount) {
+                unbalancedNote =
+                  panelCount +
+                  ' panels cannot form equal strings; use ' +
+                  seriesCount * parallelStrings +
+                  ' panels (' +
+                  seriesCount +
+                  'S' +
+                  parallelStrings +
+                  'P) or dual MPPT inputs.';
+              }
+            } else {
+              seriesCount = pick.s;
+              parallelStrings = pick.p;
+            }
+          }
+
+          var stringColdVoc = seriesCount * singlePanelColdVoc;
+          var stringVmpEst = seriesCount * singlePanelVmpEst;
+          var lowVmpWarning = stringVmpEst <= systemVoltage * 1.05;
+
+          var safeUnder100 = stringColdVoc <= 100;
+          var safeUnder150 = stringColdVoc <= 150;
+          var safeUnder250 = stringColdVoc <= 250;
+          var recommendedMaxVocTier = safeUnder100 ? 100 : safeUnder150 ? 150 : 250;
+
+          return {
+            seriesCount: seriesCount,
+            parallelStrings: parallelStrings,
+            effectivePanelCount: seriesCount * parallelStrings,
+            topologyLabel: seriesCount + 'S' + parallelStrings + 'P',
+            singlePanelColdVoc: singlePanelColdVoc,
+            stringColdVoc: stringColdVoc,
+            stringVmpEst: stringVmpEst,
+            unbalancedNote: unbalancedNote,
+            lowVmpWarning: lowVmpWarning,
+            recommendedMaxVocTier: recommendedMaxVocTier,
+            safeUnder100: safeUnder100,
+            safeUnder150: safeUnder150,
+            safeUnder250: safeUnder250,
+          };
+        }
+
+        function calculateSystem(inputState) {
+          var appliances = Array.isArray(inputState.appliances) ? inputState.appliances : [];
+          var systemVoltage = Number(inputState.voltage) || 12;
+          var chem = CHEMISTRIES[inputState.chemistry] || CHEMISTRIES.lifepo4;
+          var autonomyDays = Math.max(1, Number(inputState.autonomy) || 2);
+          var panelSpec = PANELS[inputState.panelWatts] || PANELS[200];
+          var minTempC =
+            inputState.minTempC !== undefined && inputState.minTempC !== null
+              ? Number(inputState.minTempC)
+              : -7;
+          var deratingPercent = Math.min(30, Math.max(10, Number(inputState.derating) || 15));
+          var lossFraction = deratingPercent / 100;
+          var peakSunHours = getEffectivePsh(inputState);
+          var topology = inputState.topology || 'auto';
+
+          var dcWh = 0;
+          var acWh = 0;
+          var acRunningTotal = 0;
+          var acRows = [];
+
+          for (var i = 0; i < appliances.length; i++) {
+            var row = appliances[i];
+            var qty = Math.max(0, Number(row.qty) || 0);
+            var runW = Math.max(0, Number(row.runningWatts) || 0);
+            var surgeW = Math.max(runW, Number(row.surgeWatts) || 0);
+            var hrs = Math.max(0, Math.min(24, Number(row.hours) || 0));
+            var daily = qty * runW * hrs;
+
+            if (row.type === 'DC') {
+              dcWh += daily;
+            } else {
+              acWh += daily;
+              acRunningTotal += qty * runW;
+              if (qty > 0 && runW > 0) {
+                acRows.push({ qty: qty, runW: runW, surgeW: surgeW });
+              }
+            }
+          }
+
+          var inverterOverheadWh = acWh > 0 ? acWh * (1 / 0.9 - 1) + 180 : 0;
+          var computedDailyWh = dcWh + acWh + inverterOverheadWh;
+          var directOverride = Boolean(inputState.directOverride);
+          var directDailyWh = Math.max(0, Number(inputState.directDailyWh) || 0);
+          var totalDailyDrainWh = directOverride ? directDailyWh : computedDailyWh;
+          var totalDailyDrainKwh = totalDailyDrainWh / 1000;
+
+          // Solar Array Sizing
+          var minSolarArrayWatts =
+            totalDailyDrainWh > 0
+              ? totalDailyDrainWh / (peakSunHours * (1 - lossFraction))
+              : 0;
+          var panelCount =
+            totalDailyDrainWh > 0 ? Math.ceil(minSolarArrayWatts / panelSpec.watts) : 0;
+          var totalArrayWatts = panelCount * panelSpec.watts;
+
+          // Battery Bank Sizing
+          var requiredUsableWh = totalDailyDrainWh * autonomyDays;
+          var requiredNameplateWh =
+            requiredUsableWh > 0 ? requiredUsableWh / (chem.dod * chem.efficiency) : 0;
+          var requiredAh =
+            requiredNameplateWh > 0 ? Math.ceil(requiredNameplateWh / systemVoltage) : 0;
+          var batterySuggestion = buildBatterySuggestion(requiredAh, systemVoltage, chem.id);
+
+          // MPPT Sizing (125% rule + Cold Voc)
+          var minMpptAmps = totalArrayWatts > 0 ? (totalArrayWatts / systemVoltage) * 1.25 : 0;
+          var recommendedMpptAmps = 0;
+          var dualMpptNote = '';
+          if (minMpptAmps > 0) {
+            var foundMppt = null;
+            for (var m = 0; m < STANDARD_MPPT_SIZES.length; m++) {
+              if (STANDARD_MPPT_SIZES[m] >= minMpptAmps) {
+                foundMppt = STANDARD_MPPT_SIZES[m];
+                break;
+              }
+            }
+            if (foundMppt !== null) {
+              recommendedMpptAmps = foundMppt;
+            } else {
+              recommendedMpptAmps = Math.ceil(minMpptAmps / 50) * 50;
+              var dualCount = Math.ceil(minMpptAmps / 100);
+              dualMpptNote = ' (or ' + dualCount + ' x 100A MPPTs)';
+            }
+          }
+
+          var stringing = resolveStringTopology(
+            panelCount,
+            panelSpec.voc,
+            minTempC,
+            systemVoltage,
+            topology
+          );
+
+          // Inverter Sizing
+          var continuousAcLoad = acRunningTotal * 1.25;
+          var peakAcSurgeLoad = 0;
+          for (var a = 0; a < acRows.length; a++) {
+            var singleSurge = acRows[a].surgeW + (acRunningTotal - acRows[a].runW);
+            if (singleSurge > peakAcSurgeLoad) {
+              peakAcSurgeLoad = singleSurge;
+            }
+          }
+
+          var recommendedInverter = 0;
+          if (acRunningTotal > 0) {
+            var foundInv = null;
+            for (var inv = 1; inv < STANDARD_INVERTER_SIZES.length; inv++) {
+              var candidate = STANDARD_INVERTER_SIZES[inv];
+              if (candidate >= continuousAcLoad && candidate * 2 >= peakAcSurgeLoad) {
+                foundInv = candidate;
+                break;
+              }
+            }
+            if (foundInv !== null) {
+              recommendedInverter = foundInv;
+            } else {
+              recommendedInverter =
+                Math.ceil(Math.max(continuousAcLoad, peakAcSurgeLoad / 2) / 1000) * 1000;
+            }
+          }
+
+          // DC Currents, Fuses & 12V Warning
+          var peakDcAmps =
+            recommendedInverter > 0 ? recommendedInverter / (systemVoltage * 0.88) : 0;
+          var mainBatteryFuse =
+            peakDcAmps > 0
+              ? Math.ceil((peakDcAmps * 1.25) / 10) * 10
+              : recommendedMpptAmps > 0
+              ? Math.ceil((recommendedMpptAmps * 1.25) / 10) * 10
+              : 0;
+          var mpptBreakerAmps = recommendedMpptAmps;
+
+          var highCurrent12vWarning =
+            systemVoltage === 12 && (totalArrayWatts > 1500 || recommendedInverter > 2000);
+
+          return {
+            peakSunHours: peakSunHours,
+            deratingPercent: deratingPercent,
+            dcWh: dcWh,
+            acWh: acWh,
+            inverterOverheadWh: inverterOverheadWh,
+            totalDailyDrainWh: totalDailyDrainWh,
+            totalDailyDrainKwh: totalDailyDrainKwh,
+            directOverride: directOverride,
+            minSolarArrayWatts: minSolarArrayWatts,
+            panelCount: panelCount,
+            panelWatts: panelSpec.watts,
+            panelVoc: panelSpec.voc,
+            totalArrayWatts: totalArrayWatts,
+            requiredUsableWh: requiredUsableWh,
+            requiredNameplateWh: requiredNameplateWh,
+            requiredAh: requiredAh,
+            batterySuggestion: batterySuggestion,
+            chemistry: chem,
+            systemVoltage: systemVoltage,
+            autonomyDays: autonomyDays,
+            minMpptAmps: minMpptAmps,
+            recommendedMpptAmps: recommendedMpptAmps,
+            dualMpptNote: dualMpptNote,
+            stringing: stringing,
+            acRunningTotal: acRunningTotal,
+            continuousAcLoad: continuousAcLoad,
+            peakAcSurgeLoad: peakAcSurgeLoad,
+            recommendedInverter: recommendedInverter,
+            peakDcAmps: peakDcAmps,
+            mainBatteryFuse: mainBatteryFuse,
+            mpptBreakerAmps: mpptBreakerAmps,
+            highCurrent12vWarning: highCurrent12vWarning,
+          };
+        }
+
+        function computeVoltageComparison(inputState) {
+          var voltages = [12, 24, 48];
+          var rows = [];
+          for (var i = 0; i < voltages.length; i++) {
+            var v = voltages[i];
+            var cloned = Object.assign({}, inputState, { voltage: v });
+            var res = calculateSystem(cloned);
+
+            var rating = 'Optimal';
+            var tone = 'emerald';
+            if (v === 12) {
+              if (res.totalArrayWatts > 1500 || res.recommendedInverter > 2000) {
+                rating = 'Not Recommended (High Amps)';
+                tone = 'amber';
+              } else if (res.recommendedInverter > 1000) {
+                rating = 'Acceptable (Heavy Cabling)';
+                tone = 'slate';
+              } else {
+                rating = 'Ideal for Compact Vans/RVs';
+                tone = 'emerald';
+              }
+            } else if (v === 24) {
+              if (res.recommendedInverter > 5000 || res.totalArrayWatts > 4500) {
+                rating = 'Consider 48V Upgrade';
+                tone = 'amber';
+              } else {
+                rating = 'Optimal Mid-Size Balance';
+                tone = 'emerald';
+              }
+            } else {
+              if (res.totalArrayWatts <= 600 && res.recommendedInverter <= 1000) {
+                rating = 'Overkill (Fewer 12V DC Options)';
+                tone = 'slate';
+              } else {
+                rating = 'Best Efficiency & Lowest Amps';
+                tone = 'emerald';
+              }
+            }
+
+            rows.push({
+              voltage: v,
+              requiredAh: res.requiredAh,
+              recommendedMpptAmps: res.recommendedMpptAmps,
+              dualMpptNote: res.dualMpptNote,
+              peakDcAmps: res.peakDcAmps,
+              mainBatteryFuse: res.mainBatteryFuse,
+              recommendedInverter: res.recommendedInverter,
+              rating: rating,
+              tone: tone,
+            });
+          }
+          return rows;
+        }
+
+        global.SOLAR_ENGINE = {
+          REGIONS: REGIONS,
+          PANELS: PANELS,
+          TEMPS: TEMPS,
+          CHEMISTRIES: CHEMISTRIES,
+          QUICK_ADD_APPLIANCES: QUICK_ADD_APPLIANCES,
+          PRESETS: PRESETS,
+          getEffectivePsh: getEffectivePsh,
+          buildBatterySuggestion: buildBatterySuggestion,
+          resolveStringTopology: resolveStringTopology,
+          calculateSystem: calculateSystem,
+          computeVoltageComparison: computeVoltageComparison,
+        };
+      })(typeof window !== 'undefined' ? window : globalThis);
+      /* SOLAR_ENGINE_END */
+    </script>
+
+    <!-- UI Binding, URL State, Presets, Theme & Cookie Script -->
+    <script>
+      (function () {
+        'use strict';
+
+        var E = window.SOLAR_ENGINE;
+
+        function clonePresetState(preset) {
+          return {
+            presetId: preset.id,
+            voltage: preset.voltage,
+            chemistry: preset.chemistry,
+            region: preset.region,
+            season: preset.season,
+            customPsh: 4.5,
+            autonomy: preset.autonomy,
+            panelWatts: preset.panelWatts,
+            minTempC: preset.minTempC,
+            topology: preset.topology,
+            derating: preset.derating,
+            directOverride: false,
+            directDailyWh: 2500,
+            appliances: preset.appliances.map(function (a, idx) {
+              return {
+                id: 'app_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+                name: a.name,
+                type: a.type,
+                qty: a.qty,
+                runningWatts: a.runningWatts,
+                surgeWatts: a.surgeWatts,
+                hours: a.hours,
+              };
+            }),
+          };
+        }
+
+        var state = clonePresetState(E.PRESETS[0]);
+
+        function parseUrlParams() {
+          try {
+            var params = new URLSearchParams(window.location.search);
+            if (!params.has('v') && !params.has('preset')) return;
+            var presetId = params.get('preset');
+            if (presetId) {
+              var found = E.PRESETS.find(function (p) {
+                return p.id === presetId;
+              });
+              if (found) state = clonePresetState(found);
+            }
+            if (params.has('v')) {
+              var v = Number(params.get('v'));
+              if (v === 12 || v === 24 || v === 48) state.voltage = v;
+            }
+            if (params.has('chem') && E.CHEMISTRIES[params.get('chem')]) {
+              state.chemistry = params.get('chem');
+            }
+            if (params.has('reg') && E.REGIONS[params.get('reg')]) {
+              state.region = params.get('reg');
+            }
+            if (params.has('sea')) {
+              state.season = params.get('sea') === 'winter' ? 'winter' : 'annual';
+            }
+            if (params.has('cpsh')) {
+              state.customPsh = Math.min(8.5, Math.max(0.8, Number(params.get('cpsh')) || 4.5));
+            }
+            if (params.has('aut')) {
+              state.autonomy = Math.min(5, Math.max(1, Number(params.get('aut')) || 2));
+            }
+            if (params.has('pw') && E.PANELS[Number(params.get('pw'))]) {
+              state.panelWatts = Number(params.get('pw'));
+            }
+            if (params.has('tc') && E.TEMPS[params.get('tc')]) {
+              state.minTempC = Number(params.get('tc'));
+            }
+            if (params.has('top')) {
+              var top = params.get('top');
+              if (['auto', 'series', '2s', 'parallel'].indexOf(top) !== -1) {
+                state.topology = top;
+              }
+            }
+            if (params.has('der')) {
+              state.derating = Math.min(30, Math.max(10, Number(params.get('der')) || 15));
+            }
+            if (params.has('ovr')) {
+              state.directOverride = params.get('ovr') === '1';
+            }
+            if (params.has('ovw')) {
+              state.directDailyWh = Math.max(0, Number(params.get('ovw')) || 2500);
+            }
+            if (params.has('apps')) {
+              var rawApps = JSON.parse(params.get('apps'));
+              if (Array.isArray(rawApps)) {
+                state.appliances = rawApps.map(function (a, i) {
+                  return {
+                    id: 'app_url_' + i,
+                    name: String(a.n || 'Appliance'),
+                    type: a.t === 'AC' ? 'AC' : 'DC',
+                    qty: Math.max(0, Number(a.q) || 0),
+                    runningWatts: Math.max(0, Number(a.w) || 0),
+                    surgeWatts: Math.max(0, Number(a.s) || 0),
+                    hours: Math.max(0, Math.min(24, Number(a.h) || 0)),
+                  };
+                });
+              }
+            }
+          } catch (err) {
+            // Keep default state on malformed URL params
+          }
+        }
+
+        function buildShareUrl() {
+          var url = new URL(window.location.href);
+          var params = new URLSearchParams();
+          if (state.presetId) params.set('preset', state.presetId);
+          params.set('v', String(state.voltage));
+          params.set('chem', state.chemistry);
+          params.set('reg', state.region);
+          params.set('sea', state.season);
+          if (state.region === 'custom') params.set('cpsh', String(state.customPsh));
+          params.set('aut', String(state.autonomy));
+          params.set('pw', String(state.panelWatts));
+          params.set('tc', String(state.minTempC));
+          params.set('top', state.topology);
+          params.set('der', String(state.derating));
+          if (state.directOverride) {
+            params.set('ovr', '1');
+            params.set('ovw', String(state.directDailyWh));
+          }
+          var compactApps = state.appliances.map(function (a) {
+            return {
+              n: a.name,
+              t: a.type,
+              q: a.qty,
+              w: a.runningWatts,
+              s: a.surgeWatts,
+              h: a.hours,
+            };
+          });
+          params.set('apps', JSON.stringify(compactApps));
+          url.search = params.toString();
+          return url.toString();
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function fmtNum(n, decimals) {
+          return Number(n).toLocaleString('en-US', {
+            minimumFractionDigits: decimals || 0,
+            maximumFractionDigits: decimals || 0,
+          });
+        }
+
+        function renderPresets() {
+          var container = document.getElementById('presets-container');
+          container.innerHTML = E.PRESETS.map(function (p) {
+            var isActive = state.presetId === p.id;
+            var cls = isActive
+              ? 'border-amber-500 dark:border-amber-400 bg-amber-50/90 dark:bg-amber-950/40 text-slate-900 dark:text-slate-100'
+              : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-amber-400/70 dark:hover:border-amber-500/60';
+            return (
+              '<button type="button" data-preset-id="' +
+              p.id +
+              '" class="preset-btn text-left rounded-lg border px-3.5 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+              cls +
+              '">' +
+              '<div class="text-xs sm:text-sm font-semibold leading-snug">' +
+              escapeHtml(p.name) +
+              '</div>' +
+              '<div class="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 mt-0.5">' +
+              escapeHtml(p.meta) +
+              '</div>' +
+              '</button>'
+            );
+          }).join('');
+
+          var activePreset = E.PRESETS.find(function (p) {
+            return p.id === state.presetId;
+          });
+          document.getElementById('active-preset-name').textContent = activePreset
+            ? 'Active: ' + activePreset.name
+            : 'Custom Build';
+        }
+
+        function renderQuickAddChips() {
+          var container = document.getElementById('quick-add-chips');
+          container.innerHTML = E.QUICK_ADD_APPLIANCES.map(function (item, idx) {
+            return (
+              '<button type="button" data-quick-idx="' +
+              idx +
+              '" class="quick-add-btn px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500/70 dark:hover:border-amber-400/70 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">+ ' +
+              escapeHtml(item.label) +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        function renderApplianceRows() {
+          var container = document.getElementById('appliance-rows');
+          if (state.appliances.length === 0) {
+            container.innerHTML =
+              '<div class="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center space-y-2">' +
+              '<p class="text-sm text-slate-600 dark:text-slate-300">No appliances in your load list yet.</p>' +
+              '<p class="text-xs text-slate-500 dark:text-slate-400">Use "+ Add Appliance" or quick-add chips above to add DC or AC loads.</p>' +
+              '</div>';
+            return;
+          }
+
+          container.innerHTML = state.appliances
+            .map(function (row) {
+              var dailyWh = Math.round(row.qty * row.runningWatts * row.hours);
+              var safeName = escapeHtml(row.name);
+              return (
+                '<div data-row-id="' +
+                row.id +
+                '" class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 p-3 md:p-2">' +
+                '  <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-2 items-center">' +
+                // Name
+                '    <div class="md:col-span-3 flex items-center justify-between gap-2">' +
+                '      <div class="flex-1 min-w-0">' +
+                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Appliance</label>' +
+                '        <input type="text" data-field="name" aria-label="Appliance name" value="' +
+                safeName +
+                '" class="app-input w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '      </div>' +
+                '      <button type="button" data-action="remove" aria-label="Remove ' +
+                safeName +
+                '" class="md:hidden p-1.5 mt-4 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0">' +
+                '        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
+                '      </button>' +
+                '    </div>' +
+                // Type
+                '    <div class="md:col-span-2">' +
+                '      <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Power Type</label>' +
+                '      <select data-field="type" aria-label="Power type for ' +
+                safeName +
+                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">' +
+                '        <option value="DC"' +
+                (row.type === 'DC' ? ' selected' : '') +
+                '>DC Direct</option>' +
+                '        <option value="AC"' +
+                (row.type === 'AC' ? ' selected' : '') +
+                '>AC Inverter</option>' +
+                '      </select>' +
+                '    </div>' +
+                // Numeric grid on mobile, inline columns on md+
+                '    <div class="grid grid-cols-2 sm:grid-cols-4 md:contents gap-2">' +
+                '      <div class="md:col-span-1">' +
+                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Qty</label>' +
+                '        <input type="number" min="0" max="99" step="1" data-field="qty" aria-label="Quantity for ' +
+                safeName +
+                '" value="' +
+                row.qty +
+                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '      </div>' +
+                '      <div class="md:col-span-2">' +
+                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Running W</label>' +
+                '        <input type="number" min="0" max="20000" step="5" data-field="runningWatts" aria-label="Running watts for ' +
+                safeName +
+                '" value="' +
+                row.runningWatts +
+                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '      </div>' +
+                '      <div class="md:col-span-1">' +
+                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Surge W</label>' +
+                '        <input type="number" min="0" max="40000" step="10" data-field="surgeWatts" aria-label="Surge watts for ' +
+                safeName +
+                '" value="' +
+                row.surgeWatts +
+                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '      </div>' +
+                '      <div class="md:col-span-1">' +
+                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Hrs / Day</label>' +
+                '        <input type="number" min="0" max="24" step="0.1" data-field="hours" aria-label="Hours per day for ' +
+                safeName +
+                '" value="' +
+                row.hours +
+                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '      </div>' +
+                '    </div>' +
+                // Daily Wh + Desktop Remove
+                '    <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-2 pt-1 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">' +
+                '      <span class="md:hidden text-xs text-slate-500 dark:text-slate-400">Daily Energy:</span>' +
+                '      <span class="row-wh font-mono tabular-nums text-xs font-semibold text-slate-900 dark:text-slate-100">' +
+                fmtNum(dailyWh) +
+                ' Wh</span>' +
+                '      <button type="button" data-action="remove" aria-label="Remove ' +
+                safeName +
+                '" class="hidden md:inline-flex p-1 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0">' +
+                '        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
+                '      </button>' +
+                '    </div>' +
+                '  </div>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        function syncSiteControls() {
+          document.getElementById('region-select').value = state.region;
+          document.getElementById('custom-psh-input').value = state.customPsh;
+          var customWrap = document.getElementById('custom-psh-wrap');
+          if (state.region === 'custom') {
+            customWrap.classList.remove('hidden');
+          } else {
+            customWrap.classList.add('hidden');
+          }
+
+          var annualBtn = document.getElementById('season-annual-btn');
+          var winterBtn = document.getElementById('season-winter-btn');
+          var activeSeg = 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm';
+          var inactiveSeg = 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200';
+          annualBtn.className =
+            'px-2.5 py-2 rounded-md text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+            (state.season === 'annual' ? activeSeg : inactiveSeg);
+          winterBtn.className =
+            'px-2.5 py-2 rounded-md text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+            (state.season === 'winter' ? activeSeg : inactiveSeg);
+
+          var vBtns = document.querySelectorAll('.voltage-btn');
+          for (var i = 0; i < vBtns.length; i++) {
+            var v = Number(vBtns[i].getAttribute('data-voltage'));
+            vBtns[i].className =
+              'voltage-btn py-2 rounded-md font-mono tabular-nums text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+              (state.voltage === v ? activeSeg : inactiveSeg);
+          }
+
+          document.getElementById('chemistry-select').value = state.chemistry;
+          document.getElementById('autonomy-select').value = String(state.autonomy);
+          document.getElementById('panel-select').value = String(state.panelWatts);
+          document.getElementById('temp-select').value = String(state.minTempC);
+          document.getElementById('topology-select').value = state.topology;
+          document.getElementById('derating-range').value = String(state.derating);
+          document.getElementById('derating-value-label').textContent = state.derating + '%';
+
+          document.getElementById('direct-override-toggle').checked = state.directOverride;
+          document.getElementById('direct-wh-input').value = String(state.directDailyWh);
+          var overridePanel = document.getElementById('direct-override-panel');
+          var overrideStatus = document.getElementById('override-status-text');
+          if (state.directOverride) {
+            overridePanel.classList.remove('hidden');
+            overrideStatus.textContent = 'Override: ' + fmtNum(state.directDailyWh) + ' Wh/day';
+          } else {
+            overridePanel.classList.add('hidden');
+            overrideStatus.textContent = 'Using appliance table';
+          }
+        }
+
+        function updateResultsAndVisuals() {
+          var res = E.calculateSystem(state);
+          var s = res.stringing;
+
+          // Effective PSH & Subtotals
+          document.getElementById('effective-psh-display').textContent =
+            res.peakSunHours.toFixed(1) + ' hrs/day';
+          document.getElementById('table-appliance-count').textContent = String(
+            state.appliances.length
+          );
+          document.getElementById('subtotal-dc-wh').textContent = fmtNum(Math.round(res.dcWh));
+          document.getElementById('subtotal-ac-wh').textContent = fmtNum(Math.round(res.acWh));
+
+          // Dashboard Primary Numbers
+          document.getElementById('res-daily-wh').textContent =
+            fmtNum(Math.round(res.totalDailyDrainWh)) + ' Wh/day';
+          document.getElementById('res-daily-kwh').textContent =
+            res.totalDailyDrainKwh.toFixed(2) + ' kWh/day';
+
+          if (res.directOverride) {
+            document.getElementById('res-dc-wh').textContent = 'Override';
+            document.getElementById('res-ac-wh').textContent = fmtNum(Math.round(res.acWh)) + ' Wh';
+            document.getElementById('res-overhead-wh').textContent = 'Included';
+          } else {
+            document.getElementById('res-dc-wh').textContent = fmtNum(Math.round(res.dcWh)) + ' Wh';
+            document.getElementById('res-ac-wh').textContent = fmtNum(Math.round(res.acWh)) + ' Wh';
+            document.getElementById('res-overhead-wh').textContent =
+              fmtNum(Math.round(res.inverterOverheadWh)) + ' Wh';
+          }
+
+          // Solar Array Card
+          document.getElementById('res-array-main').textContent =
+            fmtNum(res.totalArrayWatts) + ' W';
+          document.getElementById('res-array-panels').textContent =
+            res.panelCount + ' x ' + res.panelWatts + 'W panels';
+          document.getElementById('res-array-meta').textContent =
+            'Min: ' +
+            fmtNum(Math.round(res.minSolarArrayWatts)) +
+            ' W · Stringing: ' +
+            s.topologyLabel;
+
+          // Battery Bank Card
+          document.getElementById('res-battery-main').textContent =
+            res.systemVoltage + 'V · ' + fmtNum(res.requiredAh) + ' Ah';
+          document.getElementById('res-battery-kwh').textContent =
+            (res.requiredNameplateWh / 1000).toFixed(2) +
+            ' kWh rated (' +
+            (res.requiredUsableWh / 1000).toFixed(2) +
+            ' kWh usable)';
+          document.getElementById('res-battery-config').textContent =
+            res.chemistry.name + ': ' + res.batterySuggestion;
+
+          // MPPT Card
+          document.getElementById('res-mppt-main').textContent =
+            res.recommendedMpptAmps > 0
+              ? res.recommendedMpptAmps + 'A' + res.dualMpptNote
+              : '0A';
+          document.getElementById('res-mppt-min').textContent =
+            'NEC 125% min: ' + res.minMpptAmps.toFixed(1) + ' A';
+
+          var vocEl = document.getElementById('res-mppt-voc');
+          if (res.panelCount === 0) {
+            vocEl.textContent = 'Cold Voc: 0.0 V';
+            vocEl.className = 'font-mono tabular-nums text-xs font-semibold text-slate-500';
+          } else if (!s.safeUnder250) {
+            vocEl.textContent = 'Cold Voc: ' + s.stringColdVoc.toFixed(1) + ' V (EXCEEDS 250V)';
+            vocEl.className =
+              'font-mono tabular-nums text-xs font-semibold text-rose-600 dark:text-rose-400';
+          } else if (s.lowVmpWarning) {
+            vocEl.textContent = 'Cold Voc: ' + s.stringColdVoc.toFixed(1) + ' V (Vmp Too Low)';
+            vocEl.className =
+              'font-mono tabular-nums text-xs font-semibold text-amber-700 dark:text-amber-400';
+          } else {
+            vocEl.textContent =
+              'Cold Voc: ' +
+              s.stringColdVoc.toFixed(1) +
+              ' V (SAFE ≤ ' +
+              s.recommendedMaxVocTier +
+              'V)';
+            vocEl.className =
+              'font-mono tabular-nums text-xs font-semibold text-emerald-700 dark:text-emerald-400';
+          }
+
+          // Inverter Card
+          document.getElementById('res-inverter-main').textContent =
+            res.recommendedInverter === 0
+              ? '0W (DC-Only)'
+              : fmtNum(res.recommendedInverter) + ' W';
+          document.getElementById('res-inverter-cont').textContent =
+            'Cont. (1.25x): ' + fmtNum(Math.round(res.continuousAcLoad)) + ' W';
+          document.getElementById('res-inverter-surge').textContent =
+            'Peak Surge: ' + fmtNum(Math.round(res.peakAcSurgeLoad)) + ' W';
+
+          // Cold Voc Tier Verification Strip
+          var tempObj = E.TEMPS[String(state.minTempC)] || { label: state.minTempC + '°C' };
+          document.getElementById('voc-temp-label').textContent = tempObj.label;
+          document.getElementById('voc-string-summary').textContent =
+            s.topologyLabel + ' (' + s.stringColdVoc.toFixed(1) + 'V cold)';
+
+          var tiers = [
+            { limit: 100, safe: s.safeUnder100 },
+            { limit: 150, safe: s.safeUnder150 },
+            { limit: 250, safe: s.safeUnder250 },
+          ];
+          document.getElementById('voc-tier-badges').innerHTML = tiers
+            .map(function (t) {
+              var cls =
+                res.panelCount === 0
+                  ? 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900'
+                  : t.safe
+                  ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300'
+                  : 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300';
+              var statusText = res.panelCount === 0 ? '—' : t.safe ? 'SAFE' : 'OVER';
+              return (
+                '<div class="rounded-md border px-2 py-1.5 ' +
+                cls +
+                '">' +
+                '<div class="font-semibold">' +
+                t.limit +
+                'V MPPT</div>' +
+                '<div>' +
+                statusText +
+                '</div>' +
+                '</div>'
+              );
+            })
+            .join('');
+
+          // 12V High-Current Warning
+          var vWarnEl = document.getElementById('voltage-warning-alert');
+          if (res.highCurrent12vWarning) {
+            vWarnEl.classList.remove('hidden');
+            document.getElementById('voltage-warning-body').textContent =
+              'At 12V, this build draws up to ' +
+              res.peakDcAmps.toFixed(1) +
+              'A DC (requiring a ' +
+              res.mainBatteryFuse +
+              'A fuse and heavy 2/0–4/0 AWG cables). Upgrading to 24V halves current to ' +
+              (res.peakDcAmps / 2).toFixed(1) +
+              'A; upgrading to 48V cuts current by 4x to ' +
+              (res.peakDcAmps / 4).toFixed(1) +
+              'A.';
+          } else {
+            vWarnEl.classList.add('hidden');
+          }
+
+          // Cold Voc / Topology / Low-Vmp Danger Alert
+          var vocDangerEl = document.getElementById('voc-danger-alert');
+          var vocDangerTitle = document.getElementById('voc-danger-title');
+          var vocDangerBody = document.getElementById('voc-danger-body');
+          if (res.panelCount > 0 && !s.safeUnder250) {
+            vocDangerEl.classList.remove('hidden');
+            vocDangerTitle.textContent = 'Cold-Weather MPPT Over-Voltage Alert (> 250V)';
+            vocDangerBody.textContent =
+              'Your ' +
+              s.topologyLabel +
+              ' string reaches ' +
+              s.stringColdVoc.toFixed(1) +
+              'V at ' +
+              tempObj.label +
+              ', exceeding 100V, 150V, and 250V MPPT limits. Switch Array Wiring Topology to "2S Parallel" or "Auto-Recommend" to avoid frying your controller.';
+          } else if (res.panelCount > 0 && s.lowVmpWarning) {
+            vocDangerEl.classList.remove('hidden');
+            vocDangerTitle.textContent = 'Array Voltage Too Low to Charge ' + res.systemVoltage + 'V Bank';
+            vocDangerBody.textContent =
+              'Estimated array Vmp (' +
+              s.stringVmpEst.toFixed(1) +
+              'V) in ' +
+              s.topologyLabel +
+              ' is too close to or below your ' +
+              res.systemVoltage +
+              'V battery bank. Wire at least 2–3 panels in series so MPPT charging can start.';
+          } else if (s.unbalancedNote) {
+            vocDangerEl.classList.remove('hidden');
+            vocDangerTitle.textContent = 'Odd Panel Count Stringing Advisory';
+            vocDangerBody.textContent = s.unbalancedNote;
+          } else {
+            vocDangerEl.classList.add('hidden');
+          }
+
+          // Cross-Tool Wiring & Fuses
+          document.getElementById('res-peak-dc-amps').textContent =
+            res.peakDcAmps.toFixed(1) + ' A';
+          document.getElementById('res-main-fuse').textContent = res.mainBatteryFuse + ' A';
+          document.getElementById('res-mppt-breaker').textContent = res.mpptBreakerAmps + ' A';
+
+          // Update SVG Desktop Diagram & Mobile Diagram
+          updateSvgDiagram(res, tempObj.label);
+          updateVoltageComparison();
+        }
+
+        function updateSvgDiagram(res, tempLabel) {
+          var s = res.stringing;
+          document.getElementById('diagram-topology-summary').textContent =
+            s.topologyLabel + ' · ' + res.systemVoltage + 'V Bus · ' + tempLabel;
+
+          document.getElementById('svg-d-panels-w').textContent =
+            fmtNum(res.totalArrayWatts) + ' W';
+          document.getElementById('svg-d-panels-count').textContent =
+            res.panelCount + ' x ' + res.panelWatts + 'W (' + s.topologyLabel + ')';
+          var vocSvgEl = document.getElementById('svg-d-panels-voc');
+          var statusSvgEl = document.getElementById('svg-d-mppt-status');
+          vocSvgEl.textContent = 'Cold Voc: ' + s.stringColdVoc.toFixed(1) + 'V';
+
+          if (!s.safeUnder250) {
+            vocSvgEl.setAttribute('class', 'fill-rose-600 dark:fill-rose-400 font-mono text-[11.5px] font-semibold');
+            statusSvgEl.setAttribute('class', 'fill-rose-600 dark:fill-rose-400 font-mono text-[11px] font-semibold');
+            statusSvgEl.textContent = 'Voc: OVER 250V';
+          } else if (s.lowVmpWarning) {
+            vocSvgEl.setAttribute('class', 'fill-amber-600 dark:fill-amber-400 font-mono text-[11.5px] font-semibold');
+            statusSvgEl.setAttribute('class', 'fill-amber-600 dark:fill-amber-400 font-mono text-[11px] font-semibold');
+            statusSvgEl.textContent = 'Vmp: TOO LOW';
+          } else {
+            vocSvgEl.setAttribute('class', 'fill-emerald-700 dark:fill-emerald-400 font-mono text-[11.5px] font-semibold');
+            statusSvgEl.setAttribute('class', 'fill-emerald-700 dark:fill-emerald-400 font-mono text-[11px] font-semibold');
+            statusSvgEl.textContent = 'Voc: SAFE ≤ ' + s.recommendedMaxVocTier + 'V';
+          }
+
+          document.getElementById('svg-d-panels-psh').textContent =
+            res.peakSunHours.toFixed(1) + ' PSH · ' + res.deratingPercent + '% Loss';
+
+          document.getElementById('svg-d-mppt-amps').textContent =
+            res.recommendedMpptAmps > 0 ? res.recommendedMpptAmps + 'A' : '0A';
+          document.getElementById('svg-d-mppt-volts').textContent =
+            s.recommendedMaxVocTier + 'V Max Input';
+          document.getElementById('svg-d-mppt-nec').textContent =
+            'Min 125%: ' + res.minMpptAmps.toFixed(1) + 'A';
+
+          document.getElementById('svg-d-bat-ah').textContent =
+            res.systemVoltage + 'V · ' + fmtNum(res.requiredAh) + ' Ah';
+          document.getElementById('svg-d-bat-chem').textContent =
+            res.chemistry.name + ' (' + (res.requiredNameplateWh / 1000).toFixed(2) + ' kWh)';
+          document.getElementById('svg-d-bat-auto').textContent =
+            res.autonomyDays + (res.autonomyDays === 1 ? ' Day' : ' Days') + ' Autonomy';
+          document.getElementById('svg-d-bat-fuse').textContent =
+            'Main Fuse: ' + res.mainBatteryFuse + 'A';
+
+          document.getElementById('svg-d-inv-w').textContent =
+            res.recommendedInverter === 0
+              ? '0W (DC-Only)'
+              : fmtNum(res.recommendedInverter) + ' W';
+          document.getElementById('svg-d-inv-surge').textContent =
+            'Surge: ' + fmtNum(Math.round(res.peakAcSurgeLoad)) + ' W';
+          document.getElementById('svg-d-inv-dc').textContent =
+            'Peak DC: ' + res.peakDcAmps.toFixed(1) + 'A';
+          document.getElementById('svg-d-inv-eff').textContent =
+            res.recommendedInverter === 0 ? 'Pure DC Bus' : '120V/230V AC Out';
+
+          document.getElementById('svg-d-load-kwh').textContent =
+            res.totalDailyDrainKwh.toFixed(2) + ' kWh/d';
+          document.getElementById('svg-d-load-dc').textContent =
+            'DC: ' + fmtNum(Math.round(res.dcWh)) + ' Wh/d';
+          document.getElementById('svg-d-load-ac').textContent =
+            'AC: ' + fmtNum(Math.round(res.acWh)) + ' Wh/d';
+          document.getElementById('svg-d-load-ovh').textContent = res.directOverride
+            ? 'Direct Override'
+            : 'Loss+Idle: ' + fmtNum(Math.round(res.inverterOverheadWh)) + ' Wh';
+
+          document.getElementById('svg-d-flow1').textContent =
+            s.stringColdVoc.toFixed(0) + 'V PV';
+          document.getElementById('svg-d-flow2').textContent = res.mpptBreakerAmps + 'A Brk';
+          document.getElementById('svg-d-flow3').textContent = res.mainBatteryFuse + 'A Fuse';
+          document.getElementById('svg-d-flow4').textContent =
+            res.recommendedInverter === 0 ? 'DC Bus' : 'AC + DC';
+
+          // Mobile stacked diagram
+          var mobileCards = [
+            {
+              title: '1. Solar Array',
+              main: fmtNum(res.totalArrayWatts) + ' W (' + res.panelCount + ' x ' + res.panelWatts + 'W)',
+              sub: 'Stringing: ' + s.topologyLabel + ' · Cold Voc: ' + s.stringColdVoc.toFixed(1) + 'V',
+              accent: 'border-amber-300 dark:border-amber-700/70 bg-amber-50/50 dark:bg-slate-950',
+            },
+            {
+              title: '2. MPPT Charge Controller',
+              main: (res.recommendedMpptAmps > 0 ? res.recommendedMpptAmps + 'A' : '0A') + ' · ' + s.recommendedMaxVocTier + 'V Max',
+              sub: 'NEC 125%: ' + res.minMpptAmps.toFixed(1) + 'A · Breaker: ' + res.mpptBreakerAmps + 'A',
+              accent: 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950',
+            },
+            {
+              title: '3. Battery Bank',
+              main: res.systemVoltage + 'V · ' + fmtNum(res.requiredAh) + ' Ah (' + res.chemistry.name + ')',
+              sub: (res.requiredNameplateWh / 1000).toFixed(2) + ' kWh · Main Fuse: ' + res.mainBatteryFuse + 'A',
+              accent: 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-slate-950',
+            },
+            {
+              title: '4. Pure Sine Inverter',
+              main: res.recommendedInverter === 0 ? '0W (DC-Only)' : fmtNum(res.recommendedInverter) + ' W',
+              sub: 'Surge: ' + fmtNum(Math.round(res.peakAcSurgeLoad)) + 'W · Peak DC: ' + res.peakDcAmps.toFixed(1) + 'A',
+              accent: 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950',
+            },
+            {
+              title: '5. Daily Loads',
+              main: res.totalDailyDrainKwh.toFixed(2) + ' kWh/day (' + fmtNum(Math.round(res.totalDailyDrainWh)) + ' Wh)',
+              sub: 'DC: ' + fmtNum(Math.round(res.dcWh)) + ' Wh · AC: ' + fmtNum(Math.round(res.acWh)) + ' Wh',
+              accent: 'border-amber-300 dark:border-amber-700/70 bg-amber-50/50 dark:bg-slate-950',
+            },
+          ];
+
+          document.getElementById('diagram-mobile-stack').innerHTML = mobileCards
+            .map(function (c, idx) {
+              var arrow =
+                idx < mobileCards.length - 1
+                  ? '<div class="flex justify-center text-slate-400 dark:text-slate-500 text-xs font-mono">&darr;</div>'
+                  : '';
+              return (
+                '<div class="rounded-lg border p-3 ' +
+                c.accent +
+                '">' +
+                '<div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">' +
+                c.title +
+                '</div>' +
+                '<div class="font-mono tabular-nums text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5">' +
+                c.main +
+                '</div>' +
+                '<div class="font-mono tabular-nums text-xs text-slate-600 dark:text-slate-300 mt-0.5">' +
+                c.sub +
+                '</div>' +
+                '</div>' +
+                arrow
+              );
+            })
+            .join('');
+        }
+
+        function updateVoltageComparison() {
+          var rows = E.computeVoltageComparison(state);
+
+          // Desktop table rows
+          document.getElementById('voltage-compare-tbody').innerHTML = rows
+            .map(function (r) {
+              var isSelected = r.voltage === state.voltage;
+              var rowCls = isSelected ? 'bg-amber-50/70 dark:bg-amber-950/30' : '';
+              var toneCls =
+                r.tone === 'emerald'
+                  ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                  : r.tone === 'amber'
+                  ? 'text-amber-700 dark:text-amber-400 font-semibold'
+                  : 'text-slate-600 dark:text-slate-300';
+              var actionHtml = isSelected
+                ? '<span class="text-xs font-semibold text-amber-700 dark:text-amber-400">Selected</span>'
+                : '<button type="button" data-select-voltage="' +
+                  r.voltage +
+                  '" class="select-voltage-btn px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-amber-500 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors">Use ' +
+                  r.voltage +
+                  'V</button>';
+
+              return (
+                '<tr class="' +
+                rowCls +
+                '">' +
+                '<td class="py-3 pr-4 font-mono tabular-nums font-bold text-slate-900 dark:text-slate-100">' +
+                r.voltage +
+                'V DC</td>' +
+                '<td class="py-3 px-3 text-right font-mono tabular-nums text-slate-800 dark:text-slate-200">' +
+                fmtNum(r.requiredAh) +
+                ' Ah</td>' +
+                '<td class="py-3 px-3 text-right font-mono tabular-nums text-slate-800 dark:text-slate-200">' +
+                (r.recommendedMpptAmps > 0 ? r.recommendedMpptAmps + 'A' + r.dualMpptNote : '0A') +
+                '</td>' +
+                '<td class="py-3 px-3 text-right font-mono tabular-nums text-slate-800 dark:text-slate-200">' +
+                r.peakDcAmps.toFixed(1) +
+                ' A</td>' +
+                '<td class="py-3 px-3 text-right font-mono tabular-nums text-slate-800 dark:text-slate-200">' +
+                r.mainBatteryFuse +
+                ' A</td>' +
+                '<td class="py-3 pl-3 text-xs ' +
+                toneCls +
+                '">' +
+                escapeHtml(r.rating) +
+                '</td>' +
+                '<td class="py-3 pl-3 text-right">' +
+                actionHtml +
+                '</td>' +
+                '</tr>'
+              );
+            })
+            .join('');
+
+          // Mobile stacked cards
+          document.getElementById('voltage-compare-mobile').innerHTML = rows
+            .map(function (r) {
+              var isSelected = r.voltage === state.voltage;
+              var cardCls = isSelected
+                ? 'border-amber-500 dark:border-amber-400 bg-amber-50/60 dark:bg-amber-950/30'
+                : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950';
+              var toneCls =
+                r.tone === 'emerald'
+                  ? 'text-emerald-700 dark:text-emerald-400'
+                  : r.tone === 'amber'
+                  ? 'text-amber-700 dark:text-amber-400'
+                  : 'text-slate-600 dark:text-slate-300';
+              var actionHtml = isSelected
+                ? '<span class="text-xs font-semibold text-amber-700 dark:text-amber-400">Active Voltage</span>'
+                : '<button type="button" data-select-voltage="' +
+                  r.voltage +
+                  '" class="select-voltage-btn px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100">Switch to ' +
+                  r.voltage +
+                  'V</button>';
+
+              return (
+                '<div class="rounded-lg border p-3.5 space-y-2.5 ' +
+                cardCls +
+                '">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono tabular-nums text-base font-bold text-slate-900 dark:text-slate-100">' +
+                r.voltage +
+                'V System</span>' +
+                actionHtml +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2 text-xs font-mono tabular-nums">' +
+                '<div><span class="text-slate-500 dark:text-slate-400 font-sans">Battery:</span> ' +
+                fmtNum(r.requiredAh) +
+                ' Ah</div>' +
+                '<div><span class="text-slate-500 dark:text-slate-400 font-sans">MPPT:</span> ' +
+                (r.recommendedMpptAmps > 0 ? r.recommendedMpptAmps + 'A' : '0A') +
+                '</div>' +
+                '<div><span class="text-slate-500 dark:text-slate-400 font-sans">Peak DC:</span> ' +
+                r.peakDcAmps.toFixed(1) +
+                ' A</div>' +
+                '<div><span class="text-slate-500 dark:text-slate-400 font-sans">Main Fuse:</span> ' +
+                r.mainBatteryFuse +
+                ' A</div>' +
+                '</div>' +
+                '<div class="text-xs font-semibold ' +
+                toneCls +
+                '">' +
+                escapeHtml(r.rating) +
+                '</div>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+
+        function fullRender() {
+          renderPresets();
+          renderApplianceRows();
+          syncSiteControls();
+          updateResultsAndVisuals();
+        }
+
+        function showFeedback(msg) {
+          var el = document.getElementById('toolbar-feedback');
+          el.textContent = msg;
+          el.classList.remove('hidden');
+          clearTimeout(showFeedback._timer);
+          showFeedback._timer = setTimeout(function () {
+            el.classList.add('hidden');
+          }, 3000);
+        }
+
+        function copyText(text, successMsg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              function () {
+                showFeedback(successMsg);
+              },
+              function () {
+                fallbackCopy(text, successMsg);
+              }
+            );
+          } else {
+            fallbackCopy(text, successMsg);
+          }
+        }
+
+        function fallbackCopy(text, successMsg) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.className = 'fixed -top-full opacity-0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showFeedback(successMsg);
+          } catch (e) {
+            showFeedback('Copy unavailable in this browser context.');
+          }
+          document.body.removeChild(ta);
+        }
+
+        function buildBomText() {
+          var res = E.calculateSystem(state);
+          var reg = E.REGIONS[state.region] || E.REGIONS.custom;
+          var tempObj = E.TEMPS[String(state.minTempC)] || { label: state.minTempC + '°C' };
+          var lines = [
+            'OFF-GRID SOLAR SYSTEM BILL OF MATERIALS (Mohit Tools)',
+            '====================================================',
+            'Site & Sun: ' + reg.label + ' (' + (state.season === 'winter' ? 'Winter Worst-Month' : 'Annual Avg') + ': ' + res.peakSunHours.toFixed(1) + ' PSH)',
+            'Daily Battery Drain: ' + Math.round(res.totalDailyDrainWh) + ' Wh/day (' + res.totalDailyDrainKwh.toFixed(2) + ' kWh/day)',
+            '  - DC Loads: ' + Math.round(res.dcWh) + ' Wh/day',
+            '  - AC Loads: ' + Math.round(res.acWh) + ' Wh/day (Inverter Overhead: ' + Math.round(res.inverterOverheadWh) + ' Wh/day)',
+            '',
+            'EQUIPMENT SIZING:',
+            '1. Solar Array: ' + res.panelCount + ' x ' + res.panelWatts + 'W panels (' + res.totalArrayWatts + 'W total)',
+            '   - Array Stringing: ' + res.stringing.topologyLabel,
+            '   - Cold-Weather String Voc @ ' + tempObj.label + ': ' + res.stringing.stringColdVoc.toFixed(1) + 'V (Recommended MPPT Tier: ' + res.stringing.recommendedMaxVocTier + 'V+)',
+            '2. MPPT Charge Controller: ' + res.recommendedMpptAmps + 'A' + res.dualMpptNote + ' (NEC 125% min: ' + res.minMpptAmps.toFixed(1) + 'A)',
+            '3. Battery Bank: ' + res.systemVoltage + 'V ' + res.requiredAh + 'Ah ' + res.chemistry.name + ' (' + (res.requiredNameplateWh / 1000).toFixed(2) + ' kWh nameplate, ' + res.autonomyDays + ' days autonomy)',
+            '   - Suggested Modules: ' + res.batterySuggestion,
+            '4. Pure Sine Wave Inverter: ' + (res.recommendedInverter === 0 ? '0W (DC-Only)' : res.recommendedInverter + 'W (Cont. 1.25x: ' + Math.round(res.continuousAcLoad) + 'W, Peak Surge: ' + Math.round(res.peakAcSurgeLoad) + 'W)'),
+            '5. DC Protection: Main Battery Fuse ' + res.mainBatteryFuse + 'A | MPPT Breaker ' + res.mpptBreakerAmps + 'A | Peak DC Current ' + res.peakDcAmps.toFixed(1) + 'A',
+            '',
+            'Wire Sizing Tool: https://mohit-tools.com/tools/awg-wire-gauge-calculator/',
+          ];
+          return lines.join('\n');
+        }
+
+        function bindEvents() {
+          // Theme Toggle
+          function updateThemeLabel() {
+            var isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('theme-toggle-label').textContent = isDark ? 'Light' : 'Dark';
+          }
+          updateThemeLabel();
+
+          document.getElementById('theme-toggle').addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try {
+              localStorage.setItem('mohit_tools_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            updateThemeLabel();
+          });
+
+          // Presets
+          document.getElementById('presets-container').addEventListener('click', function (e) {
+            var btn = e.target.closest('.preset-btn');
+            if (!btn) return;
+            var pid = btn.getAttribute('data-preset-id');
+            var found = E.PRESETS.find(function (p) {
+              return p.id === pid;
+            });
+            if (!found) return;
+            state = clonePresetState(found);
+            fullRender();
+          });
+
+          // Add Appliance
+          document.getElementById('add-appliance-btn').addEventListener('click', function () {
+            state.presetId = null;
+            state.appliances.push({
+              id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              name: 'Custom Load',
+              type: 'AC',
+              qty: 1,
+              runningWatts: 100,
+              surgeWatts: 100,
+              hours: 4,
+            });
+            renderPresets();
+            renderApplianceRows();
+            updateResultsAndVisuals();
+          });
+
+          // Quick-Add Chips
+          document.getElementById('quick-add-chips').addEventListener('click', function (e) {
+            var btn = e.target.closest('.quick-add-btn');
+            if (!btn) return;
+            var idx = Number(btn.getAttribute('data-quick-idx'));
+            var item = E.QUICK_ADD_APPLIANCES[idx];
+            if (!item) return;
+            state.presetId = null;
+            state.appliances.push({
+              id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              name: item.name,
+              type: item.type,
+              qty: item.qty,
+              runningWatts: item.runningWatts,
+              surgeWatts: item.surgeWatts,
+              hours: item.hours,
+            });
+            renderPresets();
+            renderApplianceRows();
+            updateResultsAndVisuals();
+          });
+
+          // Appliance Rows Live Input & Remove
+          var rowsContainer = document.getElementById('appliance-rows');
+          rowsContainer.addEventListener('input', function (e) {
+            var input = e.target.closest('.app-input');
+            if (!input) return;
+            var rowEl = input.closest('[data-row-id]');
+            if (!rowEl) return;
+            var rowId = rowEl.getAttribute('data-row-id');
+            var field = input.getAttribute('data-field');
+            var rowObj = state.appliances.find(function (r) {
+              return r.id === rowId;
+            });
+            if (!rowObj) return;
+
+            if (field === 'name') {
+              rowObj.name = input.value;
+            } else if (field === 'type') {
+              rowObj.type = input.value === 'AC' ? 'AC' : 'DC';
+            } else if (field === 'qty') {
+              rowObj.qty = Math.max(0, Number(input.value) || 0);
+            } else if (field === 'runningWatts') {
+              rowObj.runningWatts = Math.max(0, Number(input.value) || 0);
+            } else if (field === 'surgeWatts') {
+              rowObj.surgeWatts = Math.max(0, Number(input.value) || 0);
+            } else if (field === 'hours') {
+              rowObj.hours = Math.max(0, Math.min(24, Number(input.value) || 0));
+            }
+            state.presetId = null;
+            var dailyWh = Math.round(rowObj.qty * rowObj.runningWatts * rowObj.hours);
+            var whEl = rowEl.querySelector('.row-wh');
+            if (whEl) whEl.textContent = fmtNum(dailyWh) + ' Wh';
+            renderPresets();
+            updateResultsAndVisuals();
+          });
+
+          rowsContainer.addEventListener('change', function (e) {
+            if (e.target && e.target.getAttribute('data-field') === 'type') {
+              var rowEl = e.target.closest('[data-row-id]');
+              if (!rowEl) return;
+              var rowObj = state.appliances.find(function (r) {
+                return r.id === rowEl.getAttribute('data-row-id');
+              });
+              if (!rowObj) return;
+              rowObj.type = e.target.value === 'AC' ? 'AC' : 'DC';
+              state.presetId = null;
+              renderPresets();
+              updateResultsAndVisuals();
+            }
+          });
+
+          rowsContainer.addEventListener('click', function (e) {
+            var removeBtn = e.target.closest('[data-action="remove"]');
+            if (!removeBtn) return;
+            var rowEl = removeBtn.closest('[data-row-id]');
+            if (!rowEl) return;
+            var rowId = rowEl.getAttribute('data-row-id');
+            state.appliances = state.appliances.filter(function (r) {
+              return r.id !== rowId;
+            });
+            state.presetId = null;
+            renderPresets();
+            renderApplianceRows();
+            updateResultsAndVisuals();
+          });
+
+          // Direct Daily Wh Override
+          document
+            .getElementById('direct-override-toggle')
+            .addEventListener('change', function (e) {
+              state.directOverride = Boolean(e.target.checked);
+              syncSiteControls();
+              updateResultsAndVisuals();
+            });
+
+          document.getElementById('direct-wh-input').addEventListener('input', function (e) {
+            state.directDailyWh = Math.max(0, Number(e.target.value) || 0);
+            document.getElementById('override-status-text').textContent =
+              'Override: ' + fmtNum(state.directDailyWh) + ' Wh/day';
+            updateResultsAndVisuals();
+          });
+
+          // Site & System Controls
+          document.getElementById('region-select').addEventListener('change', function (e) {
+            state.region = e.target.value;
+            state.presetId = null;
+            renderPresets();
+            syncSiteControls();
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('custom-psh-input').addEventListener('input', function (e) {
+            state.customPsh = Number(e.target.value) || 4.5;
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('season-annual-btn').addEventListener('click', function () {
+            state.season = 'annual';
+            state.presetId = null;
+            renderPresets();
+            syncSiteControls();
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('season-winter-btn').addEventListener('click', function () {
+            state.season = 'winter';
+            state.presetId = null;
+            renderPresets();
+            syncSiteControls();
+            updateResultsAndVisuals();
+          });
+
+          var vBtns = document.querySelectorAll('.voltage-btn');
+          for (var i = 0; i < vBtns.length; i++) {
+            vBtns[i].addEventListener('click', function () {
+              state.voltage = Number(this.getAttribute('data-voltage'));
+              state.presetId = null;
+              renderPresets();
+              syncSiteControls();
+              updateResultsAndVisuals();
+            });
+          }
+
+          document.getElementById('chemistry-select').addEventListener('change', function (e) {
+            state.chemistry = e.target.value;
+            state.presetId = null;
+            renderPresets();
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('autonomy-select').addEventListener('change', function (e) {
+            state.autonomy = Number(e.target.value);
+            state.presetId = null;
+            renderPresets();
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('panel-select').addEventListener('change', function (e) {
+            state.panelWatts = Number(e.target.value);
+            state.presetId = null;
+            renderPresets();
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('temp-select').addEventListener('change', function (e) {
+            state.minTempC = Number(e.target.value);
+            state.presetId = null;
+            renderPresets();
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('topology-select').addEventListener('change', function (e) {
+            state.topology = e.target.value;
+            state.presetId = null;
+            renderPresets();
+            updateResultsAndVisuals();
+          });
+
+          document.getElementById('derating-range').addEventListener('input', function (e) {
+            state.derating = Number(e.target.value);
+            document.getElementById('derating-value-label').textContent = state.derating + '%';
+            state.presetId = null;
+            renderPresets();
+            updateResultsAndVisuals();
+          });
+
+          // Voltage comparison quick-select buttons
+          document.getElementById('voltage-compare').addEventListener('click', function (e) {
+            var btn = e.target.closest('.select-voltage-btn');
+            if (!btn) return;
+            state.voltage = Number(btn.getAttribute('data-select-voltage'));
+            state.presetId = null;
+            renderPresets();
+            syncSiteControls();
+            updateResultsAndVisuals();
+          });
+
+          // Toolbar Actions
+          document.getElementById('copy-link-btn').addEventListener('click', function () {
+            var shareUrl = buildShareUrl();
+            try {
+              window.history.replaceState(null, '', shareUrl);
+            } catch (e) {}
+            copyText(shareUrl, 'Shareable link copied to clipboard.');
+          });
+
+          document.getElementById('copy-bom-btn').addEventListener('click', function () {
+            copyText(buildBomText(), 'Equipment BOM summary copied to clipboard.');
+          });
+
+          document.getElementById('print-btn').addEventListener('click', function () {
+            window.print();
+          });
+
+          document.getElementById('reset-btn').addEventListener('click', function () {
+            state = clonePresetState(E.PRESETS[0]);
+            try {
+              var cleanUrl = new URL(window.location.href);
+              cleanUrl.search = '';
+              window.history.replaceState(null, '', cleanUrl.toString());
+            } catch (e) {}
+            fullRender();
+            showFeedback('Reset to Camper Van / RV Weekend defaults.');
+          });
+
+          // FAQ Accordion
+          document.getElementById('faq-list').addEventListener('click', function (e) {
+            var toggle = e.target.closest('.faq-toggle');
+            if (!toggle) return;
+            var expanded = toggle.getAttribute('aria-expanded') === 'true';
+            var panelId = toggle.getAttribute('aria-controls');
+            var panel = document.getElementById(panelId);
+            var chevron = toggle.querySelector('.faq-chevron');
+            if (expanded) {
+              toggle.setAttribute('aria-expanded', 'false');
+              if (panel) panel.classList.add('hidden');
+              if (chevron) chevron.classList.remove('rotate-180');
+            } else {
+              toggle.setAttribute('aria-expanded', 'true');
+              if (panel) panel.classList.remove('hidden');
+              if (chevron) chevron.classList.add('rotate-180');
+            }
+          });
+
+          // Cookie Consent Banner
+          var cookieBanner = document.getElementById('cookie-banner');
+          try {
+            var consent = localStorage.getItem('mohit_tools_cookie_consent');
+            if (!consent) {
+              cookieBanner.classList.remove('hidden');
+            }
+          } catch (e) {
+            cookieBanner.classList.remove('hidden');
+          }
+
+          document.getElementById('cookie-accept-btn').addEventListener('click', function () {
+            try {
+              localStorage.setItem('mohit_tools_cookie_consent', 'accepted');
+            } catch (e) {}
+            cookieBanner.classList.add('hidden');
+          });
+
+          document.getElementById('cookie-decline-btn').addEventListener('click', function () {
+            try {
+              localStorage.setItem('mohit_tools_cookie_consent', 'declined');
+            } catch (e) {}
+            cookieBanner.classList.add('hidden');
+          });
+        }
+
+        // Init
+        parseUrlParams();
+        renderQuickAddChips();
+        fullRender();
+        bindEvents();
+      })();
+    </script>
+  </body>
+</html>
+
