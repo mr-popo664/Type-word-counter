@@ -1770,6 +1770,152 @@
             Finally, remember that Peak Sun Hours (PSH) represent equivalent hours at 1,000 W/m&sup2; standard test irradiance—not total daylight hours from sunrise to sunset. A winter day in Seattle, Toronto, or London may have 8.5 hours of daylight yet deliver only 1.1 to 2.1 Peak Sun Hours due to low sun elevation and heavy cloud cover. Tilting fixed cabin arrays steeper (approximately Latitude + 15&deg;) sheds snow and captures low December/June winter sun, while adding a 25% to 50% solar array buffer or dual-fuel backup generator prevents chronic undercharging during multi-day storms.
           </p>
         </section>
+
+        <!-- Guide Part 6: Regional Peak Sun Hours Reference Table -->
+     <section class="space-y-4 max-w-4xl mx-auto">
+       <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+         06. Regional Peak Sun Hours (PSH) &amp; Tilt Guide: US, Canada, Australia &amp; UK
+       </h3>
+       <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+         Solar irradiance varies dramatically by latitude and season. Use the reference table below to compare <strong>Annual Average</strong> versus <strong>Winter Worst-Month</strong> Peak Sun Hours across major Western regions, along with optimal fixed-array tilt angles for year-round energy harvest.
+       </p>
+
+       <!-- Desktop Table -->
+       <div class="hidden sm:block overflow-x-auto">
+         <table class="w-full text-left border-collapse text-sm">
+           <thead>
+             <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400">
+               <th class="py-2.5 pr-4">Region</th>
+               <th class="py-2.5 px-3 text-right">Annual PSH</th>
+               <th class="py-2.5 px-3 text-right">Winter PSH</th>
+               <th class="py-2.5 px-3">Year-Round Tilt</th>
+               <th class="py-2.5 pl-3">Sizing &amp; Climate Note</th>
+             </tr>
+           </thead>
+           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-xs sm:text-sm">
+             <tr>
+               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">US Southwest (AZ, SoCal, TX, NM)</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">5.8 hrs</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">4.4 hrs</td>
+               <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">30&deg; – 35&deg; South</td>
+               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">High summer roof heat derates panel output by ~10–15%</td>
+             </tr>
+             <tr>
+               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">Australia (QLD, WA, NSW, VIC)</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">5.2 hrs</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">3.9 hrs</td>
+               <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">25&deg; – 38&deg; North</td>
+               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Worst solar month occurs in June; face arrays true North</td>
+             </tr>
+             <tr>
+               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">US Midwest &amp; Southeast</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">4.5 hrs</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">3.0 hrs</td>
+               <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">35&deg; – 42&deg; South</td>
+               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Size cabins for 3 days autonomy to bridge multi-day storms</td>
+             </tr>
+             <tr>
+               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">US Northeast, PNW &amp; S. Canada</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">3.8 hrs</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">2.1 hrs</td>
+               <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">45&deg; – 55&deg; South</td>
+               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Steep tilt sheds snow; verify cold Voc down to &minus;25&deg;C</td>
+             </tr>
+             <tr>
+               <td class="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">UK &amp; Northern Europe</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700 dark:text-amber-400 font-semibold">2.6 hrs</td>
+               <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">1.1 hrs</td>
+               <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600 dark:text-slate-300">50&deg; – 60&deg; South</td>
+               <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Winter van builds need alternator DC-DC or shore backup</td>
+             </tr>
+           </tbody>
+         </table>
+       </div>
+
+       <!-- Mobile Stacked Cards -->
+       <div class="sm:hidden space-y-2.5">
+         <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+           <div class="font-semibold text-slate-900 dark:text-slate-100">US Southwest (AZ, SoCal, TX, NM)</div>
+           <div class="font-mono tabular-nums text-amber-700 dark:text-amber-400">Annual: 5.8 hrs · Winter: 4.4 hrs · Tilt 30&deg;–35&deg; S</div>
+           <div class="text-slate-600 dark:text-slate-300">High roof heat derates summer panel output by ~10–15%.</div>
+         </div>
+         <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+           <div class="font-semibold text-slate-900 dark:text-slate-100">Australia (QLD, WA, NSW, VIC)</div>
+           <div class="font-mono tabular-nums text-amber-700 dark:text-amber-400">Annual: 5.2 hrs · Winter: 3.9 hrs · Tilt 25&deg;–38&deg; N</div>
+           <div class="text-slate-600 dark:text-slate-300">Worst solar month occurs in June; face panels true North.</div>
+         </div>
+         <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+           <div class="font-semibold text-slate-900 dark:text-slate-100">US Midwest &amp; Southeast</div>
+           <div class="font-mono tabular-nums text-amber-700 dark:text-amber-400">Annual: 4.5 hrs · Winter: 3.0 hrs · Tilt 35&deg;–42&deg; S</div>
+           <div class="text-slate-600 dark:text-slate-300">Use 3 days autonomy for multi-day overcast weather.</div>
+         </div>
+         <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+           <div class="font-semibold text-slate-900 dark:text-slate-100">US Northeast, PNW &amp; S. Canada</div>
+           <div class="font-mono tabular-nums text-amber-700 dark:text-amber-400">Annual: 3.8 hrs · Winter: 2.1 hrs · Tilt 45&deg;–55&deg; S</div>
+           <div class="text-slate-600 dark:text-slate-300">Steep winter tilt sheds snow; check cold Voc to &minus;25&deg;C.</div>
+         </div>
+         <div class="rounded-lg border border-slate-200 dark:border-slate-800 p-3 space-y-1 text-xs">
+           <div class="font-semibold text-slate-900 dark:text-slate-100">UK &amp; Northern Europe</div>
+           <div class="font-mono tabular-nums text-amber-700 dark:text-amber-400">Annual: 2.6 hrs · Winter: 1.1 hrs · Tilt 50&deg;–60&deg; S</div>
+           <div class="text-slate-600 dark:text-slate-300">Pair solar with DC-DC alternator or mains charger in winter.</div>
+         </div>
+       </div>
+     </section>
+
+     <!-- Guide Part 7: Backup Generator & Alternator DC-to-DC Charging -->
+     <section class="space-y-4 max-w-4xl mx-auto">
+       <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+         07. Sizing a Backup Generator or Alternator DC-to-DC Charger
+       </h3>
+       <p class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
+         In northern latitudes or wooded campsites where winter Peak Sun Hours drop below 2.0 hours/day, oversizing solar panels alone becomes expensive and space-prohibitive. Adding a secondary charging source lets you recharge your battery bank rapidly during multi-day storms while keeping array size practical.
+       </p>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+         <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+           <div class="text-xs font-semibold text-amber-700 dark:text-amber-400">
+             Camper Van &amp; RV: DC-to-DC Alternator Charger
+           </div>
+           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+             Never connect a LiFePO4 battery directly to a vehicle starter battery via a simple voltage-sensitive relay—lithium's low internal resistance can overheat stock alternators. Instead, use an isolated <strong>30A to 60A DC-to-DC charger</strong> (sized under 40% of your alternator's rated output), which harvests <strong class="font-mono tabular-nums">400W to 800W</strong> per hour of highway driving.
+           </p>
+         </div>
+         <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1.5">
+           <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+             Off-Grid Cabin: Inverter Generator + AC Charger
+           </div>
+           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+             LiFePO4 banks safely accept a <strong>0.2C to 0.5C</strong> continuous charge rate (e.g., <strong class="font-mono tabular-nums">40A to 100A</strong> on a 200Ah bank). Pairing a quiet <strong>2,200W to 3,500W</strong> inverter generator with a 48V 30A (1,700W) or 24V 60A (1,700W) smart charger replenishes 5 kWh in ~3 hours of runtime.
+           </p>
+         </div>
+       </div>
+     </section>
+
+     <!-- Guide Part 8: 6 Common Off-Grid Solar & Battery Mistakes -->
+     <section class="space-y-4 max-w-4xl mx-auto">
+       <h3 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
+         08. 6 Common Off-Grid Solar &amp; Battery Wiring Mistakes to Avoid
+       </h3>
+       <ul class="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 space-y-2 list-disc pl-5 leading-relaxed">
+         <li>
+           <strong>Placing the Main Fuse Too Far from the Battery Terminal:</strong> Install a high-interrupt <strong>Class T</strong> (for LiFePO4) or <strong>MRBF</strong> terminal fuse within <strong>7 inches (18 cm)</strong> of the positive battery post so an accidental short never melts unprotected cable insulation.
+         </li>
+         <li>
+           <strong>Wiring Parallel Batteries with Unequal Cable Lengths:</strong> In parallel banks, connect the main positive lead to Battery #1 and the main negative lead to the opposite end of the bank (diagonal wiring) with identical cable lengths so every battery shares charge and discharge current evenly.
+         </li>
+         <li>
+           <strong>Parallel-Only Panels on a 24V or 48V Battery Bank:</strong> An MPPT controller is a buck (step-down) converter—panel operating voltage (<span class="font-mono tabular-nums">Vmp</span>) must stay higher than battery charging voltage (<strong class="font-mono tabular-nums">28.8V</strong> for 24V, <strong class="font-mono tabular-nums">57.6V</strong> for 48V) or charging will never start.
+         </li>
+         <li>
+           <strong>Ignoring Cold-Weather Voc Spikes:</strong> A 3-panel series string of 400W panels (<span class="font-mono tabular-nums">3 &times; 37.2V = 111.6V</span> at 25&deg;C) climbs past <strong class="font-mono tabular-nums">127V</strong> at &minus;20&deg;C (&minus;4&deg;F), which stays safe on a 150V MPPT but destroys a 100V controller on the first freezing morning.
+         </li>
+         <li>
+           <strong>Forgetting Inductive Motor Surge Multipliers:</strong> Well pumps, residential refrigerators, and air compressors draw <strong>3x to 5x</strong> their running wattage for 0.5–2 seconds during startup. Always enter realistic surge watts in the appliance table above.
+         </li>
+         <li>
+           <strong>Omitting a Dual-Pole PV Disconnect &amp; Conduit Protection:</strong> NEC 690.13 requires a readily accessible DC disconnect between the solar array and MPPT controller, and exposed rooftop or interior DC conductors must run inside appropriately sized raceway—verify pipe fill with our <a href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">NEC Conduit Fill Calculator</a>.
+         </li>
+       </ul>
+     </section>
       </article>
 
       <!-- 6-Question Interactive FAQ Accordion -->
