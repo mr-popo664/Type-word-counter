@@ -821,51 +821,51 @@
               class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-6 space-y-5 print-break-inside-avoid"
             >
               <!-- Daily Energy Split -->
-              <div class="space-y-3">
+              <div class="rounded-xl border-2 border-black bg-amber-50/85 p-4 shadow-[2px_2px_0px_0px_#000000] dark:border dark:border-slate-800 dark:bg-slate-950 dark:shadow-none space-y-3">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-400">
                     Total Daily Battery Drain
                   </span>
                   <span
                     id="res-daily-kwh"
-                    class="text-xs font-mono tabular-nums font-medium text-slate-500 dark:text-slate-400"
+                    class="text-xs font-mono tabular-nums font-semibold text-slate-700 dark:text-slate-400"
                   >
                     0.00 kWh/day
                   </span>
                 </div>
                 <div
                   id="res-daily-wh"
-                  class="font-display font-mono tabular-nums text-3xl sm:text-4xl font-bold text-amber-600 dark:text-amber-400"
+                  class="font-display font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-amber-400"
                 >
                   0 Wh/day
                 </div>
 
                 <div
-                  class="grid grid-cols-3 gap-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3 text-center"
+                  class="grid grid-cols-3 gap-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-2.5 text-center"
                 >
                   <div class="min-w-0">
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">DC Direct</div>
+                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">DC Direct</div>
                     <div
                       id="res-dc-wh"
-                      class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5"
                     >
                       0 Wh
                     </div>
                   </div>
-                  <div class="min-w-0 border-x border-slate-200 dark:border-slate-800 px-1">
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">AC Loads</div>
+                  <div class="min-w-0 border-x border-slate-300 dark:border-slate-800 px-1">
+                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">AC Loads</div>
                     <div
                       id="res-ac-wh"
-                      class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5"
                     >
                       0 Wh
                     </div>
                   </div>
                   <div class="min-w-0">
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Inv. Overhead</div>
+                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Inv. Overhead</div>
                     <div
                       id="res-overhead-wh"
-                      class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 mt-0.5"
+                      class="font-mono tabular-nums text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 mt-0.5"
                     >
                       0 Wh
                     </div>
@@ -1940,7 +1940,7 @@
             href="https://www.buymeacoffee.com/crushedcorsair"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs sm:text-sm font-semibold transition-colors self-start md:self-auto shrink-0"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border-2 border-black bg-amber-400 hover:bg-amber-500 text-black font-bold shadow-[2px_2px_0px_0px_#000000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-amber-400 dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 dark:shadow-none dark:hover:translate-x-0 dark:hover:translate-y-0 dark:active:translate-x-0 dark:active:translate-y-0 text-xs sm:text-sm transition-all self-start md:self-auto shrink-0"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4h2m4 0h2" />
@@ -2875,7 +2875,7 @@
                 safeName +
                 '" value="' +
                 row.qty +
-                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
                 '      </div>' +
                 '      <div class="md:col-span-2">' +
                 '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Running W</label>' +
@@ -2883,7 +2883,7 @@
                 safeName +
                 '" value="' +
                 row.runningWatts +
-                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
                 '      </div>' +
                 '      <div class="md:col-span-1">' +
                 '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Surge W</label>' +
@@ -2891,7 +2891,7 @@
                 safeName +
                 '" value="' +
                 row.surgeWatts +
-                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
                 '      </div>' +
                 '      <div class="md:col-span-1">' +
                 '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Hrs / Day</label>' +
@@ -2899,7 +2899,7 @@
                 safeName +
                 '" value="' +
                 row.hours +
-                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
                 '      </div>' +
                 '    </div>' +
                 // Daily Wh + Desktop Remove
