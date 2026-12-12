@@ -214,7 +214,7 @@
   >
     <!-- Minimal Sticky Navigation Bar (56px / 3 Zones) -->
     <header
-      class="sticky top-0 z-40 h-14 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur"
+      class="sticky top-0 z-40 h-14 border-b border-slate-300 dark:border-slate-800 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur"
     >
       <div
         class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 md:gap-8"
@@ -1076,7 +1076,7 @@
                 <div class="flex flex-col gap-2">
                   <a
                     href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/"
-                    class="inline-flex items-center justify-center text-center px-3.5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    class="inline-flex items-center justify-center text-center px-3.5 py-2.5 rounded-lg border-2 border-black bg-emerald-400 hover:bg-emerald-500 text-black font-bold shadow-[2px_2px_0px_0px_#000000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-emerald-400 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 dark:shadow-none dark:hover:translate-x-0 dark:hover:translate-y-0 text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-emerald-500"
                   >
                     Size Battery &amp; Solar Cables &rarr; AWG Wire Gauge Calculator
                   </a>
@@ -2780,8 +2780,8 @@
           container.innerHTML = E.PRESETS.map(function (p) {
             var isActive = state.presetId === p.id;
             var cls = isActive
-              ? 'border-amber-500 dark:border-amber-400 bg-amber-50/90 dark:bg-amber-950/40 text-slate-900 dark:text-slate-100'
-              : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-amber-400/70 dark:hover:border-amber-500/60';
+              ? 'border-2 border-slate-900 dark:border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-slate-950 dark:text-slate-100 shadow-[2px_2px_0px_0px_#0f172a] dark:shadow-none'
+              : 'border border-slate-300 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:border-slate-900 dark:hover:border-amber-500/60';
             return (
               '<button type="button" data-preset-id="' +
               p.id +
