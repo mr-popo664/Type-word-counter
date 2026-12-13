@@ -757,6 +757,48 @@
       box-shadow: none;
     }
 
+    .cg-optional-drawer {
+      border: 1.5px dashed var(--cg-border);
+      border-radius: var(--cg-radius-sm);
+      padding: 10px 12px;
+      background-color: var(--cg-bg-elevated);
+    }
+
+    .cg-optional-drawer summary {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cg-text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 28px;
+    }
+
+    .cg-optional-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .cg-optional-drawer[open] summary {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--cg-border);
+    }
+
+    .cg-date-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .cg-date-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     .cg-form-hint {
       font-size: 12px;
       color: var(--cg-text-muted);
@@ -1494,37 +1536,26 @@
         <form id="cg-trade-form" novalidate>
           <div class="cg-form-grid">
             <div class="cg-control-field cg-col-span-2">
-              <label class="cg-label" for="cg-asset-type">Asset Class</label>
+              <label class="cg-label" for="cg-asset-type">1. What Did You Sell? (Asset Type)</label>
               <select id="cg-asset-type" class="cg-select">
-                <option value="equity">Listed Equity Shares / Equity MF (&ge;65%) / REITs &amp; InvITs</option>
-                <option value="gold_etf">Listed Gold / Silver ETFs</option>
-                <option value="gold_fof">Gold / Silver Mutual Funds (FoFs) &amp; Physical Gold</option>
-                <option value="debt_mf">Debt Mutual Funds (Purchased on/after 1 Apr 2023)</option>
-                <option value="property">Immovable Property (Land / Residential House)</option>
+                <option value="equity">Stocks / Equity Mutual Funds (Groww, Zerodha, etc.)</option>
+                <option value="gold_etf">Gold / Silver ETFs (Listed on NSE/BSE)</option>
+                <option value="gold_fof">Gold Mutual Funds / Physical Gold</option>
+                <option value="debt_mf">Debt / Liquid Mutual Funds (Bought after Apr 2023)</option>
+                <option value="property">House, Flat, or Land (Real Estate)</option>
               </select>
             </div>
 
-            <div class="cg-control-field cg-col-span-2">
-              <label class="cg-label" for="cg-trade-name">Asset / Security Description (Optional)</label>
-              <input
-                type="text"
-                id="cg-trade-name"
-                class="cg-input"
-                placeholder="e.g., Nifty 50 Index Fund or HDFC Bank"
-                maxlength="80"
-              />
-            </div>
-
             <div class="cg-control-field">
-              <label class="cg-label">Holding Term Preset</label>
+              <label class="cg-label">2. Did You Hold It Short or Long Term?</label>
               <div class="cg-segmented" role="group" aria-label="Holding Period Term">
-                <button type="button" id="cg-term-st" class="cg-seg-btn" aria-pressed="false">Short-Term</button>
-                <button type="button" id="cg-term-lt" class="cg-seg-btn" aria-pressed="true">Long-Term</button>
+                <button type="button" id="cg-term-st" class="cg-seg-btn" aria-pressed="false">Short-Term (&le; 1 Yr)</button>
+                <button type="button" id="cg-term-lt" class="cg-seg-btn" aria-pressed="true">Long-Term (&gt; 1 Yr)</button>
               </div>
             </div>
 
             <div class="cg-control-field">
-              <label class="cg-label" for="cg-holding-months">Exact Holding Period (Months)</label>
+              <label class="cg-label" for="cg-holding-months">Held For How Many Months?</label>
               <input
                 type="number"
                 id="cg-holding-months"
@@ -1537,8 +1568,26 @@
               />
             </div>
 
+            <details class="cg-optional-drawer cg-col-span-2" id="cg-date-helper-drawer">
+              <summary>
+                <span>Don&apos;t know the months? Calculate from Buy &amp; Sell Dates</span>
+                <span style="font-family: var(--cg-font-mono); font-size: 12px;">+ Dates</span>
+              </summary>
+              <div class="cg-date-pair">
+                <div class="cg-control-field">
+                  <label class="cg-label" for="cg-buy-date">Purchase Date</label>
+                  <input type="date" id="cg-buy-date" class="cg-input cg-input-mono" />
+                </div>
+                <div class="cg-control-field">
+                  <label class="cg-label" for="cg-sell-date">Sale Date</label>
+                  <input type="date" id="cg-sell-date" class="cg-input cg-input-mono" />
+                </div>
+              </div>
+              <p class="cg-form-hint" id="cg-date-calc-hint">Pick both dates to auto-fill your holding months above.</p>
+            </details>
+
             <div class="cg-control-field">
-              <label class="cg-label" for="cg-buy-value">Total Buy / Acquisition Cost (₹)</label>
+              <label class="cg-label" for="cg-buy-value">3. Total Invested Amount (Buy Value ₹)</label>
               <input
                 type="number"
                 id="cg-buy-value"
@@ -1548,10 +1597,11 @@
                 value="500000"
                 required
               />
+              <span class="cg-form-hint">Buy price &times; quantity you paid</span>
             </div>
 
             <div class="cg-control-field">
-              <label class="cg-label" for="cg-sell-value">Total Sell / Sale Consideration (₹)</label>
+              <label class="cg-label" for="cg-sell-value">4. Total Selling Amount (Sell Value ₹)</label>
               <input
                 type="number"
                 id="cg-sell-value"
@@ -1561,20 +1611,39 @@
                 value="752000"
                 required
               />
+              <span class="cg-form-hint">Sell price &times; quantity you received</span>
             </div>
 
-            <div class="cg-control-field cg-col-span-2">
-              <label class="cg-label" for="cg-expenses">Brokerage, Stamp Duty &amp; Transfer Expenses (₹)</label>
-              <input
-                type="number"
-                id="cg-expenses"
-                class="cg-input cg-input-mono"
-                min="0"
-                step="50"
-                value="2000"
-              />
-              <p class="cg-form-hint">Note: STT paid on listed equities is excluded from deductible transfer expenses under Indian tax rules.</p>
-            </div>
+            <details class="cg-optional-drawer cg-col-span-2" id="cg-optional-details">
+              <summary>
+                <span>Optional: Add Stock/Fund Name &amp; Brokerage Charges (₹)</span>
+                <span style="font-family: var(--cg-font-mono); font-size: 12px;">+ Optional</span>
+              </summary>
+              <div class="cg-form-grid">
+                <div class="cg-control-field">
+                  <label class="cg-label" for="cg-trade-name">Stock / Mutual Fund Name</label>
+                  <input
+                    type="text"
+                    id="cg-trade-name"
+                    class="cg-input"
+                    placeholder="e.g., Nifty 50 Index Fund or HDFC Bank"
+                    maxlength="80"
+                  />
+                </div>
+                <div class="cg-control-field">
+                  <label class="cg-label" for="cg-expenses">Brokerage / Stamp Duty Paid (₹)</label>
+                  <input
+                    type="number"
+                    id="cg-expenses"
+                    class="cg-input cg-input-mono"
+                    min="0"
+                    step="50"
+                    value="2000"
+                  />
+                </div>
+              </div>
+              <p class="cg-form-hint">Note: STT paid on listed equities is excluded from deductible charges under Indian tax rules.</p>
+            </details>
 
             <!-- Property Pre-23 July 2024 Grandfathering Block -->
             <div class="cg-property-panel cg-col-span-2" id="cg-property-options" hidden>
@@ -2661,11 +2730,16 @@
 
         if (meta.alwaysShortTerm) {
           els.termLt.disabled = true;
+          els.termSt.textContent = 'Always Short-Term';
+          els.termLt.textContent = 'No LTCG';
           els.termLt.setAttribute('aria-pressed', 'false');
           els.termSt.setAttribute('aria-pressed', 'true');
           els.ruleBadge.textContent = 'Always STCG · ' + state.slabRate + '% Slab Rate';
         } else {
           els.termLt.disabled = false;
+          var yrLabel = meta.ltcgThresholdMonths === 24 ? '2 Yrs' : '1 Yr';
+          els.termSt.textContent = 'Short-Term (≤ ' + yrLabel + ')';
+          els.termLt.textContent = 'Long-Term (> ' + yrLabel + ')';
           var isLT = months > meta.ltcgThresholdMonths;
           els.termLt.setAttribute('aria-pressed', isLT ? 'true' : 'false');
           els.termSt.setAttribute('aria-pressed', isLT ? 'false' : 'true');
@@ -3250,6 +3324,30 @@
         });
 
         els.holdingMonths.addEventListener('input', syncFormControls);
+
+        var buyDateEl = document.getElementById('cg-buy-date');
+        var sellDateEl = document.getElementById('cg-sell-date');
+        var dateHintEl = document.getElementById('cg-date-calc-hint');
+        function updateMonthsFromDates() {
+          if (!buyDateEl || !sellDateEl || !buyDateEl.value || !sellDateEl.value) {
+            return;
+          }
+          var d1 = new Date(buyDateEl.value + 'T00:00:00');
+          var d2 = new Date(sellDateEl.value + 'T00:00:00');
+          if (isNaN(d1.getTime()) || isNaN(d2.getTime()) || d2 < d1) {
+            if (dateHintEl) { dateHintEl.textContent = 'Sale date must be on or after purchase date.'; }
+            return;
+          }
+          var diffDays = Math.floor((d2.getTime() - d1.getTime()) / 86400000);
+          var exactMonths = Math.max(0, Math.floor(diffDays / 30.4375));
+          els.holdingMonths.value = String(exactMonths);
+          if (dateHintEl) {
+            dateHintEl.textContent = 'Auto-filled: ' + diffDays + ' days (~' + exactMonths + ' months).';
+          }
+          syncFormControls();
+        }
+        if (buyDateEl) { buyDateEl.addEventListener('change', updateMonthsFromDates); }
+        if (sellDateEl) { sellDateEl.addEventListener('change', updateMonthsFromDates); }
         els.buyValue.addEventListener('input', syncFormControls);
         els.sellValue.addEventListener('input', syncFormControls);
         els.expenses.addEventListener('input', syncFormControls);
@@ -3356,6 +3454,8 @@
             els.buyValue.value = String(target.buyValue);
             els.sellValue.value = String(target.sellValue);
             els.expenses.value = String(target.expenses);
+            var optDrawer = document.getElementById('cg-optional-details');
+            if (optDrawer && (target.expenses > 0 || target.name)) { optDrawer.open = true; }
             els.preJuly2024.checked = Boolean(target.preJuly2024);
             if (target.purchaseFY && engine.CII_TABLE[target.purchaseFY]) {
               els.purchaseFY.value = target.purchaseFY;
