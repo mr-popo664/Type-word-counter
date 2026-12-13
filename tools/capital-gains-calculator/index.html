@@ -1248,6 +1248,88 @@
       line-height: 1.5;
     }
 
+    .cg-guide-terms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    .cg-guide-term-card {
+      padding: 14px 16px;
+      border: 1.5px solid var(--cg-border-strong);
+      border-radius: var(--cg-radius-md);
+      background-color: var(--cg-bg-elevated);
+    }
+
+    .cg-guide-term-card strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--cg-text-primary);
+      margin-bottom: 5px;
+    }
+
+    .cg-guide-term-card p {
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+      margin: 0 !important;
+      color: var(--cg-text-secondary);
+    }
+
+    .cg-guide-walkthrough {
+      margin: 12px 0 20px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--cg-text-secondary);
+      font-size: 14.5px;
+      line-height: 1.65;
+      max-width: 76ch;
+    }
+
+    .cg-guide-walkthrough li strong {
+      color: var(--cg-text-primary);
+    }
+
+    .cg-mistakes-box {
+      padding: 16px 18px;
+      border: 1.5px solid var(--cg-border-strong);
+      border-left: 4px solid #FBBF24;
+      border-radius: var(--cg-radius-md);
+      background-color: var(--cg-bg-warm);
+      margin-top: 14px;
+    }
+
+    .cg-mistakes-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--cg-text-primary);
+    }
+
+    .cg-mistakes-box ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--cg-text-secondary);
+    }
+
+    .cg-mistakes-box li strong {
+      color: var(--cg-text-primary);
+    }
+
+    @media (max-width: 960px) {
+      .cg-guide-terms-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     .cg-steps-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1832,8 +1914,47 @@
 
     <!-- Below-the-Fold SEO Editorial Guide -->
     <article class="mt-adsense-buffer" aria-label="FY 2026–27 Indian Capital Gains Tax Guide">
-      <section class="cg-editorial-block">
-        <h2><span class="cg-h2-num">01</span><span>FY 2026–27 Capital Gains Tax Rates &amp; Holding Period Matrix</span></h2>
+            <div class="cg-editorial-block">
+        <h2><span class="cg-h2-num">01</span><span>Beginner&apos;s Guide: How to Calculate Capital Gains Tax &amp; Save ₹16,250</span></h2>
+        <p>
+          New to stock market or mutual fund taxes? You only need <strong>three numbers</strong> from your broker app (Groww, Zerodha, Upstox, Angel One, or Kuvera) to check your exact FY 2026–27 tax bill—no CA jargon or statement uploads required:
+        </p>
+
+        <div class="cg-guide-terms-grid">
+          <div class="cg-guide-term-card">
+            <strong>1. Total Invested Amount (Buy Value ₹)</strong>
+            <p>The total money you paid when buying (<code>Buy Price &times; Quantity</code>). Example: 10 shares bought at ₹500 = <strong>₹5,000</strong>.</p>
+          </div>
+          <div class="cg-guide-term-card">
+            <strong>2. Total Selling Amount (Sell Value ₹)</strong>
+            <p>The total money you received when selling (<code>Sell Price &times; Quantity</code>). Example: 10 shares sold at ₹700 = <strong>₹7,000</strong>.</p>
+          </div>
+          <div class="cg-guide-term-card">
+            <strong>3. Holding Period (Months)</strong>
+            <p>How long you held the investment. Holding <strong>&gt; 12 months</strong> (stocks/equity funds) or <strong>&gt; 24 months</strong> (real estate/physical gold) unlocks the lower 12.5% LTCG tax rate.</p>
+          </div>
+        </div>
+
+        <ol class="cg-guide-walkthrough">
+          <li><strong>Pick Your Income Tax Slab (Top Right):</strong> Select your slab (5% to 30%). This only affects short-term gains on Gold ETFs, Debt Mutual Funds, or Property—stocks and equity mutual funds use fixed government rates regardless of your salary slab.</li>
+          <li><strong>Select What You Sold &amp; Holding Duration:</strong> Choose your asset under <em>1. What Did You Sell?</em>, then tap <strong>Short-Term</strong> or <strong>Long-Term</strong> (or open <em>Calculate from Buy &amp; Sell Dates</em> to auto-fill exact months from your contract dates).</li>
+          <li><strong>Enter Buy &amp; Sell Values (and Optional Charges):</strong> Type your <em>Total Invested Amount</em> and <em>Total Selling Amount</em>. Open the <em>Optional</em> drawer only if you want to label the stock/fund name or deduct brokerage/stamp duty (do not enter STT, as Indian tax rules exclude STT). For real estate bought before <strong>23 July 2024</strong>, tick the CII indexation checkbox to compare 12.5% flat vs. 20% with CII 384.</li>
+          <li><strong>Click &ldquo;Add Trade to Calculation&rdquo;:</strong> Your trade is added to the <strong>Active Portfolio Ledger</strong>. Add both profitable and loss-making trades—the engine automatically sets off Short-Term and Long-Term losses to reduce your taxable gain.</li>
+          <li><strong>Check Your ₹1,25,000 Tax-Harvesting Quota &amp; Export:</strong> Scroll to the <em>Tax-Gain Harvesting Simulator</em> to see how much unused tax-free equity profit you can book before <strong>31 March 2027</strong>, then click <strong>Copy CA / ITR-2 Working Note</strong> or <strong>Save Portfolio Locally</strong>.</li>
+        </ol>
+
+        <div class="cg-mistakes-box">
+          <h3>3 Common Beginner Mistakes to Avoid</h3>
+          <ul>
+            <li><strong>Assuming the ₹12 Lakh Rebate Covers Stock Profits:</strong> Under Section 87A, having a salary/income below ₹12,00,000 does <em>not</em> exempt you from 20% STCG or 12.5% LTCG (above ₹1.25L) on listed stocks and equity mutual funds.</li>
+            <li><strong>Rebuying Harvested Shares on the Same Day:</strong> When booking tax-free LTCG under ₹1,25,000, always buy back your shares on the <strong>next trading day</strong>—same-day sell and buy is treated as intraday speculative trading.</li>
+            <li><strong>Forgetting the ₹10,000 Advance Tax Rule:</strong> If your total capital gains tax for the financial year exceeds ₹10,000, pay Advance Tax before <strong>15 March 2027</strong> to avoid Section 234B/234C interest penalties.</li>
+          </ul>
+        </div>
+      </div>
+
+<section class="cg-editorial-block">
+        <h2><span class="cg-h2-num">02</span><span>FY 2026–27 Capital Gains Tax Rates &amp; Holding Period Matrix</span></h2>
         <p>
           Under the <strong>Income-tax Act, 2025</strong> applicable for <strong>Tax Year 2026–27 (FY 2026–27)</strong>,
           capital asset holding periods are standardized into 12 months (listed securities) and 24 months (unlisted assets
@@ -1905,7 +2026,7 @@
       </section>
 
       <section class="cg-editorial-block">
-        <h2><span class="cg-h2-num">02</span><span>How to Execute ₹1.25 Lakh LTCG Tax-Gain Harvesting Before 31 March 2027</span></h2>
+        <h2><span class="cg-h2-num">03</span><span>How to Execute ₹1.25 Lakh LTCG Tax-Gain Harvesting Before 31 March 2027</span></h2>
         <p>
           Indian tax law treats each financial year&apos;s ₹1,25,000 LTCG exemption under Section 198 as &ldquo;use it or lose it.&rdquo;
           Unlike capital losses, unused tax-free LTCG allowance cannot be carried forward. By selling and repurchasing qualifying
@@ -1943,7 +2064,7 @@
       </section>
 
       <section class="cg-editorial-block" aria-labelledby="cg-faq-heading">
-        <h2 id="cg-faq-heading"><span class="cg-h2-num">03</span><span>Frequently Asked Questions (FY 2026–27)</span></h2>
+        <h2 id="cg-faq-heading"><span class="cg-h2-num">04</span><span>Frequently Asked Questions (FY 2026–27)</span></h2>
         <div class="cg-faq-list" id="cg-faq-list">
           <div class="cg-faq-item">
             <button type="button" class="cg-faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
