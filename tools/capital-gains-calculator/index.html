@@ -241,6 +241,10 @@
       box-sizing: border-box;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html,
     body {
       width: 100%;
@@ -729,17 +733,20 @@
     }
 
     .cg-seg-btn {
-      min-height: 34px;
-      padding: 6px 10px;
+      min-height: 38px;
+      padding: 6px 8px;
       font-family: var(--cg-font-sans);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
       border: 1.5px solid transparent;
       border-radius: 6px;
       background: transparent;
       color: var(--cg-text-secondary);
       cursor: pointer;
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: anywhere;
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -1546,7 +1553,7 @@
               </select>
             </div>
 
-            <div class="cg-control-field">
+            <div class="cg-control-field cg-col-span-2">
               <label class="cg-label">2. Did You Hold It Short or Long Term?</label>
               <div class="cg-segmented" role="group" aria-label="Holding Period Term">
                 <button type="button" id="cg-term-st" class="cg-seg-btn" aria-pressed="false">Short-Term (&le; 1 Yr)</button>
@@ -1554,7 +1561,7 @@
               </div>
             </div>
 
-            <div class="cg-control-field">
+            <div class="cg-control-field cg-col-span-2">
               <label class="cg-label" for="cg-holding-months">Held For How Many Months?</label>
               <input
                 type="number"
@@ -1608,7 +1615,7 @@
                 class="cg-input cg-input-mono"
                 min="0"
                 step="100"
-                value="752000"
+                value="750000"
                 required
               />
               <span class="cg-form-hint">Sell price &times; quantity you received</span>
@@ -1617,7 +1624,7 @@
             <details class="cg-optional-drawer cg-col-span-2" id="cg-optional-details">
               <summary>
                 <span>Optional: Add Stock/Fund Name &amp; Brokerage Charges (₹)</span>
-                <span style="font-family: var(--cg-font-mono); font-size: 12px;">+ Optional</span>
+                <span id="cg-opt-summary-badge" style="font-family: var(--cg-font-mono); font-size: 12px;">+ Optional</span>
               </summary>
               <div class="cg-form-grid">
                 <div class="cg-control-field">
@@ -1638,7 +1645,7 @@
                     class="cg-input cg-input-mono"
                     min="0"
                     step="50"
-                    value="2000"
+                    value="0"
                   />
                 </div>
               </div>
@@ -2545,8 +2552,8 @@
               assetType: 'equity',
               holdingMonths: 18,
               buyValue: 500000,
-              sellValue: 752000,
-              expenses: 2000,
+              sellValue: 750000,
+              expenses: 0,
               preJuly2024: false,
               purchaseFY: '2024-25'
             }
@@ -2562,8 +2569,8 @@
               assetType: 'equity',
               holdingMonths: 5,
               buyValue: 400000,
-              sellValue: 501500,
-              expenses: 1500,
+              sellValue: 500000,
+              expenses: 0,
               preJuly2024: false,
               purchaseFY: '2025-26'
             }
@@ -2579,8 +2586,8 @@
               assetType: 'gold_etf',
               holdingMonths: 16,
               buyValue: 300000,
-              sellValue: 421000,
-              expenses: 1000,
+              sellValue: 420000,
+              expenses: 0,
               preJuly2024: false,
               purchaseFY: '2024-25'
             },
@@ -2607,8 +2614,8 @@
               assetType: 'property',
               holdingMonths: 168,
               buyValue: 4000000,
-              sellValue: 9600000,
-              expenses: 100000,
+              sellValue: 9500000,
+              expenses: 0,
               preJuly2024: true,
               purchaseFY: '2012-13'
             }
@@ -2767,6 +2774,12 @@
           var tax20 = Math.max(0, indexedGain) * 0.2;
           els.propTax125.textContent = engine.formatINR(tax125);
           els.propTax20.textContent = engine.formatINR(tax20);
+        }
+
+        var optBadge = document.getElementById('cg-opt-summary-badge');
+        if (optBadge) {
+          var expNow = Math.max(0, Number(els.expenses.value) || 0);
+          optBadge.textContent = expNow > 0 ? 'Charges: ' + engine.formatINR(expNow) : '+ Optional';
         }
       }
 
@@ -3170,6 +3183,7 @@
         els.cancelEdit.hidden = true;
         els.formError.textContent = '';
         els.tradeName.value = '';
+        els.expenses.value = '0';
         syncFormControls();
       }
 
