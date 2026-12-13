@@ -3,28 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resistor Color Code Calculator (4, 5 &amp; 6-Band Decoder)</title>
-    <meta
-      name="description"
-      content="Calculate 4-band, 5-band, and 6-band resistor values in Ohms, kOhms, and MOhms with live color band preview, tolerance range, and PPM temperature rating."
-    />
+    <title>Resistor Color Code Calculator &amp; Resistance Checker</title>
+    <meta name="description" content="Free 4, 5 &amp; 6-band resistor color code reader &amp; resistance checker: decode band colors into Ohms, kΩ &amp; MΩ with live preview, tolerance &amp; PPM rating." />
     <link rel="canonical" href="https://mohit-tools.com/tools/resistor-decoder/" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mohit Tools" />
     <meta property="og:url" content="https://mohit-tools.com/tools/resistor-decoder/" />
-    <meta property="og:title" content="Resistor Color Code Calculator (4, 5 &amp; 6-Band Decoder)" />
-    <meta
-      property="og:description"
-      content="Calculate 4-band, 5-band, and 6-band resistor values in Ohms, kOhms, and MOhms with live color band preview, tolerance range, and PPM temperature rating."
-    />
+    <meta property="og:title" content="Resistor Color Code Calculator &amp; Resistance Checker" />
+    <meta property="og:description" content="Free 4, 5 &amp; 6-band resistor color code reader &amp; resistance checker: decode band colors into Ohms, kΩ &amp; MΩ with live preview, tolerance &amp; PPM rating." />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Resistor Color Code Calculator (4, 5 &amp; 6-Band Decoder)" />
-    <meta
-      name="twitter:description"
-      content="Calculate 4-band, 5-band, and 6-band resistor values in Ohms, kOhms, and MOhms with live color band preview, tolerance range, and PPM temperature rating."
-    />
+    <meta name="twitter:title" content="Resistor Color Code Calculator &amp; Resistance Checker" />
+    <meta name="twitter:description" content="Free 4, 5 &amp; 6-band resistor color code reader &amp; resistance checker: decode band colors into Ohms, kΩ &amp; MΩ with live preview, tolerance &amp; PPM rating." />
 
     <script type="application/ld+json">
       {
@@ -138,6 +130,17 @@
       gtag('js', new Date());
 
       gtag('config', 'G-83D8V0E26W');
+    </script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohit-tools.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Electronics", "item": "https://mohit-tools.com/category/electronics/" },
+          { "@type": "ListItem", "position": 3, "name": "Resistor Color Code Calculator & Resistance Checker", "item": "https://mohit-tools.com/tools/resistor-decoder/" }
+        ]
+      }
     </script>
   </head>
 
@@ -453,6 +456,49 @@
           <a href="/#tools-directory" class="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap">View all tools &rarr;</a>
         </div>
         <div id="related-tools-grid" data-current-tool="resistor-decoder" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </section>
+
+      <section aria-labelledby="std-resistor-table-heading" class="max-w-5xl mx-auto px-4 sm:px-6 mt-10 mb-12">
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h2 id="std-resistor-table-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              Standard 4-Band &amp; 5-Band Resistor Color Code Quick Reference
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 mt-1">
+              Instant resistance checker lookup for the most common E12/E24 through-hole resistor values (5% Gold or 1% Brown tolerance).
+            </p>
+          </div>
+          <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-amber-300 dark:bg-zinc-800 text-slate-950 dark:text-amber-300 border-b border-slate-300 dark:border-zinc-700">
+                  <th class="py-2.5 px-3 font-bold">Resistance</th>
+                  <th class="py-2.5 px-3 font-bold">4-Band Color Code (5% Gold)</th>
+                  <th class="py-2.5 px-3 font-bold">5-Band Color Code (1% Brown)</th>
+                  <th class="py-2.5 px-3 font-bold">Typical Circuit Use</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-zinc-800">
+                <tr><td class="py-2 px-3 font-mono font-bold">100 &Omega;</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Brown &ndash; Gold</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Black &ndash; Black &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">3.3V LED current limiter, gate series</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">220 &Omega;</td><td class="py-2 px-3">Red &ndash; Red &ndash; Brown &ndash; Gold</td><td class="py-2 px-3">Red &ndash; Red &ndash; Black &ndash; Black &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">5V Arduino / MCU LED indicator</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">330 &Omega;</td><td class="py-2 px-3">Orange &ndash; Orange &ndash; Brown &ndash; Gold</td><td class="py-2 px-3">Orange &ndash; Orange &ndash; Black &ndash; Black &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">5V&ndash;9V LED &amp; logic line protection</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">470 &Omega;</td><td class="py-2 px-3">Yellow &ndash; Violet &ndash; Brown &ndash; Gold</td><td class="py-2 px-3">Yellow &ndash; Violet &ndash; Black &ndash; Black &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">Optocoupler &amp; transistor base drive</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">1 k&Omega;</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Red &ndash; Gold</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Black &ndash; Brown &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">12V LED, BJT base, UART series</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">2.2 k&Omega;</td><td class="py-2 px-3">Red &ndash; Red &ndash; Red &ndash; Gold</td><td class="py-2 px-3">Red &ndash; Red &ndash; Black &ndash; Brown &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">Fast I2C bus pull-up (3.3V)</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">4.7 k&Omega;</td><td class="py-2 px-3">Yellow &ndash; Violet &ndash; Red &ndash; Gold</td><td class="py-2 px-3">Yellow &ndash; Violet &ndash; Black &ndash; Brown &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">Standard I2C &amp; DS18B20 1-Wire pull-up</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">10 k&Omega;</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Orange &ndash; Gold</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Black &ndash; Red &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">MCU reset / GPIO pull-up &amp; pull-down</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">47 k&Omega;</td><td class="py-2 px-3">Yellow &ndash; Violet &ndash; Orange &ndash; Gold</td><td class="py-2 px-3">Yellow &ndash; Violet &ndash; Black &ndash; Red &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">Audio input bias &amp; low-power pull-up</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">100 k&Omega;</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Yellow &ndash; Gold</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Black &ndash; Orange &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">Battery voltage divider &amp; MOSFET gate bleed</td></tr>
+                <tr><td class="py-2 px-3 font-mono font-bold">1 M&Omega;</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Green &ndash; Gold</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Black &ndash; Yellow &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">High-impedance op-amp &amp; piezo feedback</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="/tools/smd-decoder/" class="text-amber-700 dark:text-amber-400 hover:underline">SMD Resistor &amp; Capacitor Code Calculator &rarr;</a>
+            <a href="/tools/ohms-law-calculator/" class="text-amber-700 dark:text-amber-400 hover:underline">Ohm's Law &amp; Power Calculator &rarr;</a>
+            <a href="/tools/led-resistor-calculator/" class="text-amber-700 dark:text-amber-400 hover:underline">LED Series Resistor Calculator &rarr;</a>
+          </div>
+        </div>
       </section>
     </main>
 

@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMD Resistor Code Calculator &amp; EIA-96 / MLCC Decoder</title>
-  <meta name="description" content="Decode 3-digit, 4-digit, R-notation, and EIA-96 SMD resistor codes, convert MLCC capacitor values (pF/nF/µF), and size LED series resistors instantly." />
+  <title>SMD Resistor &amp; Capacitor Code Calculator | Mohit Tools</title>
+  <meta name="description" content="Free SMD resistor &amp; capacitor code calculator: decode 3-digit, 4-digit, R-notation &amp; EIA-96 resistor values (like 472, 15k, 01C) and MLCC pF/nF/µF codes." />
   <meta name="keywords" content="SMD resistor decoder, EIA-96 calculator, 4-digit SMD resistor, 3-digit resistor code, SMD capacitor code decoder, MLCC capacitance calculator, LED series resistor SMD package" />
   <link rel="canonical" href="https://mohit-tools.com/tools/smd-decoder/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mohit Tools" />
   <meta property="og:url" content="https://mohit-tools.com/tools/smd-decoder/" />
-  <meta property="og:title" content="SMD Resistor Code Calculator &amp; EIA-96 / MLCC Decoder" />
-  <meta property="og:description" content="Decode 3-digit, 4-digit, R-notation, and EIA-96 SMD resistor codes, convert MLCC capacitor values (pF/nF/µF), and size LED series resistors instantly." />
+  <meta property="og:title" content="SMD Resistor &amp; Capacitor Code Calculator | Mohit Tools" />
+  <meta property="og:description" content="Free SMD resistor &amp; capacitor code calculator: decode 3-digit, 4-digit, R-notation &amp; EIA-96 resistor values (like 472, 15k, 01C) and MLCC pF/nF/µF codes." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SMD Resistor Code Calculator &amp; EIA-96 / MLCC Decoder" />
-  <meta name="twitter:description" content="Decode 3-digit, 4-digit, R-notation, and EIA-96 SMD resistor codes, convert MLCC capacitor values (pF/nF/µF), and size LED series resistors instantly." />
+  <meta name="twitter:title" content="SMD Resistor &amp; Capacitor Code Calculator | Mohit Tools" />
+  <meta name="twitter:description" content="Free SMD resistor &amp; capacitor code calculator: decode 3-digit, 4-digit, R-notation &amp; EIA-96 resistor values (like 472, 15k, 01C) and MLCC pF/nF/µF codes." />
 
   <!-- Google Analytics (G-83D8V0E26W) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
@@ -184,7 +185,18 @@
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-  </head>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohit-tools.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Electronics", "item": "https://mohit-tools.com/category/electronics/" },
+      { "@type": "ListItem", "position": 3, "name": "SMD Resistor & Capacitor Code Calculator", "item": "https://mohit-tools.com/tools/smd-decoder/" }
+    ]
+  }
+  </script>
+</head>
 <body class="min-h-screen bg-[#F8FAFC] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
 
   <!-- Sticky Top Navigation -->
@@ -1148,6 +1160,54 @@
       </section>
 
     </article>
+
+    <section aria-labelledby="smd-quick-lookup-heading" class="mt-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm space-y-5">
+      <div>
+        <h2 id="smd-quick-lookup-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+          Common SMD Resistor Code &amp; MLCC Capacitor Quick-Lookup Table
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Fast reverse lookup between Ohms / Farads and 3-digit, 4-digit, R-notation, and 1% EIA-96 SMD surface-mount markings.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b border-slate-300 dark:border-slate-700">
+              <th class="py-2.5 px-3 font-bold">Resistance Value</th>
+              <th class="py-2.5 px-3 font-bold font-mono">3-Digit (5%)</th>
+              <th class="py-2.5 px-3 font-bold font-mono">4-Digit (1%)</th>
+              <th class="py-2.5 px-3 font-bold font-mono">EIA-96 (1%)</th>
+              <th class="py-2.5 px-3 font-bold">MLCC Capacitor Equivalent</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+            <tr><td class="py-2 px-3 font-bold">0 &Omega; (Jumper)</td><td class="py-2 px-3">0 / 000</td><td class="py-2 px-3">0000</td><td class="py-2 px-3">&mdash;</td><td class="py-2 px-3 font-sans text-slate-600 dark:text-slate-400">Zero-ohm board bridge</td></tr>
+            <tr><td class="py-2 px-3 font-bold">0.10 &Omega;</td><td class="py-2 px-3">R10</td><td class="py-2 px-3">R100</td><td class="py-2 px-3">&mdash;</td><td class="py-2 px-3 font-sans text-slate-600 dark:text-slate-400">Current-sense shunt</td></tr>
+            <tr><td class="py-2 px-3 font-bold">4.7 &Omega;</td><td class="py-2 px-3">4R7</td><td class="py-2 px-3">4R70</td><td class="py-2 px-3">66Y</td><td class="py-2 px-3">4R7 = 4.7 pF</td></tr>
+            <tr><td class="py-2 px-3 font-bold">100 &Omega;</td><td class="py-2 px-3">101</td><td class="py-2 px-3">1000</td><td class="py-2 px-3">01A</td><td class="py-2 px-3">101 = 100 pF (0.1 nF)</td></tr>
+            <tr><td class="py-2 px-3 font-bold">1 k&Omega;</td><td class="py-2 px-3">102</td><td class="py-2 px-3">1001</td><td class="py-2 px-3">01B</td><td class="py-2 px-3">102 = 1,000 pF (1 nF)</td></tr>
+            <tr><td class="py-2 px-3 font-bold">4.7 k&Omega;</td><td class="py-2 px-3">472</td><td class="py-2 px-3">4701</td><td class="py-2 px-3">66B</td><td class="py-2 px-3">472 = 4,700 pF (4.7 nF)</td></tr>
+            <tr><td class="py-2 px-3 font-bold">10 k&Omega;</td><td class="py-2 px-3">103</td><td class="py-2 px-3">1002</td><td class="py-2 px-3">01C</td><td class="py-2 px-3">103 = 10,000 pF (10 nF)</td></tr>
+            <tr><td class="py-2 px-3 font-bold">15 k&Omega;</td><td class="py-2 px-3">153</td><td class="py-2 px-3">1502</td><td class="py-2 px-3">18C</td><td class="py-2 px-3">153 = 15,000 pF (15 nF)</td></tr>
+            <tr><td class="py-2 px-3 font-bold">47 k&Omega;</td><td class="py-2 px-3">473</td><td class="py-2 px-3">4702</td><td class="py-2 px-3">66C</td><td class="py-2 px-3">473 = 47,000 pF (47 nF)</td></tr>
+            <tr><td class="py-2 px-3 font-bold">100 k&Omega;</td><td class="py-2 px-3">104</td><td class="py-2 px-3">1003</td><td class="py-2 px-3">01D</td><td class="py-2 px-3">104 = 100 nF (0.1 &mu;F bypass)</td></tr>
+            <tr><td class="py-2 px-3 font-bold">1 M&Omega;</td><td class="py-2 px-3">105</td><td class="py-2 px-3">1004</td><td class="py-2 px-3">01E</td><td class="py-2 px-3">105 = 1 &mu;F decoupling</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+        <strong>Note on SMD Diodes &amp; SOT-23 Transistors:</strong> Unlike SMD resistors, 2-pin SMD diodes (SOD-123 / SOD-323) and 3-pin SOT-23 packages use manufacturer-specific 2- or 3-character alphanumeric top-marking codes (such as <span class="font-mono">A7</span> for BAV99 or <span class="font-mono">S4</span> for 1N4148WS) rather than resistance multiplier digits.
+      </p>
+
+      <div class="pt-1 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/tools/resistor-decoder/" class="text-amber-700 dark:text-amber-400 hover:underline">Resistor Color Code Calculator &amp; Resistance Checker &rarr;</a>
+        <a href="/tools/ohms-law-calculator/" class="text-amber-700 dark:text-amber-400 hover:underline">Ohm's Law &amp; Power Calculator &rarr;</a>
+        <a href="/tools/battery-runtime-calculator/" class="text-amber-700 dark:text-amber-400 hover:underline">Battery Runtime &amp; Ah-to-Wh Calculator &rarr;</a>
+      </div>
+    </section>
   </main>
 
   <!-- Clean Footer -->
