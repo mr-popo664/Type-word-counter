@@ -475,6 +475,26 @@
       iconSvg:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>',
     },
+    {
+      id: 'capital-gains-calculator',
+      title: 'Indian Capital Gains & LTCG Tax-Harvesting Calculator (FY 2026–27)',
+      shortTitle: 'Capital Gains & Harvesting',
+      category: 'Finance',
+      description:
+        'Calculate FY 2026–27 Indian STCG & LTCG taxes under the Income-tax Act, 2025, compare pre-23 July 2024 property CII indexation (384), and optimize ₹1.25L LTCG tax-gain harvesting.',
+      url: '/tools/capital-gains-calculator/',
+      keywords: [
+        'capital gains calculator india fy 2026-27',
+        'ltcg tax harvesting calculator',
+        '12.5 percent ltcg tax calculator',
+        'property indexation cii 384 calculator',
+        'income tax act 2025 capital gains',
+      ],
+      badge: 'FY 2026–27',
+      featured: true,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    },
   ];
 
   const TOOL_CATEGORIES = [
