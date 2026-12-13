@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LED Series &amp; Parallel Resistor Calculator | Mohit Tools</title>
-  <meta name="description" content="Free LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
+  <meta name="description" content="LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
   <link rel="canonical" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
 
   <!-- Multi-region hreflang tags -->
@@ -16,7 +16,7 @@
 
   <!-- Open Graph & Twitter Card -->
   <meta property="og:title" content="LED Series &amp; Parallel Resistor Calculator | Mohit Tools" />
-  <meta property="og:description" content="Free LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
+  <meta property="og:description" content="LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
   <meta property="og:url" content="https://mohit-tools.com/tools/led-resistor-calculator/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mohit Tools" />
@@ -144,6 +144,38 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "If Vs is less than or equal to Vf (for example, driving a 3.2V blue or white LED from a 3.0V coin cell), a passive resistor cannot force current through the diode junction. You must either use a higher supply voltage or switch to an active boost LED driver IC."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What resistor do I need for a single white or blue LED on a 12V battery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a single 3.2V white or blue LED at 20 mA on a regulated 12.0V supply, R = (12.0 - 3.2) / 0.020 = 440 ohms, which rounds up to a 470 ohm E12/E24 resistor. Because the resistor dissipates ~165 mW (exceeding half of a 1/4W rating), use a 1/2W (0.5W) resistor—or 560 ohm 1/2W on a 14.4V vehicle alternator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use a 220 ohm or 330 ohm resistor for any LED on 5V Arduino or USB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, for standard 5mm indicator LEDs on 5V, both 220 ohm and 330 ohm are safe conservative choices. A 220 ohm resistor delivers ~13.6 mA to a 2.0V red LED and ~8.2 mA to a 3.2V blue or white LED, providing clear indoor visibility while keeping current well below 20 mA."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I tell the positive (anode) and negative (cathode) legs on an LED?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a standard through-hole 3mm or 5mm LED, the longer wire lead is the positive Anode (+), while the shorter lead next to the flat edge on the plastic rim is the negative Cathode (-). Looking inside the clear epoxy lens, the larger triangular flag (anvil) connects to the negative Cathode."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I wire different colored LEDs together in the same series string?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, provided every LED in that series string has the same target forward current rating (for example, all 20 mA). Add their individual forward voltages together (such as 2.0V Red + 3.2V Blue = 5.2V total drop) and subtract that sum from Vs. Never mix LEDs with different current ratings in one series string."
         }
       }
     ]
@@ -816,10 +848,140 @@
           </p>
         </section>
 
-        <!-- Section 06 -->
+        <!-- Section 06: Worked Step-by-Step Builds -->
         <section class="space-y-4">
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">06</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Worked Step-by-Step Examples: 14.4V Car Strip vs. 5V Arduino &amp; 24V Array</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Walking through real bench builds shows how series-parallel grouping and remainder string balancing work together to maximize efficiency and prevent uneven brightness.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 sm:p-5 rounded-xl bg-amber-50/35 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 border-t-[4px] border-t-amber-400 space-y-2.5">
+              <h4 class="text-base font-extrabold text-slate-950 dark:text-amber-300">Build A: 12 Red Tail/Accent LEDs on a 14.4V Car Circuit</h4>
+              <ul class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>Target Specs:</strong> <span class="font-mono">V<sub>s</sub> = 14.4V</span> (alternator running), <span class="font-mono">N = 12</span> Red LEDs (<span class="font-mono">V<sub>f</sub> = 2.0V</span>, <span class="font-mono">I<sub>f</sub> = 20 mA</span>).</li>
+                <li><strong>Optimal String Length:</strong> Reserving 12% (<span class="font-mono">1.73V</span>) headroom leaves <span class="font-mono">12.67V</span> for diodes &rarr; <span class="font-mono">floor(12.67 / 2.0) = 6 LEDs</span> per string (<span class="font-mono">12.0V</span> drop), giving a clean <strong>6S &times; 2P</strong> array.</li>
+                <li><strong>Resistor Sizing:</strong> <span class="font-mono">R = (14.4V &minus; 12.0V) / 0.020A = 120 &Omega;</span> (exact E12 match). Buy <strong>2 &times; 120 &Omega; 1/4W</strong> resistors (<span class="font-mono">48 mW</span> heat each). Total draw is only <strong>40 mA</strong> instead of 240 mA!</li>
+              </ul>
+            </div>
+            <div class="p-4 sm:p-5 rounded-xl bg-amber-50/35 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 border-t-[4px] border-t-amber-400 space-y-2.5">
+              <h4 class="text-base font-extrabold text-slate-950 dark:text-amber-300">Build B: 5 Yellow Model Train LEDs on a 9V Supply (Uneven Remainder)</h4>
+              <ul class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>Target Specs:</strong> <span class="font-mono">V<sub>s</sub> = 9.0V</span>, <span class="font-mono">N = 5</span> Yellow LEDs (<span class="font-mono">V<sub>f</sub> = 2.1V</span>, <span class="font-mono">I<sub>f</sub> = 15 mA</span>).</li>
+                <li><strong>Balanced Split:</strong> Up to <span class="font-mono">3</span> LEDs fit in series (<span class="font-mono">3 &times; 2.1V = 6.3V</span>), leaving a <strong>remainder branch of 2 LEDs</strong> (<span class="font-mono">4.2V</span>).</li>
+                <li><strong>Two Matched Resistors:</strong> Branch 1 (3 LEDs) uses <span class="font-mono">(9.0 &minus; 6.3) / 0.015 = 180 &Omega;</span> (15.0 mA). Branch 2 (2 LEDs) uses <span class="font-mono">(9.0 &minus; 4.2) / 0.015 = 320 &Omega; &rarr; 330 &Omega;</span> E12 (14.5 mA), keeping all 5 lamps identically bright.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 07: ESP32 & Arduino GPIO Pin Limits + Transistor/MOSFET Driver -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">07</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Powering Multiple LEDs from ESP32 (3.3V) &amp; Arduino (5V) GPIO Pins</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Microcontroller I/O pins are designed for logic signals, not power delivery. An <strong>ESP32 or Raspberry Pi Pico</strong> GPIO pin is safely rated for <strong>12 mA</strong> (and 3.3V leaves almost no headroom for 3.2V blue or white LEDs—a classic 3.3V circuit trap). An <strong>Arduino Uno or Mega</strong> pin supports <strong>20 mA</strong> continuous (40 mA absolute maximum), with a 200 mA cap across the entire microcontroller package.
+          </p>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Whenever your LED array draws more than 12 mA (ESP32) or 20 mA (Arduino), or uses a 12V/24V supply, switch the negative ground side using a low-side transistor stage: connect your GPIO pin through a <strong>1 k&Omega; base resistor</strong> to the base of a <strong>2N2222 / BC547 NPN transistor</strong> (up to 500 mA), or through a <strong>100 &Omega; gate resistor</strong> (with a <strong>10 k&Omega; gate-to-GND pull-down</strong>) to a logic-level N-channel MOSFET such as an <strong>IRLZ44N or AO3400</strong>. Your series-parallel LED strings still use their calculated current-limiting resistors between <span class="font-mono">+V<sub>s</sub></span> and the transistor collector/drain.
+          </p>
+        </section>
+
+        <!-- Section 08: Physical Resistor Identification Chart -->
+        <section class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">08</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Common LED Resistor Color Codes &amp; SMD Markings Quick Chart</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Grabbing the wrong resistor out of a parts drawer (such as confusing a <span class="font-mono">150 &Omega;</span> brown-green-brown resistor with a <span class="font-mono">15 k&Omega;</span> brown-green-orange resistor) is the #1 reason prototype LEDs appear ultra-dim or burn out. Use the quick lookup below or verify any band combination in our <a href="https://mohit-tools.com/tools/resistor-decoder/" class="font-bold underline decoration-amber-500 underline-offset-2 hover:text-amber-700 dark:text-amber-400">Resistor Color Code Decoder</a> and <a href="https://mohit-tools.com/tools/smd-decoder/" class="font-bold underline decoration-amber-500 underline-offset-2 hover:text-amber-700 dark:text-amber-400">SMD Resistor Decoder</a>.
+          </p>
+          <div class="overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b-2 border-black dark:border-slate-700">
+                  <th class="py-2.5 px-3 font-extrabold">Resistor Value</th>
+                  <th class="py-2.5 px-3 font-extrabold">4-Band Color Code (5% Gold)</th>
+                  <th class="py-2.5 px-3 font-extrabold">SMD 3-Digit / 4-Digit</th>
+                  <th class="py-2.5 px-3 font-extrabold">Typical LED Application</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-xs">
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-bold">100 &Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Brown &middot; Black &middot; Brown &middot; Gold</td>
+                  <td class="py-2.5 px-3">101 / 1000</td>
+                  <td class="py-2.5 px-3 font-sans">1 &times; White/Blue LED (3.2V) on 5V USB/Arduino</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-bold">120 &Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Brown &middot; Red &middot; Brown &middot; Gold</td>
+                  <td class="py-2.5 px-3">121 / 1200</td>
+                  <td class="py-2.5 px-3 font-sans">3 &times; White LEDs on 12V, or 6 &times; Red on 14.4V</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-bold">150 &Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Brown &middot; Green &middot; Brown &middot; Gold</td>
+                  <td class="py-2.5 px-3">151 / 1500</td>
+                  <td class="py-2.5 px-3 font-sans">1 &times; Red LED (2.0V) at 20 mA on 5V Arduino</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-bold">220 &Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Red &middot; Red &middot; Brown &middot; Gold</td>
+                  <td class="py-2.5 px-3">221 / 2200</td>
+                  <td class="py-2.5 px-3 font-sans">Universal safe starter kit resistor for 5V indicators</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-bold">330 &Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Orange &middot; Orange &middot; Brown &middot; Gold</td>
+                  <td class="py-2.5 px-3">331 / 3300</td>
+                  <td class="py-2.5 px-3 font-sans">1 &times; White/Blue LED on 9V battery, or soft 5V glow</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-bold">470 &Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Yellow &middot; Violet &middot; Brown &middot; Gold</td>
+                  <td class="py-2.5 px-3">471 / 4700</td>
+                  <td class="py-2.5 px-3 font-sans">1 &times; White/Blue LED on 12V (use 1/2W rating)</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-bold">560 &Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Green &middot; Blue &middot; Brown &middot; Gold</td>
+                  <td class="py-2.5 px-3">561 / 5600</td>
+                  <td class="py-2.5 px-3 font-sans">1 &times; Red/White LED on 14.4V car rail (1/2W rating)</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-bold">1 k&Omega;</td>
+                  <td class="py-2.5 px-3 font-sans">Brown &middot; Black &middot; Red &middot; Gold</td>
+                  <td class="py-2.5 px-3">102 / 1001</td>
+                  <td class="py-2.5 px-3 font-sans">Low-power 10 mA indicator on 12V, or 24V single LED (1W)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 09: Series Resistors vs Constant-Current Drivers & PWM Dimming -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">09</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Series Resistors vs. Constant-Current Drivers (1W/3W LEDs &amp; PWM Dimming)</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Passive current-limiting resistors are ideal for 3mm, 5mm, SMD 2835/5050, and 12V/24V LED strips operating between <strong>5 mA and 60 mA</strong>. However, if you are building high-output spotlights with <strong>1W (350 mA)</strong> or <strong>3W (700 mA)</strong> star LEDs, a series resistor wastes several watts as heat—for example, dropping 8.8V at 350 mA burns <strong>3.08W</strong> in a bulky 10W ceramic power resistor. Above 150 mA, switch to an active buck constant-current LED driver IC (such as a PT4115 or Mean Well LDD module) for &gt;90% efficiency.
+          </p>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            To dim resistor-ballasted LEDs smoothly without shifting color temperature, use <strong>Pulse-Width Modulation (PWM)</strong> at 500 Hz–20 kHz rather than a potentiometer. Keep your calculated current-limiting resistor in place to cap peak pulse current at <span class="font-mono">I<sub>f</sub></span>, and vary the PWM duty cycle from 0% to 100% via <span class="font-mono">analogWrite()</span> or <span class="font-mono">ledcWrite()</span>.
+          </p>
+        </section>
+
+        <!-- Section 10 -->
+        <section class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">10</span>
             <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">5 Common LED Wiring Mistakes to Avoid</h3>
           </div>
           <div class="grid grid-cols-1 gap-3">
@@ -910,6 +1072,46 @@
             </summary>
             <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               If V<sub>s</sub> is less than or equal to V<sub>f</sub> (for example, driving a 3.2V blue or white LED from a 3.0V coin cell), a passive resistor cannot force current through the diode junction. You must either use a higher supply voltage or switch to an active boost LED driver IC.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>What resistor do I need for a single white or blue LED on a 12V battery?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              For a single 3.2V white or blue LED at 20 mA on a regulated 12.0V supply, <span class="font-mono">R = (12.0 &minus; 3.2) / 0.020 = 440 &Omega;</span>, which rounds up to a <strong>470 &Omega;</strong> E12/E24 resistor. Because the resistor dissipates ~165 mW (exceeding half of a 1/4W rating), use a <strong>1/2W (0.5W)</strong> resistor—or <strong>560 &Omega; 1/2W</strong> on a 14.4V vehicle alternator.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>Can I use a 220 &Omega; or 330 &Omega; resistor for any LED on 5V Arduino or USB?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Yes, for standard 5mm indicator LEDs on 5V, both <strong>220 &Omega;</strong> and <strong>330 &Omega;</strong> are safe conservative choices. A 220 &Omega; resistor delivers ~13.6 mA to a 2.0V red LED and ~8.2 mA to a 3.2V blue or white LED, providing clear indoor visibility while keeping current well below 20 mA.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>How do I tell the positive (anode) and negative (cathode) legs on an LED?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              On a standard through-hole 3mm or 5mm LED, the <strong>longer wire lead</strong> is the positive <strong>Anode (+)</strong>, while the <strong>shorter lead</strong> next to the flat edge on the plastic rim is the negative <strong>Cathode (&minus;)</strong>. Looking inside the clear epoxy lens, the larger triangular metal anvil connects to the negative Cathode.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>Can I wire different colored LEDs together in the same series string?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Yes, provided every LED in that series string shares the <strong>exact same target forward current rating</strong> (for example, all 20 mA). Add their individual forward voltages together (such as <span class="font-mono">2.0V Red + 3.2V Blue = 5.2V</span> total drop) and subtract that sum from <span class="font-mono">V<sub>s</sub></span>. Never mix LEDs with different current ratings in one series string.
             </div>
           </details>
         </div>
