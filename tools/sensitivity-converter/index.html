@@ -1269,6 +1269,47 @@
         color: var(--sc-text-muted);
       }
 
+      /* Popular Game Pair Quick-Switch Bar */
+      .sc-quick-pairs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 1.15rem;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .sc-quick-pairs-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--sc-text-muted);
+        margin-right: 0.25rem;
+      }
+
+      .sc-pair-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.72rem;
+        border-radius: 999px;
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-surface);
+        color: var(--sc-text-secondary);
+        font-family: var(--sc-font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        max-width: 100%;
+        transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+      }
+
+      .sc-pair-chip:hover,
+      .sc-pair-chip.is-active {
+        border-color: var(--sc-accent);
+        background-color: var(--sc-accent-soft);
+        color: var(--sc-accent);
+      }
+
       /* Tablet & Small Laptop Breakpoint */
       @media (max-width: 1024px) {
         .sc-control-strip {
@@ -1394,6 +1435,17 @@
           </button>
         </div>
       </section>
+
+      <!-- Popular Conversions Quick-Preset Bar (SEO Long-Tail Pairs) -->
+      <div class="sc-quick-pairs" role="group" aria-label="Popular game sensitivity conversions">
+        <span class="sc-quick-pairs-label">Popular Pairs:</span>
+        <button type="button" class="sc-pair-chip is-active" data-quick-pair="valorant:cs2">Valorant &rarr; CS2</button>
+        <button type="button" class="sc-pair-chip" data-quick-pair="cs2:valorant">CS2 &rarr; Valorant</button>
+        <button type="button" class="sc-pair-chip" data-quick-pair="apex:cod">Apex &rarr; Call of Duty</button>
+        <button type="button" class="sc-pair-chip" data-quick-pair="valorant:marvel_rivals">Valorant &rarr; Marvel Rivals</button>
+        <button type="button" class="sc-pair-chip" data-quick-pair="ow2:valorant">Overwatch 2 &rarr; Valorant</button>
+        <button type="button" class="sc-pair-chip" data-quick-pair="cs2:r6">CS2 &rarr; R6 Siege</button>
+      </div>
 
       <!-- Primary Control Strip -->
       <section class="sc-control-strip" aria-label="Sensitivity Conversion Controls">
@@ -2749,6 +2801,12 @@
           els.mode360Btn.setAttribute('aria-pressed', state.mode === '360' ? 'true' : 'false');
           els.modeFocalBtn.setAttribute('aria-pressed', state.mode === 'focal' ? 'true' : 'false');
 
+          var currentPair = state.sourceGameId + ':' + state.targetGameId;
+          var pairChips = document.querySelectorAll('[data-quick-pair]');
+          for (var pc = 0; pc < pairChips.length; pc++) {
+            pairChips[pc].classList.toggle('is-active', pairChips[pc].getAttribute('data-quick-pair') === currentPair);
+          }
+
           // Validation
           var sensOk = isFinite(state.sourceSens) && state.sourceSens > 0;
           var srcDpiOk = isFinite(state.sourceDPI) && state.sourceDPI >= 50 && state.sourceDPI <= 30000;
@@ -2891,8 +2949,24 @@
             updateUI();
           });
 
-          // Quick DPI pills
+          // Quick DPI & Popular Game Pair pills
           document.addEventListener('click', function (e) {
+            var pairBtn = e.target.closest('[data-quick-pair]');
+            if (pairBtn) {
+              var parts = pairBtn.getAttribute('data-quick-pair').split(':');
+              if (parts.length === 2 && GAME_MAP[parts[0]] && GAME_MAP[parts[1]]) {
+                state.sourceGameId = parts[0];
+                state.targetGameId = parts[1];
+                els.sourceGame.value = state.sourceGameId;
+                els.targetGame.value = state.targetGameId;
+                state.sourceFOV = GAME_MAP[state.sourceGameId].defaultHFOV;
+                state.targetFOV = GAME_MAP[state.targetGameId].defaultHFOV;
+                els.sourceFovSlider.value = state.sourceFOV;
+                els.targetFovSlider.value = state.targetFOV;
+                updateUI();
+              }
+              return;
+            }
             var srcBtn = e.target.closest('[data-source-dpi]');
             if (srcBtn) {
               state.sourceDPI = Number(srcBtn.getAttribute('data-source-dpi'));
