@@ -35,7 +35,7 @@
         "url": "https://mohit-tools.com/tools/ps5-storage-calculator/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
-        "description": "Interactive PlayStation 5 SSD disk space analyzer and storage planner for PS5 Standard, PS5 Slim, PS5 Pro, M.2 NVMe expansion drives, installed games, and GTA 6.",
+        "description": "Interactive PlayStation 5 SSD disk space analyzer, download time estimator, and storage planner for PS5 Standard, PS5 Slim, PS5 Pro, M.2 NVMe expansion drives, and GTA 6.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -71,7 +71,7 @@
             "name": "How much usable storage is on the PS5 Slim (1 TB) vs. Original PS5 (825 GB) and PS5 Pro (2 TB)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The PS5 Slim 1 TB SSD provides approximately 848.0 GB of usable game space after decimal-to-binary formatting and OS reservation. By comparison, the original 825 GB PS5 has 667.2 GB usable, and the 2 TB PS5 Pro provides roughly 1,810.0 GB (1.81 TB)."
+              "text": "The PS5 Slim 1 TB SSD provides approximately 848.0 GB of usable game space after decimal-to-binary formatting and OS reservation. By comparison, the original 825 GB PS5 (and 825 GB Slim Digital revision) has 667.2 GB usable, while the 2 TB PS5 Pro provides roughly 1,810.0 GB (1.81 TB)."
             }
           },
           {
@@ -87,7 +87,7 @@
             "name": "How big is Grand Theft Auto VI on PS5?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Based on 4K texture fidelity, dense Leonida map streaming, and Rockstar RAGE engine footprints, Grand Theft Auto VI requires roughly 200 GB to 230 GB with updates. You can adjust the slider from 140 GB to 320 GB to test different patch sizes."
+              "text": "PlayStation requires roughly 212 GB of free space to install Grand Theft Auto VI, with 230 GB to 250 GB recommended to accommodate post-launch updates. You can adjust the slider from 140 GB to 320 GB."
             }
           },
           {
@@ -95,7 +95,7 @@
             "name": "How does adding an M.2 NVMe SSD combine with internal PS5 storage?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "An M.2 PCIe 4.0 NVMe SSD adds directly to your total playable library capacity—for example, 667.2 GB internal plus a 1 TB M.2 drive (+931.0 GB usable) gives 1,598.2 GB total usable space. PS5 games run directly off both drives at full speed."
+              "text": "An M.2 PCIe 4.0 NVMe SSD (supported up to 8 TB) adds directly to your total playable library capacity—for example, 667.2 GB internal plus a 1 TB M.2 drive (+931.0 GB usable) gives 1,598.2 GB total usable space."
             }
           },
           {
@@ -132,7 +132,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/css/style.css" />
@@ -155,6 +155,236 @@
     <style>
       html, body { max-width: 100%; overflow-x: clip; }
       main, main section, main article, main div { min-width: 0; }
+
+      /* PS5 Console HUD Theme Variables */
+      :root {
+        --ps-blue: #0070d1;
+        --ps-blue-deep: #00439c;
+        --ps-cyan: #0284c7;
+        --ps-surface: #ffffff;
+        --ps-surface-alt: #f1f5f9;
+        --ps-border: #cbd5e1;
+        --ps-glow: rgba(0, 112, 209, 0.14);
+      }
+      html.dark {
+        --ps-blue: #38bdf8;
+        --ps-blue-deep: #0070d1;
+        --ps-cyan: #22d3ee;
+        --ps-surface: #0b101d;
+        --ps-surface-alt: #060911;
+        --ps-border: #1e293b;
+        --ps-glow: rgba(56, 189, 248, 0.22);
+      }
+
+      /* Hero Banner with Subtle DualSense Symbols */
+      .ps5-hero-banner {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1.15rem;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #dbeafe 100%);
+        border: 1px solid #bfdbfe;
+        box-shadow: 0 12px 30px -12px rgba(0, 67, 156, 0.16);
+      }
+      html.dark .ps5-hero-banner {
+        background: linear-gradient(135deg, #0b1120 0%, #09152b 55%, #0c1f3f 100%);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        box-shadow: 0 14px 36px -12px rgba(0, 112, 209, 0.35);
+      }
+      @media (min-width: 640px) {
+        .ps5-hero-banner { padding: 2rem 2.25rem; }
+      }
+      .ps5-glyph-watermark {
+        position: absolute;
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 2.25rem;
+        letter-spacing: 0.45rem;
+        font-weight: 700;
+        color: rgba(0, 112, 209, 0.11);
+        pointer-events: none;
+        user-select: none;
+      }
+      html.dark .ps5-glyph-watermark {
+        color: rgba(56, 189, 248, 0.12);
+      }
+      @media (max-width: 767px) {
+        .ps5-glyph-watermark { display: none; }
+      }
+
+      .ps5-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.28rem 0.7rem;
+        border-radius: 9999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: rgba(0, 112, 209, 0.12);
+        color: #00439c;
+        border: 1px solid rgba(0, 112, 209, 0.25);
+      }
+      html.dark .ps5-badge {
+        background: rgba(56, 189, 248, 0.14);
+        color: #7dd3fc;
+        border: 1px solid rgba(56, 189, 248, 0.32);
+      }
+      .ps5-pulse-dot {
+        width: 0.48rem;
+        height: 0.48rem;
+        border-radius: 9999px;
+        background-color: #0070d1;
+        box-shadow: 0 0 8px #0070d1;
+      }
+      html.dark .ps5-pulse-dot {
+        background-color: #38bdf8;
+        box-shadow: 0 0 10px #38bdf8;
+      }
+
+      /* Main HUD Workspace Card with DualSense Lightbar Top Edge */
+      .ps5-hud-shell {
+        position: relative;
+        border-radius: 1.25rem;
+        background-color: var(--ps-surface);
+        border: 1px solid var(--ps-border);
+        box-shadow: 0 18px 40px -18px var(--ps-glow);
+        overflow: hidden;
+      }
+      .ps5-lightbar-top {
+        height: 4px;
+        width: 100%;
+        background: linear-gradient(90deg, #00439c 0%, #0070d1 35%, #38bdf8 50%, #0070d1 65%, #00439c 100%);
+        box-shadow: 0 2px 14px rgba(0, 112, 209, 0.65);
+      }
+
+      /* Telemetry Strip & Segmented Storage Bar */
+      .ps5-telemetry-panel {
+        border-radius: 1rem;
+        padding: 1.25rem;
+        background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        border: 1px solid #cbd5e1;
+      }
+      html.dark .ps5-telemetry-panel {
+        background: linear-gradient(180deg, #0f172a 0%, #070b14 100%);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+      @media (min-width: 640px) {
+        .ps5-telemetry-panel { padding: 1.5rem; }
+      }
+
+      .ps5-bar-track {
+        height: 1.65rem;
+        width: 100%;
+        border-radius: 0.65rem;
+        background-color: #e2e8f0;
+        border: 1px solid #cbd5e1;
+        overflow: hidden;
+        display: flex;
+      }
+      html.dark .ps5-bar-track {
+        background-color: #111827;
+        border-color: #1e293b;
+      }
+      .ps5-seg-games {
+        height: 100%;
+        background: linear-gradient(90deg, #475569, #64748b);
+        transition: width 0.28s ease;
+      }
+      html.dark .ps5-seg-games {
+        background: linear-gradient(90deg, #334155, #64748b);
+      }
+      .ps5-seg-gta6 {
+        height: 100%;
+        background: linear-gradient(90deg, #00439c, #0070d1, #0ea5e9);
+        box-shadow: 0 0 14px rgba(0, 112, 209, 0.55);
+        transition: width 0.28s ease;
+      }
+      .ps5-seg-buffer {
+        height: 100%;
+        background: repeating-linear-gradient(
+          -45deg,
+          #f59e0b,
+          #f59e0b 6px,
+          #d97706 6px,
+          #d97706 12px
+        );
+        transition: width 0.28s ease;
+      }
+
+      /* 4-Metric Mini HUD Cards */
+      .ps5-mini-stat {
+        padding: 0.7rem 0.85rem;
+        border-radius: 0.75rem;
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+      }
+      html.dark .ps5-mini-stat {
+        background-color: #090e1a;
+        border-color: #1e293b;
+      }
+
+      /* Game Selection Tiles */
+      .ps5-game-tile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        padding: 0.72rem 0.85rem;
+        border-radius: 0.8rem;
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        transition: all 0.16s ease;
+        cursor: pointer;
+      }
+      html.dark .ps5-game-tile {
+        border-color: #1e293b;
+        background-color: #080c16;
+      }
+      .ps5-game-tile:hover {
+        border-color: #0070d1;
+        transform: translateY(-1px);
+      }
+      html.dark .ps5-game-tile:hover {
+        border-color: #38bdf8;
+      }
+      .ps5-game-tile.is-active {
+        border-color: #0070d1;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        box-shadow: 0 4px 12px -4px rgba(0, 112, 209, 0.28);
+      }
+      html.dark .ps5-game-tile.is-active {
+        border-color: #38bdf8;
+        background: linear-gradient(135deg, rgba(0, 112, 209, 0.22) 0%, rgba(14, 165, 233, 0.12) 100%);
+        box-shadow: 0 4px 16px -4px rgba(56, 189, 248, 0.28);
+      }
+
+      /* Buttons */
+      .ps5-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.55rem 1rem;
+        border-radius: 0.65rem;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: #ffffff;
+        background: linear-gradient(135deg, #0070d1 0%, #00439c 100%);
+        box-shadow: 0 4px 14px -2px rgba(0, 112, 209, 0.45);
+        transition: transform 0.15s ease, filter 0.15s ease;
+        cursor: pointer;
+      }
+      .ps5-btn-primary:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      /* Mobile Table Containment */
       .mobile-table-box {
         display: block;
         width: 100%;
@@ -180,174 +410,241 @@
 
   <body
     data-tool-id="ps5-storage-calculator"
-    class="bg-[#F8FAFC] dark:bg-[#09090B] text-[#0F172A] dark:text-[#F4F4F5] antialiased"
+    class="bg-[#F4F7FB] dark:bg-[#060911] text-[#0F172A] dark:text-[#F4F4F5] antialiased"
   >
     <header id="site-header"></header>
 
     <main>
-      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-        <nav aria-label="Breadcrumb" class="mb-6">
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 space-y-6">
+        <nav aria-label="Breadcrumb">
           <ol class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
-            <li><a href="/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a></li>
+            <li><a href="/" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="/category/gaming/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Gaming</a></li>
+            <li><a href="/category/gaming/" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Gaming</a></li>
             <li aria-hidden="true">/</li>
-            <li class="text-slate-900 dark:text-zinc-100 font-medium" aria-current="page">PS5 Storage Calculator</li>
+            <li class="text-slate-900 dark:text-zinc-100 font-semibold" aria-current="page">PS5 Storage Calculator</li>
           </ol>
         </nav>
 
-        <div class="max-w-3xl space-y-3 mb-8">
-          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
-            PS5 Storage Calculator &amp; Disk Space Analyzer
-          </h1>
-          <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-            Audit real usable SSD capacity across PS5 Standard (667.2 GB), PS5 Slim (848 GB), PS5 Pro (1,810 GB), and M.2 NVMe expansion drives—stack your installed games and check if GTA 6 fits.
-          </p>
+        <!-- PS5 Console Hero Banner -->
+        <div class="ps5-hero-banner">
+          <div class="ps5-glyph-watermark" aria-hidden="true">&#9651; &#9711; &#10005; &#9633;</div>
+          <div class="max-w-3xl space-y-3">
+            <span class="ps5-badge">
+              <span class="ps5-pulse-dot"></span>
+              PlayStation 5 Storage Telemetry &bull; 2026 Edition
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              PS5 Storage Calculator &amp; Disk Space Analyzer
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Audit real usable SSD capacity across PS5 Standard (667.2 GB), PS5 Slim (848 GB), PS5 Pro (1,810 GB), and M.2 NVMe expansion drives—check if GTA 6 (~212 GB) fits and estimate exact download times.
+            </p>
+          </div>
         </div>
 
-        <div id="tool-workspace" class="mt-surface rounded-2xl p-5 sm:p-8 shadow-sm space-y-8">
-          <!-- Hardware & Estimate Controls -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="space-y-1.5">
-              <label for="ps5-model" class="block text-sm font-medium text-slate-700 dark:text-zinc-300">
-                PS5 Console Model
-              </label>
-              <select
-                id="ps5-model"
-                class="w-full h-11 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
-              >
-                <option value="667.2">PS5 Standard / Digital (825 GB &rarr; 667.2 GB usable)</option>
-                <option value="848.0" selected>PS5 Slim Disc / Digital (1 TB &rarr; 848.0 GB usable)</option>
-                <option value="1810.0">PS5 Pro (2 TB &rarr; 1,810.0 GB usable)</option>
-              </select>
-            </div>
+        <!-- PS5 Console HUD Workspace -->
+        <div id="tool-workspace" class="ps5-hud-shell">
+          <div class="ps5-lightbar-top"></div>
 
-            <div class="space-y-1.5">
-              <label for="ps5-nvme" class="block text-sm font-medium text-slate-700 dark:text-zinc-300">
-                M.2 NVMe Expansion SSD
-              </label>
-              <select
-                id="ps5-nvme"
-                class="w-full h-11 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 focus:border-indigo-500 focus:outline-none"
-              >
-                <option value="0">None (Console Internal SSD Only)</option>
-                <option value="465.5">500 GB M.2 NVMe (+465.5 GB usable)</option>
-                <option value="931.0">1 TB M.2 NVMe (+931.0 GB usable)</option>
-                <option value="1862.0">2 TB M.2 NVMe (+1,862.0 GB usable)</option>
-                <option value="3725.0">4 TB M.2 NVMe (+3,725.0 GB usable)</option>
-              </select>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label for="gta6-size-slider" class="text-sm font-medium text-slate-700 dark:text-zinc-300">
-                  GTA 6 Install Size
+          <div class="p-5 sm:p-8 space-y-7">
+            <!-- Row 1: Console, M.2 NVMe, Internet Speed & GTA 6 Slider -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div class="space-y-1.5">
+                <label for="ps5-model" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  1. PS5 Console Model
                 </label>
-                <span id="gta6-size-label" class="font-mono text-sm font-semibold text-indigo-600 dark:text-indigo-400">212 GB</span>
+                <select
+                  id="ps5-model"
+                  class="w-full h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none"
+                >
+                  <option value="848.0" selected>PS5 Slim 1 TB (848.0 GB usable)</option>
+                  <option value="667.2">PS5 Standard 825 GB (667.2 GB usable)</option>
+                  <option value="667.2_slim825">PS5 Slim Digital 825 GB Rev. (667.2 GB)</option>
+                  <option value="1810.0">PS5 Pro 2 TB (1,810.0 GB usable)</option>
+                </select>
               </div>
-              <input
-                id="gta6-size-slider"
-                type="range"
-                min="140"
-                max="320"
-                step="2"
-                value="212"
-                class="w-full h-2 mt-3 bg-slate-200 dark:bg-zinc-800 rounded-lg accent-indigo-600 cursor-pointer"
-              />
-              <div class="flex justify-between text-[11px] font-mono text-slate-400">
-                <span>140 GB</span>
-                <span>212 GB Base</span>
-                <span>320 GB + DLC</span>
+
+              <div class="space-y-1.5">
+                <label for="ps5-nvme" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  2. M.2 NVMe Expansion
+                </label>
+                <select
+                  id="ps5-nvme"
+                  class="w-full h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none"
+                >
+                  <option value="0">None (Internal SSD Only)</option>
+                  <option value="465.5">500 GB M.2 NVMe (+465.5 GB)</option>
+                  <option value="931.0">1 TB M.2 NVMe (+931.0 GB)</option>
+                  <option value="1862.0">2 TB M.2 NVMe (+1,862.0 GB)</option>
+                  <option value="3725.0">4 TB M.2 NVMe (+3,725.0 GB)</option>
+                  <option value="7450.0">8 TB M.2 NVMe (+7,450.0 GB)</option>
+                </select>
               </div>
-            </div>
-          </div>
 
-          <!-- Visual Disk Space Analyzer Bar + Verdict Banner -->
-          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/70 p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-              <div class="space-y-1">
-                <p class="text-xs text-slate-500 dark:text-zinc-400">Disk Space Analyzer Verdict</p>
-                <p id="ps5-verdict" class="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400"></p>
-                <p id="ps5-math-breakdown" class="font-mono text-xs text-slate-600 dark:text-zinc-400"></p>
+              <div class="space-y-1.5">
+                <label for="ps5-net-speed" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  3. Internet Speed (Download Est.)
+                </label>
+                <select
+                  id="ps5-net-speed"
+                  class="w-full h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none"
+                >
+                  <option value="50">50 Mbps (Standard Broadband)</option>
+                  <option value="100">100 Mbps (Fast Cable)</option>
+                  <option value="300" selected>300 Mbps (Mid-Tier Fiber)</option>
+                  <option value="500">500 Mbps (High-Speed Fiber)</option>
+                  <option value="1000">1 Gbps (Gigabit Fiber)</option>
+                </select>
               </div>
-              <div class="text-left sm:text-right font-mono tabular-nums">
-                <p id="ps5-capacity-summary" class="text-base font-bold text-slate-900 dark:text-zinc-100"></p>
-                <p class="text-xs text-slate-500 dark:text-zinc-400">Allocated / Total Usable Capacity</p>
-              </div>
-            </div>
 
-            <!-- 4-Segment Visual Storage Bar -->
-            <div class="h-6 w-full rounded-lg bg-slate-200 dark:bg-zinc-800 overflow-hidden flex">
-              <div id="bar-games" class="h-full bg-slate-600 dark:bg-zinc-500 transition-all" style="width: 40%" title="Installed Games"></div>
-              <div id="bar-gta6" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all" style="width: 25%" title="GTA 6"></div>
-              <div id="bar-buffer" class="h-full bg-amber-400 dark:bg-amber-500/80 transition-all" style="width: 4%" title="30 GB OS Patch Buffer"></div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-zinc-400">
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-600 dark:bg-zinc-500"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-zinc-100">0 GB</strong></span>
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-indigo-600 dark:bg-indigo-500"></span>GTA 6 Target: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-zinc-100">212 GB</strong></span>
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-amber-400 dark:bg-amber-500/80"></span>Patch Buffer: <strong class="font-mono text-slate-900 dark:text-zinc-100">30 GB</strong></span>
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-zinc-100">0 GB</strong></span>
-            </div>
-
-            <!-- Smart Uninstall / Cold Storage Advisor -->
-            <div id="ps5-advisor-box" class="hidden rounded-lg border border-amber-300 dark:border-amber-500/40 bg-amber-50/90 dark:bg-amber-500/10 p-3.5 text-xs sm:text-sm text-amber-950 dark:text-amber-200"></div>
-          </div>
-
-          <!-- Installed Game Library Selector + Search + Custom Game -->
-          <div class="space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-zinc-100">
-                Select Installed PS5 Games (<span id="selected-game-count" class="font-mono">3</span> selected)
-              </h2>
-              <div class="flex flex-wrap items-center gap-2">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="gta6-size-slider" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    4. GTA 6 Footprint
+                  </label>
+                  <span id="gta6-size-label" class="font-mono text-sm font-bold text-sky-600 dark:text-sky-400">212 GB</span>
+                </div>
                 <input
-                  id="ps5-game-search"
-                  type="search"
-                  placeholder="Filter games..."
-                  aria-label="Filter PS5 games"
-                  class="h-8 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs focus:border-indigo-500 focus:outline-none"
+                  id="gta6-size-slider"
+                  type="range"
+                  min="140"
+                  max="320"
+                  step="2"
+                  value="212"
+                  class="w-full h-2 mt-3 bg-slate-200 dark:bg-slate-800 rounded-lg accent-sky-500 cursor-pointer"
                 />
-                <button id="ps5-select-default" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-medium hover:border-indigo-500 cursor-pointer">Typical Loadout</button>
-                <button id="ps5-select-none" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 text-xs font-medium hover:border-indigo-500 cursor-pointer">Uncheck All</button>
+                <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span>140 GB</span>
+                  <span>212 GB Base</span>
+                  <span>320 GB + DLC</span>
+                </div>
               </div>
             </div>
 
-            <div id="ps5-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            <!-- Row 2: Live Disk Space Analyzer Telemetry Panel -->
+            <div class="ps5-telemetry-panel space-y-5">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Console Storage Telemetry Verdict
+                  </p>
+                  <p id="ps5-verdict" class="text-lg sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400"></p>
+                  <p id="ps5-math-breakdown" class="font-mono text-xs text-slate-600 dark:text-slate-300"></p>
+                </div>
 
-            <!-- Add Custom Game -->
-            <form id="custom-game-form" class="pt-3 flex flex-wrap items-end gap-3 border-t border-slate-200 dark:border-zinc-800">
-              <div class="flex-1 min-w-[180px] space-y-1">
-                <label for="custom-game-name" class="block text-xs font-medium text-slate-600 dark:text-zinc-400">Add Custom Game or Media Capture</label>
-                <input id="custom-game-name" type="text" placeholder="e.g. Death Stranding 2 or 4K Clips" class="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-sm focus:border-indigo-500 focus:outline-none" />
+                <div class="flex flex-wrap items-center gap-3">
+                  <div class="text-left sm:text-right font-mono tabular-nums">
+                    <p id="ps5-capacity-summary" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white"></p>
+                    <p id="ps5-percent-used" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                  </div>
+                  <button id="ps5-copy-report" type="button" class="ps5-btn-primary">
+                    <span id="ps5-copy-label">Copy HUD Report</span>
+                  </button>
+                </div>
               </div>
-              <div class="w-32 space-y-1">
-                <label for="custom-game-gb" class="block text-xs font-medium text-slate-600 dark:text-zinc-400">Size (GB)</label>
-                <input id="custom-game-gb" type="number" min="1" max="500" placeholder="90" class="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 font-mono text-sm focus:border-indigo-500 focus:outline-none" />
+
+              <!-- Segmented Storage Bar -->
+              <div class="ps5-bar-track">
+                <div id="bar-games" class="ps5-seg-games" style="width: 40%" title="Installed Games"></div>
+                <div id="bar-gta6" class="ps5-seg-gta6" style="width: 25%" title="GTA 6"></div>
+                <div id="bar-buffer" class="ps5-seg-buffer" style="width: 4%" title="30 GB OS Patch Buffer"></div>
               </div>
-              <button type="submit" class="h-10 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer">
-                Add Title
-              </button>
-            </form>
+
+              <!-- Legend Row -->
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-500"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-sky-500"></span>GTA 6 Target: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-amber-500"></span>Patch Buffer: <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-300 dark:bg-slate-800 border border-slate-400 dark:border-slate-700"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
+              </div>
+
+              <!-- 4 Exclusive Mini HUD Telemetry Cards -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                <div class="ps5-mini-stat">
+                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">GTA 6 Download Time</span>
+                  <span id="hud-gta-dl" class="font-mono text-sm sm:text-base font-extrabold text-sky-600 dark:text-sky-400">~1h 34m</span>
+                  <span id="hud-dl-note" class="block text-[11px] text-slate-500 dark:text-slate-400">at 300 Mbps</span>
+                </div>
+                <div class="ps5-mini-stat">
+                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Full Queue Download</span>
+                  <span id="hud-total-dl" class="font-mono text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">~4h 43m</span>
+                  <span class="block text-[11px] text-slate-500 dark:text-slate-400">GTA 6 + selected games</span>
+                </div>
+                <div class="ps5-mini-stat">
+                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Extra AAA Games Fit</span>
+                  <span id="hud-extra-games" class="font-mono text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">+2 games</span>
+                  <span class="block text-[11px] text-slate-500 dark:text-slate-400">at ~95 GB average</span>
+                </div>
+                <div class="ps5-mini-stat">
+                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">4K 60fps Capture Room</span>
+                  <span id="hud-capture-hrs" class="font-mono text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">5.0 hrs</span>
+                  <span class="block text-[11px] text-slate-500 dark:text-slate-400">WebM clips (~36 GB/hr)</span>
+                </div>
+              </div>
+
+              <!-- Smart Uninstall / Cold Storage Advisor -->
+              <div id="ps5-advisor-box" class="hidden rounded-lg border border-amber-400 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/10 p-3.5 text-xs sm:text-sm text-amber-950 dark:text-amber-200"></div>
+            </div>
+
+            <!-- Row 3: Installed Game Library Selector + Search + Custom Game -->
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                    Select Installed PS5 Games (<span id="selected-game-count" class="font-mono text-sky-600 dark:text-sky-400">3</span> selected)
+                  </h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Your checked loadout auto-saves locally in this browser.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input
+                    id="ps5-game-search"
+                    type="search"
+                    placeholder="Filter games..."
+                    aria-label="Filter PS5 games"
+                    class="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:border-sky-500 focus:outline-none"
+                  />
+                  <button id="ps5-select-default" type="button" class="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-sky-500 cursor-pointer">Typical Loadout</button>
+                  <button id="ps5-select-none" type="button" class="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-sky-500 cursor-pointer">Uncheck All</button>
+                </div>
+              </div>
+
+              <div id="ps5-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+              <!-- Add Custom Game -->
+              <form id="custom-game-form" class="pt-4 flex flex-wrap items-end gap-3 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex-1 min-w-[180px] space-y-1">
+                  <label for="custom-game-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Add Custom Game or Media Gallery</label>
+                  <input id="custom-game-name" type="text" placeholder="e.g. Battlefield 6 or 4K Clips" class="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:border-sky-500 focus:outline-none" />
+                </div>
+                <div class="w-32 space-y-1">
+                  <label for="custom-game-gb" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Size (GB)</label>
+                  <input id="custom-game-gb" type="number" min="1" max="1000" placeholder="90" class="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-sm focus:border-sky-500 focus:outline-none" />
+                </div>
+                <button type="submit" class="ps5-btn-primary h-10 px-5">
+                  + Add Title
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ZONE 2: BELOW THE FOLD EDITORIAL & REFERENCE TABLES -->
-      <article class="mt-adsense-buffer border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/60">
+      <article class="mt-adsense-buffer border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16]">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-12">
           <!-- Table 1: PS5 Slim vs Standard vs Pro Usable Storage -->
           <section class="space-y-4">
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               PS5 Standard vs. PS5 Slim vs. PS5 Pro Usable Storage Chart
             </h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Every PlayStation 5 console reports less usable game storage than the box label due to decimal-to-binary conversion (<span class="font-mono text-xs">1 GB = 0.931 GiB</span>) and Sony’s operating system + 60-minute capture buffer reservation. Use this reference table to compare internal storage and M.2 NVMe expansion combinations:
             </p>
             <div class="mobile-table-box">
               <table class="text-left text-xs sm:text-sm">
                 <thead>
-                  <tr class="bg-slate-100 dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 border-b border-slate-200 dark:border-zinc-800">
+                  <tr class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
                     <th class="py-3 px-4 font-bold">PS5 Configuration</th>
                     <th class="py-3 px-4 font-bold font-mono">Advertised</th>
                     <th class="py-3 px-4 font-bold font-mono">OS Reserve</th>
@@ -355,128 +652,129 @@
                     <th class="py-3 px-4 font-bold font-mono">After GTA 6 (212 GB)</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 dark:divide-zinc-800 font-mono">
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Launch / Digital (2020)</td><td class="py-2.5 px-4">825 GB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400">667.2 GB</td><td class="py-2.5 px-4">455.2 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim (Disc / Digital)</td><td class="py-2.5 px-4">1 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400">848.0 GB</td><td class="py-2.5 px-4">636.0 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Pro</td><td class="py-2.5 px-4">2 TB</td><td class="py-2.5 px-4">~52.6 GB</td><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400">1,810.0 GB</td><td class="py-2.5 px-4">1,598.0 GB left</td></tr>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Launch / Digital (2020)</td><td class="py-2.5 px-4">825 GB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td class="py-2.5 px-4">455.2 GB left</td></tr>
+                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Disc / 1 TB Digital</td><td class="py-2.5 px-4">1 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">848.0 GB</td><td class="py-2.5 px-4">636.0 GB left</td></tr>
+                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Digital (825 GB Rev.)</td><td class="py-2.5 px-4">825 GB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td class="py-2.5 px-4">455.2 GB left</td></tr>
+                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Pro</td><td class="py-2.5 px-4">2 TB</td><td class="py-2.5 px-4">~52.6 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">1,810.0 GB</td><td class="py-2.5 px-4">1,598.0 GB left</td></tr>
                   <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Standard + 1 TB M.2 SSD</td><td class="py-2.5 px-4">1.825 TB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">1,598.2 GB</td><td class="py-2.5 px-4">1,386.2 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim + 1 TB M.2 SSD</td><td class="py-2.5 px-4">2 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">1,779.0 GB</td><td class="py-2.5 px-4">1,567.0 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim + 2 TB M.2 SSD</td><td class="py-2.5 px-4">3 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">2,710.0 GB</td><td class="py-2.5 px-4">2,498.0 GB left</td></tr>
+                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim 1 TB + 1 TB M.2 SSD</td><td class="py-2.5 px-4">2 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">1,779.0 GB</td><td class="py-2.5 px-4">1,567.0 GB left</td></tr>
+                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim 1 TB + 2 TB M.2 SSD</td><td class="py-2.5 px-4">3 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">2,710.0 GB</td><td class="py-2.5 px-4">2,498.0 GB left</td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <!-- Table 2: Top 15 Largest PS5 Game File Sizes -->
-          <section class="space-y-4 pt-8 border-t border-slate-200 dark:border-zinc-800">
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+          <!-- Table 2: Top 12 Largest PS5 Game File Sizes with Quick-Add Buttons -->
+          <section class="space-y-4 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Largest PS5 Game File Sizes Reference Table (2026)
             </h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-              Planning which games to keep on your internal SSD versus moving to an external USB cold-storage drive? Below are typical installed footprints for major PS5 titles including high-resolution texture packs:
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Planning which games to keep on your internal SSD versus moving to an external USB cold-storage drive? Click <strong>+ Add</strong> on any title below to test it in your live storage bar above:
             </p>
             <div class="mobile-table-box">
               <table class="text-left text-xs sm:text-sm">
                 <thead>
-                  <tr class="bg-slate-100 dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 border-b border-slate-200 dark:border-zinc-800">
+                  <tr class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
                     <th class="py-3 px-4 font-bold">PS5 Game Title</th>
                     <th class="py-3 px-4 font-bold font-mono">Typical Size</th>
-                    <th class="py-3 px-4 font-bold font-mono">% of PS5 Slim (848 GB)</th>
-                    <th class="py-3 px-4 font-bold">Storage Recommendation</th>
+                    <th class="py-3 px-4 font-bold font-mono">% of PS5 Slim</th>
+                    <th class="py-3 px-4 font-bold">Quick Action</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 dark:divide-zinc-800">
-                  <tr><td class="py-2.5 px-4 font-semibold">Grand Theft Auto VI</td><td class="py-2.5 px-4 font-mono font-bold">~212 GB</td><td class="py-2.5 px-4 font-mono">25.0%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Internal NVMe / PCIe 4.0 M.2 required</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Call of Duty HQ (BO7 / Warzone)</td><td class="py-2.5 px-4 font-mono font-bold">~210 GB</td><td class="py-2.5 px-4 font-mono">24.8%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Uninstall unused campaign/mode packs</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">NBA 2K26</td><td class="py-2.5 px-4 font-mono font-bold">~152 GB</td><td class="py-2.5 px-4 font-mono">17.9%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Keep on M.2 expansion if playing daily</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Gran Turismo 7</td><td class="py-2.5 px-4 font-mono font-bold">~132 GB</td><td class="py-2.5 px-4 font-mono">15.6%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Heavy 4K car asset updates</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Baldur’s Gate 3</td><td class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td class="py-2.5 px-4 font-mono">14.7%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Cold-store on USB HDD between runs</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Red Dead Redemption 2 (PS4/PS5)</td><td class="py-2.5 px-4 font-mono font-bold">~118 GB</td><td class="py-2.5 px-4 font-mono">13.9%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">PS4 version runs directly off USB SSD</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Horizon Forbidden West + Burning Shores</td><td class="py-2.5 px-4 font-mono font-bold">~115 GB</td><td class="py-2.5 px-4 font-mono">13.6%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Archive to USB after completion</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Marvel’s Spider-Man 2</td><td class="py-2.5 px-4 font-mono font-bold">~98 GB</td><td class="py-2.5 px-4 font-mono">11.6%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Fast traversal requires internal/M.2 SSD</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Cyberpunk 2077 + Phantom Liberty</td><td class="py-2.5 px-4 font-mono font-bold">~96 GB</td><td class="py-2.5 px-4 font-mono">11.3%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Requires Gen4 NVMe streaming speed</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Helldivers 2</td><td class="py-2.5 px-4 font-mono font-bold">~88 GB</td><td class="py-2.5 px-4 font-mono">10.4%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Frequent live-service patch staging</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Fortnite</td><td class="py-2.5 px-4 font-mono font-bold">~82 GB</td><td class="py-2.5 px-4 font-mono">9.7%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Grows each seasonal chapter</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">EA Sports FC 26</td><td class="py-2.5 px-4 font-mono font-bold">~64 GB</td><td class="py-2.5 px-4 font-mono">7.5%</td><td class="py-2.5 px-4 text-slate-600 dark:text-zinc-400">Compact footprint for annual sports</td></tr>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr><td class="py-2.5 px-4 font-semibold">Grand Theft Auto VI</td><td class="py-2.5 px-4 font-mono font-bold">~212 GB</td><td class="py-2.5 px-4 font-mono">25.0%</td><td class="py-2.5 px-4 text-xs font-mono text-sky-600 dark:text-sky-400">Included in Target Bar</td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Call of Duty HQ (BO7 / Warzone)</td><td class="py-2.5 px-4 font-mono font-bold">~210 GB</td><td class="py-2.5 px-4 font-mono">24.8%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cod" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">NBA 2K26</td><td class="py-2.5 px-4 font-mono font-bold">~152 GB</td><td class="py-2.5 px-4 font-mono">17.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="nba2k" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Gran Turismo 7</td><td class="py-2.5 px-4 font-mono font-bold">~132 GB</td><td class="py-2.5 px-4 font-mono">15.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="gt7" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Baldur’s Gate 3</td><td class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td class="py-2.5 px-4 font-mono">14.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="bg3" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Red Dead Redemption 2</td><td class="py-2.5 px-4 font-mono font-bold">~118 GB</td><td class="py-2.5 px-4 font-mono">13.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="rdr2" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Horizon Forbidden West Complete</td><td class="py-2.5 px-4 font-mono font-bold">~115 GB</td><td class="py-2.5 px-4 font-mono">13.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="horizon" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Death Stranding 2: On the Beach</td><td class="py-2.5 px-4 font-mono font-bold">~108 GB</td><td class="py-2.5 px-4 font-mono">12.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="ds2" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Monster Hunter Wilds</td><td class="py-2.5 px-4 font-mono font-bold">~104 GB</td><td class="py-2.5 px-4 font-mono">12.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="mhwilds" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Ghost of Y&#333;tei</td><td class="py-2.5 px-4 font-mono font-bold">~102 GB</td><td class="py-2.5 px-4 font-mono">12.0%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="yotei" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Marvel’s Spider-Man 2</td><td class="py-2.5 px-4 font-mono font-bold">~98 GB</td><td class="py-2.5 px-4 font-mono">11.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="spiderman2" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Cyberpunk 2077 + Phantom Liberty</td><td class="py-2.5 px-4 font-mono font-bold">~96 GB</td><td class="py-2.5 px-4 font-mono">11.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cp2077" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
-          <section class="space-y-4 pt-8 border-t border-slate-200 dark:border-zinc-800">
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+          <section class="space-y-4 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Practical PS5 Storage &amp; M.2 NVMe Upgrade Tips
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
               <div class="mt-surface rounded-xl p-5 space-y-2">
-                <h3 class="text-sm font-semibold text-slate-900 dark:text-zinc-100">Cold-Store Inactive PS5 Titles</h3>
-                <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Cold-Store Inactive PS5 Titles</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   Move large single-player games onto an inexpensive USB 3.0 HDD/SSD for cold storage; copying a 100 GB game back to the internal SSD takes ~12 minutes instead of hours of redownloading.
                 </p>
               </div>
               <div class="mt-surface rounded-xl p-5 space-y-2">
-                <h3 class="text-sm font-semibold text-slate-900 dark:text-zinc-100">M.2 PCIe 4.0 Upgrade Requirements</h3>
-                <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">M.2 PCIe 4.0 Upgrade Requirements</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   Ensure any M.2 NVMe upgrade uses PCIe Gen4 x4 (5,500 MB/s+ sequential read) with an integrated heatsink. Adding a 1 TB M.2 stick adds +931 GB of full-speed playable storage.
                 </p>
               </div>
             </div>
           </section>
 
-          <section class="space-y-5 pt-8 border-t border-slate-200 dark:border-zinc-800">
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Frequently Asked Questions</h2>
+          <section class="space-y-5 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Frequently Asked Questions</h2>
             <div class="space-y-3">
               <details class="mt-surface rounded-xl p-5" open>
-                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-zinc-100 text-sm sm:text-base">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                   <span>How much usable storage is on the PS5 Slim (1 TB) vs. Original PS5 (825 GB) and PS5 Pro (2 TB)?</span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-slate-400 mt-faq-chevron" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">The PS5 Slim 1 TB SSD provides approximately 848.0 GB of usable game space after decimal-to-binary formatting and OS reservation. By comparison, the original 825 GB PS5 has 667.2 GB usable, and the 2 TB PS5 Pro provides roughly 1,810.0 GB (1.81 TB).</p>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">The PS5 Slim 1 TB SSD provides approximately 848.0 GB of usable game space after decimal-to-binary formatting and OS reservation. By comparison, the original 825 GB PS5 (and 825 GB Slim Digital revision) has 667.2 GB usable, while the 2 TB PS5 Pro provides roughly 1,810.0 GB (1.81 TB).</p>
               </details>
               <details class="mt-surface rounded-xl p-5">
-                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-zinc-100 text-sm sm:text-base">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                   <span>Why does an 825 GB PS5 only have 667.2 GB of usable game space?</span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-slate-400 mt-faq-chevron" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">Storage manufacturers market drives in decimal gigabytes (1 GB = 10^9 bytes), whereas console operating systems measure capacity in binary gibibytes (1 GiB = 2^30 bytes). Subtracting the PlayStation 5 OS, capture buffer, and system reserve leaves roughly 667.2 GB.</p>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Storage manufacturers market drives in decimal gigabytes (1 GB = 10^9 bytes), whereas console operating systems measure capacity in binary gibibytes (1 GiB = 2^30 bytes). Subtracting the PlayStation 5 OS, capture buffer, and system reserve leaves roughly 667.2 GB.</p>
               </details>
               <details class="mt-surface rounded-xl p-5">
-                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-zinc-100 text-sm sm:text-base">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                   <span>How big is Grand Theft Auto VI on PS5?</span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-slate-400 mt-faq-chevron" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">Based on 4K texture fidelity, dense Leonida map streaming, and Rockstar RAGE engine footprints, Grand Theft Auto VI requires roughly 200 GB to 230 GB with updates. You can adjust the slider from 140 GB to 320 GB to test different patch sizes.</p>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">PlayStation requires roughly 212 GB of free space to install Grand Theft Auto VI, with 230 GB to 250 GB recommended to accommodate post-launch updates. You can adjust the slider from 140 GB to 320 GB.</p>
               </details>
               <details class="mt-surface rounded-xl p-5">
-                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-zinc-100 text-sm sm:text-base">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                   <span>How does adding an M.2 NVMe SSD combine with internal PS5 storage?</span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-slate-400 mt-faq-chevron" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">An M.2 PCIe 4.0 NVMe SSD adds directly to your total playable library capacity—for example, 667.2 GB internal plus a 1 TB M.2 drive (+931.0 GB usable) gives 1,598.2 GB total usable space. PS5 games run directly off both drives at full speed.</p>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">An M.2 PCIe 4.0 NVMe SSD (supported up to 8 TB) adds directly to your total playable library capacity—for example, 667.2 GB internal plus a 1 TB M.2 drive (+931.0 GB usable) gives 1,598.2 GB total usable space.</p>
               </details>
               <details class="mt-surface rounded-xl p-5">
-                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-zinc-100 text-sm sm:text-base">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                   <span>Can PS5 games run directly off an external USB drive?</span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-slate-400 mt-faq-chevron" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">No. Native PS5 games require internal NVMe SSD bandwidth (5,500 MB/s+). External USB drives can store PS5 titles in cold storage or run PS4 games directly, but native PS5 games must sit on internal storage or an M.2 PCIe 4.0 NVMe expansion drive.</p>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">No. Native PS5 games require internal NVMe SSD bandwidth (5,500 MB/s+). External USB drives can store PS5 titles in cold storage or run PS4 games directly, but native PS5 games must sit on internal storage or an M.2 PCIe 4.0 NVMe expansion drive.</p>
               </details>
               <details class="mt-surface rounded-xl p-5">
-                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-zinc-100 text-sm sm:text-base">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                   <span>Why should I keep 30 GB of free SSD buffer even after installing GTA 6?</span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0 text-slate-400 mt-faq-chevron" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
-                <p class="mt-3 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">PlayStation system updates and game patch staging require temporary free blocks to unpack delta files without forcing you to delete another title during every update.</p>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">PlayStation updates and delta patches require temporary staging space so you do not have to uninstall titles every time a patch ships.</p>
               </details>
             </div>
           </section>
         </div>
       </article>
 
-      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-slate-200 dark:border-zinc-800">
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 border-t border-slate-200 dark:border-slate-800">
         <div class="flex items-center justify-between gap-4 mb-8">
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Related Utilities</h2>
-          <a href="/#tools-directory" class="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap">View all tools &rarr;</a>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Related Utilities</h2>
+          <a href="/#tools-directory" class="text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap">View all tools &rarr;</a>
         </div>
         <div id="related-tools-grid" data-current-tool="ps5-storage-calculator" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
       </section>
@@ -498,6 +796,7 @@
       (function () {
         'use strict';
 
+        var STORAGE_KEY = 'mt_ps5_loadout_v1';
         var DEFAULT_CHECKED = { cod: true, rdr2: true, spiderman2: true };
 
         var games = [
@@ -518,9 +817,20 @@
           { id: 'elden', name: 'Elden Ring + Shadow of the Erdtree', gb: 60, checked: false }
         ];
 
+        // Restore saved game selection if present
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved && Array.isArray(saved.checkedIds)) {
+            var set = {};
+            saved.checkedIds.forEach(function (id) { set[id] = true; });
+            games.forEach(function (g) { g.checked = !!set[g.id]; });
+          }
+        } catch (e) {}
+
         var PATCH_BUFFER_GB = 30;
         var modelSel = document.getElementById('ps5-model');
         var nvmeSel = document.getElementById('ps5-nvme');
+        var netSel = document.getElementById('ps5-net-speed');
         var gtaSlider = document.getElementById('gta6-size-slider');
         var gtaLabel = document.getElementById('gta6-size-label');
         var gamesGrid = document.getElementById('ps5-games-grid');
@@ -529,6 +839,26 @@
         var uncheckBtn = document.getElementById('ps5-select-none');
         var customForm = document.getElementById('custom-game-form');
         var advisorBox = document.getElementById('ps5-advisor-box');
+        var copyBtn = document.getElementById('ps5-copy-report');
+        var lastReportText = '';
+
+        function saveState() {
+          try {
+            var checkedIds = games.filter(function (g) { return g.checked; }).map(function (g) { return g.id; });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ checkedIds: checkedIds }));
+          } catch (e) {}
+        }
+
+        function formatDownloadTime(gb, mbps) {
+          if (gb <= 0 || mbps <= 0) return '0m';
+          // 1 GB (decimal) = 8,000 Megabits; ~90% real PSN throughput efficiency
+          var effectiveMbps = mbps * 0.9;
+          var totalMinutes = Math.round((gb * 8000) / effectiveMbps / 60);
+          var hrs = Math.floor(totalMinutes / 60);
+          var mins = totalMinutes % 60;
+          if (hrs === 0) return '~' + mins + 'm';
+          return '~' + hrs + 'h ' + (mins < 10 ? '0' : '') + mins + 'm';
+        }
 
         function renderGames() {
           var q = (searchInput.value || '').trim().toLowerCase();
@@ -538,12 +868,12 @@
 
           gamesGrid.innerHTML = filtered.map(function (g) {
             return (
-              '<label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/70 hover:border-indigo-500 transition-colors cursor-pointer">' +
+              '<label class="ps5-game-tile' + (g.checked ? ' is-active' : '') + '">' +
               '  <span class="flex items-center gap-2.5 min-w-0">' +
-              '    <input type="checkbox" data-game-id="' + g.id + '"' + (g.checked ? ' checked' : '') + ' class="w-4 h-4 rounded accent-indigo-600 shrink-0" />' +
-              '    <span class="text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-200 truncate">' + g.name + '</span>' +
+              '    <input type="checkbox" data-game-id="' + g.id + '"' + (g.checked ? ' checked' : '') + ' class="w-4 h-4 rounded accent-sky-500 shrink-0" />' +
+              '    <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">' + g.name + '</span>' +
               '  </span>' +
-              '  <span class="font-mono text-xs tabular-nums text-slate-500 dark:text-zinc-400 shrink-0">' + g.gb + ' GB</span>' +
+              '  <span class="font-mono text-xs font-bold tabular-nums text-slate-600 dark:text-slate-300 shrink-0">' + g.gb + ' GB</span>' +
               '</label>'
             );
           }).join('');
@@ -553,6 +883,8 @@
               var id = cb.getAttribute('data-game-id');
               var target = games.find(function (x) { return x.id === id; });
               if (target) target.checked = cb.checked;
+              saveState();
+              renderGames();
               updateStorage();
             });
           });
@@ -563,11 +895,14 @@
           var nvmeUsable = parseFloat(nvmeSel.value) || 0;
           var totalUsable = internalUsable + nvmeUsable;
           var gtaSize = parseFloat(gtaSlider.value) || 212;
+          var netMbps = parseFloat(netSel.value) || 300;
 
           var checkedGames = games.filter(function (g) { return g.checked; });
           var installedGb = checkedGames.reduce(function (sum, g) { return sum + g.gb; }, 0);
-          var remainingAfterGta = totalUsable - installedGb - gtaSize;
+          var allocatedTotal = installedGb + gtaSize;
+          var remainingAfterGta = totalUsable - allocatedTotal;
           var freeAfterBuffer = remainingAfterGta - PATCH_BUFFER_GB;
+          var pctUsed = Math.min(100, (allocatedTotal / totalUsable) * 100);
 
           document.getElementById('selected-game-count').textContent = checkedGames.length;
           gtaLabel.textContent = gtaSize + ' GB';
@@ -577,11 +912,25 @@
             : internalUsable.toFixed(1) + ' GB Internal Usable + 0 GB M.2 Expansion';
 
           document.getElementById('ps5-capacity-summary').textContent =
-            (installedGb + gtaSize).toFixed(1) + ' / ' + totalUsable.toFixed(1) + ' GB';
+            allocatedTotal.toFixed(1) + ' / ' + totalUsable.toFixed(1) + ' GB';
+          document.getElementById('ps5-percent-used').textContent =
+            pctUsed.toFixed(1) + '% of usable SSD capacity allocated';
 
           document.getElementById('legend-games').textContent = installedGb.toFixed(1) + ' GB';
           document.getElementById('legend-gta6').textContent = gtaSize + ' GB';
           document.getElementById('legend-free').textContent = Math.max(0, freeAfterBuffer).toFixed(1) + ' GB';
+
+          // Update 4 Mini HUD Cards
+          var gtaDlStr = formatDownloadTime(gtaSize, netMbps);
+          var totalDlStr = formatDownloadTime(allocatedTotal, netMbps);
+          var extraGames = freeAfterBuffer > 0 ? Math.floor(freeAfterBuffer / 95) : 0;
+          var captureHrs = freeAfterBuffer > 0 ? (freeAfterBuffer / 36).toFixed(1) : '0.0';
+
+          document.getElementById('hud-gta-dl').textContent = gtaDlStr;
+          document.getElementById('hud-dl-note').textContent = 'at ' + (netMbps >= 1000 ? '1 Gbps' : netMbps + ' Mbps');
+          document.getElementById('hud-total-dl').textContent = totalDlStr;
+          document.getElementById('hud-extra-games').textContent = '+' + extraGames + (extraGames === 1 ? ' game' : ' games');
+          document.getElementById('hud-capture-hrs').textContent = captureHrs + ' hrs';
 
           var gamesPct = Math.min(100, (installedGb / totalUsable) * 100);
           var gtaPct = Math.min(100 - gamesPct, (gtaSize / totalUsable) * 100);
@@ -593,21 +942,24 @@
           var verdictEl = document.getElementById('ps5-verdict');
           verdictEl.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'text-amber-600', 'dark:text-amber-400', 'text-red-600', 'dark:text-red-400');
 
+          var statusText = '';
           if (remainingAfterGta >= PATCH_BUFFER_GB) {
-            verdictEl.textContent = 'Fits comfortably (' + remainingAfterGta.toFixed(1) + ' GB spare)';
+            statusText = 'Fits comfortably (' + remainingAfterGta.toFixed(1) + ' GB spare)';
+            verdictEl.textContent = statusText;
             verdictEl.classList.add('text-emerald-600', 'dark:text-emerald-400');
             advisorBox.classList.add('hidden');
           } else {
             var deficitWithBuffer = PATCH_BUFFER_GB - remainingAfterGta;
             if (remainingAfterGta >= 0) {
-              verdictEl.textContent = 'Fits tightly (' + remainingAfterGta.toFixed(1) + ' GB left — low patch buffer)';
+              statusText = 'Fits tightly (' + remainingAfterGta.toFixed(1) + ' GB left — low patch buffer)';
+              verdictEl.textContent = statusText;
               verdictEl.classList.add('text-amber-600', 'dark:text-amber-400');
             } else {
-              verdictEl.textContent = 'Insufficient space (Need ' + Math.abs(remainingAfterGta).toFixed(1) + ' GB freed)';
+              statusText = 'Insufficient space (Need ' + Math.abs(remainingAfterGta).toFixed(1) + ' GB freed)';
+              verdictEl.textContent = statusText;
               verdictEl.classList.add('text-red-600', 'dark:text-red-400');
             }
 
-            // Smart Uninstall Advisor
             var sortedChecked = checkedGames.slice().sort(function (a, b) { return b.gb - a.gb; });
             var freed = 0;
             var picks = [];
@@ -626,21 +978,32 @@
               advisorBox.classList.add('hidden');
             }
           }
+
+          var modelLabel = modelSel.options[modelSel.selectedIndex].text.split('(')[0].trim();
+          lastReportText =
+            'PS5 Storage HUD Report (' + modelLabel + '):\n' +
+            '- Usable SSD: ' + totalUsable.toFixed(1) + ' GB | Allocated: ' + allocatedTotal.toFixed(1) + ' GB (' + pctUsed.toFixed(1) + '%)\n' +
+            '- GTA 6 (' + gtaSize + ' GB) + ' + checkedGames.length + ' games (' + installedGb.toFixed(0) + ' GB)\n' +
+            '- Verdict: ' + statusText + ' | GTA 6 Download: ' + gtaDlStr + '\n' +
+            'Checked at https://mohit-tools.com/tools/ps5-storage-calculator/';
         }
 
         modelSel.addEventListener('change', updateStorage);
         nvmeSel.addEventListener('change', updateStorage);
+        netSel.addEventListener('change', updateStorage);
         gtaSlider.addEventListener('input', updateStorage);
         searchInput.addEventListener('input', renderGames);
 
         defaultBtn.addEventListener('click', function () {
           games.forEach(function (g) { g.checked = !!DEFAULT_CHECKED[g.id]; });
+          saveState();
           renderGames();
           updateStorage();
         });
 
         uncheckBtn.addEventListener('click', function () {
           games.forEach(function (g) { g.checked = false; });
+          saveState();
           renderGames();
           updateStorage();
         });
@@ -661,8 +1024,34 @@
           });
           nameInput.value = '';
           gbInput.value = '';
+          saveState();
           renderGames();
           updateStorage();
+        });
+
+        // Quick toggle buttons inside the reference table
+        document.querySelectorAll('[data-quick-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var qid = btn.getAttribute('data-quick-id');
+            var target = games.find(function (g) { return g.id === qid; });
+            if (target) {
+              target.checked = !target.checked;
+              saveState();
+              renderGames();
+              updateStorage();
+              document.getElementById('tool-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        copyBtn.addEventListener('click', function () {
+          var lbl = document.getElementById('ps5-copy-label');
+          if (navigator.clipboard && lastReportText) {
+            navigator.clipboard.writeText(lastReportText).then(function () {
+              lbl.textContent = 'Copied HUD Report!';
+              setTimeout(function () { lbl.textContent = 'Copy HUD Report'; }, 2000);
+            });
+          }
         });
 
         renderGames();
