@@ -1,0 +1,2074 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LED Series &amp; Parallel Resistor Calculator | Mohit Tools</title>
+  <meta name="description" content="Free LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
+
+  <!-- Multi-region hreflang tags -->
+  <link rel="alternate" hreflang="en-US" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
+  <link rel="alternate" hreflang="en-CA" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
+  <link rel="alternate" hreflang="en-AU" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
+  <link rel="alternate" hreflang="en-GB" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:title" content="LED Series &amp; Parallel Resistor Calculator | Mohit Tools" />
+  <meta property="og:description" content="Free LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
+  <meta property="og:url" content="https://mohit-tools.com/tools/led-resistor-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="LED Series &amp; Parallel Resistor Calculator | Mohit Tools" />
+  <meta name="twitter:description" content="Free LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+
+  <!-- JSON-LD: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LED Series & Parallel Resistor Calculator",
+    "url": "https://mohit-tools.com/tools/led-resistor-calculator/",
+    "description": "Free LED series & parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check & E12/E24 values for 3.3V, 5V, 12V, 14.4V & 24V.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mohit Tools",
+      "url": "https://mohit-tools.com/"
+    }
+  }
+  </script>
+
+  <!-- JSON-LD: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why shouldn't I use one shared resistor for parallel LEDs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Individual LEDs have slight manufacturing variations in forward voltage (Vf). When wired in parallel behind a single shared resistor, the LED with the lowest Vf hogs disproportionately more current, heats up, drops its Vf further (negative temperature coefficient), and enters thermal runaway until it burns out—cascading excess current into the remaining LEDs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What voltage should I enter for a 12V car or motorcycle LED circuit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Always calculate automotive and motorcycle LEDs using 14.4V rather than 12.0V. While a resting car battery reads roughly 12.6V, a running alternator charges between 14.2V and 14.8V. Sizing resistors for 12.0V can overdrive LEDs by 20% to 60% once the engine starts, dramatically shortening LED lifespan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I choose between 1/4W, 1/2W, and 1W resistors?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Calculate resistor power dissipation using P = I^2 x R, then apply a 2x thermal safety derating factor. If your resistor dissipates up to 0.125W (125 mW), a standard 1/4W (0.25W) resistor is safe. Between 125 mW and 250 mW, upgrade to a 1/2W (0.5W) resistor; above 250 mW, step up to 1W, 2W, or 5W power resistors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I round up to the next higher standard E12/E24 resistor value?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Rounding up to the Safe Next-Higher standard E12 or E24 resistor limits LED current slightly below your target mA, keeping the diode cooler and extending its operating life without noticeable brightness loss. Only choose Nearest Standard if you have verified thermal headroom and voltage tolerance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I power multiple LEDs directly from an ESP32 or Arduino GPIO pin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only if the total current draw stays safely below the microcontroller pin limit—typically 12 mA max per pin on an ESP32 or Raspberry Pi Pico, and 20 mA recommended (40 mA absolute max) on an Arduino Uno or Mega. For multi-LED strips or parallel strings exceeding those limits, drive the array through an NPN transistor or logic-level N-channel MOSFET."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if my supply voltage is lower than the LED forward voltage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If Vs is less than or equal to Vf (for example, driving a 3.2V blue or white LED from a 3.0V coin cell), a passive resistor cannot force current through the diode junction. You must either use a higher supply voltage or switch to an active boost LED driver IC."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .schematic-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .dark .schematic-grid {
+      background-image: radial-gradient(rgba(51, 65, 85, 0.6) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-950 transition-colors duration-150">
+
+  <!-- Sticky Minimalist Navbar (h-14) -->
+  <header class="sticky top-0 z-40 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-300 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+      <a href="https://mohit-tools.com/" class="font-extrabold tracking-tight text-slate-950 dark:text-white text-base sm:text-lg whitespace-nowrap shrink-0 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-amber-400 text-slate-950 border-2 border-black dark:border-amber-300 font-mono text-xs font-bold shadow-[2px_2px_0px_0px_#000000] dark:shadow-none">M</span>
+        <span>mohit-tools.com</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700 dark:text-slate-300">
+        <a href="#calculator" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Calculator</a>
+        <a href="#wiring-diagram" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Wiring Diagram</a>
+        <a href="#lookup-tables" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Lookup Tables</a>
+        <a href="#guide-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Guide</a>
+        <a href="#faq-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">FAQs</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% Browser-Local
+        </span>
+        <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark Theme" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-black bg-white text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-amber-100 active:translate-x-[1px] active:translate-y-[1px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:shadow-none dark:hover:border-amber-400 transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden text-slate-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Hero Header -->
+    <section class="mb-6 sm:mb-8">
+      <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 sm:pl-5 py-0.5">
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span>LED Series &amp; Parallel Resistor Calculator</span>
+          <span class="inline-block text-sm sm:text-lg font-extrabold px-2.5 py-0.5 bg-amber-300 text-slate-950 border-2 border-black rounded-md shadow-[2px_2px_0px_0px_#000000] dark:bg-transparent dark:text-amber-400 dark:border-transparent dark:shadow-none dark:p-0">(with Live Wiring SVG)</span>
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+          Size series, parallel, and balanced multi-string LED arrays instantly with E12/E24 standard resistor rounding, 4-band IEC color codes, SMD EIA markings, thermal wattage derating, and alternator/GPIO safety checks.
+        </p>
+      </div>
+    </section>
+
+    <!-- Calculator Workspace -->
+    <section id="calculator" class="space-y-5">
+      <!-- 6 Quick-Fill Project Presets -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Quick-Fill Project Presets</h2>
+          <span class="text-xs text-slate-500 dark:text-slate-400">1-click engineering baselines</span>
+        </div>
+        <div id="presets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <!-- Populated & wired by JS -->
+        </div>
+      </div>
+
+      <!-- Two-Column Main Console -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: Interactive Inputs (5 cols) -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-4 sm:p-5 space-y-5">
+
+          <!-- 1. Supply Voltage (Vs) -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="input-vs" class="text-sm font-bold text-slate-900 dark:text-slate-100">Supply Voltage (<span class="font-mono">V<sub>s</sub></span>)</label>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Volts DC</span>
+            </div>
+            <div class="relative">
+              <input id="input-vs" type="number" min="0.5" max="120" step="0.1" value="12" class="w-full px-3.5 py-2.5 pr-10 text-base font-mono font-bold tabular-nums rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white focus:border-black dark:focus:border-amber-400 focus:outline-none" />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-500 dark:text-slate-400">V</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Supply voltage presets">
+              <button type="button" data-vs="3.3" class="vs-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">3.3V</button>
+              <button type="button" data-vs="5" class="vs-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">5V</button>
+              <button type="button" data-vs="9" class="vs-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">9V</button>
+              <button type="button" data-vs="12" class="vs-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">12V</button>
+              <button type="button" data-vs="14.4" class="vs-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">14.4V (Auto)</button>
+              <button type="button" data-vs="24" class="vs-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">24V</button>
+            </div>
+          </div>
+
+          <!-- 2. Power Source / Safety Profile -->
+          <div>
+            <label for="select-profile" class="block text-sm font-bold text-slate-900 dark:text-slate-100 mb-1.5">Power Source / Safety Profile</label>
+            <select id="select-profile" class="w-full px-3 py-2.5 text-xs sm:text-sm font-semibold rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white focus:border-black dark:focus:border-amber-400 focus:outline-none">
+              <option value="regulated">Regulated DC Power Supply</option>
+              <option value="automotive">12V Vehicle Alternator (14.4V Ripple Check)</option>
+              <option value="esp32">ESP32 / Pico GPIO Pin (12mA Max/Pin)</option>
+              <option value="arduino">Arduino Uno / Mega Pin (20mA Max/Pin)</option>
+            </select>
+          </div>
+
+          <!-- 3. LED Forward Voltage (Vf) -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="input-vf" class="text-sm font-bold text-slate-900 dark:text-slate-100">LED Forward Voltage (<span class="font-mono">V<sub>f</sub></span>)</label>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Per Diode</span>
+            </div>
+            <div class="relative">
+              <input id="input-vf" type="number" min="0.5" max="40" step="0.05" value="3.2" class="w-full px-3.5 py-2.5 pr-10 text-base font-mono font-bold tabular-nums rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white focus:border-black dark:focus:border-amber-400 focus:outline-none" />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-500 dark:text-slate-400">V</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="LED color presets">
+              <button type="button" data-vf="1.5" data-color="IR" class="vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md border transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-950 border border-black/30"></span>IR (1.5V)
+              </button>
+              <button type="button" data-vf="2.0" data-color="Red" class="vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md border transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 border border-black/30"></span>Red (2.0V)
+              </button>
+              <button type="button" data-vf="2.1" data-color="Yellow" class="vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md border transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-black/30"></span>Yellow (2.1V)
+              </button>
+              <button type="button" data-vf="3.2" data-color="Green" class="vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md border transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-black/30"></span>Green (3.2V)
+              </button>
+              <button type="button" data-vf="3.2" data-color="Blue" class="vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md border transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500 border border-black/30"></span>Blue (3.2V)
+              </button>
+              <button type="button" data-vf="3.2" data-color="White" class="vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md border transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-100 border border-slate-500"></span>White (3.2V)
+              </button>
+              <button type="button" data-vf="3.4" data-color="UV" class="vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md border transition-all">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-600 border border-black/30"></span>UV (3.4V)
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. LED Forward Current (If) -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="input-if" class="text-sm font-bold text-slate-900 dark:text-slate-100">Target Forward Current (<span class="font-mono">I<sub>f</sub></span>)</label>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">mA / String</span>
+            </div>
+            <div class="relative">
+              <input id="input-if" type="number" min="1" max="1500" step="1" value="20" class="w-full px-3.5 py-2.5 pr-12 text-base font-mono font-bold tabular-nums rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white focus:border-black dark:focus:border-amber-400 focus:outline-none" />
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold text-slate-500 dark:text-slate-400">mA</span>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="LED current presets">
+              <button type="button" data-if="5" class="if-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">5 mA</button>
+              <button type="button" data-if="10" class="if-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">10 mA</button>
+              <button type="button" data-if="15" class="if-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">15 mA</button>
+              <button type="button" data-if="20" class="if-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">20 mA (Std)</button>
+              <button type="button" data-if="350" class="if-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">350 mA (1W)</button>
+            </div>
+          </div>
+
+          <!-- 5. Total Number of LEDs (N) -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="input-n" class="text-sm font-bold text-slate-900 dark:text-slate-100">Total Number of LEDs (<span class="font-mono">N</span>)</label>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">1 – 100</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-n-dec" type="button" aria-label="Decrease total LEDs" class="w-11 h-11 flex items-center justify-center rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 font-mono text-lg font-extrabold hover:border-black dark:hover:border-amber-400 transition-colors">-</button>
+              <input id="input-n" type="number" min="1" max="100" step="1" value="6" class="flex-1 px-3.5 py-2.5 text-center text-base font-mono font-bold tabular-nums rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white focus:border-black dark:focus:border-amber-400 focus:outline-none" />
+              <button id="btn-n-inc" type="button" aria-label="Increase total LEDs" class="w-11 h-11 flex items-center justify-center rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 font-mono text-lg font-extrabold hover:border-black dark:hover:border-amber-400 transition-colors">+</button>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="LED quantity presets">
+              <button type="button" data-n="1" class="n-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">1</button>
+              <button type="button" data-n="3" class="n-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">3</button>
+              <button type="button" data-n="5" class="n-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">5</button>
+              <button type="button" data-n="6" class="n-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">6</button>
+              <button type="button" data-n="12" class="n-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">12</button>
+              <button type="button" data-n="24" class="n-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md border transition-all">24</button>
+            </div>
+          </div>
+
+          <!-- 6. Wiring Topology Mode -->
+          <div>
+            <span class="block text-sm font-bold text-slate-900 dark:text-slate-100 mb-1.5">Wiring Topology Mode</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5" role="group" aria-label="Wiring topology mode">
+              <button type="button" data-mode="auto" class="mode-btn px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">Auto-Optimal (Series-Parallel)</button>
+              <button type="button" data-mode="parallel" class="mode-btn px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">All Parallel (1 Resistor/LED)</button>
+              <button type="button" data-mode="custom" class="mode-btn px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">Custom LEDs / String</button>
+            </div>
+
+            <!-- Custom LEDs per String Stepper -->
+            <div id="custom-string-wrapper" class="hidden mt-3 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="input-custom-k" class="text-xs font-bold text-slate-800 dark:text-slate-200">LEDs per Series String</label>
+                <span id="custom-max-hint" class="text-xs font-mono text-slate-500 dark:text-slate-400">Max passive: 3</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="btn-k-dec" type="button" aria-label="Decrease LEDs per string" class="w-9 h-9 flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold">-</button>
+                <input id="input-custom-k" type="number" min="1" max="100" step="1" value="3" class="flex-1 px-3 py-1.5 text-center text-sm font-mono font-bold tabular-nums rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-slate-950 dark:text-white" />
+                <button id="btn-k-inc" type="button" aria-label="Increase LEDs per string" class="w-9 h-9 flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Standard Resistor Series & Rounding -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Resistor Series</span>
+              <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Resistor series">
+                <button type="button" data-series="E12" class="series-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">E12 (10%)</button>
+                <button type="button" data-series="E24" class="series-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">E24 (5%)</button>
+              </div>
+            </div>
+            <div>
+              <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Rounding Rule</span>
+              <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Resistor rounding mode">
+                <button type="button" data-round="higher" class="round-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">Safe Higher Ω</button>
+                <button type="button" data-round="nearest" class="round-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">Nearest Std Ω</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Engineering Dashboard (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Action Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-copy-url" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-extrabold rounded-lg border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-amber-300 active:translate-x-[1px] active:translate-y-[1px] dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:shadow-none transition-all whitespace-nowrap">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span id="copy-url-text">Copy Shareable URL</span>
+              </button>
+              <button id="btn-copy-bom" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-all whitespace-nowrap">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+                <span id="copy-bom-text">Copy Parts BOM</span>
+              </button>
+              <button id="btn-download-svg" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-all whitespace-nowrap">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Download SVG</span>
+              </button>
+            </div>
+            <button id="btn-reset" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap">
+              Reset
+            </button>
+          </div>
+
+          <!-- Dynamic Alerts Container -->
+          <div id="alerts-container" class="space-y-2.5" aria-live="polite"></div>
+
+          <!-- Primary Hero Result Card -->
+          <div id="primary-result-card" class="rounded-xl border-2 border-black bg-amber-50/85 shadow-[2px_2px_0px_0px_#000000] dark:bg-slate-900 dark:border-slate-700 dark:shadow-sm p-5">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-amber-400">Recommended Standard Resistor</p>
+                <div class="mt-1 flex flex-wrap items-baseline gap-3">
+                  <span id="hero-resistor-val" class="text-3xl sm:text-4xl font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">120 Ω</span>
+                  <span id="hero-resistor-qty" class="text-sm font-mono font-bold px-2.5 py-0.5 rounded-md bg-amber-300 text-slate-950 border-2 border-black dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/40">× 2 pcs</span>
+                  <span id="hero-resistor-watt" class="text-sm font-mono font-bold px-2.5 py-0.5 rounded-md bg-white text-slate-950 border border-slate-400 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700">1/4W (0.25W)</span>
+                </div>
+                <p id="hero-exact-sub" class="mt-1.5 text-xs font-mono text-slate-700 dark:text-slate-400 tabular-nums">Exact calculated: 120.0 Ω · E12 (10%) · Safe next-higher</p>
+              </div>
+              <div class="text-right">
+                <span id="hero-efficiency-badge" class="inline-block text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700 tabular-nums">80.0% Efficiency</span>
+              </div>
+            </div>
+
+            <!-- Remainder String Breakdown (Shown only when N % k !== 0) -->
+            <div id="remainder-box" class="hidden mt-4 p-3.5 rounded-lg bg-white dark:bg-slate-950 border-2 border-black dark:border-amber-400/50">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex-1 min-w-0">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400">Remainder String Resistor Required</span>
+                  <p id="remainder-desc" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">To keep brightness uniform across all LEDs, wire the shorter remainder string with its own resistor:</p>
+                </div>
+                <div class="sm:text-right font-mono tabular-nums shrink-0">
+                  <span id="rem-resistor-val" class="text-xl font-extrabold text-slate-950 dark:text-white">330 Ω</span>
+                  <span id="rem-resistor-meta" class="block text-xs text-slate-600 dark:text-slate-400">× 1 pc · 1/4W · 18.2 mA</span>
+                </div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
+                <span id="rem-bands-text">Bands: Orange · Orange · Brown · Silver</span>
+                <span id="rem-smd-text">SMD: 331 / 3300</span>
+              </div>
+            </div>
+
+            <!-- Dual Physical Resistor Preview: 4-Band SVG + SMD Chip Badge -->
+            <div id="physical-preview-grid" class="mt-4 pt-4 border-t border-amber-300/70 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- 4-Band Through-Hole Resistor SVG -->
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">4-Band Through-Hole (IEC 60062)</span>
+                  <span id="band-series-label" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">±10%</span>
+                </div>
+                <svg id="resistor-4band-svg" viewBox="0 0 260 58" class="w-full h-14" role="img" aria-label="4-band resistor color code preview">
+                  <!-- Leads -->
+                  <line x1="8" y1="29" x2="252" y2="29" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Resistor Ceramic Body -->
+                  <path d="M52,15 C52,11 58,10 66,11 L82,13 L178,13 L194,11 C202,10 208,11 208,15 L208,43 C208,47 202,48 194,47 L178,45 L82,45 L66,47 C58,48 52,47 52,43 Z" fill="#f3e2b3" stroke="#92400e" stroke-width="1.5"/>
+                  <!-- 4 Color Bands -->
+                  <rect id="band-1" x="76" y="13" width="14" height="32" rx="1" fill="#78350f"/>
+                  <rect id="band-2" x="104" y="13" width="14" height="32" rx="1" fill="#dc2626"/>
+                  <rect id="band-3" x="132" y="13" width="14" height="32" rx="1" fill="#78350f"/>
+                  <rect id="band-4" x="176" y="13" width="12" height="32" rx="1" fill="#cbd5e1"/>
+                </svg>
+                <p id="band-names-text" class="mt-1 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 text-center">Brown · Red · Brown · Silver</p>
+              </div>
+
+              <!-- SMD Chip Marking Badge -->
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">SMD Chip Marking (EIA)</span>
+                  <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0603 / 0805 / 1206</span>
+                </div>
+                <div class="flex items-center justify-center gap-4 my-1">
+                  <!-- Realistic SMD 3-Digit Chip -->
+                  <div class="flex items-center rounded border border-slate-400 dark:border-slate-600 overflow-hidden shadow-sm">
+                    <span class="w-3 h-9 bg-slate-300 dark:bg-slate-400 border-r border-slate-400"></span>
+                    <span id="smd-3digit" class="px-3.5 h-9 flex items-center justify-center bg-slate-900 text-white font-mono font-bold text-sm tracking-wider">121</span>
+                    <span class="w-3 h-9 bg-slate-300 dark:bg-slate-400 border-l border-slate-400"></span>
+                  </div>
+                  <!-- Realistic SMD 4-Digit Chip -->
+                  <div class="flex items-center rounded border border-slate-400 dark:border-slate-600 overflow-hidden shadow-sm">
+                    <span class="w-3 h-9 bg-slate-300 dark:bg-slate-400 border-r border-slate-400"></span>
+                    <span id="smd-4digit" class="px-3.5 h-9 flex items-center justify-center bg-slate-900 text-white font-mono font-bold text-sm tracking-wider">1200</span>
+                    <span class="w-3 h-9 bg-slate-300 dark:bg-slate-400 border-l border-slate-400"></span>
+                  </div>
+                </div>
+                <p id="smd-caption" class="mt-1 text-xs font-mono text-slate-600 dark:text-slate-400 text-center">3-Digit (5%) &amp; 4-Digit (1%)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Equipment Summary Sub-Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-500 rounded-xl shadow-sm p-3.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Array Topology</p>
+              <p id="kpi-topology" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">3S × 2P</p>
+              <p id="kpi-topology-sub" class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">2 strings · 6 LEDs</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-emerald-500 rounded-xl shadow-sm p-3.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Actual LED Current</p>
+              <p id="kpi-current" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">20.0 mA</p>
+              <p id="kpi-current-sub" class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Target: 20 mA</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-rose-500 rounded-xl shadow-sm p-3.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Resistor Heat</p>
+              <p id="kpi-heat" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">48.0 mW</p>
+              <p id="kpi-heat-sub" class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Per resistor (1/4W)</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-blue-500 rounded-xl shadow-sm p-3.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Supply Draw</p>
+              <p id="kpi-draw" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">40.0 mA</p>
+              <p id="kpi-draw-sub" class="mt-0.5 text-xs font-mono text-slate-600 dark:text-slate-400 tabular-nums">0.48 W total</p>
+            </div>
+          </div>
+
+          <!-- Live Dynamic SVG Wiring Schematic -->
+          <div id="wiring-diagram" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-extrabold text-slate-950 dark:text-white">Live Wiring Schematic</h2>
+                <p id="schematic-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Anode (+) connects toward +Vs via current-limiting resistor; Cathode (-) connects toward GND</p>
+              </div>
+              <span id="schematic-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">2 Parallel Branches</span>
+            </div>
+            <div class="p-3 sm:p-4 schematic-grid overflow-x-auto">
+              <svg id="wiring-svg" viewBox="0 0 740 220" class="w-full min-w-[540px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dynamic LED Series and Parallel Wiring Diagram">
+                <!-- Populated dynamically by JS -->
+              </svg>
+            </div>
+          </div>
+
+          <!-- Internal Cross-Tool Funnel Card (Emerald Tactile CTA) -->
+          <div class="rounded-xl border-2 border-black dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 shadow-[2px_2px_0px_0px_#000000] dark:shadow-sm p-4 sm:p-5 space-y-3.5">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-950 dark:text-emerald-300">Verify Resistors in Your Parts Bin</h2>
+              <p class="mt-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">Check physical color stripes or tiny surface-mount markings before soldering your array.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a href="https://mohit-tools.com/tools/resistor-decoder/" class="inline-flex items-center justify-center text-center px-3.5 py-2.5 text-xs font-extrabold rounded-lg border-2 border-black bg-emerald-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-emerald-300 dark:border-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:shadow-none transition-all">
+                Read Physical Color Bands &rarr; Resistor Color Code Decoder
+              </a>
+              <a href="https://mohit-tools.com/tools/smd-decoder/" class="inline-flex items-center justify-center text-center px-3.5 py-2.5 text-xs font-extrabold rounded-lg border-2 border-black bg-white text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-emerald-100 dark:border-emerald-600 dark:bg-slate-900 dark:text-emerald-300 dark:shadow-none transition-all">
+                Decode Chip Markings &rarr; SMD Resistor Code Decoder
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Educational Guide & Quick-Reference Tables -->
+    <section id="guide-section" class="mt-12 sm:mt-16 max-w-4xl mx-auto">
+      <article class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-6 sm:p-10 space-y-12">
+        <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">Engineering Guide: How to Size LED Series &amp; Parallel Resistors Safely</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Unlike incandescent bulbs, Light Emitting Diodes (LEDs) are current-driven semiconductors with an exponential voltage-current curve. Without a series current-limiting resistor or constant-current driver, even a 0.3V voltage rise above <span class="font-mono">V<sub>f</sub></span> causes current to spike uncontrollably and burn out the diode junction.
+          </p>
+        </header>
+
+        <!-- Section 01 -->
+        <section class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">01</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Ohm's Law for LEDs: Exact Sizing Formulas</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            A series resistor absorbs the excess voltage difference between your DC power supply (<span class="font-mono">V<sub>s</sub></span>) and the combined forward voltage drop of all LEDs in that branch (<span class="font-mono">k &times; V<sub>f</sub></span>). Because current stays identical everywhere in a series loop, Ohm's Law determines the exact resistance needed to lock current at your target <span class="font-mono">I<sub>f</sub></span>.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-amber-400">Single LED Resistor</p>
+              <p class="mt-1.5 font-mono text-base font-bold text-slate-950 dark:text-white">R = (V<sub>s</sub> &minus; V<sub>f</sub>) / I<sub>f</sub></p>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Convert mA to Amps (<span class="font-mono">20 mA = 0.020 A</span>). Example: <span class="font-mono">(5V &minus; 2.0V) / 0.02A = 150 &Omega;</span>.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-amber-400">Series String Resistor (k LEDs)</p>
+              <p class="mt-1.5 font-mono text-base font-bold text-slate-950 dark:text-white">R = (V<sub>s</sub> &minus; k &middot; V<sub>f</sub>) / I<sub>f</sub></p>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Always keep at least <span class="font-mono">12%</span> or <span class="font-mono">0.8V</span> resistor headroom so supply ripple doesn't shift brightness.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-amber-400">Balanced Remainder String</p>
+              <p class="mt-1.5 font-mono text-base font-bold text-slate-950 dark:text-white">R<sub>rem</sub> = (V<sub>s</sub> &minus; r &middot; V<sub>f</sub>) / I<sub>f</sub></p>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">When <span class="font-mono">N</span> LEDs leave a shorter remainder string (<span class="font-mono">r = N mod k</span>), size its resistor higher so current stays matched.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-amber-400">2x Resistor Power Derating</p>
+              <p class="mt-1.5 font-mono text-base font-bold text-slate-950 dark:text-white">P<sub>rated</sub> &ge; 2 &times; (I<sub>actual</sub><sup>2</sup> &middot; R<sub>std</sub>)</p>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">Running a 1/4W (250 mW) resistor above 125 mW can exceed 100&deg;C in tight enclosures; double the calculated heat for safety.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 02 -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">02</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Series vs. Parallel vs. Series-Parallel Arrays (Why Shared Resistors Fail)</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Wiring LEDs in <strong>series</strong> is the most power-efficient topology whenever your supply voltage exceeds multiple <span class="font-mono">V<sub>f</sub></span> drops. Three white 3.2V LEDs in series on a 12V rail drop 9.6V across light emission and waste only 2.4V (20%) across a single resistor—drawing just 20 mA total instead of 60 mA.
+          </p>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            A frequent beginner mistake is wiring multiple bare LEDs directly in <strong>parallel behind a single shared resistor</strong> to save parts. Because LEDs from the same batch still vary in forward voltage by &plusmn;0.1V to &plusmn;0.25V, the lowest-<span class="font-mono">V<sub>f</sub></span> diode pulls most of the current. As that diode heats up, its forward voltage drops even further (negative temperature coefficient), causing <strong>current hogging and thermal runaway</strong>. Once that LED fails open, the entire current floods the remaining branches in a chain reaction. Giving <em>every parallel branch its own dedicated series resistor</em> completely prevents current hogging.
+          </p>
+        </section>
+
+        <!-- Section 03 -->
+        <section class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">03</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Typical LED Forward Voltage (V<sub>f</sub>) &amp; Current Reference Table</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            Semiconductor bandgap chemistry dictates forward voltage. Older red and amber GaAsP/AlGaInP dies drop around 1.8V–2.2V, while modern InGaN blue, emerald green, and phosphor-white LEDs drop 3.0V–3.4V.
+          </p>
+          <!-- Desktop Table -->
+          <div class="hidden sm:block overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b-2 border-black dark:border-slate-700">
+                  <th class="py-2.5 px-3 font-extrabold">LED Color / Type</th>
+                  <th class="py-2.5 px-3 font-extrabold">Wavelength</th>
+                  <th class="py-2.5 px-3 font-extrabold">Typical V<sub>f</sub></th>
+                  <th class="py-2.5 px-3 font-extrabold">Standard I<sub>f</sub></th>
+                  <th class="py-2.5 px-3 font-extrabold">Common Use</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-xs">
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">Infrared (IR)</td>
+                  <td class="py-2.5 px-3">850–940 nm</td>
+                  <td class="py-2.5 px-3">1.2V – 1.6V</td>
+                  <td class="py-2.5 px-3">20 – 50 mA</td>
+                  <td class="py-2.5 px-3 font-sans">Remotes, night-vision CCTV</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">Standard Red</td>
+                  <td class="py-2.5 px-3">620–635 nm</td>
+                  <td class="py-2.5 px-3">1.8V – 2.2V</td>
+                  <td class="py-2.5 px-3">15 – 20 mA</td>
+                  <td class="py-2.5 px-3 font-sans">Taillights, power indicators</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">Amber / Yellow</td>
+                  <td class="py-2.5 px-3">585–595 nm</td>
+                  <td class="py-2.5 px-3">2.0V – 2.2V</td>
+                  <td class="py-2.5 px-3">15 – 20 mA</td>
+                  <td class="py-2.5 px-3 font-sans">Turn signals, gauge accents</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">Emerald Green (InGaN)</td>
+                  <td class="py-2.5 px-3">515–530 nm</td>
+                  <td class="py-2.5 px-3">3.0V – 3.4V</td>
+                  <td class="py-2.5 px-3">10 – 20 mA</td>
+                  <td class="py-2.5 px-3 font-sans">ESP32/status high-brightness</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">Blue</td>
+                  <td class="py-2.5 px-3">460–475 nm</td>
+                  <td class="py-2.5 px-3">3.0V – 3.4V</td>
+                  <td class="py-2.5 px-3">15 – 20 mA</td>
+                  <td class="py-2.5 px-3 font-sans">Backlights, PC case lighting</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">Cool / Warm White</td>
+                  <td class="py-2.5 px-3">Phosphor</td>
+                  <td class="py-2.5 px-3">3.0V – 3.4V</td>
+                  <td class="py-2.5 px-3">20 mA</td>
+                  <td class="py-2.5 px-3 font-sans">Cabin, desk &amp; marine task light</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">Ultraviolet (UV)</td>
+                  <td class="py-2.5 px-3">365–405 nm</td>
+                  <td class="py-2.5 px-3">3.2V – 3.8V</td>
+                  <td class="py-2.5 px-3">20 mA</td>
+                  <td class="py-2.5 px-3 font-sans">Resin curing, fluorescence</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">1W High-Power Star</td>
+                  <td class="py-2.5 px-3">Various</td>
+                  <td class="py-2.5 px-3">3.2V – 3.6V</td>
+                  <td class="py-2.5 px-3">350 mA</td>
+                  <td class="py-2.5 px-3 font-sans">Spotlights (requires heatsink)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Mobile Stacked Cards -->
+          <div class="sm:hidden grid grid-cols-1 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Infrared (IR)</span><span class="text-slate-500">850–940 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">1.2–1.6V</span><span>20–50 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Standard Red</span><span class="text-slate-500">620–635 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">1.8–2.2V</span><span>15–20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Amber / Yellow</span><span class="text-slate-500">585–595 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">2.0–2.2V</span><span>15–20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Emerald Green / Blue / White</span><span class="text-slate-500">InGaN / Phosphor</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.0–3.4V</span><span>10–20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Ultraviolet (UV)</span><span class="text-slate-500">365–405 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.2–3.8V</span><span>20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">1W High-Power Star</span><span class="text-slate-500">Heatsink Req.</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.2–3.6V</span><span>350 mA</span></div></div>
+          </div>
+        </section>
+
+        <!-- Section 04: Ready-to-Use Lookup Table -->
+        <section id="lookup-tables" class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">04</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Ready-to-Use Resistor Lookup Table (3.3V ESP32, 5V Arduino, 12V/14.4V Auto &amp; 24V)</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            Values below assume safe next-higher E12/E24 rounding with 2x thermal wattage derating for typical <span class="font-mono">20 mA</span> (or <span class="font-mono">10 mA</span> on 3.3V GPIO) standard indicator LEDs.
+          </p>
+          <div class="overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b-2 border-black dark:border-slate-700">
+                  <th class="py-2.5 px-3 font-extrabold">Supply Rail</th>
+                  <th class="py-2.5 px-3 font-extrabold">LED Color (V<sub>f</sub>)</th>
+                  <th class="py-2.5 px-3 font-extrabold">LEDs / String</th>
+                  <th class="py-2.5 px-3 font-extrabold">E12 Value</th>
+                  <th class="py-2.5 px-3 font-extrabold">E24 Value</th>
+                  <th class="py-2.5 px-3 font-extrabold">Min Wattage</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-xs">
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">3.3V ESP32 (10 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
+                  <td class="py-2.5 px-3">1</td>
+                  <td class="py-2.5 px-3 font-bold">150 &Omega;</td>
+                  <td class="py-2.5 px-3">130 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">3.3V ESP32 (10 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">Blue/White (3.2V)</td>
+                  <td class="py-2.5 px-3">1</td>
+                  <td class="py-2.5 px-3 font-bold">10 &Omega;</td>
+                  <td class="py-2.5 px-3">10 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">5V Arduino / USB (20 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
+                  <td class="py-2.5 px-3">1</td>
+                  <td class="py-2.5 px-3 font-bold">150 &Omega;</td>
+                  <td class="py-2.5 px-3">150 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">5V Arduino / USB (20 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">Blue/White (3.2V)</td>
+                  <td class="py-2.5 px-3">1</td>
+                  <td class="py-2.5 px-3 font-bold">100 &Omega;</td>
+                  <td class="py-2.5 px-3">91 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">12V Regulated (20 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">White/Blue (3.2V)</td>
+                  <td class="py-2.5 px-3">3 in series</td>
+                  <td class="py-2.5 px-3 font-bold">120 &Omega;</td>
+                  <td class="py-2.5 px-3">120 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">12V Regulated (20 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
+                  <td class="py-2.5 px-3">1 (Single)</td>
+                  <td class="py-2.5 px-3 font-bold">560 &Omega;</td>
+                  <td class="py-2.5 px-3">510 &Omega;</td>
+                  <td class="py-2.5 px-3 text-amber-700 dark:text-amber-400 font-bold">1/2W (0.5W)</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">14.4V Automotive (20 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
+                  <td class="py-2.5 px-3">6 in series</td>
+                  <td class="py-2.5 px-3 font-bold">120 &Omega;</td>
+                  <td class="py-2.5 px-3">120 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+                <tr class="bg-slate-50 dark:bg-slate-950">
+                  <td class="py-2.5 px-3 font-sans font-bold">14.4V Automotive (20 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">White/Blue (3.2V)</td>
+                  <td class="py-2.5 px-3">3 in series</td>
+                  <td class="py-2.5 px-3 font-bold">270 &Omega;</td>
+                  <td class="py-2.5 px-3">240 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+                <tr class="bg-white dark:bg-slate-900">
+                  <td class="py-2.5 px-3 font-sans font-bold">24V Truck / Marine (20 mA)</td>
+                  <td class="py-2.5 px-3 font-sans">White/Blue (3.2V)</td>
+                  <td class="py-2.5 px-3">6 in series</td>
+                  <td class="py-2.5 px-3 font-bold">270 &Omega;</td>
+                  <td class="py-2.5 px-3">240 &Omega;</td>
+                  <td class="py-2.5 px-3">1/4W (0.25W)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 05 -->
+        <section class="space-y-3">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">05</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Automotive &amp; Motorcycle 12V vs. 14.4V Alternator Voltage Warning</h3>
+          </div>
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            A car or motorcycle electrical system is only 12V on paper. A healthy resting lead-acid battery sits at 12.6V, and the moment the engine starts, the alternator regulator pushes bus voltage up to <strong>14.2V–14.8V</strong> to recharge the battery. Consider a string of three 3.2V white LEDs (<span class="font-mono">9.6V</span> drop) sized with a <span class="font-mono">120 &Omega;</span> resistor for 12.0V at 20 mA: as soon as the alternator engages at 14.4V, the voltage across that resistor doubles from 2.4V to 4.8V—immediately doubling LED current to <strong>40 mA</strong> and quadrupling resistor heat dissipation! Always select the <em>12V Vehicle Alternator</em> profile and size for 14.4V (or 28.8V on 24V heavy diesel trucks).
+          </p>
+        </section>
+
+        <!-- Section 06 -->
+        <section class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">06</span>
+            <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">5 Common LED Wiring Mistakes to Avoid</h3>
+          </div>
+          <div class="grid grid-cols-1 gap-3">
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 text-slate-950 border-2 border-black font-mono text-xs font-extrabold shrink-0">1</span>
+              <p class="text-sm text-slate-700 dark:text-slate-300"><strong>Ignoring 1/4W resistor thermal limits:</strong> Dropping 12V or 24V across a single LED with one resistor turns up to 85% of input energy into heat. Anything above 125 mW requires upgrading to a 1/2W or 1W resistor.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 text-slate-950 border-2 border-black font-mono text-xs font-extrabold shrink-0">2</span>
+              <p class="text-sm text-slate-700 dark:text-slate-300"><strong>Overloading microcontroller GPIO pins:</strong> An ESP32 pin is rated for ~12 mA max; driving three parallel 20 mA branches directly from one pin pulls 60 mA and can permanently damage the MCU silicon.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 text-slate-950 border-2 border-black font-mono text-xs font-extrabold shrink-0">3</span>
+              <p class="text-sm text-slate-700 dark:text-slate-300"><strong>Leaving almost zero resistor headroom:</strong> Putting 4 white LEDs (<span class="font-mono">12.8V</span>) or 6 red LEDs (<span class="font-mono">12.0V</span>) directly on a 12.0V supply leaves zero voltage margin for the resistor to regulate current.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 text-slate-950 border-2 border-black font-mono text-xs font-extrabold shrink-0">4</span>
+              <p class="text-sm text-slate-700 dark:text-slate-300"><strong>Reversing LED polarity on high-voltage rails:</strong> Most LEDs only survive ~5V of reverse breakdown voltage. Always match the longer Anode (+) leg / flat Cathode (-) rim with the schematic.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 text-slate-950 border-2 border-black font-mono text-xs font-extrabold shrink-0">5</span>
+              <p class="text-sm text-slate-700 dark:text-slate-300"><strong>Mixing LED colors inside the same parallel bank without separate resistors:</strong> A 2.0V Red LED and a 3.2V Blue LED wired in parallel share the lower 2.0V clamp, leaving the Blue LED completely dark.</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <!-- 6-Question FAQ Accordion -->
+    <section id="faq-section" class="mt-10 max-w-4xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white mb-5">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950" open>
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>Why shouldn't I use one shared resistor for parallel LEDs?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Individual LEDs have slight manufacturing variations in forward voltage (V<sub>f</sub>). When wired in parallel behind a single shared resistor, the LED with the lowest V<sub>f</sub> hogs disproportionately more current, heats up, drops its V<sub>f</sub> further (negative temperature coefficient), and enters thermal runaway until it burns out—cascading excess current into the remaining LEDs.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>What voltage should I enter for a 12V car or motorcycle LED circuit?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Always calculate automotive and motorcycle LEDs using 14.4V rather than 12.0V. While a resting car battery reads roughly 12.6V, a running alternator charges between 14.2V and 14.8V. Sizing resistors for 12.0V can overdrive LEDs by 20% to 60% once the engine starts, dramatically shortening LED lifespan.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>How do I choose between 1/4W, 1/2W, and 1W resistors?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Calculate resistor power dissipation using P = I<sup>2</sup> &times; R, then apply a 2&times; thermal safety derating factor. If your resistor dissipates up to 0.125W (125 mW), a standard 1/4W (0.25W) resistor is safe. Between 125 mW and 250 mW, upgrade to a 1/2W (0.5W) resistor; above 250 mW, step up to 1W, 2W, or 5W power resistors.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>Should I round up to the next higher standard E12/E24 resistor value?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Yes. Rounding up to the Safe Next-Higher standard E12 or E24 resistor limits LED current slightly below your target mA, keeping the diode cooler and extending its operating life without noticeable brightness loss. Only choose Nearest Standard if you have verified thermal headroom and voltage tolerance.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>Can I power multiple LEDs directly from an ESP32 or Arduino GPIO pin?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              Only if the total current draw stays safely below the microcontroller pin limit—typically 12 mA max per pin on an ESP32 or Raspberry Pi Pico, and 20 mA recommended (40 mA absolute max) on an Arduino Uno or Mega. For multi-LED strips or parallel strings exceeding those limits, drive the array through an NPN transistor or logic-level N-channel MOSFET.
+            </div>
+          </details>
+
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>What happens if my supply voltage is lower than the LED forward voltage?</span>
+              <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              If V<sub>s</sub> is less than or equal to V<sub>f</sub> (for example, driving a 3.2V blue or white LED from a 3.0V coin cell), a passive resistor cannot force current through the diode junction. You must either use a higher supply voltage or switch to an active boost LED driver IC.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-14 border-t border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+            <a href="https://mohit-tools.com/" class="hover:text-slate-950 dark:hover:text-amber-400">Home</a>
+            <a href="https://mohit-tools.com/privacy-policy/" class="hover:text-slate-950 dark:hover:text-amber-400">Privacy Policy</a>
+            <a href="https://mohit-tools.com/tools/resistor-decoder/" class="hover:text-slate-950 dark:hover:text-amber-400">Resistor Color Code Decoder</a>
+            <a href="https://mohit-tools.com/tools/smd-decoder/" class="hover:text-slate-950 dark:hover:text-amber-400">SMD Resistor Decoder</a>
+            <a href="https://mohit-tools.com/tools/off-grid-solar-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400">Off-Grid Solar Calculator</a>
+            <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400">AWG Wire Gauge Calculator</a>
+            <a href="#guide-section" class="hover:text-slate-950 dark:hover:text-amber-400">Sizing Guide</a>
+            <a href="#faq-section" class="hover:text-slate-950 dark:hover:text-amber-400">FAQs</a>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-2xl">
+            Educational Disclaimer: Calculations follow standard Ohm's Law and IEC 60062 E12/E24 tolerances for informational and prototyping purposes. Always verify LED datasheet thermal limits, supply ripple, and fuse protection before deploying high-current or automotive lighting circuits.
+          </p>
+        </div>
+
+        <a href="https://www.buymeacoffee.com/crushedcorsair" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-extrabold rounded-lg border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-amber-300 transition-all whitespace-nowrap shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+          <span>Buy Me a Coffee</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // === PURE CALCULATION ENGINE START ===
+      const E12_BASE = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+      const E24_BASE = [
+        1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0,
+        3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1
+      ];
+
+      function buildStandardValues(seriesType) {
+        const base = seriesType === 'E24' ? E24_BASE : E12_BASE;
+        const values = [];
+        for (let exp = -1; exp <= 6; exp++) {
+          const mult = Math.pow(10, exp);
+          for (let i = 0; i < base.length; i++) {
+            const val = Number((base[i] * mult).toPrecision(4));
+            values.push(val);
+          }
+        }
+        values.push(10000000);
+        return values;
+      }
+
+      const E12_VALUES = buildStandardValues('E12');
+      const E24_VALUES = buildStandardValues('E24');
+
+      function findStandardResistor(exactOhms, seriesType, roundingMode) {
+        const table = seriesType === 'E24' ? E24_VALUES : E12_VALUES;
+        if (!Number.isFinite(exactOhms) || exactOhms <= 0) {
+          return table[0];
+        }
+        const safeExact = Number(exactOhms.toPrecision(7));
+        if (roundingMode === 'nearest') {
+          let best = table[0];
+          let minDiff = Math.abs(table[0] - safeExact);
+          for (let i = 1; i < table.length; i++) {
+            const diff = Math.abs(table[i] - safeExact);
+            if (diff < minDiff - 1e-9 || (Math.abs(diff - minDiff) <= 1e-9 && table[i] > best)) {
+              minDiff = diff;
+              best = table[i];
+            }
+          }
+          return best;
+        }
+        // Safe next-higher standard value
+        for (let i = 0; i < table.length; i++) {
+          if (table[i] >= safeExact * (1 - 1e-7)) {
+            return table[i];
+          }
+        }
+        return table[table.length - 1];
+      }
+
+      function formatOhms(ohms) {
+        if (!Number.isFinite(ohms) || ohms <= 0) return '—';
+        if (ohms >= 1000000) {
+          const m = ohms / 1000000;
+          return (Number.isInteger(m) ? m.toString() : m.toFixed(2).replace(/\.?0+$/, '')) + ' MΩ';
+        }
+        if (ohms >= 1000) {
+          const k = ohms / 1000;
+          return (Number.isInteger(k) ? k.toString() : k.toFixed(2).replace(/\.?0+$/, '')) + ' kΩ';
+        }
+        if (ohms < 10) {
+          return Number(ohms.toFixed(2)).toString() + ' Ω';
+        }
+        return Number(ohms.toFixed(1)).toString() + ' Ω';
+      }
+
+      function getRecommendedWattage(pWatts) {
+        const derated = pWatts * 2;
+        if (derated <= 0.25) return { label: '1/4W (0.25W)', short: '1/4W', watts: 0.25 };
+        if (derated <= 0.5) return { label: '1/2W (0.5W)', short: '1/2W', watts: 0.5 };
+        if (derated <= 1.0) return { label: '1W', short: '1W', watts: 1.0 };
+        if (derated <= 2.0) return { label: '2W', short: '2W', watts: 2.0 };
+        if (derated <= 5.0) return { label: '5W', short: '5W', watts: 5.0 };
+        return { label: '10W+ Power', short: '10W+', watts: 10.0 };
+      }
+
+      const BAND_DIGIT_COLORS = [
+        { name: 'Black', hex: '#18181b' },
+        { name: 'Brown', hex: '#78350f' },
+        { name: 'Red', hex: '#dc2626' },
+        { name: 'Orange', hex: '#f97316' },
+        { name: 'Yellow', hex: '#eab308' },
+        { name: 'Green', hex: '#16a34a' },
+        { name: 'Blue', hex: '#2563eb' },
+        { name: 'Violet', hex: '#9333ea' },
+        { name: 'Grey', hex: '#64748b' },
+        { name: 'White', hex: '#f8fafc' }
+      ];
+
+      function getMultiplierColor(exp) {
+        if (exp === -2) return { name: 'Silver', hex: '#cbd5e1' };
+        if (exp === -1) return { name: 'Gold', hex: '#fbbf24' };
+        if (exp >= 0 && exp <= 7) return BAND_DIGIT_COLORS[exp];
+        return { name: 'Black', hex: '#18181b' };
+      }
+
+      function getResistorColorBands(ohms, seriesType) {
+        const tol = seriesType === 'E24'
+          ? { name: 'Gold', hex: '#fbbf24', pct: '±5%' }
+          : { name: 'Silver', hex: '#cbd5e1', pct: '±10%' };
+
+        if (!Number.isFinite(ohms) || ohms <= 0) {
+          return { bands: [BAND_DIGIT_COLORS[0], BAND_DIGIT_COLORS[0], BAND_DIGIT_COLORS[0], tol], text: '—' };
+        }
+        // Normalize to 2 significant digits * 10^m
+        let exp = Math.floor(Math.log10(ohms)) - 1;
+        let sig = Math.round(ohms / Math.pow(10, exp));
+        if (sig >= 100) {
+          sig = Math.round(sig / 10);
+          exp += 1;
+        } else if (sig < 10) {
+          sig *= 10;
+          exp -= 1;
+        }
+        const d1 = Math.floor(sig / 10);
+        const d2 = sig % 10;
+        const b1 = BAND_DIGIT_COLORS[d1] || BAND_DIGIT_COLORS[0];
+        const b2 = BAND_DIGIT_COLORS[d2] || BAND_DIGIT_COLORS[0];
+        const b3 = getMultiplierColor(exp);
+        return {
+          bands: [b1, b2, b3, tol],
+          text: b1.name + ' · ' + b2.name + ' · ' + b3.name + ' · ' + tol.name + ' (' + tol.pct + ')'
+        };
+      }
+
+      function getSmdMarking(ohms) {
+        if (!Number.isFinite(ohms) || ohms <= 0) {
+          return { eia3: '—', eia4: '—' };
+        }
+        // 3-digit EIA
+        let eia3 = '';
+        if (ohms < 1) {
+          const hundredths = Math.round(ohms * 100);
+          eia3 = 'R' + String(hundredths).padStart(2, '0');
+        } else if (ohms < 10) {
+          const rounded = Number(ohms.toFixed(1));
+          const parts = rounded.toFixed(1).split('.');
+          eia3 = parts[0] + 'R' + parts[1];
+        } else {
+          let exp3 = Math.floor(Math.log10(ohms)) - 1;
+          let sig3 = Math.round(ohms / Math.pow(10, exp3));
+          if (sig3 >= 100) {
+            sig3 = Math.round(sig3 / 10);
+            exp3 += 1;
+          }
+          eia3 = String(sig3).padStart(2, '0') + String(Math.max(0, exp3));
+        }
+
+        // 4-digit EIA
+        let eia4 = '';
+        if (ohms < 1) {
+          const thousandths = Math.round(ohms * 1000);
+          eia4 = 'R' + String(thousandths).padStart(3, '0').replace(/0$/, '');
+          if (eia4.length < 4) eia4 = 'R' + String(Math.round(ohms * 100)).padStart(2, '0') + '0';
+        } else if (ohms < 10) {
+          const parts = Number(ohms.toFixed(2)).toFixed(2).split('.');
+          eia4 = parts[0] + 'R' + parts[1];
+        } else if (ohms < 100) {
+          const parts = Number(ohms.toFixed(1)).toFixed(1).split('.');
+          eia4 = parts[0] + 'R' + parts[1];
+        } else {
+          let exp4 = Math.floor(Math.log10(ohms)) - 2;
+          let sig4 = Math.round(ohms / Math.pow(10, exp4));
+          if (sig4 >= 1000) {
+            sig4 = Math.round(sig4 / 10);
+            exp4 += 1;
+          }
+          eia4 = String(sig4).padStart(3, '0') + String(Math.max(0, exp4));
+        }
+
+        return { eia3: eia3, eia4: eia4 };
+      }
+
+      function computeBranchMetrics(vs, vf, targetIfMa, ledsInString, count, seriesType, roundingMode) {
+        const ledDrop = ledsInString * vf;
+        const vRes = vs - ledDrop;
+        const rExact = vRes / (targetIfMa / 1000);
+        const rStd = findStandardResistor(rExact, seriesType, roundingMode);
+        const iActualMa = (vRes / rStd) * 1000;
+        const pResWatts = Math.pow(iActualMa / 1000, 2) * rStd;
+        const wattRec = getRecommendedWattage(pResWatts);
+        const bands = getResistorColorBands(rStd, seriesType);
+        const smd = getSmdMarking(rStd);
+
+        return {
+          ledsInString: ledsInString,
+          stringCount: count,
+          ledDrop: ledDrop,
+          vRes: vRes,
+          rExact: rExact,
+          rStd: rStd,
+          rStdFormatted: formatOhms(rStd),
+          iActualMa: iActualMa,
+          pResWatts: pResWatts,
+          pResMw: pResWatts * 1000,
+          wattRec: wattRec,
+          bands: bands,
+          smd: smd
+        };
+      }
+
+      function solveCircuit(params) {
+        const vs = Number(params.vs);
+        const vf = Number(params.vf);
+        const targetIf = Number(params.ifMa);
+        const n = Math.max(1, Math.min(100, Math.round(Number(params.n) || 1)));
+        const mode = params.mode || 'auto';
+        const customK = Math.max(1, Math.min(n, Math.round(Number(params.customK) || 1)));
+        const seriesType = params.series === 'E24' ? 'E24' : 'E12';
+        const roundingMode = params.rounding === 'nearest' ? 'nearest' : 'higher';
+        const profile = params.profile || 'regulated';
+
+        if (!Number.isFinite(vs) || !Number.isFinite(vf) || !Number.isFinite(targetIf) || vs <= 0 || vf <= 0 || targetIf <= 0) {
+          return { valid: false, errorType: 'invalid_input', message: 'Enter positive numbers for Supply Voltage, Forward Voltage, and Forward Current.' };
+        }
+
+        if (vs <= vf) {
+          return {
+            valid: false,
+            errorType: 'boost_required',
+            vs: vs,
+            vf: vf,
+            n: n,
+            message: 'Supply voltage (' + vs.toFixed(1) + 'V) is less than or equal to a single LED forward voltage (' + vf.toFixed(2) + 'V). Passive resistors cannot turn on the LED — use a higher supply voltage or an active boost LED driver IC.'
+          };
+        }
+
+        const vHeadroom = Math.max(0.8, 0.12 * vs);
+        const maxPassivePerString = Math.max(1, Math.floor((vs - 0.05) / vf));
+        const maxOptimalPerString = Math.min(n, Math.max(1, Math.floor((vs - vHeadroom) / vf)));
+
+        let sPerString = maxOptimalPerString;
+        if (mode === 'parallel') {
+          sPerString = 1;
+        } else if (mode === 'custom') {
+          sPerString = customK;
+          if (sPerString * vf >= vs) {
+            return {
+              valid: false,
+              errorType: 'custom_overvoltage',
+              vs: vs,
+              vf: vf,
+              n: n,
+              customK: customK,
+              maxPassivePerString: maxPassivePerString,
+              message: 'Custom string (' + sPerString + ' × ' + vf.toFixed(2) + 'V = ' + (sPerString * vf).toFixed(2) + 'V) meets or exceeds your ' + vs.toFixed(1) + 'V supply. Reduce LEDs per string to ' + maxPassivePerString + ' or fewer.'
+            };
+          }
+        }
+
+        const fullStrings = Math.floor(n / sPerString);
+        const remLeds = n % sPerString;
+        const totalStrings = fullStrings + (remLeds > 0 ? 1 : 0);
+
+        const primary = computeBranchMetrics(vs, vf, targetIf, sPerString, fullStrings, seriesType, roundingMode);
+        const remainder = remLeds > 0
+          ? computeBranchMetrics(vs, vf, targetIf, remLeds, 1, seriesType, roundingMode)
+          : null;
+
+        const totalCurrentMa = fullStrings * primary.iActualMa + (remainder ? remainder.iActualMa : 0);
+        const totalPowerW = (vs * totalCurrentMa) / 1000;
+        const ledPowerW = (
+          fullStrings * primary.ledDrop * primary.iActualMa +
+          (remainder ? remainder.ledDrop * remainder.iActualMa : 0)
+        ) / 1000;
+        const totalResistorHeatW = fullStrings * primary.pResWatts + (remainder ? remainder.pResWatts : 0);
+        const efficiencyPct = totalPowerW > 0 ? (ledPowerW / totalPowerW) * 100 : 0;
+
+        // Safety Warnings
+        const warnings = [];
+        if (profile === 'automotive' && vs < 14.4) {
+          const estOverdriveMa = ((14.4 - primary.ledDrop) / primary.rStd) * 1000;
+          const pctOver = ((estOverdriveMa - primary.iActualMa) / primary.iActualMa) * 100;
+          warnings.push({
+            id: 'auto_ripple',
+            severity: 'amber',
+            title: 'Alternator Ripple Warning (14.4V Check)',
+            text: 'You entered ' + vs.toFixed(1) + 'V, but a running vehicle alternator charges at 14.2V–14.8V. At 14.4V, current through ' + primary.rStdFormatted + ' rises to ~' + estOverdriveMa.toFixed(1) + ' mA (+' + Math.max(0, pctOver).toFixed(0) + '% overdrive).',
+            fixVs: 14.4
+          });
+        }
+        if (profile === 'esp32' && totalCurrentMa > 12) {
+          warnings.push({
+            id: 'esp32_gpio',
+            severity: 'red',
+            title: 'ESP32 / Pico GPIO Pin Overload (>12 mA)',
+            text: 'Total circuit draw (' + totalCurrentMa.toFixed(1) + ' mA) exceeds the 12 mA safe limit per ESP32 / RP2040 GPIO pin. Lower LED current or drive the array with an NPN transistor / N-channel MOSFET.'
+          });
+        }
+        if (profile === 'arduino' && totalCurrentMa > 20) {
+          warnings.push({
+            id: 'arduino_gpio',
+            severity: 'red',
+            title: 'Arduino Uno / Mega Pin Overload (>20 mA)',
+            text: 'Total circuit draw (' + totalCurrentMa.toFixed(1) + ' mA) exceeds the 20 mA recommended limit per Arduino I/O pin. Switch to a transistor or MOSFET driver stage.'
+          });
+        }
+
+        const maxResWatts = Math.max(primary.pResWatts, remainder ? remainder.pResWatts : 0);
+        if (maxResWatts > 0.125) {
+          const maxWattRec = getRecommendedWattage(maxResWatts);
+          warnings.push({
+            id: 'wattage_upgrade',
+            severity: 'amber',
+            title: 'Wattage Upgrade Required (>125 mW)',
+            text: 'Resistor dissipates ' + (maxResWatts * 1000).toFixed(0) + ' mW, exceeding the safe 2× derated limit of a standard 1/4W (0.25W) resistor. Use at least a ' + maxWattRec.label + ' resistor.'
+          });
+        }
+
+        if (primary.vRes < 0.4) {
+          warnings.push({
+            id: 'low_headroom',
+            severity: 'slate',
+            title: 'Tight Resistor Voltage Headroom (' + primary.vRes.toFixed(2) + 'V)',
+            text: 'Because resistor drop is under 0.4V, small variations in LED Vf or supply voltage will cause noticeable brightness shifts.'
+          });
+        }
+
+        return {
+          valid: true,
+          vs: vs,
+          vf: vf,
+          targetIf: targetIf,
+          n: n,
+          mode: mode,
+          seriesType: seriesType,
+          roundingMode: roundingMode,
+          profile: profile,
+          maxPassivePerString: maxPassivePerString,
+          maxOptimalPerString: maxOptimalPerString,
+          sPerString: sPerString,
+          fullStrings: fullStrings,
+          remLeds: remLeds,
+          totalStrings: totalStrings,
+          primary: primary,
+          remainder: remainder,
+          totalCurrentMa: totalCurrentMa,
+          totalPowerW: totalPowerW,
+          ledPowerW: ledPowerW,
+          totalResistorHeatW: totalResistorHeatW,
+          efficiencyPct: efficiencyPct,
+          warnings: warnings
+        };
+      }
+      // === PURE CALCULATION ENGINE END ===
+
+      // Project Presets
+      const PRESETS = [
+        {
+          id: 'auto-strip',
+          title: '12V Car / Motorcycle Strip (6x Red)',
+          sub: '14.4V · Red 2.0V · 20mA · N=6',
+          vs: 14.4, vf: 2.0, ifMa: 20, n: 6, color: 'Red', profile: 'automotive', mode: 'auto'
+        },
+        {
+          id: 'arduino-usb',
+          title: '5V Arduino / USB Accent (4x Blue)',
+          sub: '5.0V · Blue 3.2V · 15mA · N=4',
+          vs: 5.0, vf: 3.2, ifMa: 15, n: 4, color: 'Blue', profile: 'arduino', mode: 'auto'
+        },
+        {
+          id: 'esp32-status',
+          title: '3.3V ESP32 Status LEDs (2x Green)',
+          sub: '3.3V · Green 3.2V · 10mA · N=2',
+          vs: 3.3, vf: 3.2, ifMa: 10, n: 2, color: 'Green', profile: 'esp32', mode: 'auto'
+        },
+        {
+          id: 'pc-case',
+          title: '12V PC Case / Desk Mod (12x White)',
+          sub: '12.0V · White 3.2V · 20mA · N=12',
+          vs: 12.0, vf: 3.2, ifMa: 20, n: 12, color: 'White', profile: 'regulated', mode: 'auto'
+        },
+        {
+          id: 'pedal-train',
+          title: '9V Pedal / Model Train (5x Yellow)',
+          sub: '9.0V · Yellow 2.1V · 15mA · N=5',
+          vs: 9.0, vf: 2.1, ifMa: 15, n: 5, color: 'Yellow', profile: 'regulated', mode: 'auto'
+        },
+        {
+          id: 'truck-marine',
+          title: '24V Truck / Marine Bar (18x White)',
+          sub: '24.0V · White 3.2V · 20mA · N=18',
+          vs: 24.0, vf: 3.2, ifMa: 20, n: 18, color: 'White', profile: 'regulated', mode: 'auto'
+        }
+      ];
+
+      const LED_COLOR_STYLES = {
+        IR: { fill: '#881337', stroke: '#4c0519', glow: '#f43f5e' },
+        Red: { fill: '#ef4444', stroke: '#991b1b', glow: '#f87171' },
+        Yellow: { fill: '#facc15', stroke: '#a16207', glow: '#fde047' },
+        Green: { fill: '#22c55e', stroke: '#15803d', glow: '#4ade80' },
+        Blue: { fill: '#3b82f6', stroke: '#1d4ed8', glow: '#60a5fa' },
+        White: { fill: '#f8fafc', stroke: '#334155', glow: '#94a3b8' },
+        UV: { fill: '#9333ea', stroke: '#581c87', glow: '#c084fc' }
+      };
+
+      const DEFAULT_STATE = {
+        vs: 12,
+        vf: 3.2,
+        ifMa: 20,
+        n: 6,
+        mode: 'auto',
+        customK: 3,
+        series: 'E12',
+        rounding: 'higher',
+        profile: 'regulated',
+        color: 'White',
+        activePreset: ''
+      };
+
+      let state = Object.assign({}, DEFAULT_STATE);
+      let lastResult = null;
+
+      // DOM Refs
+      const elVs = document.getElementById('input-vs');
+      const elVf = document.getElementById('input-vf');
+      const elIf = document.getElementById('input-if');
+      const elN = document.getElementById('input-n');
+      const elCustomK = document.getElementById('input-custom-k');
+      const elProfile = document.getElementById('select-profile');
+      const elCustomWrapper = document.getElementById('custom-string-wrapper');
+      const elCustomMaxHint = document.getElementById('custom-max-hint');
+      const elPresetsGrid = document.getElementById('presets-grid');
+      const elAlerts = document.getElementById('alerts-container');
+
+      function loadStateFromUrl() {
+        const qs = new URLSearchParams(window.location.search);
+        if (!qs.has('vs') && !qs.has('vf') && !qs.has('n')) return;
+        const vs = parseFloat(qs.get('vs'));
+        const vf = parseFloat(qs.get('vf'));
+        const ifMa = parseFloat(qs.get('if'));
+        const n = parseInt(qs.get('n'), 10);
+        if (Number.isFinite(vs) && vs > 0) state.vs = vs;
+        if (Number.isFinite(vf) && vf > 0) state.vf = vf;
+        if (Number.isFinite(ifMa) && ifMa > 0) state.ifMa = ifMa;
+        if (Number.isFinite(n) && n >= 1 && n <= 100) state.n = n;
+        if (['auto', 'parallel', 'custom'].includes(qs.get('mode'))) state.mode = qs.get('mode');
+        const ck = parseInt(qs.get('custom'), 10);
+        if (Number.isFinite(ck) && ck >= 1) state.customK = ck;
+        if (['E12', 'E24'].includes(qs.get('series'))) state.series = qs.get('series');
+        if (['higher', 'nearest'].includes(qs.get('round'))) state.rounding = qs.get('round');
+        if (['regulated', 'automotive', 'esp32', 'arduino'].includes(qs.get('profile'))) state.profile = qs.get('profile');
+        if (LED_COLOR_STYLES[qs.get('color')]) state.color = qs.get('color');
+      }
+
+      function syncInputsFromState() {
+        elVs.value = state.vs;
+        elVf.value = state.vf;
+        elIf.value = state.ifMa;
+        elN.value = state.n;
+        elCustomK.value = state.customK;
+        elProfile.value = state.profile;
+        elCustomWrapper.classList.toggle('hidden', state.mode !== 'custom');
+      }
+
+      function applyActivePillClass(el, isActive) {
+        if (isActive) {
+          el.className = el.className
+            .replace(/bg-white|bg-slate-100|dark:bg-slate-800|border-slate-300|dark:border-slate-700|text-slate-700|dark:text-slate-300|hover:border-black|dark:hover:border-amber-400/g, '')
+            .trim() + ' border-2 border-black bg-amber-400 text-slate-950 font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:shadow-none';
+          el.setAttribute('aria-pressed', 'true');
+        } else {
+          el.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      function renderPresets() {
+        elPresetsGrid.innerHTML = '';
+        PRESETS.forEach(function (preset) {
+          const isActive = state.activePreset === preset.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.presetId = preset.id;
+          btn.className = isActive
+            ? 'text-left p-2.5 rounded-lg border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all'
+            : 'text-left p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-black dark:hover:border-amber-400 text-slate-900 dark:text-slate-100 transition-all';
+          btn.innerHTML =
+            '<span class="block text-xs font-extrabold leading-snug">' + preset.title + '</span>' +
+            '<span class="block mt-0.5 text-[11px] font-mono ' + (isActive ? 'text-slate-900 dark:text-amber-200' : 'text-slate-500 dark:text-slate-400') + '">' + preset.sub + '</span>';
+          btn.addEventListener('click', function () {
+            state.vs = preset.vs;
+            state.vf = preset.vf;
+            state.ifMa = preset.ifMa;
+            state.n = preset.n;
+            state.color = preset.color;
+            state.profile = preset.profile;
+            state.mode = preset.mode;
+            state.activePreset = preset.id;
+            syncInputsFromState();
+            updateAndRender();
+          });
+          elPresetsGrid.appendChild(btn);
+        });
+      }
+
+      function updateButtonStates() {
+        const activeCls = 'border-2 border-black bg-amber-400 text-slate-950 font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:shadow-none';
+        const idleCls = 'border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-black dark:hover:border-amber-400';
+
+        document.querySelectorAll('.vs-pill').forEach(function (btn) {
+          const match = Math.abs(parseFloat(btn.dataset.vs) - state.vs) < 0.01;
+          btn.className = 'vs-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md transition-all ' + (match ? activeCls : idleCls);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.vf-pill').forEach(function (btn) {
+          const match = btn.dataset.color === state.color && Math.abs(parseFloat(btn.dataset.vf) - state.vf) < 0.01;
+          btn.className = 'vf-pill inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-md transition-all ' + (match ? activeCls : idleCls);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.if-pill').forEach(function (btn) {
+          const match = Math.abs(parseFloat(btn.dataset.if) - state.ifMa) < 0.01;
+          btn.className = 'if-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md transition-all ' + (match ? activeCls : idleCls);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.n-pill').forEach(function (btn) {
+          const match = parseInt(btn.dataset.n, 10) === state.n;
+          btn.className = 'n-pill px-2.5 py-1 text-xs font-mono font-bold rounded-md transition-all ' + (match ? activeCls : idleCls);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.mode-btn').forEach(function (btn) {
+          const match = btn.dataset.mode === state.mode;
+          btn.className = 'mode-btn px-2.5 py-2 text-xs font-bold rounded-lg transition-all text-center ' + (match ? activeCls : idleCls);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.series-btn').forEach(function (btn) {
+          const match = btn.dataset.series === state.series;
+          btn.className = 'series-btn px-2 py-2 text-xs font-bold rounded-lg transition-all ' + (match ? activeCls : idleCls);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.round-btn').forEach(function (btn) {
+          const match = btn.dataset.round === state.rounding;
+          btn.className = 'round-btn px-2 py-2 text-xs font-bold rounded-lg transition-all ' + (match ? activeCls : idleCls);
+          btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+        });
+      }
+
+      function renderAlerts(res) {
+        elAlerts.innerHTML = '';
+        if (!res.valid) {
+          const box = document.createElement('div');
+          box.className = 'p-4 rounded-xl border-2 border-black bg-rose-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-rose-950/60 dark:border-rose-600 dark:text-rose-100 dark:shadow-none';
+          const title = res.errorType === 'boost_required'
+            ? 'Boost Driver Required (Vs ≤ Vf)'
+            : (res.errorType === 'custom_overvoltage' ? 'String Forward Voltage Exceeds Supply' : 'Invalid Input');
+          box.innerHTML =
+            '<div class="flex flex-wrap items-start justify-between gap-2">' +
+              '<div>' +
+                '<p class="text-sm font-extrabold">' + title + '</p>' +
+                '<p class="mt-1 text-xs sm:text-sm">' + res.message + '</p>' +
+              '</div>' +
+              (res.errorType === 'custom_overvoltage'
+                ? '<button type="button" id="btn-fix-custom-k" class="px-3 py-1.5 text-xs font-extrabold rounded-lg border-2 border-black bg-amber-400 text-slate-950">Set to ' + res.maxPassivePerString + ' LEDs/String</button>'
+                : '') +
+            '</div>';
+          elAlerts.appendChild(box);
+          const fixBtn = document.getElementById('btn-fix-custom-k');
+          if (fixBtn) {
+            fixBtn.addEventListener('click', function () {
+              state.customK = res.maxPassivePerString;
+              state.activePreset = '';
+              syncInputsFromState();
+              updateAndRender();
+            });
+          }
+          return;
+        }
+
+        res.warnings.forEach(function (w) {
+          const box = document.createElement('div');
+          const styleCls = w.severity === 'red'
+            ? 'border-2 border-black bg-rose-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-rose-950/50 dark:border-rose-700 dark:text-rose-100 dark:shadow-none'
+            : (w.severity === 'amber'
+              ? 'border-2 border-black bg-amber-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-amber-950/40 dark:border-amber-600 dark:text-amber-100 dark:shadow-none'
+              : 'border border-slate-300 bg-slate-100 text-slate-900 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200');
+          box.className = 'p-3.5 rounded-xl ' + styleCls;
+          box.innerHTML =
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+              '<div class="flex-1 min-w-0">' +
+                '<p class="text-xs sm:text-sm font-extrabold">' + w.title + '</p>' +
+                '<p class="mt-0.5 text-xs leading-relaxed">' + w.text + '</p>' +
+              '</div>' +
+              (w.fixVs
+                ? '<button type="button" class="btn-fix-vs px-3 py-1.5 text-xs font-extrabold rounded-lg border-2 border-black bg-amber-400 text-slate-950 hover:bg-amber-300 whitespace-nowrap shrink-0 self-start sm:self-center">Use 14.4V</button>'
+                : '') +
+            '</div>';
+          elAlerts.appendChild(box);
+          const fixVsBtn = box.querySelector('.btn-fix-vs');
+          if (fixVsBtn) {
+            fixVsBtn.addEventListener('click', function () {
+              state.vs = w.fixVs;
+              state.activePreset = '';
+              syncInputsFromState();
+              updateAndRender();
+            });
+          }
+        });
+      }
+
+      function renderWiringSvg(res) {
+        const svg = document.getElementById('wiring-svg');
+        const subtitle = document.getElementById('schematic-subtitle');
+        const badge = document.getElementById('schematic-badge');
+
+        if (!res.valid) {
+          badge.textContent = 'Circuit Blocked';
+          subtitle.textContent = 'Passive resistor network cannot drive LEDs under current voltage settings.';
+          svg.setAttribute('viewBox', '0 0 740 160');
+          svg.innerHTML =
+            '<rect x="20" y="20" width="700" height="120" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>' +
+            '<text x="370" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#991b1b">Passive Resistor Solution Unavailable</text>' +
+            '<text x="370" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#7f1d1d">' + res.message.slice(0, 92) + (res.message.length > 92 ? '…' : '') + '</text>' +
+            '<text x="720" y="150" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">mohit-tools.com</text>';
+          return;
+        }
+
+        const ledTheme = LED_COLOR_STYLES[state.color] || LED_COLOR_STYLES.White;
+        const P = res.totalStrings;
+        badge.textContent = P + (P === 1 ? ' Series Branch' : ' Parallel Branches');
+        subtitle.textContent = res.remainder
+          ? 'Balanced layout: ' + res.fullStrings + ' × ' + res.primary.ledsInString + '-LED string(s) + 1 × ' + res.remainder.ledsInString + '-LED remainder string'
+          : 'Uniform layout: ' + res.fullStrings + ' parallel branch(es) of ' + res.primary.ledsInString + ' LED(s) in series';
+
+        // Build list of visual rows (max 6 rows: if P > 6, render first 4 + ellipsis + last)
+        const rows = [];
+        if (P <= 6) {
+          for (let i = 0; i < res.fullStrings; i++) {
+            rows.push({ type: 'branch', index: i + 1, branch: res.primary });
+          }
+          if (res.remainder) {
+            rows.push({ type: 'branch', index: P, branch: res.remainder, isRemainder: true });
+          }
+        } else {
+          for (let i = 0; i < 4; i++) {
+            rows.push({ type: 'branch', index: i + 1, branch: res.primary });
+          }
+          rows.push({ type: 'ellipsis', skipped: P - 5, k: res.primary.ledsInString, rLabel: res.primary.rStdFormatted });
+          if (res.remainder) {
+            rows.push({ type: 'branch', index: P, branch: res.remainder, isRemainder: true });
+          } else {
+            rows.push({ type: 'branch', index: P, branch: res.primary });
+          }
+        }
+
+        const maxK = res.primary.ledsInString;
+        const ledStep = maxK <= 3 ? 78 : 66;
+        const resistorStart = 128;
+        const resistorWidth = 68;
+        const firstLedX = resistorStart + resistorWidth + 44;
+        const gndRailX = Math.max(480, firstLedX + maxK * ledStep + 26);
+        const svgWidth = gndRailX + 95;
+        const topPad = 48;
+        const rowHeight = 68;
+        const svgHeight = topPad + rows.length * rowHeight + 36;
+
+        svg.setAttribute('viewBox', '0 0 ' + svgWidth + ' ' + svgHeight);
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const wireStroke = isDark ? '#cbd5e1' : '#1e293b';
+        const gndStroke = isDark ? '#94a3b8' : '#0f172a';
+        const labelFill = isDark ? '#e2e8f0' : '#0f172a';
+        const mutedFill = isDark ? '#94a3b8' : '#475569';
+        const resFill = isDark ? '#fbbf24' : '#b45309';
+
+        const firstY = topPad + 22;
+        const lastY = topPad + (rows.length - 1) * rowHeight + 22;
+        const vsRailX = 76;
+
+        let out = '';
+        // Rails
+        out += '<text x="' + vsRailX + '" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#dc2626">+Vs (' + res.vs.toFixed(1) + 'V)</text>';
+        out += '<line x1="' + vsRailX + '" y1="34" x2="' + vsRailX + '" y2="' + lastY + '" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>';
+
+        out += '<text x="' + gndRailX + '" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="' + gndStroke + '">GND (0V)</text>';
+        out += '<line x1="' + gndRailX + '" y1="34" x2="' + gndRailX + '" y2="' + (lastY + 14) + '" stroke="' + gndStroke + '" stroke-width="3.5" stroke-linecap="round"/>';
+        // Ground symbol at bottom of GND rail
+        const gy = lastY + 14;
+        out += '<line x1="' + (gndRailX - 14) + '" y1="' + gy + '" x2="' + (gndRailX + 14) + '" y2="' + gy + '" stroke="' + gndStroke + '" stroke-width="2.5"/>';
+        out += '<line x1="' + (gndRailX - 9) + '" y1="' + (gy + 5) + '" x2="' + (gndRailX + 9) + '" y2="' + (gy + 5) + '" stroke="' + gndStroke + '" stroke-width="2.5"/>';
+        out += '<line x1="' + (gndRailX - 4) + '" y1="' + (gy + 10) + '" x2="' + (gndRailX + 4) + '" y2="' + (gy + 10) + '" stroke="' + gndStroke + '" stroke-width="2.5"/>';
+
+        rows.forEach(function (row, idx) {
+          const y = topPad + idx * rowHeight + 22;
+          if (row.type === 'ellipsis') {
+            out += '<rect x="' + (vsRailX + 24) + '" y="' + (y - 16) + '" width="' + (gndRailX - vsRailX - 48) + '" height="32" rx="6" fill="' + (isDark ? '#1e293b' : '#fef3c7') + '" stroke="' + (isDark ? '#475569' : '#d97706') + '" stroke-width="1.5" stroke-dasharray="5 4"/>';
+            out += '<text x="' + ((vsRailX + gndRailX) / 2) + '" y="' + (y + 4) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="' + labelFill + '">... + ' + row.skipped + ' identical parallel branch(es) (' + row.k + ' LEDs + ' + row.rLabel + ' each) ...</text>';
+            return;
+          }
+
+          const b = row.branch;
+          // Left node dot + wire to resistor
+          out += '<circle cx="' + vsRailX + '" cy="' + y + '" r="4.5" fill="#dc2626"/>';
+          out += '<line x1="' + vsRailX + '" y1="' + y + '" x2="' + resistorStart + '" y2="' + y + '" stroke="' + wireStroke + '" stroke-width="2.2"/>';
+          out += '<text x="' + (vsRailX - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="' + mutedFill + '">B' + row.index + '</text>';
+
+          // Zigzag Resistor Symbol
+          const rx = resistorStart;
+          const rw = resistorWidth;
+          const step = rw / 7;
+          const zigPath =
+            'M ' + rx + ' ' + y +
+            ' L ' + (rx + step * 0.5) + ' ' + (y - 8) +
+            ' L ' + (rx + step * 1.5) + ' ' + (y + 8) +
+            ' L ' + (rx + step * 2.5) + ' ' + (y - 8) +
+            ' L ' + (rx + step * 3.5) + ' ' + (y + 8) +
+            ' L ' + (rx + step * 4.5) + ' ' + (y - 8) +
+            ' L ' + (rx + step * 5.5) + ' ' + (y + 8) +
+            ' L ' + (rx + step * 6.5) + ' ' + (y - 8) +
+            ' L ' + (rx + rw) + ' ' + y;
+          out += '<path d="' + zigPath + '" fill="none" stroke="' + resFill + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+          out += '<text x="' + (rx + rw / 2) + '" y="' + (y - 14) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="' + labelFill + '">' + b.rStdFormatted + ' (' + b.wattRec.short + ')</text>';
+
+          // Wire from resistor to first LED
+          let currX = rx + rw;
+          const ledsStart = firstLedX;
+          out += '<line x1="' + currX + '" y1="' + y + '" x2="' + ledsStart + '" y2="' + y + '" stroke="' + wireStroke + '" stroke-width="2.2"/>';
+          currX = ledsStart;
+
+          // LEDs in series
+          for (let j = 0; j < b.ledsInString; j++) {
+            const lx = currX + j * ledStep;
+            // Diode triangle (pointing right: Anode left -> Cathode right)
+            out += '<polygon points="' + lx + ',' + (y - 10) + ' ' + lx + ',' + (y + 10) + ' ' + (lx + 18) + ',' + y + '" fill="' + ledTheme.fill + '" stroke="' + ledTheme.stroke + '" stroke-width="1.8" stroke-linejoin="round"/>';
+            // Cathode bar
+            out += '<line x1="' + (lx + 18) + '" y1="' + (y - 10) + '" x2="' + (lx + 18) + '" y2="' + (y + 10) + '" stroke="' + ledTheme.stroke + '" stroke-width="2.4" stroke-linecap="round"/>';
+            // Light emission arrows
+            out += '<line x1="' + (lx + 9) + '" y1="' + (y - 13) + '" x2="' + (lx + 16) + '" y2="' + (y - 20) + '" stroke="' + ledTheme.glow + '" stroke-width="1.6" stroke-linecap="round"/>';
+            out += '<polygon points="' + (lx + 17) + ',' + (y - 21) + ' ' + (lx + 12) + ',' + (y - 20) + ' ' + (lx + 16) + ',' + (y - 16) + '" fill="' + ledTheme.glow + '"/>';
+            out += '<line x1="' + (lx + 16) + '" y1="' + (y - 11) + '" x2="' + (lx + 23) + '" y2="' + (y - 18) + '" stroke="' + ledTheme.glow + '" stroke-width="1.6" stroke-linecap="round"/>';
+            out += '<polygon points="' + (lx + 24) + ',' + (y - 19) + ' ' + (lx + 19) + ',' + (y - 18) + ' ' + (lx + 23) + ',' + (y - 14) + '" fill="' + ledTheme.glow + '"/>';
+
+            // Connecting wire to next LED or GND rail
+            const nextX = (j < b.ledsInString - 1) ? (lx + ledStep) : gndRailX;
+            out += '<line x1="' + (lx + 18) + '" y1="' + y + '" x2="' + nextX + '" y2="' + y + '" stroke="' + wireStroke + '" stroke-width="2.2"/>';
+          }
+
+          // Right GND node dot + branch current readout
+          out += '<circle cx="' + gndRailX + '" cy="' + y + '" r="4.5" fill="' + gndStroke + '"/>';
+          out += '<text x="' + (gndRailX + 12) + '" y="' + (y + 4) + '" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="' + labelFill + '">' + b.iActualMa.toFixed(1) + ' mA</text>';
+          if (row.isRemainder) {
+            out += '<text x="' + (gndRailX + 12) + '" y="' + (y + 17) + '" text-anchor="start" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#d97706">Remainder</text>';
+          }
+        });
+
+        out += '<text x="' + (svgWidth - 12) + '" y="' + (svgHeight - 8) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="' + mutedFill + '">mohit-tools.com</text>';
+        svg.innerHTML = out;
+      }
+
+      function renderDashboard(res) {
+        const elHeroVal = document.getElementById('hero-resistor-val');
+        const elHeroQty = document.getElementById('hero-resistor-qty');
+        const elHeroWatt = document.getElementById('hero-resistor-watt');
+        const elHeroExact = document.getElementById('hero-exact-sub');
+        const elHeroEff = document.getElementById('hero-efficiency-badge');
+        const elRemBox = document.getElementById('remainder-box');
+        const elPhysicalGrid = document.getElementById('physical-preview-grid');
+
+        const elKpiTop = document.getElementById('kpi-topology');
+        const elKpiTopSub = document.getElementById('kpi-topology-sub');
+        const elKpiCur = document.getElementById('kpi-current');
+        const elKpiCurSub = document.getElementById('kpi-current-sub');
+        const elKpiHeat = document.getElementById('kpi-heat');
+        const elKpiHeatSub = document.getElementById('kpi-heat-sub');
+        const elKpiDraw = document.getElementById('kpi-draw');
+        const elKpiDrawSub = document.getElementById('kpi-draw-sub');
+
+        if (!res.valid) {
+          elHeroVal.textContent = 'N/A';
+          elHeroQty.textContent = 'Boost Req.';
+          elHeroWatt.textContent = '—';
+          elHeroExact.textContent = res.errorType === 'boost_required'
+            ? 'Passive resistor cannot drive LED when Vs ≤ Vf.'
+            : 'Reduce LEDs per series string below supply voltage.';
+          elHeroEff.textContent = '0.0% Efficiency';
+          elRemBox.classList.add('hidden');
+          elPhysicalGrid.classList.add('opacity-40');
+
+          elKpiTop.textContent = 'Blocked';
+          elKpiTopSub.textContent = 'Check Vs vs Vf';
+          elKpiCur.textContent = '0.0 mA';
+          elKpiCurSub.textContent = 'No conduction';
+          elKpiHeat.textContent = '0.0 mW';
+          elKpiHeatSub.textContent = '—';
+          elKpiDraw.textContent = '0.0 mA';
+          elKpiDrawSub.textContent = '0.00 W total';
+          renderWiringSvg(res);
+          return;
+        }
+
+        elPhysicalGrid.classList.remove('opacity-40');
+        const p = res.primary;
+        elHeroVal.textContent = p.rStdFormatted;
+        elHeroQty.textContent = '× ' + p.stringCount + (p.stringCount === 1 ? ' pc' : ' pcs');
+        elHeroWatt.textContent = p.wattRec.label;
+        const roundLabel = res.roundingMode === 'nearest' ? 'Nearest standard' : 'Safe next-higher';
+        elHeroExact.textContent = 'Exact calculated: ' + formatOhms(p.rExact) + ' · ' + res.seriesType + ' (' + (res.seriesType === 'E24' ? '5%' : '10%') + ') · ' + roundLabel;
+        elHeroEff.textContent = res.efficiencyPct.toFixed(1) + '% Efficiency';
+
+        // 4-Band SVG update
+        document.getElementById('band-1').setAttribute('fill', p.bands.bands[0].hex);
+        document.getElementById('band-2').setAttribute('fill', p.bands.bands[1].hex);
+        document.getElementById('band-3').setAttribute('fill', p.bands.bands[2].hex);
+        document.getElementById('band-4').setAttribute('fill', p.bands.bands[3].hex);
+        document.getElementById('band-series-label').textContent = p.bands.bands[3].pct;
+        document.getElementById('band-names-text').textContent = p.bands.text;
+
+        // SMD Badge update
+        document.getElementById('smd-3digit').textContent = p.smd.eia3;
+        document.getElementById('smd-4digit').textContent = p.smd.eia4;
+
+        // Remainder string box
+        if (res.remainder) {
+          const r = res.remainder;
+          elRemBox.classList.remove('hidden');
+          document.getElementById('remainder-desc').textContent =
+            'String ' + res.totalStrings + ' holds ' + r.ledsInString + ' remainder LED(s) instead of ' + p.ledsInString + '. Use this separate resistor to match brightness:';
+          document.getElementById('rem-resistor-val').textContent = r.rStdFormatted;
+          document.getElementById('rem-resistor-meta').textContent = '× 1 pc · ' + r.wattRec.short + ' · ' + r.iActualMa.toFixed(1) + ' mA';
+          document.getElementById('rem-bands-text').textContent = 'Bands: ' + r.bands.text;
+          document.getElementById('rem-smd-text').textContent = 'SMD: ' + r.smd.eia3 + ' / ' + r.smd.eia4;
+        } else {
+          elRemBox.classList.add('hidden');
+        }
+
+        // KPI Sub-Cards
+        elKpiTop.textContent = res.remainder
+          ? (res.primary.ledsInString + 'S×' + res.fullStrings + 'P + ' + res.remainder.ledsInString + 'S')
+          : (res.primary.ledsInString + 'S × ' + res.fullStrings + 'P');
+        elKpiTopSub.textContent = res.totalStrings + (res.totalStrings === 1 ? ' string · ' : ' strings · ') + res.n + ' LEDs';
+
+        elKpiCur.textContent = p.iActualMa.toFixed(1) + ' mA';
+        elKpiCurSub.textContent = 'Target: ' + res.targetIf + ' mA' + (res.remainder ? ' (Rem: ' + res.remainder.iActualMa.toFixed(1) + ' mA)' : '');
+
+        elKpiHeat.textContent = p.pResMw.toFixed(1) + ' mW';
+        elKpiHeatSub.textContent = 'Per resistor (' + p.wattRec.short + ')';
+
+        elKpiDraw.textContent = res.totalCurrentMa.toFixed(1) + ' mA';
+        elKpiDrawSub.textContent = res.totalPowerW.toFixed(2) + ' W total';
+
+        renderWiringSvg(res);
+      }
+
+      function updateAndRender() {
+        const vs = parseFloat(elVs.value);
+        const vf = parseFloat(elVf.value);
+        const maxPassive = (Number.isFinite(vs) && Number.isFinite(vf) && vs > vf)
+          ? Math.max(1, Math.floor((vs - 0.05) / vf))
+          : 1;
+        elCustomMaxHint.textContent = 'Max passive: ' + maxPassive;
+
+        lastResult = solveCircuit(state);
+        renderPresets();
+        updateButtonStates();
+        renderAlerts(lastResult);
+        renderDashboard(lastResult);
+      }
+
+      // Wire Input Listeners
+      elVs.addEventListener('input', function () {
+        const val = parseFloat(elVs.value);
+        if (Number.isFinite(val)) {
+          state.vs = val;
+          state.activePreset = '';
+          updateAndRender();
+        }
+      });
+
+      elVf.addEventListener('input', function () {
+        const val = parseFloat(elVf.value);
+        if (Number.isFinite(val)) {
+          state.vf = val;
+          state.activePreset = '';
+          updateAndRender();
+        }
+      });
+
+      elIf.addEventListener('input', function () {
+        const val = parseFloat(elIf.value);
+        if (Number.isFinite(val)) {
+          state.ifMa = val;
+          state.activePreset = '';
+          updateAndRender();
+        }
+      });
+
+      elN.addEventListener('input', function () {
+        const val = parseInt(elN.value, 10);
+        if (Number.isFinite(val)) {
+          state.n = Math.max(1, Math.min(100, val));
+          state.activePreset = '';
+          updateAndRender();
+        }
+      });
+
+      elProfile.addEventListener('change', function () {
+        state.profile = elProfile.value;
+        state.activePreset = '';
+        updateAndRender();
+      });
+
+      elCustomK.addEventListener('input', function () {
+        const val = parseInt(elCustomK.value, 10);
+        if (Number.isFinite(val)) {
+          state.customK = Math.max(1, Math.min(state.n, val));
+          state.activePreset = '';
+          updateAndRender();
+        }
+      });
+
+      document.getElementById('btn-n-dec').addEventListener('click', function () {
+        state.n = Math.max(1, state.n - 1);
+        state.activePreset = '';
+        elN.value = state.n;
+        updateAndRender();
+      });
+
+      document.getElementById('btn-n-inc').addEventListener('click', function () {
+        state.n = Math.min(100, state.n + 1);
+        state.activePreset = '';
+        elN.value = state.n;
+        updateAndRender();
+      });
+
+      document.getElementById('btn-k-dec').addEventListener('click', function () {
+        state.customK = Math.max(1, state.customK - 1);
+        state.activePreset = '';
+        elCustomK.value = state.customK;
+        updateAndRender();
+      });
+
+      document.getElementById('btn-k-inc').addEventListener('click', function () {
+        state.customK = Math.min(state.n, state.customK + 1);
+        state.activePreset = '';
+        elCustomK.value = state.customK;
+        updateAndRender();
+      });
+
+      document.querySelectorAll('.vs-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.vs = parseFloat(btn.dataset.vs);
+          state.activePreset = '';
+          elVs.value = state.vs;
+          updateAndRender();
+        });
+      });
+
+      document.querySelectorAll('.vf-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.vf = parseFloat(btn.dataset.vf);
+          state.color = btn.dataset.color;
+          state.activePreset = '';
+          elVf.value = state.vf;
+          updateAndRender();
+        });
+      });
+
+      document.querySelectorAll('.if-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.ifMa = parseFloat(btn.dataset.if);
+          state.activePreset = '';
+          elIf.value = state.ifMa;
+          updateAndRender();
+        });
+      });
+
+      document.querySelectorAll('.n-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.n = parseInt(btn.dataset.n, 10);
+          state.activePreset = '';
+          elN.value = state.n;
+          updateAndRender();
+        });
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.mode = btn.dataset.mode;
+          if (state.mode === 'custom' && lastResult && lastResult.valid) {
+            state.customK = lastResult.sPerString;
+            elCustomK.value = state.customK;
+          }
+          state.activePreset = '';
+          elCustomWrapper.classList.toggle('hidden', state.mode !== 'custom');
+          updateAndRender();
+        });
+      });
+
+      document.querySelectorAll('.series-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.series = btn.dataset.series;
+          updateAndRender();
+        });
+      });
+
+      document.querySelectorAll('.round-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.rounding = btn.dataset.round;
+          updateAndRender();
+        });
+      });
+
+      // Clipboard & SVG Export Actions
+      function copyTextWithFeedback(text, labelEl, originalText) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            labelEl.textContent = 'Copied!';
+            setTimeout(function () { labelEl.textContent = originalText; }, 1800);
+          }).catch(function () {
+            fallbackCopy(text, labelEl, originalText);
+          });
+        } else {
+          fallbackCopy(text, labelEl, originalText);
+        }
+      }
+
+      function fallbackCopy(text, labelEl, originalText) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        labelEl.textContent = 'Copied!';
+        setTimeout(function () { labelEl.textContent = originalText; }, 1800);
+      }
+
+      document.getElementById('btn-copy-url').addEventListener('click', function () {
+        const params = new URLSearchParams({
+          vs: String(state.vs),
+          vf: String(state.vf),
+          if: String(state.ifMa),
+          n: String(state.n),
+          mode: state.mode,
+          custom: String(state.customK),
+          series: state.series,
+          round: state.rounding,
+          profile: state.profile,
+          color: state.color
+        });
+        const shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+        try { window.history.replaceState(null, '', '?' + params.toString()); } catch (e) {}
+        copyTextWithFeedback(shareUrl, document.getElementById('copy-url-text'), 'Copy Shareable URL');
+      });
+
+      document.getElementById('btn-copy-bom').addEventListener('click', function () {
+        if (!lastResult || !lastResult.valid) return;
+        const r = lastResult;
+        const lines = [
+          'LED Array Bill of Materials (mohit-tools.com)',
+          '--------------------------------------------',
+          'Supply: ' + r.vs + 'V DC | Total LEDs: ' + r.n + ' (' + state.color + ', Vf=' + r.vf + 'V, Target=' + r.targetIf + 'mA)',
+          'Topology: ' + (r.remainder ? (r.primary.ledsInString + 'S x ' + r.fullStrings + 'P + ' + r.remainder.ledsInString + 'S x 1P') : (r.primary.ledsInString + 'S x ' + r.fullStrings + 'P')),
+          '1) ' + r.n + 'x ' + state.color + ' LEDs (Vf=' + r.vf + 'V)',
+          '2) ' + r.primary.stringCount + 'x ' + r.primary.rStdFormatted + ' Resistor (' + r.primary.wattRec.label + ', ' + r.seriesType + ', Bands: ' + r.primary.bands.text + ', SMD: ' + r.primary.smd.eia3 + '/' + r.primary.smd.eia4 + ')'
+        ];
+        if (r.remainder) {
+          lines.push('3) 1x ' + r.remainder.rStdFormatted + ' Remainder Resistor (' + r.remainder.wattRec.label + ', ' + r.seriesType + ', Bands: ' + r.remainder.bands.text + ', SMD: ' + r.remainder.smd.eia3 + '/' + r.remainder.smd.eia4 + ')');
+        }
+        lines.push('Total Current Draw: ' + r.totalCurrentMa.toFixed(1) + ' mA (' + r.totalPowerW.toFixed(2) + ' W)');
+        copyTextWithFeedback(lines.join('\n'), document.getElementById('copy-bom-text'), 'Copy Parts BOM');
+      });
+
+      document.getElementById('btn-download-svg').addEventListener('click', function () {
+        const svgEl = document.getElementById('wiring-svg');
+        const vb = svgEl.getAttribute('viewBox') || '0 0 740 220';
+        const parts = vb.split(/\s+/);
+        const w = parts[2] || '740';
+        const h = parts[3] || '220';
+        const cloned = svgEl.cloneNode(true);
+        const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        bgRect.setAttribute('x', '0');
+        bgRect.setAttribute('y', '0');
+        bgRect.setAttribute('width', w);
+        bgRect.setAttribute('height', h);
+        bgRect.setAttribute('fill', document.documentElement.classList.contains('dark') ? '#0b0f17' : '#ffffff');
+        cloned.insertBefore(bgRect, cloned.firstChild);
+        const serializer = new XMLSerializer();
+        const source = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(cloned);
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'led-wiring-schematic-' + state.n + 'leds-' + state.vs + 'v.svg';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        state = Object.assign({}, DEFAULT_STATE);
+        try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        syncInputsFromState();
+        updateAndRender();
+      });
+
+      // Theme Toggle
+      function updateThemeLabel() {
+        const isDark = document.documentElement.classList.contains('dark');
+        document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        updateThemeLabel();
+        if (lastResult) renderWiringSvg(lastResult);
+      });
+
+      // Boot
+      loadStateFromUrl();
+      syncInputsFromState();
+      updateThemeLabel();
+      updateAndRender();
+    })();
+  </script>
+</body>
+</html>
+
+
