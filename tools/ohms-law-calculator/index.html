@@ -184,6 +184,38 @@
           "@type": "Answer",
           "text": "Find the quantity you want to solve (V, I, R, or P) in one of the four inner quadrants of the wheel. Look at the three outer wedges attached to that quadrant and pick the formula that uses the two values you already know. This calculator highlights the exact two active outer wedges automatically as you type."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you calculate voltage drop over a long wire using Ohm's Law?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply round-trip wire resistance by load current: V_drop = 2 × I × R_wire for DC and single-phase AC circuits (accounting for both supply and return conductors), or V_drop = √3 × I × R_wire for balanced three-phase AC. Keep voltage drop under 3% for branch circuits to prevent dim lights or motor overheating."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many amps is 2000 watts at 120V vs 240V?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 120V AC (PF = 1.0), a 2000W resistive load draws 16.67 amps (2000 ÷ 120), which exceeds a standard 15A household circuit and requires a 20A circuit (25A breaker for continuous duty). At 240V AC, the same 2000W load draws half the current at 8.33 amps (2000 ÷ 240)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between kW (kilowatts) and kVA (kilovolt-amperes)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kilowatts (kW) measure Real Power—the actual energy converted into heat, light, or mechanical work. Kilovolt-amperes (kVA) measure Apparent Power (V × I ÷ 1,000), which is the total current capacity wires and transformers must carry. They are related by Power Factor: kW = kVA × PF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does a multimeter blow its fuse when measuring current?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In ammeter mode, a digital multimeter has near-zero internal shunt resistance (under 0.1 Ω). If you touch the probes in parallel across a voltage source like a battery or wall outlet instead of wiring the meter in series with a load, Ohm's Law (I = V / R_shunt) causes a massive short-circuit current spike that blows the internal fuse."
+        }
       }
     ]
   }
@@ -896,10 +928,98 @@
         </p>
       </section>
 
-      <!-- Section 08 -->
+      <!-- Section 08: Series vs Parallel Resistance & Power Dissipation -->
       <section class="space-y-4">
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">08</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Series vs. Parallel Resistance &amp; Power Dissipation Rules</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          When a circuit combines multiple resistors or loads, collapse them into a single equivalent resistance (<span class="font-mono font-semibold">R<sub>eq</sub></span>) before applying Ohm's Law at the power supply:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-950 dark:text-amber-300">Series Resistors (Same Current I)</h3>
+            <p class="font-mono text-xs font-bold text-slate-900 dark:text-white">R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> + ...</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300">Current stays identical through every series element, while supply voltage divides proportionally across each resistor (<span class="font-mono">V<sub>n</sub> = I &times; R<sub>n</sub></span>). Because <span class="font-mono">P = I&sup2;R</span>, the <strong>largest resistor</strong> in a series chain dissipates the most heat. Use our <a href="https://mohit-tools.com/tools/voltage-divider-calculator/" class="font-bold underline decoration-amber-500 underline-offset-2 hover:text-amber-700 dark:text-amber-400">Voltage Divider Calculator</a> to size two-resistor sensor dividers.</p>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-950 dark:text-amber-300">Parallel Resistors (Same Voltage V)</h3>
+            <p class="font-mono text-xs font-bold text-slate-900 dark:text-white">1 / R<sub>eq</sub> = (1 / R<sub>1</sub>) + (1 / R<sub>2</sub>) + ...</p>
+            <p class="text-xs text-slate-700 dark:text-slate-300">For two parallel resistors, use <span class="font-mono">R<sub>eq</sub> = (R<sub>1</sub> &times; R<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>)</span>; for <span class="font-mono">n</span> identical resistors, <span class="font-mono">R<sub>eq</sub> = R / n</span>. Every branch sees full supply voltage, so <span class="font-mono">P = V&sup2;/R</span>—meaning the <strong>smallest resistor</strong> in parallel draws the highest current and runs hottest.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 09: Cable Voltage Drop Using Ohm's Law -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">09</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Calculating Wire Voltage Drop Over Long Runs (12V DC &amp; 120V/240V AC)</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Copper wire is not a zero-ohm superconductor—every foot or meter of cable adds series resistance that steals voltage from your load and turns it into cable heat. Applying Ohm's Law (<span class="font-mono">V = I &times; R</span>) to the round-trip conductor path gives exact line loss:
+        </p>
+        <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 font-mono text-xs sm:text-sm space-y-1.5 text-slate-900 dark:text-slate-100">
+          <div><strong>DC &amp; 1-Phase AC Round-Trip Drop:</strong> V<sub>drop</sub> = 2 &times; I &times; R<sub>wire</sub></div>
+          <div><strong>3-Phase AC Balanced Drop:</strong> V<sub>drop</sub> = &radic;3 &times; I &times; R<sub>wire</sub></div>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          For example, 14 AWG copper wire has <span class="font-mono">2.525 &Omega;</span> per 1,000 ft (<span class="font-mono">0.126 &Omega;</span> for a 50 ft one-way run). Pushing <span class="font-mono">15 A</span> through 50 ft of 14 AWG cable drops <span class="font-mono">2 &times; 15 A &times; 0.126 &Omega; = 3.79 V</span>. On a 120V AC circuit that is a manageable 3.1% dip, but on a 12V DC battery or solar system, losing 3.79V drops load voltage to <strong>8.21V</strong>—causing inverters to shut down on low-voltage alarm. Keep branch drop under <strong>3%</strong> using our <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="font-bold underline decoration-amber-500 underline-offset-2 hover:text-amber-700 dark:text-amber-400">AWG Wire Gauge Calculator</a>.
+        </p>
+      </section>
+
+      <!-- Section 10: SI Prefixes & Electrical Unit Conversion Chart -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">10</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">SI Electrical Prefixes &amp; Unit Conversion Chart (&mu;A, mA, k&Omega;, kW, HP)</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Ohm's Law formulas require base SI units (<strong>Volts, Amperes, Ohms, Watts</strong>). Use this quick multiplier reference when converting schematic labels or motor nameplates by hand:
+        </p>
+        <div class="overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-amber-300 text-slate-950 border-b-2 border-black dark:bg-amber-400 dark:text-slate-950">
+                <th class="py-2.5 px-3 font-extrabold">Unit / Prefix</th>
+                <th class="py-2.5 px-3 font-extrabold">Symbol</th>
+                <th class="py-2.5 px-3 font-extrabold">SI Multiplier</th>
+                <th class="py-2.5 px-3 font-extrabold">Quick Conversion Example</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs">
+              <tr><td class="py-2 px-3 font-sans font-bold">Micro- (Current / Voltage)</td><td class="py-2 px-3">&mu;A, &mu;V</td><td class="py-2 px-3">10<sup>&minus;6</sup> (&divide; 1,000,000)</td><td class="py-2 px-3">330 &mu;A = 0.00033 A (0.33 mA)</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/40"><td class="py-2 px-3 font-sans font-bold">Milli- (Current / Power)</td><td class="py-2 px-3">mA, mV, mW</td><td class="py-2 px-3">10<sup>&minus;3</sup> (&divide; 1,000)</td><td class="py-2 px-3">20 mA = 0.02 A &middot; 250 mW = 0.25 W</td></tr>
+              <tr><td class="py-2 px-3 font-sans font-bold">Base SI Units</td><td class="py-2 px-3">V, A, &Omega;, W</td><td class="py-2 px-3">10<sup>0</sup> (&times; 1)</td><td class="py-2 px-3">12 V, 5 A, 220 &Omega;, 60 W</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/40"><td class="py-2 px-3 font-sans font-bold">Kilo- (Resistance / Power)</td><td class="py-2 px-3">k&Omega;, kW, kV</td><td class="py-2 px-3">10<sup>3</sup> (&times; 1,000)</td><td class="py-2 px-3">4.7 k&Omega; = 4,700 &Omega; &middot; 1.5 kW = 1,500 W</td></tr>
+              <tr><td class="py-2 px-3 font-sans font-bold">Mega- (Insulation / Pull-up)</td><td class="py-2 px-3">M&Omega;, MW</td><td class="py-2 px-3">10<sup>6</sup> (&times; 1,000,000)</td><td class="py-2 px-3">1 M&Omega; = 1,000 k&Omega; = 1,000,000 &Omega;</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/40"><td class="py-2 px-3 font-sans font-bold">Mechanical Horsepower</td><td class="py-2 px-3">HP</td><td class="py-2 px-3">&times; 745.7 W</td><td class="py-2 px-3">2 HP motor = 1,491.4 W (1.49 kW)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 11: Measuring V, I, R with a Digital Multimeter -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">11</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">How to Verify Voltage, Current &amp; Resistance Safely with a Multimeter</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          When bench-testing your Ohm's Law calculations with a digital multimeter (DMM), each quantity requires a different probe connection:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          <li><strong>Measuring Voltage (In Parallel, Power ON):</strong> Keep the red lead in the <span class="font-mono">V&Omega;</span> jack and touch probes across the two points of the component. A voltmeter has ~10 M&Omega; internal impedance so it will not disturb the circuit.</li>
+          <li><strong>Measuring Current (In Series, Power Broken):</strong> Move the red lead to the <span class="font-mono">10A</span> (or <span class="font-mono">mA</span>) jack, break the circuit path, and insert the meter inline so all load current flows through the meter's low-resistance shunt. Never touch current probes directly across a battery or wall outlet.</li>
+          <li><strong>Measuring Resistance (Power OFF):</strong> Disconnect power and discharge capacitors first. An ohmmeter injects a tiny test current; any external voltage will skew the reading or damage the meter. An <span class="font-mono">OL</span> (Over Limit) readout means an open circuit or a resistance higher than the selected range.</li>
+        </ul>
+      </section>
+
+      <!-- Section 12 -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">12</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">5 Common Ohm's Law &amp; Unit Conversion Mistakes to Avoid</h2>
         </div>
         <div class="space-y-2.5">
@@ -1048,6 +1168,46 @@
           </summary>
           <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             Find the quantity you want to solve (V, I, R, or P) in one of the four inner quadrants of the wheel. Look at the three outer wedges attached to that quadrant and pick the formula that uses the two values you already know. This calculator highlights the exact two active outer wedges automatically as you type.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do you calculate voltage drop over a long wire using Ohm's Law?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Multiply round-trip wire resistance by load current: <span class="font-mono">V<sub>drop</sub> = 2 &times; I &times; R<sub>wire</sub></span> for DC and single-phase AC circuits (accounting for both supply and return conductors), or <span class="font-mono">V<sub>drop</sub> = &radic;3 &times; I &times; R<sub>wire</sub></span> for balanced three-phase AC. Keep voltage drop under 3% for branch circuits to prevent dim lights or motor overheating.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How many amps is 2000 watts at 120V vs 240V?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            At 120V AC (PF = 1.0), a 2000W resistive load draws <strong>16.67 amps</strong> (<span class="font-mono">2000 &divide; 120</span>), which exceeds a standard 15A household circuit and requires a 20A circuit (25A breaker for continuous duty). At 240V AC, the same 2000W load draws half the current at <strong>8.33 amps</strong> (<span class="font-mono">2000 &divide; 240</span>).
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>What is the difference between kW (kilowatts) and kVA (kilovolt-amperes)?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Kilowatts (<strong>kW</strong>) measure <strong>Real Power</strong>—the actual energy converted into heat, light, or mechanical work. Kilovolt-amperes (<strong>kVA</strong>) measure <strong>Apparent Power</strong> (<span class="font-mono">V &times; I &divide; 1,000</span>), which is the total current capacity wires and transformers must carry. They are related by Power Factor: <span class="font-mono">kW = kVA &times; PF</span>.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>Why does a multimeter blow its fuse when measuring current?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            In ammeter mode, a digital multimeter has near-zero internal shunt resistance (under 0.1 &Omega;). If you touch the probes in parallel across a voltage source like a battery or wall outlet instead of wiring the meter in series with a load, Ohm's Law (<span class="font-mono">I = V / R<sub>shunt</sub></span>) causes a massive short-circuit current spike that blows the internal fuse.
           </p>
         </details>
       </div>
