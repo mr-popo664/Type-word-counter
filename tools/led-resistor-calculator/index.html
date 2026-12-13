@@ -222,12 +222,17 @@
     <!-- Calculator Workspace -->
     <section id="calculator" class="space-y-5">
       <!-- 6 Quick-Fill Project Presets -->
-      <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">Quick-Fill Project Presets</h2>
-          <span class="text-xs text-slate-500 dark:text-slate-400">1-click engineering baselines</span>
+      <div class="bg-white dark:bg-slate-900 border-2 border-black border-t-[5px] border-t-amber-400 dark:border dark:border-slate-800 dark:border-t-[3px] dark:border-t-amber-400 rounded-xl shadow-[3px_3px_0px_0px_#000000] dark:shadow-none p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 pb-2.5 border-b border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border-2 border-black bg-amber-400 text-slate-950 shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-950 dark:text-slate-200">Quick-Fill Project Presets</h2>
+          </div>
+          <span id="active-preset-badge" class="inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-100 text-slate-950 font-mono text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none">6 Engineering Baselines</span>
         </div>
-        <div id="presets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        <div id="presets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <!-- Populated & wired by JS -->
         </div>
       </div>
@@ -1413,17 +1418,32 @@
 
       function renderPresets() {
         elPresetsGrid.innerHTML = '';
+        const badgeEl = document.getElementById('active-preset-badge');
+        const activeObj = PRESETS.find(function (p) { return p.id === state.activePreset; });
+        if (badgeEl) {
+          if (activeObj) {
+            badgeEl.textContent = 'Active: ' + activeObj.title.split(' (')[0];
+            badgeEl.className = 'inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-400 text-slate-950 font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none';
+          } else {
+            badgeEl.textContent = '6 Engineering Baselines';
+            badgeEl.className = 'inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-100 text-slate-950 font-mono text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none';
+          }
+        }
         PRESETS.forEach(function (preset) {
           const isActive = state.activePreset === preset.id;
+          const dotStyle = LED_COLOR_STYLES[preset.color] || LED_COLOR_STYLES.White;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.dataset.presetId = preset.id;
           btn.className = isActive
-            ? 'text-left p-2.5 rounded-lg border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all'
-            : 'text-left p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-black dark:hover:border-amber-400 text-slate-900 dark:text-slate-100 transition-all';
+            ? 'text-left p-3 rounded-lg border-2 border-black bg-amber-300 text-slate-950 shadow-[3px_3px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all'
+            : 'text-left p-3 rounded-lg border-[1.5px] border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-950 hover:border-black hover:bg-amber-50/80 hover:shadow-[2px_2px_0px_0px_#000000] dark:hover:border-amber-400 dark:hover:bg-slate-900 dark:hover:shadow-none text-slate-950 dark:text-slate-100 transition-all';
           btn.innerHTML =
-            '<span class="block text-xs font-extrabold leading-snug">' + preset.title + '</span>' +
-            '<span class="block mt-0.5 text-[11px] font-mono ' + (isActive ? 'text-slate-900 dark:text-amber-200' : 'text-slate-500 dark:text-slate-400') + '">' + preset.sub + '</span>';
+            '<span class="flex items-center gap-2 text-xs font-extrabold leading-snug">' +
+              '<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/40" style="background-color:' + dotStyle.fill + '"></span>' +
+              '<span>' + preset.title + '</span>' +
+            '</span>' +
+            '<span class="block mt-1 pl-4 text-[11px] font-mono ' + (isActive ? 'text-slate-900 font-semibold dark:text-amber-200' : 'text-slate-600 dark:text-slate-400') + '">' + preset.sub + '</span>';
           btn.addEventListener('click', function () {
             state.vs = preset.vs;
             state.vf = preset.vf;
