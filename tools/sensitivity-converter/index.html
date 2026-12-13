@@ -270,6 +270,24 @@
 
       html {
         scroll-behavior: smooth;
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      body,
+      main,
+      section,
+      article,
+      aside,
+      .sc-card,
+      .sc-viz-card,
+      .sc-article-section,
+      .sc-field,
+      .sc-stat-block,
+      .sc-canvas-frame,
+      .sc-table-wrap {
+        min-width: 0;
+        max-width: 100%;
       }
 
       body {
@@ -1336,7 +1354,43 @@
         }
       }
 
+      body {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      .sc-canvas {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      #preset-name-input {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      #target-menu-path {
+        height: auto;
+        min-height: 44px;
+        word-break: break-word;
+      }
+
       @media (max-width: 640px) {
+        .sc-card {
+          padding: 1rem;
+        }
+        .sc-copy-actions {
+          width: 100%;
+        }
+        .sc-copy-actions .sc-btn {
+          flex: 1 1 100%;
+          width: 100%;
+        }
+        .sc-table th,
+        .sc-table td {
+          padding: 0.5rem 0.55rem;
+          font-size: 0.78rem;
+        }
         .sc-container {
           padding: 1rem 0.9rem 2.5rem;
         }
@@ -1769,7 +1823,7 @@
       </section>
 
       <!-- Related Tools Placeholder (populated by /assets/js/layout.js) -->
-      <div id="related-tools-grid" data-current-tool="sensitivity-converter"></div>
+      <div id="related-tools-grid" data-current-tool="sensitivity-converter" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
 
       <!-- Below-the-fold Editorial Guide & Structured Reference -->
       <article class="mt-adsense-buffer sc-article">
@@ -2367,8 +2421,9 @@
         }
 
         function sizeCanvasForDPR(canvas, cssHeight) {
-          var rect = canvas.getBoundingClientRect();
-          var width = Math.max(280, Math.floor(rect.width || 520));
+          var container = canvas.parentElement || canvas;
+          var rect = container.getBoundingClientRect();
+          var width = Math.max(220, Math.floor(rect.width || 320));
           var dpr = Math.min(window.devicePixelRatio || 1, 2);
           if (canvas.width !== width * dpr || canvas.height !== cssHeight * dpr) {
             canvas.width = width * dpr;
