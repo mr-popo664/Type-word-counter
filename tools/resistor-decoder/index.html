@@ -142,7 +142,16 @@
         ]
       }
     </script>
-    <style>html, body { max-width: 100%; overflow-x: clip; }</style>
+    <style>
+    html, body { max-width: 100%; overflow-x: clip; }
+    .lookup-desktop { display: none; }
+    .lookup-mobile { display: flex; flex-direction: column; gap: 0.625rem; }
+    .lookup-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    @media (min-width: 640px) {
+      .lookup-desktop { display: block; }
+      .lookup-mobile { display: none; }
+    }
+  </style>
 </head>
 
   <body
@@ -469,7 +478,7 @@
               Instant resistance checker lookup for the most common E12/E24 through-hole resistor values (5% Gold or 1% Brown tolerance).
             </p>
           </div>
-          <div class="hidden sm:block overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
+          <div class="lookup-desktop overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-amber-300 dark:bg-zinc-800 text-slate-950 dark:text-amber-300 border-b border-slate-300 dark:border-zinc-700">
@@ -494,7 +503,7 @@
               </tbody>
             </table>
           </div>
-          <div class="sm:hidden space-y-2.5">
+          <div class="lookup-mobile">
           <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">100 &Omega;</span>

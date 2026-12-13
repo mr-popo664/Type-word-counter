@@ -196,7 +196,16 @@
     ]
   }
   </script>
-  <style>html, body { max-width: 100%; overflow-x: clip; }</style>
+  <style>
+    html, body { max-width: 100%; overflow-x: clip; }
+    .lookup-desktop { display: none; }
+    .lookup-mobile { display: flex; flex-direction: column; gap: 0.625rem; }
+    .lookup-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    @media (min-width: 640px) {
+      .lookup-desktop { display: block; }
+      .lookup-mobile { display: none; }
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
 
@@ -1172,7 +1181,7 @@
         </p>
       </div>
 
-      <div class="hidden sm:block overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+      <div class="lookup-desktop overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b border-slate-300 dark:border-slate-700">
@@ -1199,13 +1208,13 @@
         </table>
       </div>
 
-      <div class="sm:hidden space-y-2.5">
+      <div class="lookup-mobile">
         <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">0 &Omega; (Jumper)</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">Zero-ohm board bridge</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">0 / 000</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">0000</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">&mdash;</span></div>
@@ -1216,7 +1225,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">0.10 &Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">Current-sense shunt</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">R10</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">R100</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">&mdash;</span></div>
@@ -1227,7 +1236,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">4.7 &Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">4R7 = 4.7 pF</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">4R7</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">4R70</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">66Y</span></div>
@@ -1238,7 +1247,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">100 &Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">101 = 100 pF (0.1 nF)</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">101</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1000</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01A</span></div>
@@ -1249,7 +1258,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">1 k&Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">102 = 1,000 pF (1 nF)</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">102</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1001</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01B</span></div>
@@ -1260,7 +1269,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">4.7 k&Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">472 = 4,700 pF (4.7 nF)</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">472</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">4701</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">66B</span></div>
@@ -1271,7 +1280,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">10 k&Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">103 = 10,000 pF (10 nF)</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">103</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1002</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01C</span></div>
@@ -1282,7 +1291,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">15 k&Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">153 = 15,000 pF (15 nF)</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">153</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1502</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">18C</span></div>
@@ -1293,7 +1302,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">47 k&Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">473 = 47,000 pF (47 nF)</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">473</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">4702</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">66C</span></div>
@@ -1304,7 +1313,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">100 k&Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">104 = 100 nF (0.1 &mu;F bypass)</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">104</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1003</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01D</span></div>
@@ -1315,7 +1324,7 @@
             <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">1 M&Omega;</span>
             <span class="text-[11px] text-slate-600 dark:text-slate-400">105 = 1 &mu;F decoupling</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
+          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">105</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1004</span></div>
             <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01E</span></div>
