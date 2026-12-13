@@ -198,9 +198,101 @@
   </script>
   <style>
     html, body { max-width: 100%; overflow-x: clip; }
+    .table-scroll-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      display: block;
+    }
+    @media (max-width: 639px) {
+      .table-scroll-wrap table {
+        font-size: 0.78rem;
+      }
+      .table-scroll-wrap th,
+      .table-scroll-wrap td {
+        padding: 0.5rem 0.625rem;
+        white-space: nowrap;
+      }
+    }
     .lookup-desktop { display: none; }
-    .lookup-mobile { display: flex; flex-direction: column; gap: 0.625rem; }
-    .lookup-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .lookup-mobile {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+    .lookup-card {
+      padding: 0.75rem;
+      border-radius: 0.65rem;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    html.dark .lookup-card {
+      border-color: #1e293b;
+      background-color: #0b1120;
+      color: #f8fafc;
+    }
+    .lookup-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    html.dark .lookup-card-top {
+      border-bottom-color: #1e293b;
+    }
+    .lookup-card-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #b45309;
+    }
+    html.dark .lookup-card-val {
+      color: #fbbf24;
+    }
+    .lookup-card-cap {
+      font-size: 0.72rem;
+      color: #475569;
+      text-align: right;
+    }
+    html.dark .lookup-card-cap {
+      color: #94a3b8;
+    }
+    .lookup-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding-top: 0.55rem;
+    }
+    .lookup-cell {
+      padding: 0.35rem 0.45rem;
+      border-radius: 0.4rem;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    html.dark .lookup-cell {
+      background-color: #0f172a;
+      border-color: #1e293b;
+    }
+    .lookup-cell-label {
+      display: block;
+      font-size: 0.65rem;
+      color: #64748b;
+      margin-bottom: 0.1rem;
+    }
+    html.dark .lookup-cell-label {
+      color: #94a3b8;
+    }
+    .lookup-cell-code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
     @media (min-width: 640px) {
       .lookup-desktop { display: block; }
       .lookup-mobile { display: none; }
@@ -223,9 +315,6 @@
       </div>
 
       <div class="flex items-center gap-3 sm:gap-5 shrink-0">
-        <a href="/tools/resistor-decoder/" class="hidden sm:inline-block text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white underline-offset-4 hover:underline smooth-transition whitespace-nowrap shrink-0">
-          Through-Hole Resistor Calculator
-        </a>
         <a href="/tools/resistor-decoder/" class="sm:hidden text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0">
           THT Decoder
         </a>
@@ -864,7 +953,8 @@
             <span class="text-xs text-slate-500 dark:text-slate-400 code-font">IEC 60063 E96 ±1%</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm code-font tabular-nums">
+            <div class="table-scroll-wrap">
+<table class="w-full text-left border-collapse text-xs sm:text-sm code-font tabular-nums">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
                   <th class="py-2.5 px-3 font-semibold">Code</th>
@@ -904,6 +994,7 @@
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-2 px-3 font-semibold text-emerald-700 dark:text-emerald-400">24</td><td class="py-2 px-3 border-r border-slate-200 dark:border-slate-800">174</td><td class="py-2 px-3 font-semibold text-emerald-700 dark:text-emerald-400">48</td><td class="py-2 px-3 border-r border-slate-200 dark:border-slate-800">309</td><td class="py-2 px-3 font-semibold text-emerald-700 dark:text-emerald-400">72</td><td class="py-2 px-3 border-r border-slate-200 dark:border-slate-800">549</td><td class="py-2 px-3 font-semibold text-emerald-700 dark:text-emerald-400">96</td><td class="py-2 px-3">976</td></tr>
               </tbody>
             </table>
+</div>
           </div>
         </div>
 
@@ -913,7 +1004,8 @@
             <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">EIA-96 Multiplier Letter Chart</h3>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm code-font tabular-nums">
+            <div class="table-scroll-wrap">
+<table class="w-full text-left border-collapse text-xs sm:text-sm code-font tabular-nums">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
                   <th class="py-2.5 px-4 font-semibold">Letter</th>
@@ -935,6 +1027,7 @@
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">F</td><td class="py-2.5 px-4">× 100,000</td><td class="py-2.5 px-4">10⁵</td><td class="py-2.5 px-4">01F</td><td class="py-2.5 px-4">10 MΩ</td></tr>
               </tbody>
             </table>
+</div>
           </div>
         </div>
       </section>
@@ -952,7 +1045,8 @@
 
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+            <div class="table-scroll-wrap">
+<table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300">
                   <th class="py-3 px-4 font-semibold">Imperial Code</th>
@@ -974,6 +1068,7 @@
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-4 font-semibold text-emerald-700 dark:text-emerald-400">2512</td><td class="py-2.5 px-4">6332</td><td class="py-2.5 px-4">6.30 × 3.20 mm</td><td class="py-2.5 px-4">0.248 × 0.126 in</td><td class="py-2.5 px-4">1.00 W (1 W)</td><td class="py-2.5 px-4">200–250 V</td></tr>
               </tbody>
             </table>
+</div>
           </div>
         </div>
         <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -1001,7 +1096,8 @@
               <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">Capacitor Tolerance Letter Chart (B–Z)</h3>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+              <div class="table-scroll-wrap">
+<table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
                     <th class="py-2.5 px-4 font-semibold">Code</th>
@@ -1021,6 +1117,7 @@
                   <tr><td class="py-2 px-4 code-font font-bold text-amber-600 dark:text-amber-400">Z</td><td class="py-2 px-4 code-font">+80% / -20%</td><td class="py-2 px-4 text-slate-600 dark:text-slate-300">Legacy Y5V non-critical bypass</td></tr>
                 </tbody>
               </table>
+</div>
             </div>
           </div>
 
@@ -1030,7 +1127,8 @@
               <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">MLCC Dielectric Stability Comparison</h3>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+              <div class="table-scroll-wrap">
+<table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
                     <th class="py-2.5 px-4 font-semibold">Dielectric</th>
@@ -1066,6 +1164,7 @@
                   </tr>
                 </tbody>
               </table>
+</div>
             </div>
             <div class="p-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Always derate Class 2 MLCC voltage ratings by at least 50% (e.g., use a 16 V or 25 V X7R cap on a 5 V rail) so DC bias capacitance roll-off does not starve switching regulators of effective bulk capacitance.
@@ -1209,125 +1308,125 @@
       </div>
 
       <div class="lookup-mobile">
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">0 &Omega; (Jumper)</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">Zero-ohm board bridge</span>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">0 &Omega; (Jumper)</span>
+            <span class="lookup-card-cap">Zero-ohm board bridge</span>
           </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">0 / 000</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">0000</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">&mdash;</span></div>
-          </div>
-        </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">0.10 &Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">Current-sense shunt</span>
-          </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">R10</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">R100</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">&mdash;</span></div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">0 / 000</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">0000</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">&mdash;</span></div>
           </div>
         </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">4.7 &Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">4R7 = 4.7 pF</span>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">0.10 &Omega;</span>
+            <span class="lookup-card-cap">Current-sense shunt</span>
           </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">4R7</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">4R70</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">66Y</span></div>
-          </div>
-        </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">100 &Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">101 = 100 pF (0.1 nF)</span>
-          </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">101</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1000</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01A</span></div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">R10</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">R100</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">&mdash;</span></div>
           </div>
         </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">1 k&Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">102 = 1,000 pF (1 nF)</span>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">4.7 &Omega;</span>
+            <span class="lookup-card-cap">4R7 = 4.7 pF</span>
           </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">102</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1001</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01B</span></div>
-          </div>
-        </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">4.7 k&Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">472 = 4,700 pF (4.7 nF)</span>
-          </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">472</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">4701</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">66B</span></div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">4R7</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">4R70</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">66Y</span></div>
           </div>
         </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">10 k&Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">103 = 10,000 pF (10 nF)</span>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">100 &Omega;</span>
+            <span class="lookup-card-cap">101 = 100 pF (0.1 nF)</span>
           </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">103</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1002</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01C</span></div>
-          </div>
-        </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">15 k&Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">153 = 15,000 pF (15 nF)</span>
-          </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">153</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1502</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">18C</span></div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">101</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">1000</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">01A</span></div>
           </div>
         </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">47 k&Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">473 = 47,000 pF (47 nF)</span>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">1 k&Omega;</span>
+            <span class="lookup-card-cap">102 = 1,000 pF (1 nF)</span>
           </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">473</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">4702</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">66C</span></div>
-          </div>
-        </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">100 k&Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">104 = 100 nF (0.1 &mu;F bypass)</span>
-          </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">104</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1003</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01D</span></div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">102</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">1001</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">01B</span></div>
           </div>
         </div>
-        <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">1 M&Omega;</span>
-            <span class="text-[11px] text-slate-600 dark:text-slate-400">105 = 1 &mu;F decoupling</span>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">4.7 k&Omega;</span>
+            <span class="lookup-card-cap">472 = 4,700 pF (4.7 nF)</span>
           </div>
-          <div class="lookup-grid-3 pt-1 border-t border-slate-200/80 dark:border-slate-800 font-mono text-[11px]">
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">3-Digit</span><span class="font-bold">105</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">4-Digit</span><span class="font-bold">1004</span></div>
-            <div><span class="block font-sans text-slate-500 dark:text-slate-400">EIA-96</span><span class="font-bold">01E</span></div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">472</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">4701</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">66B</span></div>
+          </div>
+        </div>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">10 k&Omega;</span>
+            <span class="lookup-card-cap">103 = 10,000 pF (10 nF)</span>
+          </div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">103</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">1002</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">01C</span></div>
+          </div>
+        </div>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">15 k&Omega;</span>
+            <span class="lookup-card-cap">153 = 15,000 pF (15 nF)</span>
+          </div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">153</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">1502</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">18C</span></div>
+          </div>
+        </div>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">47 k&Omega;</span>
+            <span class="lookup-card-cap">473 = 47,000 pF (47 nF)</span>
+          </div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">473</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">4702</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">66C</span></div>
+          </div>
+        </div>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">100 k&Omega;</span>
+            <span class="lookup-card-cap">104 = 100 nF (0.1 &mu;F bypass)</span>
+          </div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">104</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">1003</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">01D</span></div>
+          </div>
+        </div>
+        <div class="lookup-card">
+          <div class="lookup-card-top">
+            <span class="lookup-card-val">1 M&Omega;</span>
+            <span class="lookup-card-cap">105 = 1 &mu;F decoupling</span>
+          </div>
+          <div class="lookup-grid-3">
+            <div class="lookup-cell"><span class="lookup-cell-label">3-Digit (5%)</span><span class="lookup-cell-code">105</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">4-Digit (1%)</span><span class="lookup-cell-code">1004</span></div>
+            <div class="lookup-cell"><span class="lookup-cell-label">EIA-96 (1%)</span><span class="lookup-cell-code">01E</span></div>
           </div>
         </div>
       </div>
