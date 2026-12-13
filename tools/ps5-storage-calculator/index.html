@@ -156,24 +156,54 @@
       html, body { max-width: 100%; overflow-x: clip; }
       main, main section, main article, main div { min-width: 0; }
 
-      /* PS5 Console HUD Theme Variables */
+      /* Explicit Light & Dark Theme Palette (independent of static Tailwind build) */
       :root {
-        --ps-blue: #0070d1;
-        --ps-blue-deep: #00439c;
-        --ps-cyan: #0284c7;
+        --ps-page-bg: #f4f7fb;
+        --ps-page-text: #0f172a;
+        --ps-article-bg: #ffffff;
         --ps-surface: #ffffff;
-        --ps-surface-alt: #f1f5f9;
+        --ps-control-bg: #ffffff;
         --ps-border: #cbd5e1;
         --ps-glow: rgba(0, 112, 209, 0.14);
+        --ps-table-head-bg: #f1f5f9;
+        --ps-table-row-bg: #ffffff;
+        --ps-table-border: #e2e8f0;
       }
       html.dark {
-        --ps-blue: #38bdf8;
-        --ps-blue-deep: #0070d1;
-        --ps-cyan: #22d3ee;
+        --ps-page-bg: #060911;
+        --ps-page-text: #f4f4f5;
+        --ps-article-bg: #090d16;
         --ps-surface: #0b101d;
-        --ps-surface-alt: #060911;
+        --ps-control-bg: #070b14;
         --ps-border: #1e293b;
         --ps-glow: rgba(56, 189, 248, 0.22);
+        --ps-table-head-bg: #0f172a;
+        --ps-table-row-bg: #0b101d;
+        --ps-table-border: #1e293b;
+      }
+
+      body.ps5-page {
+        background-color: var(--ps-page-bg) !important;
+        color: var(--ps-page-text) !important;
+      }
+
+      .ps5-article-surface {
+        background-color: var(--ps-article-bg) !important;
+        border-top: 1px solid var(--ps-border);
+      }
+
+      /* Form Inputs & Selects */
+      .ps5-control {
+        background-color: var(--ps-control-bg) !important;
+        color: var(--ps-page-text) !important;
+        border: 1px solid var(--ps-border) !important;
+      }
+      .ps5-control:focus {
+        border-color: #0070d1 !important;
+        outline: none;
+      }
+      html.dark .ps5-control:focus {
+        border-color: #38bdf8 !important;
       }
 
       /* Hero Banner with Subtle DualSense Symbols */
@@ -328,6 +358,20 @@
         border-color: #1e293b;
       }
 
+      /* Smart Storage Advisor Box */
+      .ps5-advisor {
+        border-radius: 0.65rem;
+        padding: 0.85rem 1rem;
+        border: 1px solid #f59e0b;
+        background-color: #fffbeb;
+        color: #78350f;
+      }
+      html.dark .ps5-advisor {
+        border-color: rgba(245, 158, 11, 0.45);
+        background-color: rgba(245, 158, 11, 0.12);
+        color: #fde68a;
+      }
+
       /* Game Selection Tiles */
       .ps5-game-tile {
         display: flex;
@@ -384,19 +428,54 @@
         transform: translateY(-1px);
       }
 
-      /* Mobile Table Containment */
+      .ps5-quick-btn {
+        padding: 0.28rem 0.65rem;
+        border-radius: 0.45rem;
+        border: 1px solid rgba(0, 112, 209, 0.4);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #0070d1;
+        background: transparent;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+      .ps5-quick-btn:hover {
+        background-color: rgba(0, 112, 209, 0.1);
+      }
+      html.dark .ps5-quick-btn {
+        border-color: rgba(56, 189, 248, 0.4);
+        color: #38bdf8;
+      }
+      html.dark .ps5-quick-btn:hover {
+        background-color: rgba(56, 189, 248, 0.14);
+      }
+
+      /* Reference Tables (Explicit Light & Dark Mode Surfaces) */
       .mobile-table-box {
         display: block;
         width: 100%;
         max-width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        border: 1px solid rgba(148, 163, 184, 0.3);
+        border: 1px solid var(--ps-border);
         border-radius: 0.75rem;
+        background-color: var(--ps-table-row-bg);
       }
       .mobile-table-box > table {
         width: 100%;
         border-collapse: collapse;
+        color: var(--ps-page-text);
+      }
+      .mobile-table-box thead tr {
+        background-color: var(--ps-table-head-bg);
+        border-bottom: 1px solid var(--ps-border);
+      }
+      .mobile-table-box tbody tr {
+        background-color: var(--ps-table-row-bg);
+        border-bottom: 1px solid var(--ps-table-border);
+      }
+      .mobile-table-box tbody tr:last-child {
+        border-bottom: none;
       }
       @media (max-width: 639px) {
         .mobile-table-box > table { font-size: 0.76rem; }
@@ -410,7 +489,7 @@
 
   <body
     data-tool-id="ps5-storage-calculator"
-    class="bg-[#F4F7FB] dark:bg-[#060911] text-[#0F172A] dark:text-[#F4F4F5] antialiased"
+    class="ps5-page antialiased"
   >
     <header id="site-header"></header>
 
@@ -456,7 +535,7 @@
                 </label>
                 <select
                   id="ps5-model"
-                  class="w-full h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none"
+                  class="ps5-control w-full h-11 px-3 rounded-lg text-xs sm:text-sm font-medium"
                 >
                   <option value="848.0" selected>PS5 Slim 1 TB (848.0 GB usable)</option>
                   <option value="667.2">PS5 Standard 825 GB (667.2 GB usable)</option>
@@ -471,7 +550,7 @@
                 </label>
                 <select
                   id="ps5-nvme"
-                  class="w-full h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none"
+                  class="ps5-control w-full h-11 px-3 rounded-lg text-xs sm:text-sm font-medium"
                 >
                   <option value="0">None (Internal SSD Only)</option>
                   <option value="465.5">500 GB M.2 NVMe (+465.5 GB)</option>
@@ -488,7 +567,7 @@
                 </label>
                 <select
                   id="ps5-net-speed"
-                  class="w-full h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs sm:text-sm font-medium text-slate-900 dark:text-slate-100 focus:border-sky-500 focus:outline-none"
+                  class="ps5-control w-full h-11 px-3 rounded-lg text-xs sm:text-sm font-medium"
                 >
                   <option value="50">50 Mbps (Standard Broadband)</option>
                   <option value="100">100 Mbps (Fast Cable)</option>
@@ -556,7 +635,7 @@
                 <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-500"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
                 <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-sky-500"></span>GTA 6 Target: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
                 <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-amber-500"></span>Patch Buffer: <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-300 dark:bg-slate-800 border border-slate-400 dark:border-slate-700"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
+                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-400"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
               </div>
 
               <!-- 4 Exclusive Mini HUD Telemetry Cards -->
@@ -584,7 +663,7 @@
               </div>
 
               <!-- Smart Uninstall / Cold Storage Advisor -->
-              <div id="ps5-advisor-box" class="hidden rounded-lg border border-amber-400 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/10 p-3.5 text-xs sm:text-sm text-amber-950 dark:text-amber-200"></div>
+              <div id="ps5-advisor-box" class="ps5-advisor hidden text-xs sm:text-sm"></div>
             </div>
 
             <!-- Row 3: Installed Game Library Selector + Search + Custom Game -->
@@ -602,10 +681,10 @@
                     type="search"
                     placeholder="Filter games..."
                     aria-label="Filter PS5 games"
-                    class="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:border-sky-500 focus:outline-none"
+                    class="ps5-control h-9 px-3 rounded-lg text-xs"
                   />
-                  <button id="ps5-select-default" type="button" class="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-sky-500 cursor-pointer">Typical Loadout</button>
-                  <button id="ps5-select-none" type="button" class="h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-sky-500 cursor-pointer">Uncheck All</button>
+                  <button id="ps5-select-default" type="button" class="ps5-control h-9 px-3 rounded-lg text-xs font-semibold cursor-pointer">Typical Loadout</button>
+                  <button id="ps5-select-none" type="button" class="ps5-control h-9 px-3 rounded-lg text-xs font-semibold cursor-pointer">Uncheck All</button>
                 </div>
               </div>
 
@@ -615,11 +694,11 @@
               <form id="custom-game-form" class="pt-4 flex flex-wrap items-end gap-3 border-t border-slate-200 dark:border-slate-800">
                 <div class="flex-1 min-w-[180px] space-y-1">
                   <label for="custom-game-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Add Custom Game or Media Gallery</label>
-                  <input id="custom-game-name" type="text" placeholder="e.g. Battlefield 6 or 4K Clips" class="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:border-sky-500 focus:outline-none" />
+                  <input id="custom-game-name" type="text" placeholder="e.g. Battlefield 6 or 4K Clips" class="ps5-control w-full h-10 px-3 rounded-lg text-sm" />
                 </div>
                 <div class="w-32 space-y-1">
                   <label for="custom-game-gb" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Size (GB)</label>
-                  <input id="custom-game-gb" type="number" min="1" max="1000" placeholder="90" class="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-sm focus:border-sky-500 focus:outline-none" />
+                  <input id="custom-game-gb" type="number" min="1" max="1000" placeholder="90" class="ps5-control w-full h-10 px-3 rounded-lg font-mono text-sm" />
                 </div>
                 <button type="submit" class="ps5-btn-primary h-10 px-5">
                   + Add Title
@@ -631,7 +710,7 @@
       </section>
 
       <!-- ZONE 2: BELOW THE FOLD EDITORIAL & REFERENCE TABLES -->
-      <article class="mt-adsense-buffer border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#090d16]">
+      <article class="mt-adsense-buffer ps5-article-surface">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-12">
           <!-- Table 1: PS5 Slim vs Standard vs Pro Usable Storage -->
           <section class="space-y-4">
@@ -644,7 +723,7 @@
             <div class="mobile-table-box">
               <table class="text-left text-xs sm:text-sm">
                 <thead>
-                  <tr class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
+                  <tr>
                     <th class="py-3 px-4 font-bold">PS5 Configuration</th>
                     <th class="py-3 px-4 font-bold font-mono">Advertised</th>
                     <th class="py-3 px-4 font-bold font-mono">OS Reserve</th>
@@ -652,7 +731,7 @@
                     <th class="py-3 px-4 font-bold font-mono">After GTA 6 (212 GB)</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                <tbody class="font-mono">
                   <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Launch / Digital (2020)</td><td class="py-2.5 px-4">825 GB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td class="py-2.5 px-4">455.2 GB left</td></tr>
                   <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Disc / 1 TB Digital</td><td class="py-2.5 px-4">1 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">848.0 GB</td><td class="py-2.5 px-4">636.0 GB left</td></tr>
                   <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Digital (825 GB Rev.)</td><td class="py-2.5 px-4">825 GB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td class="py-2.5 px-4">455.2 GB left</td></tr>
@@ -671,31 +750,31 @@
               Largest PS5 Game File Sizes Reference Table (2026)
             </h2>
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Planning which games to keep on your internal SSD versus moving to an external USB cold-storage drive? Click <strong>+ Add</strong> on any title below to test it in your live storage bar above:
+              Planning which games to keep on your internal SSD versus moving to an external USB cold-storage drive? Click <strong>Toggle in HUD</strong> on any title below to test it in your live storage bar above:
             </p>
             <div class="mobile-table-box">
               <table class="text-left text-xs sm:text-sm">
                 <thead>
-                  <tr class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800">
+                  <tr>
                     <th class="py-3 px-4 font-bold">PS5 Game Title</th>
                     <th class="py-3 px-4 font-bold font-mono">Typical Size</th>
                     <th class="py-3 px-4 font-bold font-mono">% of PS5 Slim</th>
                     <th class="py-3 px-4 font-bold">Quick Action</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tbody>
                   <tr><td class="py-2.5 px-4 font-semibold">Grand Theft Auto VI</td><td class="py-2.5 px-4 font-mono font-bold">~212 GB</td><td class="py-2.5 px-4 font-mono">25.0%</td><td class="py-2.5 px-4 text-xs font-mono text-sky-600 dark:text-sky-400">Included in Target Bar</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Call of Duty HQ (BO7 / Warzone)</td><td class="py-2.5 px-4 font-mono font-bold">~210 GB</td><td class="py-2.5 px-4 font-mono">24.8%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cod" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">NBA 2K26</td><td class="py-2.5 px-4 font-mono font-bold">~152 GB</td><td class="py-2.5 px-4 font-mono">17.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="nba2k" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Gran Turismo 7</td><td class="py-2.5 px-4 font-mono font-bold">~132 GB</td><td class="py-2.5 px-4 font-mono">15.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="gt7" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Baldur’s Gate 3</td><td class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td class="py-2.5 px-4 font-mono">14.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="bg3" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Red Dead Redemption 2</td><td class="py-2.5 px-4 font-mono font-bold">~118 GB</td><td class="py-2.5 px-4 font-mono">13.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="rdr2" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Horizon Forbidden West Complete</td><td class="py-2.5 px-4 font-mono font-bold">~115 GB</td><td class="py-2.5 px-4 font-mono">13.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="horizon" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Death Stranding 2: On the Beach</td><td class="py-2.5 px-4 font-mono font-bold">~108 GB</td><td class="py-2.5 px-4 font-mono">12.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="ds2" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Monster Hunter Wilds</td><td class="py-2.5 px-4 font-mono font-bold">~104 GB</td><td class="py-2.5 px-4 font-mono">12.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="mhwilds" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Ghost of Y&#333;tei</td><td class="py-2.5 px-4 font-mono font-bold">~102 GB</td><td class="py-2.5 px-4 font-mono">12.0%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="yotei" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Marvel’s Spider-Man 2</td><td class="py-2.5 px-4 font-mono font-bold">~98 GB</td><td class="py-2.5 px-4 font-mono">11.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="spiderman2" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Cyberpunk 2077 + Phantom Liberty</td><td class="py-2.5 px-4 font-mono font-bold">~96 GB</td><td class="py-2.5 px-4 font-mono">11.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cp2077" class="px-2.5 py-1 rounded border border-sky-500/40 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Call of Duty HQ (BO7 / Warzone)</td><td class="py-2.5 px-4 font-mono font-bold">~210 GB</td><td class="py-2.5 px-4 font-mono">24.8%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cod" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">NBA 2K26</td><td class="py-2.5 px-4 font-mono font-bold">~152 GB</td><td class="py-2.5 px-4 font-mono">17.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="nba2k" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Gran Turismo 7</td><td class="py-2.5 px-4 font-mono font-bold">~132 GB</td><td class="py-2.5 px-4 font-mono">15.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="gt7" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Baldur’s Gate 3</td><td class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td class="py-2.5 px-4 font-mono">14.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="bg3" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Red Dead Redemption 2</td><td class="py-2.5 px-4 font-mono font-bold">~118 GB</td><td class="py-2.5 px-4 font-mono">13.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="rdr2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Horizon Forbidden West Complete</td><td class="py-2.5 px-4 font-mono font-bold">~115 GB</td><td class="py-2.5 px-4 font-mono">13.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="horizon" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Death Stranding 2: On the Beach</td><td class="py-2.5 px-4 font-mono font-bold">~108 GB</td><td class="py-2.5 px-4 font-mono">12.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="ds2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Monster Hunter Wilds</td><td class="py-2.5 px-4 font-mono font-bold">~104 GB</td><td class="py-2.5 px-4 font-mono">12.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="mhwilds" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Ghost of Y&#333;tei</td><td class="py-2.5 px-4 font-mono font-bold">~102 GB</td><td class="py-2.5 px-4 font-mono">12.0%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="yotei" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Marvel’s Spider-Man 2</td><td class="py-2.5 px-4 font-mono font-bold">~98 GB</td><td class="py-2.5 px-4 font-mono">11.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="spiderman2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td class="py-2.5 px-4 font-semibold">Cyberpunk 2077 + Phantom Liberty</td><td class="py-2.5 px-4 font-mono font-bold">~96 GB</td><td class="py-2.5 px-4 font-mono">11.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cp2077" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
                 </tbody>
               </table>
             </div>
@@ -817,7 +896,6 @@
           { id: 'elden', name: 'Elden Ring + Shadow of the Erdtree', gb: 60, checked: false }
         ];
 
-        // Restore saved game selection if present
         try {
           var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
           if (saved && Array.isArray(saved.checkedIds)) {
@@ -851,7 +929,6 @@
 
         function formatDownloadTime(gb, mbps) {
           if (gb <= 0 || mbps <= 0) return '0m';
-          // 1 GB (decimal) = 8,000 Megabits; ~90% real PSN throughput efficiency
           var effectiveMbps = mbps * 0.9;
           var totalMinutes = Math.round((gb * 8000) / effectiveMbps / 60);
           var hrs = Math.floor(totalMinutes / 60);
@@ -920,7 +997,6 @@
           document.getElementById('legend-gta6').textContent = gtaSize + ' GB';
           document.getElementById('legend-free').textContent = Math.max(0, freeAfterBuffer).toFixed(1) + ' GB';
 
-          // Update 4 Mini HUD Cards
           var gtaDlStr = formatDownloadTime(gtaSize, netMbps);
           var totalDlStr = formatDownloadTime(allocatedTotal, netMbps);
           var extraGames = freeAfterBuffer > 0 ? Math.floor(freeAfterBuffer / 95) : 0;
@@ -1029,7 +1105,6 @@
           updateStorage();
         });
 
-        // Quick toggle buttons inside the reference table
         document.querySelectorAll('[data-quick-id]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var qid = btn.getAttribute('data-quick-id');
