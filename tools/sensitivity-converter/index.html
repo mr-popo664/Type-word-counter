@@ -1,0 +1,3187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cross-Game Mouse Sensitivity, eDPI &amp; FOV Converter | Mohit Tools</title>
+    <meta
+      name="description"
+      content="Convert mouse sensitivity, eDPI, cm/360° distance, and focal-length FOV across Valorant, CS2, Apex Legends, Call of Duty, Overwatch 2, R6 Siege, Fortnite, and Marvel Rivals."
+    />
+    <link rel="canonical" href="https://mohit-tools.com/tools/sensitivity-converter/" />
+
+    <!-- OpenGraph & Twitter Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohit Tools" />
+    <meta property="og:url" content="https://mohit-tools.com/tools/sensitivity-converter/" />
+    <meta property="og:title" content="Cross-Game Mouse Sensitivity, eDPI &amp; FOV Converter" />
+    <meta
+      property="og:description"
+      content="Precision cm/360° muscle-memory and focal-length FOV sensitivity converter with virtual mousepad ruler and vision radar for FPS gamers."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cross-Game Mouse Sensitivity, eDPI &amp; FOV Converter" />
+    <meta
+      name="twitter:description"
+      content="Precision cm/360° muscle-memory and focal-length FOV sensitivity converter with virtual mousepad ruler and vision radar for FPS gamers."
+    />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Site Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/tailwind.min.css" />
+
+    <!-- Theme Pre-Init (Prevents FOUC) -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('mt_theme');
+          if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google AdSense -->
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Google Analytics (G-83D8V0E26W) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-83D8V0E26W');
+    </script>
+
+    <!-- Structured Data: WebApplication, BreadcrumbList, FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Cross-Game Mouse Sensitivity, eDPI & FOV Converter",
+            "url": "https://mohit-tools.com/tools/sensitivity-converter/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript. Works offline in modern browsers.",
+            "description": "Convert mouse sensitivity, eDPI, cm/360° physical distance, and focal-length FOV across Valorant, CS2, Apex Legends, Call of Duty, Overwatch 2, Rainbow Six Siege, Fortnite, and Marvel Rivals.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://mohit-tools.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gaming",
+                "item": "https://mohit-tools.com/category/gaming/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Sensitivity & FOV Converter",
+                "item": "https://mohit-tools.com/tools/sensitivity-converter/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is cm/360° and why is it more accurate than eDPI across different games?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "cm/360° measures the exact physical distance in centimeters your mouse travels on your mousepad to complete a full 360-degree turn in-game. Because every game engine uses a different yaw multiplier (for example, Valorant uses 0.07 while CS2 and Apex Legends use 0.022), an identical eDPI produces completely different turn speeds across titles, whereas cm/360° preserves true physical muscle memory."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does switching from 400 DPI to 1600 DPI change my aim speed if I halve or quarter my sensitivity?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Your physical cm/360° distance and eDPI stay identical when you multiply DPI by 4 (400 to 1600) and divide your in-game sensitivity by 4. However, 1600 DPI samples mouse movement four times more frequently per inch, which measurably lowers sensor motion-to-pixel latency and eliminates pixel skipping at high resolutions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When should I use 360° Muscle Memory Match vs. Focal-Length (FOV) Match?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use 360° Muscle Memory Match when you want identical 180-degree flicks, movement, and clearing angles across games with similar FOVs (such as Valorant at 103° and CS2 at 106.26°). Use Focal-Length (0% Monitor Distance) Match when moving between games with noticeably different fields of view (like Valorant at 103° to Call of Duty at 120° or Fortnite at 80°), because matching focal length keeps micro-adjustments near your crosshair feeling consistent on screen."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I find out if my mousepad is wide enough for my sensitivity?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "From a centered neutral mouse position, you only have half of your mousepad width available in either direction without lifting the mouse. For comfortable gameplay, your 180° turnaround distance (half of your cm/360°) should be equal to or smaller than half your mousepad width—for example, a 450 mm Large pad gives 22.5 cm per side, supporting sensitivities up to 45 cm/360° cleanly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does Rainbow Six Siege sensitivity feel different from CS2 even at the same cm/360°?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rainbow Six Siege uses a default MouseSensitivityMultiplierUnit of 0.02 (resulting in a 0.00573 yaw per slider step) and defaults to 90° horizontal FOV unless raised, whereas CS2 runs at 106.26° horizontal FOV on 16:9 displays. Additionally, ADS magnification in Siege applies separate scope multipliers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my sensitivity presets stored on a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All calculations run 100% locally in your browser with zero network requests, and your saved presets are stored exclusively in your browser's localStorage."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      /* ==========================================================================
+         DESIGN TOKENS: EXPLICIT LIGHT & DARK MODE CUSTOM PROPERTIES
+         (Zero reliance on arbitrary Tailwind dark:bg-[#...] classes)
+         ========================================================================== */
+      :root {
+        --sc-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --sc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        /* Light Mode: Crisp Esports White & Slate */
+        --sc-bg-page: #f4f7fb;
+        --sc-bg-surface: #ffffff;
+        --sc-bg-elevated: #f8fafd;
+        --sc-bg-input: #ffffff;
+        --sc-bg-subtle: #edf2f8;
+        --sc-bg-hover: #e6eef7;
+
+        --sc-border: #d9e2ec;
+        --sc-border-strong: #bcccdc;
+        --sc-border-focus: #0070d1;
+
+        --sc-text-primary: #0f172a;
+        --sc-text-secondary: #334e68;
+        --sc-text-muted: #627d98;
+        --sc-text-inverse: #ffffff;
+
+        --sc-accent: #0070d1;
+        --sc-accent-hover: #005bb5;
+        --sc-accent-soft: rgba(0, 112, 209, 0.1);
+        --sc-accent-ring: rgba(0, 112, 209, 0.25);
+
+        --sc-cyan: #0284c7;
+        --sc-emerald: #059669;
+        --sc-emerald-soft: rgba(5, 150, 105, 0.12);
+        --sc-amber: #d97706;
+        --sc-amber-soft: rgba(217, 119, 6, 0.12);
+        --sc-danger: #dc2626;
+        --sc-danger-soft: rgba(220, 38, 38, 0.1);
+
+        --sc-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+        --sc-canvas-pad-bg: #161e2e;
+        --sc-canvas-pad-grid: rgba(148, 163, 184, 0.18);
+        --sc-canvas-pad-border: #334155;
+        --sc-canvas-radar-bg: #f8fafd;
+        --sc-canvas-radar-grid: rgba(15, 23, 42, 0.1);
+      }
+
+      html.dark {
+        /* Dark Mode: Deep Tactical Obsidian */
+        --sc-bg-page: #060911;
+        --sc-bg-surface: #0b101d;
+        --sc-bg-elevated: #111829;
+        --sc-bg-input: #0e1525;
+        --sc-bg-subtle: #162036;
+        --sc-bg-hover: #1c2842;
+
+        --sc-border: #1e293b;
+        --sc-border-strong: #334155;
+        --sc-border-focus: #38bdf8;
+
+        --sc-text-primary: #f1f5f9;
+        --sc-text-secondary: #cbd5e1;
+        --sc-text-muted: #94a3b8;
+        --sc-text-inverse: #060911;
+
+        --sc-accent: #38bdf8;
+        --sc-accent-hover: #7dd3fc;
+        --sc-accent-soft: rgba(56, 189, 248, 0.14);
+        --sc-accent-ring: rgba(56, 189, 248, 0.3);
+
+        --sc-cyan: #38bdf8;
+        --sc-emerald: #10b981;
+        --sc-emerald-soft: rgba(16, 185, 129, 0.15);
+        --sc-amber: #f59e0b;
+        --sc-amber-soft: rgba(245, 158, 11, 0.15);
+        --sc-danger: #f87171;
+        --sc-danger-soft: rgba(248, 113, 113, 0.15);
+
+        --sc-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
+        --sc-canvas-pad-bg: #080d18;
+        --sc-canvas-pad-grid: rgba(148, 163, 184, 0.14);
+        --sc-canvas-pad-border: #25324a;
+        --sc-canvas-radar-bg: #080d18;
+        --sc-canvas-radar-grid: rgba(148, 163, 184, 0.14);
+      }
+
+      /* Base Reset inside Tool Shell */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: var(--sc-font-sans);
+        background-color: var(--sc-bg-page) !important;
+        color: var(--sc-text-primary) !important;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      /* Fallback Site Header / Footer (only rendered if /assets/js/layout.js is absent) */
+      .sc-fallback-header {
+        border-bottom: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-surface);
+      }
+
+      .sc-fallback-header-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.875rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .sc-fallback-brand {
+        font-size: 1.125rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--sc-text-primary);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .sc-fallback-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .sc-fallback-nav a {
+        color: var(--sc-text-secondary);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .sc-fallback-nav a:hover {
+        color: var(--sc-accent);
+      }
+
+      .sc-theme-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-elevated);
+        color: var(--sc-text-primary);
+        font-family: var(--sc-font-sans);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+
+      .sc-theme-btn:hover {
+        background-color: var(--sc-bg-hover);
+        border-color: var(--sc-border-strong);
+      }
+
+      .sc-theme-btn:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--sc-border-focus);
+        outline-offset: 2px;
+      }
+
+      /* Main Layout Container */
+      .sc-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3.5rem;
+      }
+
+      /* Breadcrumb */
+      .sc-breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--sc-text-muted);
+        margin-bottom: 1rem;
+      }
+
+      .sc-breadcrumb a {
+        color: var(--sc-text-muted);
+        text-decoration: none;
+        transition: color 150ms ease;
+      }
+
+      .sc-breadcrumb a:hover {
+        color: var(--sc-accent);
+      }
+
+      .sc-breadcrumb-sep {
+        color: var(--sc-border-strong);
+        user-select: none;
+      }
+
+      .sc-breadcrumb-current {
+        color: var(--sc-text-primary);
+        font-weight: 600;
+      }
+
+      /* Hero Header */
+      .sc-hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .sc-hero-copy {
+        flex: 1 1 480px;
+        max-width: 650px;
+      }
+
+      .sc-hero h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        color: var(--sc-text-primary);
+        text-wrap: balance;
+      }
+
+      .sc-hero p {
+        margin: 0;
+        font-size: 0.975rem;
+        color: var(--sc-text-secondary);
+        max-width: 68ch;
+      }
+
+      /* Segmented Mode Switch */
+      .sc-mode-switch {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 10px;
+        background-color: var(--sc-bg-subtle);
+        border: 1px solid var(--sc-border);
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .sc-mode-btn {
+        border: none;
+        background: transparent;
+        color: var(--sc-text-secondary);
+        font-family: var(--sc-font-sans);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        padding: 0.55rem 0.95rem;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        min-height: 40px;
+        transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .sc-mode-btn:hover {
+        color: var(--sc-text-primary);
+      }
+
+      .sc-mode-btn[aria-pressed='true'] {
+        background-color: var(--sc-accent);
+        color: var(--sc-text-inverse);
+        box-shadow: 0 2px 8px var(--sc-accent-ring);
+      }
+
+      /* HUD Surfaces (Single-Elevation) */
+      .sc-card {
+        background-color: var(--sc-bg-surface);
+        border: 1px solid var(--sc-border);
+        border-radius: 14px;
+        box-shadow: var(--sc-shadow-card);
+        padding: 1.35rem;
+      }
+
+      /* Primary Control Strip */
+      .sc-control-strip {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: stretch;
+        margin-bottom: 1.25rem;
+      }
+
+      .sc-panel-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 0.85rem;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid var(--sc-border);
+      }
+
+      .sc-panel-title {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--sc-text-primary);
+        letter-spacing: -0.01em;
+      }
+
+      .sc-panel-meta {
+        font-family: var(--sc-font-mono);
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-text-muted);
+      }
+
+      .sc-field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.875rem;
+      }
+
+      .sc-field-full {
+        grid-column: 1 / -1;
+      }
+
+      .sc-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+      }
+
+      .sc-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--sc-text-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .sc-select,
+      .sc-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.55rem 0.75rem;
+        border-radius: 9px;
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-input);
+        color: var(--sc-text-primary);
+        font-family: var(--sc-font-sans);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .sc-input-mono {
+        font-family: var(--sc-font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sc-select:hover,
+      .sc-input:hover {
+        border-color: var(--sc-border-strong);
+      }
+
+      .sc-select:focus,
+      .sc-input:focus {
+        outline: none;
+        border-color: var(--sc-border-focus);
+        box-shadow: 0 0 0 3px var(--sc-accent-ring);
+      }
+
+      .sc-input[disabled] {
+        opacity: 0.65;
+        cursor: not-allowed;
+        background-color: var(--sc-bg-subtle);
+      }
+
+      /* Quick DPI Buttons */
+      .sc-dpi-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+        margin-top: 0.25rem;
+      }
+
+      .sc-dpi-btn {
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-elevated);
+        color: var(--sc-text-secondary);
+        font-family: var(--sc-font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        padding: 0.3rem 0.6rem;
+        min-height: 32px;
+        border-radius: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 140ms ease;
+      }
+
+      .sc-dpi-btn:hover {
+        border-color: var(--sc-accent);
+        color: var(--sc-accent);
+      }
+
+      .sc-dpi-btn.is-active {
+        background-color: var(--sc-accent-soft);
+        border-color: var(--sc-accent);
+        color: var(--sc-accent);
+      }
+
+      /* Swap Button */
+      .sc-swap-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        padding-top: 1.5rem;
+      }
+
+      .sc-swap-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        border: 1px solid var(--sc-border-strong);
+        background-color: var(--sc-bg-elevated);
+        color: var(--sc-text-primary);
+        font-size: 1.25rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+
+      .sc-swap-btn:hover {
+        background-color: var(--sc-accent);
+        border-color: var(--sc-accent);
+        color: var(--sc-text-inverse);
+        transform: rotate(180deg);
+      }
+
+      /* Lock DPI Toggle */
+      .sc-checkbox-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--sc-text-secondary);
+        margin-top: 0.35rem;
+        min-height: 32px;
+        user-select: none;
+      }
+
+      .sc-checkbox-row input[type='checkbox'] {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--sc-accent);
+        cursor: pointer;
+      }
+
+      .sc-validation-msg {
+        margin-top: 0.5rem;
+        padding: 0.55rem 0.85rem;
+        border-radius: 8px;
+        background-color: var(--sc-danger-soft);
+        border: 1px solid var(--sc-danger);
+        color: var(--sc-danger);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        display: none;
+      }
+
+      .sc-validation-msg.is-visible {
+        display: block;
+      }
+
+      /* Primary Telemetry Readout Card */
+      .sc-telemetry-card {
+        margin-bottom: 1.25rem;
+        padding: 1.5rem;
+      }
+
+      .sc-telemetry-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 0.85fr));
+        gap: 1.25rem;
+        align-items: center;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--sc-border);
+      }
+
+      .sc-primary-metric-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--sc-text-muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .sc-primary-metric-value {
+        font-family: var(--sc-font-mono);
+        font-size: clamp(2.25rem, 4vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-accent);
+      }
+
+      .sc-primary-metric-sub {
+        margin-top: 0.35rem;
+        font-size: 0.8125rem;
+        color: var(--sc-text-secondary);
+      }
+
+      .sc-stat-block {
+        padding-left: 1rem;
+        border-left: 1px solid var(--sc-border);
+      }
+
+      .sc-stat-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--sc-text-muted);
+        margin-bottom: 0.2rem;
+      }
+
+      .sc-stat-value {
+        font-family: var(--sc-font-mono);
+        font-size: 1.45rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-text-primary);
+        line-height: 1.2;
+      }
+
+      .sc-stat-sub {
+        margin-top: 0.2rem;
+        font-size: 0.75rem;
+        font-family: var(--sc-font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-text-muted);
+      }
+
+      /* Aim Style & Copy Actions Row */
+      .sc-telemetry-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.15rem;
+      }
+
+      .sc-aim-style-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .sc-aim-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+
+      .sc-aim-badge.is-wrist {
+        background-color: var(--sc-amber-soft);
+        color: var(--sc-amber);
+        border-color: rgba(217, 119, 6, 0.3);
+      }
+
+      .sc-aim-badge.is-hybrid {
+        background-color: var(--sc-accent-soft);
+        color: var(--sc-accent);
+        border-color: var(--sc-accent-ring);
+      }
+
+      .sc-aim-badge.is-arm {
+        background-color: var(--sc-emerald-soft);
+        color: var(--sc-emerald);
+        border-color: rgba(16, 185, 129, 0.3);
+      }
+
+      .sc-aim-context {
+        font-size: 0.8125rem;
+        color: var(--sc-text-secondary);
+      }
+
+      .sc-copy-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .sc-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-height: 40px;
+        padding: 0.5rem 0.95rem;
+        border-radius: 9px;
+        font-family: var(--sc-font-sans);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-elevated);
+        color: var(--sc-text-primary);
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+      }
+
+      .sc-btn:hover {
+        background-color: var(--sc-bg-hover);
+        border-color: var(--sc-border-strong);
+      }
+
+      .sc-btn:active {
+        transform: translateY(1px);
+      }
+
+      .sc-btn-primary {
+        background-color: var(--sc-accent);
+        border-color: var(--sc-accent);
+        color: var(--sc-text-inverse);
+      }
+
+      .sc-btn-primary:hover {
+        background-color: var(--sc-accent-hover);
+        border-color: var(--sc-accent-hover);
+      }
+
+      .sc-btn.is-copied {
+        background-color: var(--sc-emerald);
+        border-color: var(--sc-emerald);
+        color: #ffffff;
+      }
+
+      /* Visualizers 2-Column Grid */
+      .sc-visualizers-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 1.25rem;
+        align-items: stretch;
+      }
+
+      .sc-viz-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .sc-viz-header {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .sc-viz-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--sc-text-primary);
+      }
+
+      .sc-viz-subtitle {
+        margin: 0.15rem 0 0;
+        font-size: 0.8rem;
+        color: var(--sc-text-muted);
+      }
+
+      .sc-viz-controls {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      .sc-select-compact {
+        min-height: 36px;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.8125rem;
+        border-radius: 8px;
+      }
+
+      .sc-canvas-frame {
+        position: relative;
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-canvas-pad-bg);
+      }
+
+      .sc-canvas-frame.is-radar {
+        background-color: var(--sc-canvas-radar-bg);
+      }
+
+      .sc-canvas {
+        display: block;
+        width: 100%;
+        height: 220px;
+      }
+
+      /* Mousepad Status & Metrics Footer */
+      .sc-viz-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 0.85rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--sc-border);
+      }
+
+      .sc-pad-status {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .sc-pad-status.is-safe {
+        color: var(--sc-emerald);
+      }
+
+      .sc-pad-status.is-warn {
+        color: var(--sc-amber);
+      }
+
+      .sc-pad-markers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        font-family: var(--sc-font-mono);
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-text-secondary);
+      }
+
+      /* FOV Sliders Row */
+      .sc-fov-sliders {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 0.85rem;
+      }
+
+      .sc-slider-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--sc-text-secondary);
+        margin-bottom: 0.25rem;
+      }
+
+      .sc-slider-val {
+        font-family: var(--sc-font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-text-primary);
+        font-weight: 700;
+      }
+
+      .sc-range {
+        width: 100%;
+        accent-color: var(--sc-accent);
+        cursor: pointer;
+        height: 6px;
+      }
+
+      .sc-fov-delta {
+        font-family: var(--sc-font-mono);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sc-fov-delta.is-gain {
+        color: var(--sc-emerald);
+      }
+
+      .sc-fov-delta.is-loss {
+        color: var(--sc-amber);
+      }
+
+      .sc-fov-delta.is-even {
+        color: var(--sc-text-secondary);
+      }
+
+      /* Matrix & Presets Split */
+      .sc-lower-workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+        margin-bottom: 2.5rem;
+      }
+
+      .sc-section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .sc-section-head h2 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--sc-text-primary);
+      }
+
+      .sc-section-head span {
+        font-size: 0.8125rem;
+        color: var(--sc-text-muted);
+      }
+
+      /* Data Table */
+      .sc-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .sc-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.875rem;
+      }
+
+      .sc-table th {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--sc-text-muted);
+        border-bottom: 1px solid var(--sc-border-strong);
+        white-space: nowrap;
+      }
+
+      .sc-table td {
+        padding: 0.65rem 0.75rem;
+        border-bottom: 1px solid var(--sc-border);
+        color: var(--sc-text-primary);
+        vertical-align: middle;
+      }
+
+      .sc-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .sc-table tbody tr:hover {
+        background-color: var(--sc-bg-elevated);
+      }
+
+      .sc-table tbody tr.is-source-row {
+        background-color: var(--sc-accent-soft);
+      }
+
+      .sc-num {
+        font-family: var(--sc-font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .sc-menu-path {
+        font-size: 0.78rem;
+        color: var(--sc-text-muted);
+      }
+
+      .sc-row-copy-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 32px;
+        padding: 0.25rem 0.65rem;
+        border-radius: 6px;
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-surface);
+        color: var(--sc-text-secondary);
+        font-family: var(--sc-font-sans);
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 140ms ease;
+      }
+
+      .sc-row-copy-btn:hover {
+        border-color: var(--sc-accent);
+        color: var(--sc-accent);
+      }
+
+      .sc-row-copy-btn.is-copied {
+        background-color: var(--sc-emerald);
+        border-color: var(--sc-emerald);
+        color: #ffffff;
+      }
+
+      /* Preset Manager */
+      .sc-preset-form {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .sc-preset-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .sc-preset-item {
+        padding: 0.75rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-elevated);
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .sc-preset-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      .sc-preset-name {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--sc-text-primary);
+      }
+
+      .sc-preset-meta {
+        font-family: var(--sc-font-mono);
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+        color: var(--sc-text-muted);
+      }
+
+      .sc-preset-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .sc-preset-empty {
+        padding: 1.25rem;
+        border-radius: 10px;
+        border: 1px dashed var(--sc-border-strong);
+        text-align: center;
+        font-size: 0.8125rem;
+        color: var(--sc-text-muted);
+      }
+
+      /* Editorial / SEO Article */
+      .mt-adsense-buffer {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--sc-border);
+      }
+
+      .sc-article {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .sc-article-section h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--sc-text-primary);
+      }
+
+      .sc-article-section h3 {
+        margin: 1.25rem 0 0.5rem;
+        font-size: 1.075rem;
+        font-weight: 700;
+        color: var(--sc-text-primary);
+      }
+
+      .sc-article-section p {
+        margin: 0 0 0.9rem;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--sc-text-secondary);
+        max-width: 78ch;
+      }
+
+      .sc-guide-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .sc-guide-card {
+        background-color: var(--sc-bg-surface);
+        border: 1px solid var(--sc-border);
+        border-radius: 12px;
+        padding: 1.25rem;
+      }
+
+      .sc-guide-card h3 {
+        margin-top: 0;
+      }
+
+      /* Accordion FAQ */
+      .sc-faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .sc-faq-item {
+        background-color: var(--sc-bg-surface);
+        border: 1px solid var(--sc-border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .sc-faq-item summary {
+        list-style: none;
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--sc-text-primary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .sc-faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .sc-faq-chevron {
+        font-family: var(--sc-font-mono);
+        font-size: 1rem;
+        color: var(--sc-text-muted);
+        transition: transform 160ms ease;
+      }
+
+      .sc-faq-item[open] .sc-faq-chevron {
+        transform: rotate(45deg);
+        color: var(--sc-accent);
+      }
+
+      .sc-faq-answer {
+        padding: 0 1.25rem 1.1rem;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--sc-text-secondary);
+        border-top: 1px solid var(--sc-border);
+        padding-top: 0.85rem;
+      }
+
+      /* Fallback Footer */
+      .sc-fallback-footer {
+        border-top: 1px solid var(--sc-border);
+        background-color: var(--sc-bg-surface);
+        padding: 1.5rem 1.25rem;
+        margin-top: 2rem;
+      }
+
+      .sc-fallback-footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.8125rem;
+        color: var(--sc-text-muted);
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 1024px) {
+        .sc-control-strip {
+          grid-template-columns: 1fr;
+        }
+        .sc-swap-col {
+          padding-top: 0;
+        }
+        .sc-swap-btn {
+          transform: rotate(90deg);
+        }
+        .sc-swap-btn:hover {
+          transform: rotate(270deg);
+        }
+        .sc-telemetry-top {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .sc-stat-block:nth-child(3) {
+          padding-left: 0;
+          border-left: none;
+        }
+        .sc-visualizers-grid {
+          grid-template-columns: 1fr;
+        }
+        .sc-lower-workspace {
+          grid-template-columns: 1fr;
+        }
+        .sc-guide-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .sc-container {
+          padding: 1rem 0.9rem 2.5rem;
+        }
+        .sc-fallback-nav {
+          display: none;
+        }
+        .sc-field-grid {
+          grid-template-columns: 1fr;
+        }
+        .sc-telemetry-top {
+          grid-template-columns: 1fr;
+        }
+        .sc-stat-block {
+          padding-left: 0;
+          border-left: none;
+          padding-top: 0.75rem;
+          border-top: 1px solid var(--sc-border);
+        }
+        .sc-fov-sliders {
+          grid-template-columns: 1fr;
+        }
+        .sc-mode-switch {
+          width: 100%;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .sc-mode-btn {
+          font-size: 0.75rem;
+          padding: 0.5rem 0.45rem;
+        }
+        .sc-viz-header {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body data-tool-id="sensitivity-converter">
+    <header id="site-header"></header>
+
+    <main class="sc-container">
+      <!-- Breadcrumb -->
+      <nav class="sc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="sc-breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="/category/gaming/">Gaming</a>
+        <span class="sc-breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="sc-breadcrumb-current" aria-current="page">Sensitivity &amp; FOV Converter</span>
+      </nav>
+
+      <!-- Hero Header & Mode Switch -->
+      <section class="sc-hero" aria-labelledby="page-title">
+        <div class="sc-hero-copy">
+          <h1 id="page-title">Cross-Game Mouse Sensitivity, eDPI &amp; FOV Converter</h1>
+          <p>
+            Convert exact physical 360° turn distance and focal-length FOV aim across 8 competitive shooters with live mousepad fit and peripheral radar telemetry.
+          </p>
+        </div>
+
+        <div class="sc-mode-switch" role="group" aria-label="Conversion Mode">
+          <button
+            type="button"
+            id="mode-360-btn"
+            class="sc-mode-btn"
+            data-mode="360"
+            aria-pressed="true"
+          >
+            360° Muscle Memory Match
+          </button>
+          <button
+            type="button"
+            id="mode-focal-btn"
+            class="sc-mode-btn"
+            data-mode="focal"
+            aria-pressed="false"
+          >
+            Focal-Length (FOV) Match
+          </button>
+        </div>
+      </section>
+
+      <!-- Primary Control Strip -->
+      <section class="sc-control-strip" aria-label="Sensitivity Conversion Controls">
+        <!-- Source Panel -->
+        <div class="sc-card">
+          <div class="sc-panel-label">
+            <span class="sc-panel-title">From Game (Source)</span>
+            <span class="sc-panel-meta" id="source-yaw-meta">Yaw 0.0700 · HFOV 103°</span>
+          </div>
+
+          <div class="sc-field-grid">
+            <div class="sc-field sc-field-full">
+              <label class="sc-label" for="source-game">Source Game</label>
+              <select id="source-game" class="sc-select"></select>
+            </div>
+
+            <div class="sc-field">
+              <label class="sc-label" for="source-sens">In-Game Sensitivity</label>
+              <input
+                id="source-sens"
+                type="number"
+                class="sc-input sc-input-mono"
+                step="0.001"
+                min="0.0001"
+                max="1000"
+                value="0.35"
+                inputmode="decimal"
+              />
+            </div>
+
+            <div class="sc-field">
+              <label class="sc-label" for="source-dpi">Source Mouse DPI</label>
+              <input
+                id="source-dpi"
+                type="number"
+                class="sc-input sc-input-mono"
+                step="50"
+                min="50"
+                max="30000"
+                value="800"
+                inputmode="numeric"
+              />
+              <div class="sc-dpi-pills" role="group" aria-label="Source DPI quick presets">
+                <button type="button" class="sc-dpi-btn" data-source-dpi="400">400</button>
+                <button type="button" class="sc-dpi-btn is-active" data-source-dpi="800">800</button>
+                <button type="button" class="sc-dpi-btn" data-source-dpi="1600">1600</button>
+                <button type="button" class="sc-dpi-btn" data-source-dpi="3200">3200</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swap Button -->
+        <div class="sc-swap-col">
+          <button
+            type="button"
+            id="swap-games-btn"
+            class="sc-swap-btn"
+            aria-label="Swap source and target games"
+            title="Swap Source and Target Games"
+          >
+            ⇄
+          </button>
+        </div>
+
+        <!-- Target Panel -->
+        <div class="sc-card">
+          <div class="sc-panel-label">
+            <span class="sc-panel-title">To Game (Target)</span>
+            <span class="sc-panel-meta" id="target-yaw-meta">Yaw 0.0220 · HFOV 106.26°</span>
+          </div>
+
+          <div class="sc-field-grid">
+            <div class="sc-field sc-field-full">
+              <label class="sc-label" for="target-game">Target Game</label>
+              <select id="target-game" class="sc-select"></select>
+            </div>
+
+            <div class="sc-field">
+              <label class="sc-label" for="target-dpi">Target Mouse DPI</label>
+              <input
+                id="target-dpi"
+                type="number"
+                class="sc-input sc-input-mono"
+                step="50"
+                min="50"
+                max="30000"
+                value="800"
+                inputmode="numeric"
+                disabled
+              />
+              <div class="sc-dpi-pills" id="target-dpi-pills" role="group" aria-label="Target DPI quick presets">
+                <button type="button" class="sc-dpi-btn" data-target-dpi="400">400</button>
+                <button type="button" class="sc-dpi-btn is-active" data-target-dpi="800">800</button>
+                <button type="button" class="sc-dpi-btn" data-target-dpi="1600">1600</button>
+                <button type="button" class="sc-dpi-btn" data-target-dpi="3200">3200</button>
+              </div>
+              <label class="sc-checkbox-row" for="lock-dpi-toggle">
+                <input id="lock-dpi-toggle" type="checkbox" checked />
+                <span>Lock to Source DPI</span>
+              </label>
+            </div>
+
+            <div class="sc-field">
+              <span class="sc-label">Target Menu Path</span>
+              <div
+                id="target-menu-path"
+                class="sc-input"
+                style="display: flex; align-items: center; font-size: 0.8rem; font-weight: 500; color: var(--sc-text-secondary); background: var(--sc-bg-elevated);"
+              >
+                Keyboard / Mouse &gt; Mouse Sensitivity
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="validation-banner" class="sc-validation-msg" role="alert" aria-live="polite"></div>
+
+      <!-- Primary Telemetry Readout -->
+      <section class="sc-card sc-telemetry-card" aria-label="Converted Sensitivity Readout">
+        <div class="sc-telemetry-top">
+          <div>
+            <div class="sc-primary-metric-label" id="readout-target-label">
+              Converted Sensitivity (Counter-Strike 2 (CS2))
+            </div>
+            <div class="sc-primary-metric-value" id="readout-target-sens" data-testid="target-sens-readout">
+              1.1136
+            </div>
+            <div class="sc-primary-metric-sub" id="readout-mode-note">
+              360° Physical Distance Match · Ratio 1.000×
+            </div>
+          </div>
+
+          <div class="sc-stat-block">
+            <div class="sc-stat-label">Target eDPI</div>
+            <div class="sc-stat-value" id="readout-target-edpi">891</div>
+            <div class="sc-stat-sub" id="readout-source-edpi">Source eDPI: 280</div>
+          </div>
+
+          <div class="sc-stat-block">
+            <div class="sc-stat-label">Physical 360° Distance</div>
+            <div class="sc-stat-value" id="readout-cm360">46.65 cm</div>
+            <div class="sc-stat-sub" id="readout-in360">18.37 in / 360°</div>
+          </div>
+
+          <div class="sc-stat-block">
+            <div class="sc-stat-label">180° &amp; 90° Flicks</div>
+            <div class="sc-stat-value" id="readout-cm180">23.33 cm</div>
+            <div class="sc-stat-sub" id="readout-cm90">90° Flick: 11.66 cm</div>
+          </div>
+        </div>
+
+        <div class="sc-telemetry-bottom">
+          <div class="sc-aim-style-wrap">
+            <span id="aim-style-badge" class="sc-aim-badge is-arm">Arm / Tactical Low Sens</span>
+            <span id="aim-style-context" class="sc-aim-context">
+              &gt; 42 cm/360° · Ideal for tactical angle holding and micro-precision rifling.
+            </span>
+          </div>
+
+          <div class="sc-copy-actions">
+            <button type="button" id="copy-sens-btn" class="sc-btn sc-btn-primary">
+              Copy Sensitivity
+            </button>
+            <button type="button" id="copy-cs2-btn" class="sc-btn">
+              Copy CS2 Console Command
+            </button>
+            <button type="button" id="copy-card-btn" class="sc-btn">
+              Copy Discord/Reddit Card
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dual Interactive Visualizers -->
+      <section class="sc-visualizers-grid" aria-label="Interactive Mousepad and FOV Visualizers">
+        <!-- Visualizer 1: Virtual Mousepad Ruler -->
+        <article class="sc-card sc-viz-card">
+          <div>
+            <div class="sc-viz-header">
+              <div>
+                <h2 class="sc-viz-title">Virtual Mousepad Ruler</h2>
+                <p class="sc-viz-subtitle">Physical swipe required from center pad position</p>
+              </div>
+              <div class="sc-viz-controls">
+                <label class="sc-label" for="mousepad-width" style="margin: 0; font-size: 0.78rem;">Pad Width</label>
+                <select id="mousepad-width" class="sc-select sc-select-compact">
+                  <option value="320">Medium (320 mm)</option>
+                  <option value="450" selected>Large (450 mm)</option>
+                  <option value="900">XL Deskmat (900 mm)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sc-canvas-frame">
+              <canvas
+                id="mousepad-canvas"
+                class="sc-canvas"
+                data-testid="mousepad-canvas"
+                aria-label="Animated Virtual Mousepad Ruler showing 90, 180, and 360 degree swipe distances"
+              ></canvas>
+            </div>
+          </div>
+
+          <div class="sc-viz-footer">
+            <span id="mousepad-status" class="sc-pad-status is-warn">
+              Warning: 180° turn exceeds half your mousepad
+            </span>
+            <div class="sc-pad-markers" id="mousepad-markers">
+              <span>90°: 11.7 cm</span>
+              <span>180°: 23.3 cm</span>
+              <span>360°: 46.7 cm</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Visualizer 2: Interactive FOV & Aspect Ratio Radar Cone -->
+        <article class="sc-card sc-viz-card">
+          <div>
+            <div class="sc-viz-header">
+              <div>
+                <h2 class="sc-viz-title">Interactive FOV &amp; Aspect Ratio Radar</h2>
+                <p class="sc-viz-subtitle">Top-down horizontal peripheral vision comparison</p>
+              </div>
+              <div class="sc-viz-controls">
+                <label class="sc-label" for="aspect-ratio" style="margin: 0; font-size: 0.78rem;">Aspect</label>
+                <select id="aspect-ratio" class="sc-select sc-select-compact">
+                  <option value="16:9" selected>16:9 Native</option>
+                  <option value="21:9">21:9 Ultrawide</option>
+                  <option value="4:3">4:3 Stretched</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sc-canvas-frame is-radar">
+              <canvas
+                id="fov-canvas"
+                class="sc-canvas"
+                data-testid="fov-canvas"
+                aria-label="Top-down FOV radar cone comparing source and target horizontal field of view"
+              ></canvas>
+            </div>
+
+            <div class="sc-fov-sliders">
+              <div>
+                <div class="sc-slider-head">
+                  <label for="source-fov-slider">Source FOV</label>
+                  <span class="sc-slider-val" id="source-fov-val">103.0°</span>
+                </div>
+                <input
+                  id="source-fov-slider"
+                  type="range"
+                  class="sc-range"
+                  min="60"
+                  max="120"
+                  step="0.1"
+                  value="103"
+                />
+              </div>
+              <div>
+                <div class="sc-slider-head">
+                  <label for="target-fov-slider">Target FOV</label>
+                  <span class="sc-slider-val" id="target-fov-val">106.3°</span>
+                </div>
+                <input
+                  id="target-fov-slider"
+                  type="range"
+                  class="sc-range"
+                  min="60"
+                  max="120"
+                  step="0.1"
+                  value="106.26"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="sc-viz-footer">
+            <span id="fov-delta-readout" class="sc-fov-delta is-gain">
+              +3.3° peripheral gain (Target vs Source)
+            </span>
+            <span class="sc-panel-meta" id="fov-focal-ratio">
+              Focal Ratio: 1.062×
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <!-- All-Games Matrix + Local Preset Manager -->
+      <section class="sc-lower-workspace" aria-label="All-Games Conversion Matrix and Presets">
+        <!-- All-Games Matrix -->
+        <div class="sc-card">
+          <div class="sc-section-head">
+            <h2>All-Games Instant Matrix</h2>
+            <span id="matrix-dpi-caption">Calculated at 800 Target DPI · 360° Muscle Memory Match</span>
+          </div>
+
+          <div class="sc-table-wrap">
+            <table class="sc-table" id="matrix-table">
+              <thead>
+                <tr>
+                  <th>Game</th>
+                  <th>Converted Sens</th>
+                  <th>eDPI</th>
+                  <th>Settings Menu Path</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Local Preset Manager -->
+        <aside class="sc-card" aria-label="Local Sensitivity Presets">
+          <div class="sc-section-head">
+            <h2>Saved Presets</h2>
+            <span id="preset-count-label">0 / 3 saved</span>
+          </div>
+
+          <form id="preset-form" class="sc-preset-form">
+            <label for="preset-name-input" class="sc-label" style="position: absolute; left: -9999px;">
+              Preset Name
+            </label>
+            <input
+              id="preset-name-input"
+              type="text"
+              class="sc-input"
+              maxlength="36"
+              placeholder="Preset name (e.g. Main Val -> CS2)"
+              style="min-height: 40px; font-size: 0.8125rem;"
+            />
+            <button type="submit" id="save-preset-btn" class="sc-btn sc-btn-primary">
+              Save
+            </button>
+          </form>
+
+          <div id="preset-list" class="sc-preset-list"></div>
+        </aside>
+      </section>
+
+      <!-- Related Tools Placeholder (populated by /assets/js/layout.js) -->
+      <div id="related-tools-grid" data-current-tool="sensitivity-converter"></div>
+
+      <!-- Below-the-fold Editorial Guide & Structured Reference -->
+      <article class="mt-adsense-buffer sc-article">
+        <section class="sc-article-section">
+          <h2>Popular Pro Sensitivity, eDPI &amp; Yaw Reference Table</h2>
+          <p>
+            Competitive FPS players rely on engine-independent physical mouse distance (<code style="font-family: var(--sc-font-mono);">cm/360°</code>) rather than raw slider numbers. Below are the verified yaw constants and typical professional sensitivity ranges across all 8 supported titles.
+          </p>
+
+          <div class="sc-card" style="padding: 0.75rem 1rem;">
+            <div class="sc-table-wrap">
+              <table class="sc-table">
+                <thead>
+                  <tr>
+                    <th>Game Title</th>
+                    <th>Engine Yaw</th>
+                    <th>Default HFOV</th>
+                    <th>Typical Pro cm/360°</th>
+                    <th>Typical Pro eDPI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Valorant</strong></td>
+                    <td class="sc-num">0.07</td>
+                    <td class="sc-num">103° (Locked)</td>
+                    <td class="sc-num">35 – 55 cm</td>
+                    <td class="sc-num">200 – 400 eDPI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Counter-Strike 2 (CS2)</strong></td>
+                    <td class="sc-num">0.022</td>
+                    <td class="sc-num">106.26° (16:9)</td>
+                    <td class="sc-num">32 – 55 cm</td>
+                    <td class="sc-num">600 – 1200 eDPI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Apex Legends</strong></td>
+                    <td class="sc-num">0.022</td>
+                    <td class="sc-num">110° (70–110)</td>
+                    <td class="sc-num">25 – 42 cm</td>
+                    <td class="sc-num">800 – 1600 eDPI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Call of Duty / Warzone</strong></td>
+                    <td class="sc-num">0.0066</td>
+                    <td class="sc-num">120° (60–120)</td>
+                    <td class="sc-num">22 – 38 cm</td>
+                    <td class="sc-num">3200 – 5200 eDPI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Overwatch 2</strong></td>
+                    <td class="sc-num">0.0066</td>
+                    <td class="sc-num">103° (80–103)</td>
+                    <td class="sc-num">24 – 40 cm</td>
+                    <td class="sc-num">2800 – 5600 eDPI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rainbow Six Siege</strong></td>
+                    <td class="sc-num">0.00573</td>
+                    <td class="sc-num">90° (60–90)</td>
+                    <td class="sc-num">28 – 50 cm</td>
+                    <td class="sc-num">4000 – 8000 eDPI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Fortnite (% Slider)</strong></td>
+                    <td class="sc-num">0.005555</td>
+                    <td class="sc-num">80° (Locked)</td>
+                    <td class="sc-num">20 – 36 cm</td>
+                    <td class="sc-num">3200 – 6800 eDPI</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Marvel Rivals</strong></td>
+                    <td class="sc-num">0.0175</td>
+                    <td class="sc-num">103°</td>
+                    <td class="sc-num">24 – 40 cm</td>
+                    <td class="sc-num">1000 – 2000 eDPI</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-article-section">
+          <h2>Beginner Guide: Mastering cm/360°, DPI Scaling &amp; Focal-Length FOV</h2>
+          <div class="sc-guide-grid">
+            <div class="sc-guide-card">
+              <h3>cm/360° vs. eDPI</h3>
+              <p>
+                Effective DPI (<code style="font-family: var(--sc-font-mono);">Sensitivity × DPI</code>) only lets you compare players inside the <em>same</em> game. Because Valorant rotates 0.07° per count while CS2 rotates 0.022° per count, 280 eDPI in Valorant equals 891 eDPI in CS2. Measuring in <strong>cm/360°</strong> removes engine bias completely.
+              </p>
+            </div>
+            <div class="sc-guide-card">
+              <h3>Why 1600 DPI Beats 400 DPI</h3>
+              <p>
+                Modern gaming mice run flawlessly at 1600 DPI without smoothing. By unchecking <strong>Lock to Source DPI</strong> and stepping up from 400 DPI to 1600 DPI (quartering your in-game sensitivity), your sensor reports micro-movements earlier—reducing input latency while keeping your exact cm/360°.
+              </p>
+            </div>
+            <div class="sc-guide-card">
+              <h3>When to Use Focal-Length Matching</h3>
+              <p>
+                If you switch from a tactical shooter like Valorant (103° HFOV) to Call of Duty (120° HFOV) or Fortnite (80° HFOV), matching pure 360° distance makes targets feel either sluggish or twitchy on screen. Switching to <strong>Focal-Length (FOV) Match</strong> scales your turn rate by <code style="font-family: var(--sc-font-mono);">tan(FOV₂/2) / tan(FOV₁/2)</code> so crosshair tracking matches 1:1.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sc-article-section">
+          <h2>Frequently Asked Questions</h2>
+          <div class="sc-faq-list">
+            <details class="sc-faq-item" open>
+              <summary>
+                <span>What is cm/360° and why is it more accurate than eDPI across different games?</span>
+                <span class="sc-faq-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="sc-faq-answer">
+                cm/360° measures the exact physical distance in centimeters your mouse travels on your mousepad to complete a full 360-degree turn in-game. Because every game engine uses a different yaw multiplier (for example, Valorant uses 0.07 while CS2 and Apex Legends use 0.022), an identical eDPI produces completely different turn speeds across titles, whereas cm/360° preserves true physical muscle memory.
+              </div>
+            </details>
+
+            <details class="sc-faq-item">
+              <summary>
+                <span>Does switching from 400 DPI to 1600 DPI change my aim speed if I divide my sensitivity?</span>
+                <span class="sc-faq-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="sc-faq-answer">
+                No. Your physical cm/360° distance and eDPI stay identical when you multiply DPI by 4 (400 to 1600) and divide your in-game sensitivity by 4. However, 1600 DPI samples mouse movement four times more frequently per inch, which measurably lowers sensor motion-to-pixel latency and eliminates pixel skipping at high resolutions.
+              </div>
+            </details>
+
+            <details class="sc-faq-item">
+              <summary>
+                <span>When should I use 360° Muscle Memory Match vs. Focal-Length (FOV) Match?</span>
+                <span class="sc-faq-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="sc-faq-answer">
+                Use 360° Muscle Memory Match when you want identical 180-degree flicks, movement, and clearing angles across games with similar FOVs (such as Valorant at 103° and CS2 at 106.26°). Use Focal-Length (0% Monitor Distance) Match when moving between games with noticeably different fields of view (like Valorant at 103° to Call of Duty at 120° or Fortnite at 80°), because matching focal length keeps micro-adjustments near your crosshair feeling consistent on screen.
+              </div>
+            </details>
+
+            <details class="sc-faq-item">
+              <summary>
+                <span>How do I find out if my mousepad is wide enough for my sensitivity?</span>
+                <span class="sc-faq-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="sc-faq-answer">
+                From a centered neutral mouse position, you only have half of your mousepad width available in either direction without lifting the mouse. For comfortable gameplay, your 180° turnaround distance (half of your cm/360°) should be equal to or smaller than half your mousepad width—for example, a 450 mm Large pad gives 22.5 cm per side, supporting sensitivities up to 45 cm/360° cleanly.
+              </div>
+            </details>
+
+            <details class="sc-faq-item">
+              <summary>
+                <span>Why does Rainbow Six Siege sensitivity feel different from CS2 even at the same cm/360°?</span>
+                <span class="sc-faq-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="sc-faq-answer">
+                Rainbow Six Siege uses a default MouseSensitivityMultiplierUnit of 0.02 (resulting in a 0.00573 yaw per slider step) and defaults to 90° horizontal FOV unless raised, whereas CS2 runs at 106.26° horizontal FOV on 16:9 displays. Additionally, ADS magnification in Siege applies separate scope multipliers.
+              </div>
+            </details>
+
+            <details class="sc-faq-item">
+              <summary>
+                <span>Are my sensitivity presets stored on a server?</span>
+                <span class="sc-faq-chevron" aria-hidden="true">+</span>
+              </summary>
+              <div class="sc-faq-answer">
+                No. All calculations run 100% locally in your browser with zero network requests, and your saved presets are stored exclusively in your browser's localStorage.
+              </div>
+            </details>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <!-- Site-wide Layout Scripts -->
+    <script src="/assets/js/tools-data.js"></script>
+    <script src="/assets/js/layout.js"></script>
+
+    <!-- Sensitivity, eDPI, FOV Engine & Interactive Visualizers -->
+    <script>
+      (function () {
+        'use strict';
+
+        /* ====================================================================
+           1. VERIFIED GAME DATABASE & PURE MATH ENGINE
+           ==================================================================== */
+        var GAMES = [
+          {
+            id: 'valorant',
+            name: 'Valorant',
+            shortName: 'Valorant',
+            yaw: 0.07,
+            defaultHFOV: 103,
+            minFOV: 103,
+            maxFOV: 103,
+            fovLocked: true,
+            decimals: 3,
+            menuPath: 'General > Mouse > Sensitivity: Aim'
+          },
+          {
+            id: 'cs2',
+            name: 'Counter-Strike 2 (CS2)',
+            shortName: 'CS2',
+            yaw: 0.022,
+            defaultHFOV: 106.26,
+            minFOV: 90,
+            maxFOV: 121.28,
+            fovLocked: false,
+            decimals: 4,
+            menuPath: 'Keyboard / Mouse > Mouse Sensitivity'
+          },
+          {
+            id: 'apex',
+            name: 'Apex Legends',
+            shortName: 'Apex Legends',
+            yaw: 0.022,
+            defaultHFOV: 110,
+            minFOV: 70,
+            maxFOV: 110,
+            fovLocked: false,
+            decimals: 3,
+            menuPath: 'Mouse/Keyboard > Mouse Sensitivity'
+          },
+          {
+            id: 'cod',
+            name: 'Call of Duty / Warzone',
+            shortName: 'Call of Duty',
+            yaw: 0.0066,
+            defaultHFOV: 120,
+            minFOV: 60,
+            maxFOV: 120,
+            fovLocked: false,
+            decimals: 2,
+            menuPath: 'Mouse > Mouse Sensitivity'
+          },
+          {
+            id: 'ow2',
+            name: 'Overwatch 2',
+            shortName: 'Overwatch 2',
+            yaw: 0.0066,
+            defaultHFOV: 103,
+            minFOV: 80,
+            maxFOV: 103,
+            fovLocked: false,
+            decimals: 2,
+            menuPath: 'Controls > General > Sensitivity'
+          },
+          {
+            id: 'r6',
+            name: 'Rainbow Six Siege',
+            shortName: 'R6 Siege',
+            yaw: 0.00573,
+            defaultHFOV: 90,
+            minFOV: 60,
+            maxFOV: 90,
+            fovLocked: false,
+            decimals: 1,
+            menuPath: 'Controls > Mouse Sensitivity H/V'
+          },
+          {
+            id: 'fortnite',
+            name: 'Fortnite (% Slider)',
+            shortName: 'Fortnite (%)',
+            yaw: 0.005555,
+            defaultHFOV: 80,
+            minFOV: 80,
+            maxFOV: 80,
+            fovLocked: true,
+            decimals: 2,
+            menuPath: 'Mouse & Keyboard > X-Axis Sensitivity %'
+          },
+          {
+            id: 'marvel_rivals',
+            name: 'Marvel Rivals',
+            shortName: 'Marvel Rivals',
+            yaw: 0.0175,
+            defaultHFOV: 103,
+            minFOV: 80,
+            maxFOV: 103,
+            fovLocked: false,
+            decimals: 2,
+            menuPath: 'Keyboard > Mouse Sensitivity'
+          }
+        ];
+
+        var GAME_MAP = {};
+        for (var i = 0; i < GAMES.length; i++) {
+          GAME_MAP[GAMES[i].id] = GAMES[i];
+        }
+
+        function calc360Distance(sourceSens, sourceYaw, sourceDPI) {
+          var countsPer360 = 360 / (sourceSens * sourceYaw);
+          var inchesPer360 = countsPer360 / sourceDPI;
+          var cmPer360 = inchesPer360 * 2.54;
+          return {
+            inchesPer360: inchesPer360,
+            cmPer360: cmPer360,
+            cmPer180: cmPer360 / 2,
+            cmPer90: cmPer360 / 4
+          };
+        }
+
+        function calcFocalRatio(sourceFOVDeg, targetFOVDeg) {
+          var sourceRad = (sourceFOVDeg * Math.PI) / 180;
+          var targetRad = (targetFOVDeg * Math.PI) / 180;
+          return Math.tan(targetRad / 2) / Math.tan(sourceRad / 2);
+        }
+
+        function calcTargetSensitivity(params) {
+          var targetSens360 =
+            (params.sourceSens * params.sourceYaw * params.sourceDPI) /
+            (params.targetYaw * params.targetDPI);
+          var focalRatio = calcFocalRatio(params.sourceFOV, params.targetFOV);
+          var targetSensFocal = targetSens360 * focalRatio;
+          var activeTargetSens = params.mode === 'focal' ? targetSensFocal : targetSens360;
+          return {
+            targetSens360: targetSens360,
+            targetSensFocal: targetSensFocal,
+            focalRatio: focalRatio,
+            activeTargetSens: activeTargetSens,
+            sourceEDPI: params.sourceSens * params.sourceDPI,
+            targetEDPI: activeTargetSens * params.targetDPI
+          };
+        }
+
+        function classifyAimStyle(cmPer360) {
+          if (cmPer360 < 25) {
+            return {
+              tier: 'wrist',
+              label: 'Wrist / High Sens',
+              context: '< 25 cm/360° · Fast flick speed for tracking and close-quarters arena shooters.'
+            };
+          }
+          if (cmPer360 <= 42) {
+            return {
+              tier: 'hybrid',
+              label: 'Hybrid / Balanced',
+              context: '25–42 cm/360° · Balanced arm sweeps and wrist micro-adjustments across genres.'
+            };
+          }
+          return {
+            tier: 'arm',
+            label: 'Arm / Tactical Low Sens',
+            context: '> 42 cm/360° · Favored in Valorant & CS2 for stable crosshair placement.'
+          };
+        }
+
+        function calcMousepadFit(cmPer180, padWidthMm) {
+          var halfPadCm = padWidthMm / 20;
+          var isSafe = cmPer180 <= halfPadCm;
+          return {
+            halfPadCm: halfPadCm,
+            isSafe: isSafe,
+            statusText: isSafe
+              ? 'Safe 180° Flick on Pad'
+              : 'Warning: 180° turn exceeds half your mousepad'
+          };
+        }
+
+        function adjustFovForAspect(hfovDeg, aspectKey) {
+          var baseAspect = 16 / 9;
+          var targetAspect = baseAspect;
+          if (aspectKey === '21:9') targetAspect = 21 / 9;
+          else if (aspectKey === '4:3') targetAspect = 4 / 3;
+          if (aspectKey === '16:9') return hfovDeg;
+          var rad = (hfovDeg * Math.PI) / 180;
+          var adjustedRad = 2 * Math.atan(Math.tan(rad / 2) * (targetAspect / baseAspect));
+          return Math.min(155, Math.max(40, (adjustedRad * 180) / Math.PI));
+        }
+
+        function formatSens(val, decimals) {
+          if (!isFinite(val) || val <= 0) return '0';
+          var d = typeof decimals === 'number' ? decimals : 3;
+          if (val < 0.1 && d < 4) d = 4;
+          return Number(val.toFixed(d)).toString();
+        }
+
+        /* ====================================================================
+           2. APPLICATION STATE & DOM REFERENCES
+           ==================================================================== */
+        var PRESET_STORAGE_KEY = 'mt_sens_presets_v1';
+        var state = {
+          sourceGameId: 'valorant',
+          targetGameId: 'cs2',
+          sourceSens: 0.35,
+          sourceDPI: 800,
+          targetDPI: 800,
+          lockDPI: true,
+          mode: '360', // '360' | 'focal'
+          mousepadWidthMm: 450,
+          aspectRatio: '16:9',
+          sourceFOV: 103,
+          targetFOV: 106.26
+        };
+
+        var animState = {
+          current90: 0,
+          current180: 0,
+          current360: 0,
+          target90: 0,
+          target180: 0,
+          target360: 0,
+          padRaf: null,
+          currentSrcFov: 103,
+          currentTgtFov: 106.26,
+          targetSrcFov: 103,
+          targetTgtFov: 106.26,
+          fovRaf: null
+        };
+
+        var els = {
+          sourceGame: document.getElementById('source-game'),
+          targetGame: document.getElementById('target-game'),
+          sourceSens: document.getElementById('source-sens'),
+          sourceDPI: document.getElementById('source-dpi'),
+          targetDPI: document.getElementById('target-dpi'),
+          lockDPI: document.getElementById('lock-dpi-toggle'),
+          swapBtn: document.getElementById('swap-games-btn'),
+          mode360Btn: document.getElementById('mode-360-btn'),
+          modeFocalBtn: document.getElementById('mode-focal-btn'),
+          sourceYawMeta: document.getElementById('source-yaw-meta'),
+          targetYawMeta: document.getElementById('target-yaw-meta'),
+          targetMenuPath: document.getElementById('target-menu-path'),
+          validationBanner: document.getElementById('validation-banner'),
+          readoutTargetLabel: document.getElementById('readout-target-label'),
+          readoutTargetSens: document.getElementById('readout-target-sens'),
+          readoutModeNote: document.getElementById('readout-mode-note'),
+          readoutTargetEdpi: document.getElementById('readout-target-edpi'),
+          readoutSourceEdpi: document.getElementById('readout-source-edpi'),
+          readoutCm360: document.getElementById('readout-cm360'),
+          readoutIn360: document.getElementById('readout-in360'),
+          readoutCm180: document.getElementById('readout-cm180'),
+          readoutCm90: document.getElementById('readout-cm90'),
+          aimStyleBadge: document.getElementById('aim-style-badge'),
+          aimStyleContext: document.getElementById('aim-style-context'),
+          copySensBtn: document.getElementById('copy-sens-btn'),
+          copyCs2Btn: document.getElementById('copy-cs2-btn'),
+          copyCardBtn: document.getElementById('copy-card-btn'),
+          mousepadWidth: document.getElementById('mousepad-width'),
+          mousepadCanvas: document.getElementById('mousepad-canvas'),
+          mousepadStatus: document.getElementById('mousepad-status'),
+          mousepadMarkers: document.getElementById('mousepad-markers'),
+          aspectRatio: document.getElementById('aspect-ratio'),
+          fovCanvas: document.getElementById('fov-canvas'),
+          sourceFovSlider: document.getElementById('source-fov-slider'),
+          targetFovSlider: document.getElementById('target-fov-slider'),
+          sourceFovVal: document.getElementById('source-fov-val'),
+          targetFovVal: document.getElementById('target-fov-val'),
+          fovDeltaReadout: document.getElementById('fov-delta-readout'),
+          fovFocalRatio: document.getElementById('fov-focal-ratio'),
+          matrixTbody: document.getElementById('matrix-tbody'),
+          matrixDpiCaption: document.getElementById('matrix-dpi-caption'),
+          presetForm: document.getElementById('preset-form'),
+          presetNameInput: document.getElementById('preset-name-input'),
+          presetList: document.getElementById('preset-list'),
+          presetCountLabel: document.getElementById('preset-count-label')
+        };
+
+        /* ====================================================================
+           3. FALLBACK SITE HEADER/FOOTER IF EXTERNAL LAYOUT.JS IS ABSENT
+           ==================================================================== */
+        function ensureSiteChromeFallback() {
+          var siteHeader = document.getElementById('site-header');
+          var siteFooter = document.getElementById('site-footer');
+
+          if (siteHeader && siteHeader.children.length === 0) {
+            siteHeader.className = 'sc-fallback-header';
+            siteHeader.innerHTML =
+              '<div class="sc-fallback-header-inner">' +
+              '<a href="/" class="sc-fallback-brand">Mohit Tools</a>' +
+              '<nav class="sc-fallback-nav" aria-label="Primary">' +
+              '<a href="/">Home</a>' +
+              '<a href="/tools/">All Tools</a>' +
+              '<a href="#matrix-table">Game Matrix</a>' +
+              '<a href="#preset-list">Presets</a>' +
+              '</nav>' +
+              '<button type="button" id="sc-fallback-theme-toggle" class="sc-theme-btn" aria-label="Toggle light or dark theme">Dark Mode</button>' +
+              '</div>';
+
+            var toggleBtn = document.getElementById('sc-fallback-theme-toggle');
+            var syncThemeLabel = function () {
+              var isDark = document.documentElement.classList.contains('dark');
+              toggleBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            };
+            syncThemeLabel();
+            toggleBtn.addEventListener('click', function () {
+              var nextDark = !document.documentElement.classList.contains('dark');
+              document.documentElement.classList.toggle('dark', nextDark);
+              try {
+                localStorage.setItem('mt_theme', nextDark ? 'dark' : 'light');
+              } catch (e) {}
+              syncThemeLabel();
+            });
+          }
+
+          if (siteFooter && siteFooter.children.length === 0) {
+            siteFooter.className = 'sc-fallback-footer';
+            siteFooter.innerHTML =
+              '<div class="sc-fallback-footer-inner">' +
+              '<span>© 2026 Mohit Tools · Cross-Game Sensitivity &amp; FOV Converter</span>' +
+              '<span>Client-side calculation · Zero data leaves your browser</span>' +
+              '</div>';
+          }
+        }
+
+        /* ====================================================================
+           4. INITIALIZE SELECT OPTIONS & EVENT LISTENERS
+           ==================================================================== */
+        function populateGameSelects() {
+          var optsHtml = '';
+          for (var i = 0; i < GAMES.length; i++) {
+            optsHtml += '<option value="' + GAMES[i].id + '">' + GAMES[i].name + '</option>';
+          }
+          els.sourceGame.innerHTML = optsHtml;
+          els.targetGame.innerHTML = optsHtml;
+          els.sourceGame.value = state.sourceGameId;
+          els.targetGame.value = state.targetGameId;
+        }
+
+        function updateDpiPills(containerSelector, attrName, activeVal) {
+          var btns = document.querySelectorAll(containerSelector + ' [' + attrName + ']');
+          for (var i = 0; i < btns.length; i++) {
+            var val = Number(btns[i].getAttribute(attrName));
+            if (val === activeVal) {
+              btns[i].classList.add('is-active');
+            } else {
+              btns[i].classList.remove('is-active');
+            }
+          }
+        }
+
+        function copyText(text, btnElement) {
+          var onDone = function () {
+            if (!btnElement) return;
+            var originalText = btnElement.getAttribute('data-orig-text') || btnElement.textContent;
+            btnElement.setAttribute('data-orig-text', originalText);
+            btnElement.textContent = 'Copied!';
+            btnElement.classList.add('is-copied');
+            setTimeout(function () {
+              btnElement.textContent = originalText;
+              btnElement.classList.remove('is-copied');
+            }, 1600);
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onDone, function () {
+              fallbackCopy(text, onDone);
+            });
+          } else {
+            fallbackCopy(text, onDone);
+          }
+        }
+
+        function fallbackCopy(text, cb) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+          } catch (e) {}
+          document.body.removeChild(ta);
+          cb();
+        }
+
+        /* ====================================================================
+           5. CANVAS VISUALIZERS (MOUSEPAD RULER & FOV RADAR)
+           ==================================================================== */
+        function getCanvasThemeColors() {
+          var isDark = document.documentElement.classList.contains('dark');
+          return {
+            isDark: isDark,
+            padBg: isDark ? '#080d18' : '#141c2b',
+            padBorder: isDark ? '#25324a' : '#334155',
+            padGrid: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)',
+            padText: '#cbd5e1',
+            padMuted: '#94a3b8',
+            radarBg: isDark ? '#080d18' : '#f8fafd',
+            radarGrid: isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(15, 23, 42, 0.11)',
+            radarText: isDark ? '#e2e8f0' : '#0f172a',
+            radarMuted: isDark ? '#94a3b8' : '#64748b',
+            blue: isDark ? '#38bdf8' : '#0284c7',
+            blueFill: isDark ? 'rgba(56, 189, 248, 0.2)' : 'rgba(2, 132, 199, 0.16)',
+            emerald: isDark ? '#10b981' : '#059669',
+            emeraldFill: isDark ? 'rgba(16, 185, 129, 0.22)' : 'rgba(5, 150, 105, 0.16)',
+            amber: isDark ? '#f59e0b' : '#d97706',
+            amberFill: isDark ? 'rgba(245, 158, 11, 0.22)' : 'rgba(217, 119, 6, 0.18)',
+            danger: isDark ? '#f87171' : '#ef4444'
+          };
+        }
+
+        function sizeCanvasForDPR(canvas, cssHeight) {
+          var rect = canvas.getBoundingClientRect();
+          var width = Math.max(280, Math.floor(rect.width || 520));
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (canvas.width !== width * dpr || canvas.height !== cssHeight * dpr) {
+            canvas.width = width * dpr;
+            canvas.height = cssHeight * dpr;
+          }
+          var ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return { ctx: ctx, w: width, h: cssHeight };
+        }
+
+        function drawMousepadCanvas(cm90, cm180, cm360) {
+          var sized = sizeCanvasForDPR(els.mousepadCanvas, 220);
+          var ctx = sized.ctx;
+          var w = sized.w;
+          var h = sized.h;
+          var c = getCanvasThemeColors();
+
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = c.padBg;
+          ctx.fillRect(0, 0, w, h);
+
+          var padX = 24;
+          var padY = 26;
+          var padW = w - padX * 2;
+          var padH = h - 62;
+          var padMm = state.mousepadWidthMm;
+          var padCm = padMm / 10;
+
+          // Stitched Mousepad Surface
+          ctx.save();
+          ctx.fillStyle = c.isDark ? '#0d1526' : '#1b263b';
+          ctx.strokeStyle = c.padBorder;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(padX, padY, padW, padH, 10);
+          } else {
+            ctx.rect(padX, padY, padW, padH);
+          }
+          ctx.fill();
+          ctx.stroke();
+          ctx.clip();
+
+          // Millimeter / Centimeter grid ticks
+          var pxPerCm = padW / padCm;
+          var gridStepCm = padMm >= 900 ? 5 : 2;
+          var labelStepCm = padMm >= 900 ? 15 : padMm >= 450 ? 10 : 5;
+          ctx.strokeStyle = c.padGrid;
+          ctx.lineWidth = 1;
+
+          for (var cm = 0; cm <= padCm; cm += gridStepCm) {
+            var gx = padX + cm * pxPerCm;
+            ctx.beginPath();
+            ctx.moveTo(gx, padY);
+            ctx.lineTo(gx, padY + padH);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = c.padMuted;
+          ctx.font = '600 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          for (var lcm = labelStepCm; lcm < padCm - 2; lcm += labelStepCm) {
+            var lx = padX + lcm * pxPerCm;
+            ctx.fillText(lcm + ' cm', lx, padY + padH - 7);
+          }
+
+          // Center Neutral Mouse Origin (Half-Pad Mark)
+          var centerX = padX + padW / 2;
+          ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(centerX, padY + 6);
+          ctx.lineTo(centerX, padY + padH - 22);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Origin Mouse Icon Dot
+          ctx.fillStyle = c.padText;
+          ctx.beginPath();
+          ctx.arc(centerX, padY + 14, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = c.padMuted;
+          ctx.fillText('Center (' + (padCm / 2).toFixed(0) + ' cm/side)', centerX, padY + 27);
+
+          // Helper to draw swipe track cleanly with label above track (never intersecting stroke)
+          function drawSwipeBar(distCm, rowY, color, label, clipFullWidth) {
+            var startX = clipFullWidth ? padX : centerX;
+            var barPx = distCm * pxPerCm;
+            var endX = startX + barPx;
+            var clipped = endX > padX + padW;
+            var drawEndX = Math.min(endX, padX + padW - 6);
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(startX, rowY);
+            ctx.lineTo(drawEndX, rowY);
+            ctx.stroke();
+
+            // End marker
+            ctx.fillStyle = clipped ? c.danger : color;
+            ctx.beginPath();
+            ctx.arc(drawEndX, rowY, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = '700 11px "JetBrains Mono", monospace';
+            ctx.fillStyle = clipped ? '#fca5a5' : '#f8fafc';
+            var fullLabel = label + (clipped ? ' (Off pad)' : '');
+            if (drawEndX > padX + padW - 145) {
+              ctx.textAlign = 'right';
+              ctx.fillText(fullLabel, drawEndX - 2, rowY - 8);
+            } else {
+              ctx.textAlign = 'left';
+              ctx.fillText(fullLabel, startX + 2, rowY - 8);
+            }
+          }
+
+          drawSwipeBar(cm90, padY + 56, c.blue, '90° · ' + cm90.toFixed(1) + ' cm', false);
+          drawSwipeBar(cm180, padY + 90, cm180 <= padCm / 2 ? c.emerald : c.amber, '180° · ' + cm180.toFixed(1) + ' cm', false);
+          drawSwipeBar(cm360, padY + 124, '#a78bfa', '360° · ' + cm360.toFixed(1) + ' cm', true);
+
+          ctx.restore();
+
+          // Bottom Scale Caption
+          ctx.fillStyle = c.padMuted;
+          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText('0 cm', padX, h - 14);
+          ctx.textAlign = 'center';
+          ctx.fillText('Pad Width: ' + padMm + ' mm (' + padCm + ' cm)', w / 2, h - 14);
+          ctx.textAlign = 'right';
+          ctx.fillText(padCm + ' cm', w - padX, h - 14);
+        }
+
+        function animateMousepadTo(cm90, cm180, cm360) {
+          animState.target90 = cm90;
+          animState.target180 = cm180;
+          animState.target360 = cm360;
+
+          if (animState.current360 === 0) {
+            animState.current90 = cm90;
+            animState.current180 = cm180;
+            animState.current360 = cm360;
+            drawMousepadCanvas(cm90, cm180, cm360);
+            return;
+          }
+
+          if (animState.padRaf) cancelAnimationFrame(animState.padRaf);
+          var startTime = performance.now();
+          var start90 = animState.current90;
+          var start180 = animState.current180;
+          var start360 = animState.current360;
+          var duration = 280;
+
+          function step(now) {
+            var t = Math.min(1, (now - startTime) / duration);
+            var ease = 1 - Math.pow(1 - t, 3);
+            animState.current90 = start90 + (animState.target90 - start90) * ease;
+            animState.current180 = start180 + (animState.target180 - start180) * ease;
+            animState.current360 = start360 + (animState.target360 - start360) * ease;
+            drawMousepadCanvas(animState.current90, animState.current180, animState.current360);
+            if (t < 1) {
+              animState.padRaf = requestAnimationFrame(step);
+            } else {
+              animState.padRaf = null;
+            }
+          }
+          animState.padRaf = requestAnimationFrame(step);
+        }
+
+        function drawFovRadarCanvas(srcFovDeg, tgtFovDeg) {
+          var sized = sizeCanvasForDPR(els.fovCanvas, 220);
+          var ctx = sized.ctx;
+          var w = sized.w;
+          var h = sized.h;
+          var c = getCanvasThemeColors();
+
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = c.radarBg;
+          ctx.fillRect(0, 0, w, h);
+
+          var effSrcFov = adjustFovForAspect(srcFovDeg, state.aspectRatio);
+          var effTgtFov = adjustFovForAspect(tgtFovDeg, state.aspectRatio);
+
+          var cx = w / 2;
+          var cy = h - 26;
+          var maxRadius = Math.min(w * 0.44, h - 46);
+
+          // Concentric radar rings
+          ctx.strokeStyle = c.radarGrid;
+          ctx.lineWidth = 1;
+          for (var r = 1; r <= 3; r++) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, (maxRadius * r) / 3, Math.PI, 0);
+            ctx.stroke();
+          }
+
+          // Center sightline
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx, cy - maxRadius - 6);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          function drawCone(fovDeg, radius, fillColor, strokeColor) {
+            var halfRad = ((fovDeg / 2) * Math.PI) / 180;
+            var startAngle = -Math.PI / 2 - halfRad;
+            var endAngle = -Math.PI / 2 + halfRad;
+
+            ctx.fillStyle = fillColor;
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          var isGain = effTgtFov >= effSrcFov;
+          var tgtFill = isGain ? c.emeraldFill : c.amberFill;
+          var tgtStroke = isGain ? c.emerald : c.amber;
+
+          // Draw larger cone first so overlap remains visible
+          if (effTgtFov >= effSrcFov) {
+            drawCone(effTgtFov, maxRadius, tgtFill, tgtStroke);
+            drawCone(effSrcFov, maxRadius * 0.88, c.blueFill, c.blue);
+          } else {
+            drawCone(effSrcFov, maxRadius, c.blueFill, c.blue);
+            drawCone(effTgtFov, maxRadius * 0.88, tgtFill, tgtStroke);
+          }
+
+          // Player eye node
+          ctx.fillStyle = c.radarText;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Legend & Aspect Label
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.fillStyle = c.blue;
+          ctx.fillText('SRC ' + effSrcFov.toFixed(1) + '°', 14, 22);
+
+          ctx.fillStyle = tgtStroke;
+          ctx.fillText('TGT ' + effTgtFov.toFixed(1) + '°', 14, 38);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = c.radarMuted;
+          ctx.fillText('Aspect: ' + state.aspectRatio, w - 14, 22);
+        }
+
+        function animateFovTo(srcFov, tgtFov) {
+          animState.targetSrcFov = srcFov;
+          animState.targetTgtFov = tgtFov;
+
+          if (animState.fovRaf) cancelAnimationFrame(animState.fovRaf);
+          var startTime = performance.now();
+          var startS = animState.currentSrcFov;
+          var startT = animState.currentTgtFov;
+          var duration = 220;
+
+          function step(now) {
+            var t = Math.min(1, (now - startTime) / duration);
+            var ease = 1 - Math.pow(1 - t, 3);
+            animState.currentSrcFov = startS + (animState.targetSrcFov - startS) * ease;
+            animState.currentTgtFov = startT + (animState.targetTgtFov - startT) * ease;
+            drawFovRadarCanvas(animState.currentSrcFov, animState.currentTgtFov);
+            if (t < 1) {
+              animState.fovRaf = requestAnimationFrame(step);
+            } else {
+              animState.fovRaf = null;
+            }
+          }
+          animState.fovRaf = requestAnimationFrame(step);
+        }
+
+        /* ====================================================================
+           6. ALL-GAMES MATRIX & PRESET MANAGER
+           ==================================================================== */
+        function renderMatrix(sourceGame, validInputs) {
+          var html = '';
+          for (var i = 0; i < GAMES.length; i++) {
+            var g = GAMES[i];
+            var isSource = g.id === sourceGame.id;
+            var sensDisplay = '—';
+            var edpiDisplay = '—';
+            var copyVal = '';
+
+            if (validInputs) {
+              var res = calcTargetSensitivity({
+                sourceSens: state.sourceSens,
+                sourceYaw: sourceGame.yaw,
+                sourceDPI: state.sourceDPI,
+                targetYaw: g.yaw,
+                targetDPI: state.targetDPI,
+                sourceFOV: state.sourceFOV,
+                targetFOV: g.defaultHFOV,
+                mode: state.mode
+              });
+              sensDisplay = formatSens(res.activeTargetSens, g.decimals);
+              edpiDisplay = Math.round(res.targetEDPI).toLocaleString();
+              copyVal = sensDisplay;
+            }
+
+            html +=
+              '<tr class="' + (isSource ? 'is-source-row' : '') + '">' +
+              '<td><strong>' + g.name + '</strong>' + (isSource ? ' <span style="color:var(--sc-accent);font-size:0.75rem;">(Source)</span>' : '') + '</td>' +
+              '<td class="sc-num">' + sensDisplay + '</td>' +
+              '<td class="sc-num">' + edpiDisplay + '</td>' +
+              '<td class="sc-menu-path">' + g.menuPath + '</td>' +
+              '<td style="text-align:right;">' +
+              '<button type="button" class="sc-row-copy-btn" data-copy-sens="' + copyVal + '" aria-label="Copy ' + g.name + ' sensitivity"' + (validInputs ? '' : ' disabled') + '>Copy</button>' +
+              '</td>' +
+              '</tr>';
+          }
+          els.matrixTbody.innerHTML = html;
+          els.matrixDpiCaption.textContent =
+            'Calculated at ' +
+            state.targetDPI +
+            ' Target DPI · ' +
+            (state.mode === 'focal' ? 'Focal-Length (FOV) Match' : '360° Muscle Memory Match');
+        }
+
+        function loadPresets() {
+          try {
+            var raw = localStorage.getItem(PRESET_STORAGE_KEY);
+            if (!raw) return [];
+            var parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed.slice(0, 3) : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function savePresetsToStorage(presets) {
+          try {
+            localStorage.setItem(PRESET_STORAGE_KEY, JSON.stringify(presets.slice(0, 3)));
+          } catch (e) {}
+        }
+
+        function renderPresets() {
+          var presets = loadPresets();
+          els.presetCountLabel.textContent = presets.length + ' / 3 saved';
+
+          if (presets.length === 0) {
+            els.presetList.innerHTML =
+              '<div class="sc-preset-empty">No saved presets yet. Save your main sensitivity setup above to keep up to 3 quick profiles locally.</div>';
+            return;
+          }
+
+          var html = '';
+          for (var i = 0; i < presets.length; i++) {
+            var p = presets[i];
+            var srcName = GAME_MAP[p.sourceGameId] ? GAME_MAP[p.sourceGameId].shortName : p.sourceGameId;
+            var tgtName = GAME_MAP[p.targetGameId] ? GAME_MAP[p.targetGameId].shortName : p.targetGameId;
+            html +=
+              '<div class="sc-preset-item">' +
+              '<div class="sc-preset-top">' +
+              '<span class="sc-preset-name">' + escapeHtml(p.name) + '</span>' +
+              '<span class="sc-preset-meta">' + p.sourceDPI + ' → ' + p.targetDPI + ' DPI</span>' +
+              '</div>' +
+              '<div class="sc-preset-meta">' +
+              srcName + ' (' + p.sourceSens + ') → ' + tgtName + ' · ' + (p.mode === 'focal' ? 'Focal FOV' : '360°') +
+              '</div>' +
+              '<div class="sc-preset-actions">' +
+              '<button type="button" class="sc-row-copy-btn" data-load-preset="' + i + '" aria-label="Load preset ' + escapeHtml(p.name) + '">Load</button>' +
+              '<button type="button" class="sc-row-copy-btn" data-delete-preset="' + i + '" aria-label="Delete preset ' + escapeHtml(p.name) + '">Delete</button>' +
+              '</div>' +
+              '</div>';
+          }
+          els.presetList.innerHTML = html;
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        /* ====================================================================
+           7. MASTER RENDER / UPDATE PIPELINE
+           ==================================================================== */
+        function updateUI() {
+          var srcGame = GAME_MAP[state.sourceGameId];
+          var tgtGame = GAME_MAP[state.targetGameId];
+
+          if (state.lockDPI) {
+            state.targetDPI = state.sourceDPI;
+            els.targetDPI.value = state.targetDPI;
+            els.targetDPI.disabled = true;
+          } else {
+            els.targetDPI.disabled = false;
+          }
+
+          updateDpiPills('.sc-card:first-child', 'data-source-dpi', state.sourceDPI);
+          updateDpiPills('#target-dpi-pills', 'data-target-dpi', state.targetDPI);
+
+          els.sourceYawMeta.textContent = 'Yaw ' + srcGame.yaw + ' · HFOV ' + srcGame.defaultHFOV + '°';
+          els.targetYawMeta.textContent = 'Yaw ' + tgtGame.yaw + ' · HFOV ' + tgtGame.defaultHFOV + '°';
+          els.targetMenuPath.textContent = tgtGame.menuPath;
+
+          els.mode360Btn.setAttribute('aria-pressed', state.mode === '360' ? 'true' : 'false');
+          els.modeFocalBtn.setAttribute('aria-pressed', state.mode === 'focal' ? 'true' : 'false');
+
+          // Validation
+          var sensOk = isFinite(state.sourceSens) && state.sourceSens > 0;
+          var srcDpiOk = isFinite(state.sourceDPI) && state.sourceDPI >= 50 && state.sourceDPI <= 30000;
+          var tgtDpiOk = isFinite(state.targetDPI) && state.targetDPI >= 50 && state.targetDPI <= 30000;
+          var validInputs = sensOk && srcDpiOk && tgtDpiOk;
+
+          if (!validInputs) {
+            els.validationBanner.textContent =
+              'Enter a sensitivity greater than 0 and DPI values between 50 and 30,000 to calculate conversion telemetry.';
+            els.validationBanner.classList.add('is-visible');
+            els.readoutTargetSens.textContent = '—';
+            els.readoutTargetEdpi.textContent = '—';
+            els.readoutSourceEdpi.textContent = 'Source eDPI: —';
+            els.readoutCm360.textContent = '—';
+            els.readoutIn360.textContent = '—';
+            els.readoutCm180.textContent = '—';
+            els.readoutCm90.textContent = '90° Flick: —';
+            renderMatrix(srcGame, false);
+            return;
+          }
+
+          els.validationBanner.classList.remove('is-visible');
+
+          // Compute exact conversion & physical distances
+          var dist = calc360Distance(state.sourceSens, srcGame.yaw, state.sourceDPI);
+          var conv = calcTargetSensitivity({
+            sourceSens: state.sourceSens,
+            sourceYaw: srcGame.yaw,
+            sourceDPI: state.sourceDPI,
+            targetYaw: tgtGame.yaw,
+            targetDPI: state.targetDPI,
+            sourceFOV: state.sourceFOV,
+            targetFOV: state.targetFOV,
+            mode: state.mode
+          });
+
+          // If Focal-Length mode is active, physical cm/360° of the TARGET game scales inversely with focalRatio
+          var targetDist =
+            state.mode === 'focal'
+              ? calc360Distance(conv.activeTargetSens, tgtGame.yaw, state.targetDPI)
+              : dist;
+
+          var formattedTargetSens = formatSens(conv.activeTargetSens, tgtGame.decimals);
+
+          els.readoutTargetLabel.textContent = 'Converted Sensitivity (' + tgtGame.name + ')';
+          els.readoutTargetSens.textContent = formattedTargetSens;
+          els.readoutModeNote.textContent =
+            state.mode === 'focal'
+              ? 'Focal-Length (0% Monitor Distance) Match · Ratio ' + conv.focalRatio.toFixed(3) + '×'
+              : '360° Physical Muscle Memory Match · Identical turn distance';
+
+          els.readoutTargetEdpi.textContent = Math.round(conv.targetEDPI).toLocaleString();
+          els.readoutSourceEdpi.textContent = 'Source eDPI: ' + Math.round(conv.sourceEDPI).toLocaleString();
+
+          els.readoutCm360.textContent = targetDist.cmPer360.toFixed(2) + ' cm';
+          els.readoutIn360.textContent = targetDist.inchesPer360.toFixed(2) + ' in / 360°';
+          els.readoutCm180.textContent = targetDist.cmPer180.toFixed(2) + ' cm';
+          els.readoutCm90.textContent = '90° Flick: ' + targetDist.cmPer90.toFixed(2) + ' cm';
+
+          // Aim Style Badge
+          var aim = classifyAimStyle(targetDist.cmPer360);
+          els.aimStyleBadge.className = 'sc-aim-badge is-' + aim.tier;
+          els.aimStyleBadge.textContent = aim.label;
+          els.aimStyleContext.textContent = aim.context;
+
+          // Mousepad Fit Status & Canvas
+          var padFit = calcMousepadFit(targetDist.cmPer180, state.mousepadWidthMm);
+          els.mousepadStatus.className = 'sc-pad-status ' + (padFit.isSafe ? 'is-safe' : 'is-warn');
+          els.mousepadStatus.textContent = padFit.statusText;
+          els.mousepadMarkers.innerHTML =
+            '<span>90°: ' + targetDist.cmPer90.toFixed(1) + ' cm</span>' +
+            '<span>180°: ' + targetDist.cmPer180.toFixed(1) + ' cm</span>' +
+            '<span>360°: ' + targetDist.cmPer360.toFixed(1) + ' cm</span>';
+
+          animateMousepadTo(targetDist.cmPer90, targetDist.cmPer180, targetDist.cmPer360);
+
+          // FOV Radar Readout & Canvas
+          var effSrcFov = adjustFovForAspect(state.sourceFOV, state.aspectRatio);
+          var effTgtFov = adjustFovForAspect(state.targetFOV, state.aspectRatio);
+          var fovDiff = effTgtFov - effSrcFov;
+
+          els.sourceFovVal.textContent = Number(state.sourceFOV).toFixed(1) + '°';
+          els.targetFovVal.textContent = Number(state.targetFOV).toFixed(1) + '°';
+          els.fovFocalRatio.textContent = 'Focal Ratio: ' + conv.focalRatio.toFixed(3) + '×';
+
+          if (Math.abs(fovDiff) < 0.05) {
+            els.fovDeltaReadout.className = 'sc-fov-delta is-even';
+            els.fovDeltaReadout.textContent = '0.0° identical horizontal FOV';
+          } else if (fovDiff > 0) {
+            els.fovDeltaReadout.className = 'sc-fov-delta is-gain';
+            els.fovDeltaReadout.textContent = '+' + fovDiff.toFixed(1) + '° peripheral gain (Target vs Source)';
+          } else {
+            els.fovDeltaReadout.className = 'sc-fov-delta is-loss';
+            els.fovDeltaReadout.textContent = fovDiff.toFixed(1) + '° narrower peripheral view (Target vs Source)';
+          }
+
+          animateFovTo(state.sourceFOV, state.targetFOV);
+
+          // All-Games Matrix
+          renderMatrix(srcGame, true);
+        }
+
+        /* ====================================================================
+           8. EVENT BINDINGS
+           ==================================================================== */
+        function bindEvents() {
+          els.sourceGame.addEventListener('change', function () {
+            state.sourceGameId = els.sourceGame.value;
+            var g = GAME_MAP[state.sourceGameId];
+            state.sourceFOV = g.defaultHFOV;
+            els.sourceFovSlider.value = state.sourceFOV;
+            updateUI();
+          });
+
+          els.targetGame.addEventListener('change', function () {
+            state.targetGameId = els.targetGame.value;
+            var g = GAME_MAP[state.targetGameId];
+            state.targetFOV = g.defaultHFOV;
+            els.targetFovSlider.value = state.targetFOV;
+            updateUI();
+          });
+
+          els.sourceSens.addEventListener('input', function () {
+            state.sourceSens = parseFloat(els.sourceSens.value);
+            updateUI();
+          });
+
+          els.sourceDPI.addEventListener('input', function () {
+            state.sourceDPI = parseFloat(els.sourceDPI.value);
+            updateUI();
+          });
+
+          els.targetDPI.addEventListener('input', function () {
+            state.targetDPI = parseFloat(els.targetDPI.value);
+            updateUI();
+          });
+
+          els.lockDPI.addEventListener('change', function () {
+            state.lockDPI = els.lockDPI.checked;
+            updateUI();
+          });
+
+          // Quick DPI pills
+          document.addEventListener('click', function (e) {
+            var srcBtn = e.target.closest('[data-source-dpi]');
+            if (srcBtn) {
+              state.sourceDPI = Number(srcBtn.getAttribute('data-source-dpi'));
+              els.sourceDPI.value = state.sourceDPI;
+              updateUI();
+              return;
+            }
+            var tgtBtn = e.target.closest('[data-target-dpi]');
+            if (tgtBtn) {
+              if (state.lockDPI) {
+                state.lockDPI = false;
+                els.lockDPI.checked = false;
+              }
+              state.targetDPI = Number(tgtBtn.getAttribute('data-target-dpi'));
+              els.targetDPI.value = state.targetDPI;
+              updateUI();
+              return;
+            }
+          });
+
+          // Swap Games
+          els.swapBtn.addEventListener('click', function () {
+            var oldSrcGame = state.sourceGameId;
+            var oldTgtGame = state.targetGameId;
+            var srcObj = GAME_MAP[oldSrcGame];
+            var tgtObj = GAME_MAP[oldTgtGame];
+
+            // Carry converted sensitivity into new source if valid
+            if (isFinite(state.sourceSens) && state.sourceSens > 0 && isFinite(state.sourceDPI) && isFinite(state.targetDPI)) {
+              var conv = calcTargetSensitivity({
+                sourceSens: state.sourceSens,
+                sourceYaw: srcObj.yaw,
+                sourceDPI: state.sourceDPI,
+                targetYaw: tgtObj.yaw,
+                targetDPI: state.targetDPI,
+                sourceFOV: state.sourceFOV,
+                targetFOV: state.targetFOV,
+                mode: state.mode
+              });
+              state.sourceSens = Number(formatSens(conv.activeTargetSens, tgtObj.decimals));
+              els.sourceSens.value = state.sourceSens;
+            }
+
+            state.sourceGameId = oldTgtGame;
+            state.targetGameId = oldSrcGame;
+            els.sourceGame.value = state.sourceGameId;
+            els.targetGame.value = state.targetGameId;
+
+            var tmpFov = state.sourceFOV;
+            state.sourceFOV = state.targetFOV;
+            state.targetFOV = tmpFov;
+            els.sourceFovSlider.value = state.sourceFOV;
+            els.targetFovSlider.value = state.targetFOV;
+
+            if (!state.lockDPI) {
+              var tmpDpi = state.sourceDPI;
+              state.sourceDPI = state.targetDPI;
+              state.targetDPI = tmpDpi;
+              els.sourceDPI.value = state.sourceDPI;
+              els.targetDPI.value = state.targetDPI;
+            }
+
+            updateUI();
+          });
+
+          // Mode Switch
+          els.mode360Btn.addEventListener('click', function () {
+            state.mode = '360';
+            updateUI();
+          });
+          els.modeFocalBtn.addEventListener('click', function () {
+            state.mode = 'focal';
+            updateUI();
+          });
+
+          // Mousepad Width & Aspect Ratio & FOV Sliders
+          els.mousepadWidth.addEventListener('change', function () {
+            state.mousepadWidthMm = Number(els.mousepadWidth.value);
+            updateUI();
+          });
+
+          els.aspectRatio.addEventListener('change', function () {
+            state.aspectRatio = els.aspectRatio.value;
+            updateUI();
+          });
+
+          els.sourceFovSlider.addEventListener('input', function () {
+            state.sourceFOV = parseFloat(els.sourceFovSlider.value);
+            updateUI();
+          });
+
+          els.targetFovSlider.addEventListener('input', function () {
+            state.targetFOV = parseFloat(els.targetFovSlider.value);
+            updateUI();
+          });
+
+          // Copy Buttons
+          els.copySensBtn.addEventListener('click', function () {
+            copyText(els.readoutTargetSens.textContent.trim(), els.copySensBtn);
+          });
+
+          els.copyCs2Btn.addEventListener('click', function () {
+            var srcGame = GAME_MAP[state.sourceGameId];
+            var cs2Game = GAME_MAP['cs2'];
+            if (!isFinite(state.sourceSens) || state.sourceSens <= 0) return;
+            var conv = calcTargetSensitivity({
+              sourceSens: state.sourceSens,
+              sourceYaw: srcGame.yaw,
+              sourceDPI: state.sourceDPI,
+              targetYaw: cs2Game.yaw,
+              targetDPI: state.targetDPI,
+              sourceFOV: state.sourceFOV,
+              targetFOV: cs2Game.defaultHFOV,
+              mode: state.mode
+            });
+            var cs2Val = formatSens(conv.activeTargetSens, 4);
+            copyText('sensitivity ' + cs2Val + ';', els.copyCs2Btn);
+          });
+
+          els.copyCardBtn.addEventListener('click', function () {
+            var srcGame = GAME_MAP[state.sourceGameId];
+            var tgtGame = GAME_MAP[state.targetGameId];
+            var card =
+              'Aim Telemetry (' +
+              (state.mode === 'focal' ? 'Focal-Length FOV Match' : '360° Match') +
+              ')\n' +
+              'From: ' + srcGame.name + ' @ ' + state.sourceSens + ' (' + state.sourceDPI + ' DPI · ' + els.readoutSourceEdpi.textContent + ')\n' +
+              'To: ' + tgtGame.name + ' @ ' + els.readoutTargetSens.textContent + ' (' + state.targetDPI + ' DPI · ' + els.readoutTargetEdpi.textContent + ' eDPI)\n' +
+              'Distance: ' + els.readoutCm360.textContent + ' (' + els.readoutIn360.textContent + ') · ' + els.aimStyleBadge.textContent;
+            copyText(card, els.copyCardBtn);
+          });
+
+          // Matrix Copy Buttons
+          els.matrixTbody.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-copy-sens]');
+            if (!btn || btn.disabled) return;
+            copyText(btn.getAttribute('data-copy-sens'), btn);
+          });
+
+          // Presets Form & List
+          els.presetForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!isFinite(state.sourceSens) || state.sourceSens <= 0) return;
+            var presets = loadPresets();
+            if (presets.length >= 3) {
+              presets.pop();
+            }
+            var srcName = GAME_MAP[state.sourceGameId].shortName;
+            var tgtName = GAME_MAP[state.targetGameId].shortName;
+            var rawName = els.presetNameInput.value.trim();
+            var name = rawName || srcName + ' → ' + tgtName + ' (' + state.targetDPI + ' DPI)';
+            presets.unshift({
+              name: name,
+              sourceGameId: state.sourceGameId,
+              targetGameId: state.targetGameId,
+              sourceSens: state.sourceSens,
+              sourceDPI: state.sourceDPI,
+              targetDPI: state.targetDPI,
+              lockDPI: state.lockDPI,
+              mode: state.mode,
+              sourceFOV: state.sourceFOV,
+              targetFOV: state.targetFOV,
+              aspectRatio: state.aspectRatio,
+              mousepadWidthMm: state.mousepadWidthMm
+            });
+            savePresetsToStorage(presets);
+            els.presetNameInput.value = '';
+            renderPresets();
+          });
+
+          els.presetList.addEventListener('click', function (e) {
+            var loadBtn = e.target.closest('[data-load-preset]');
+            if (loadBtn) {
+              var idx = Number(loadBtn.getAttribute('data-load-preset'));
+              var presets = loadPresets();
+              var p = presets[idx];
+              if (!p) return;
+              state.sourceGameId = p.sourceGameId;
+              state.targetGameId = p.targetGameId;
+              state.sourceSens = p.sourceSens;
+              state.sourceDPI = p.sourceDPI;
+              state.targetDPI = p.targetDPI;
+              state.lockDPI = Boolean(p.lockDPI);
+              state.mode = p.mode || '360';
+              state.sourceFOV = p.sourceFOV || GAME_MAP[p.sourceGameId].defaultHFOV;
+              state.targetFOV = p.targetFOV || GAME_MAP[p.targetGameId].defaultHFOV;
+              state.aspectRatio = p.aspectRatio || '16:9';
+              state.mousepadWidthMm = p.mousepadWidthMm || 450;
+
+              els.sourceGame.value = state.sourceGameId;
+              els.targetGame.value = state.targetGameId;
+              els.sourceSens.value = state.sourceSens;
+              els.sourceDPI.value = state.sourceDPI;
+              els.targetDPI.value = state.targetDPI;
+              els.lockDPI.checked = state.lockDPI;
+              els.sourceFovSlider.value = state.sourceFOV;
+              els.targetFovSlider.value = state.targetFOV;
+              els.aspectRatio.value = state.aspectRatio;
+              els.mousepadWidth.value = String(state.mousepadWidthMm);
+
+              updateUI();
+              return;
+            }
+
+            var delBtn = e.target.closest('[data-delete-preset]');
+            if (delBtn) {
+              var delIdx = Number(delBtn.getAttribute('data-delete-preset'));
+              var list = loadPresets();
+              list.splice(delIdx, 1);
+              savePresetsToStorage(list);
+              renderPresets();
+            }
+          });
+
+          // Observe html.dark class changes so canvases immediately redraw in Light/Dark mode
+          if (typeof MutationObserver !== 'undefined') {
+            var obs = new MutationObserver(function () {
+              updateUI();
+            });
+            obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+          }
+
+          window.addEventListener('resize', function () {
+            updateUI();
+          });
+        }
+
+        // Expose pure engine for deterministic testing if inspected
+        window.__SENS_ENGINE__ = {
+          GAMES: GAMES,
+          calc360Distance: calc360Distance,
+          calcFocalRatio: calcFocalRatio,
+          calcTargetSensitivity: calcTargetSensitivity,
+          classifyAimStyle: classifyAimStyle,
+          calcMousepadFit: calcMousepadFit,
+          adjustFovForAspect: adjustFovForAspect,
+          formatSens: formatSens
+        };
+
+        /* ====================================================================
+           9. BOOTSTRAP
+           ==================================================================== */
+        function boot() {
+          ensureSiteChromeFallback();
+          populateGameSelects();
+          bindEvents();
+          renderPresets();
+          updateUI();
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', boot);
+        } else {
+          boot();
+        }
+      })();
+    </script>
+  </body>
+</html>
+
