@@ -1,0 +1,2215 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ohm's Law &amp; Power Calculator (V, I, R, P) | Mohit Tools</title>
+  <meta name="description" content="Ohm's Law &amp; Power calculator with interactive formula wheel SVG, DC &amp; AC watts-to-amps conversion, multi-unit scaling (mA, kΩ, kW) &amp; E12/E24 resistor match." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
+
+  <!-- Multi-region hreflang -->
+  <link rel="alternate" hreflang="en-US" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
+  <link rel="alternate" hreflang="en-CA" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
+  <link rel="alternate" hreflang="en-AU" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
+  <link rel="alternate" hreflang="en-GB" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:title" content="Ohm's Law &amp; Power Calculator (V, I, R, P) | Mohit Tools" />
+  <meta property="og:description" content="Ohm's Law &amp; Power calculator with interactive formula wheel SVG, DC &amp; AC watts-to-amps conversion, multi-unit scaling (mA, kΩ, kW) &amp; E12/E24 resistor match." />
+  <meta property="og:url" content="https://mohit-tools.com/tools/ohms-law-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ohm's Law &amp; Power Calculator (V, I, R, P) | Mohit Tools" />
+  <meta name="twitter:description" content="Ohm's Law &amp; Power calculator with interactive formula wheel SVG, DC &amp; AC watts-to-amps conversion, multi-unit scaling (mA, kΩ, kW) &amp; E12/E24 resistor match." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    details summary::-webkit-details-marker { display: none; }
+    /* Smooth focus outline for tactile accessibility */
+    :focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+  </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ohm's Law & Power Calculator (V, I, R, P · DC & AC)",
+    "url": "https://mohit-tools.com/tools/ohms-law-calculator/",
+    "description": "Ohm's Law & Power calculator with interactive formula wheel SVG, DC & AC watts-to-amps conversion, multi-unit scaling (mA, kΩ, kW) & E12/E24 resistor match.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mohit Tools",
+      "url": "https://mohit-tools.com/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Schema.org FAQPage (matches all 10 visible FAQs) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate amps from watts and volts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For DC or purely resistive single-phase AC circuits (PF = 1.0), divide watts by volts: I = P / V. For single-phase AC with a power factor, use I = P / (V × PF). For balanced three-phase AC loads, use I = P / (√3 × V × PF), where √3 ≈ 1.73205."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate resistance from voltage and current?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By Ohm's Law, resistance in ohms equals voltage in volts divided by current in amperes: R = V / I. Make sure milliamps (mA) are converted to amps (divide by 1,000) before dividing, or enter mA directly into this calculator's multi-unit selector."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many amps does a 1500W space heater draw on 120V?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 1500W resistive space heater on a standard 120V US circuit draws 12.5 amps (1500 ÷ 120 = 12.5 A), with an equivalent heating element resistance of 9.6 Ω. Under the NEC 80% continuous load rule, 12.5 A × 1.25 = 15.63 A, which is why running a 1500W heater continuously on a shared 15A breaker often trips it and a dedicated 20A circuit is preferred."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many amps does a 1000W inverter draw from a 12V battery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At 12V DC, 1000W ideally draws 83.33 amps (1000 ÷ 12). Accounting for typical 85% to 90% inverter conversion efficiency and battery voltage sag under load (down to ~11.5V), real-world DC input draw is roughly 95 A to 105 A, requiring heavy 2 AWG or 1/0 AWG copper cabling and an appropriately rated fuse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between DC and AC power factor (PF)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In DC circuits, voltage and current are constant polarity so Power Factor is always 1.0 and real power equals V × I. In AC circuits with inductive or capacitive loads (motors, compressors, switching power supplies), current shifts out of phase with voltage or becomes non-sinusoidal, so Real Power (W) = Apparent Power (VA) × PF, where PF ranges from 0.10 to 1.00."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert horsepower (HP) to watts and amps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One mechanical horsepower equals 745.7 watts. Multiply HP by 745.7 to get watts, then divide by V (and by √3 × PF for 3-phase AC motors). Note that motor nameplate HP is shaft output power; electrical input watts are slightly higher due to motor efficiency (typically 80% to 95%)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do 1/4W resistors overheat and fail in circuits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 1/4W (0.25 W) resistor reaches its maximum rated temperature right at 0.25 W in free air. Engineering practice applies a 2× thermal derating factor: never run a resistor above 50% of its rated wattage continuously (0.125 W max for a 1/4W part). Otherwise, PCB enclosures and poor airflow cause overheating, resistance drift, or charring."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Ohm's Law apply directly to LEDs and diodes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. LEDs, silicon diodes, Zener diodes, and transistors are non-ohmic semiconductors with exponential I-V curves and a relatively fixed forward voltage drop (e.g., ~2.0V for red LEDs, ~3.2V for white/blue LEDs). You cannot plug an LED directly into V = I × R; instead, use Ohm's Law on the series current-limiting resistor: R = (V_supply − V_f) / I_led."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do series vs. parallel resistors affect total resistance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Resistors in series add directly (R_total = R1 + R2 + ...), increasing total resistance and sharing the same current. Resistors in parallel divide resistance (1 / R_total = 1 / R1 + 1 / R2 + ...), creating multiple current paths so total resistance is always smaller than the lowest individual branch resistor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use the Ohm's Law formula wheel?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Find the quantity you want to solve (V, I, R, or P) in one of the four inner quadrants of the wheel. Look at the three outer wedges attached to that quadrant and pick the formula that uses the two values you already know. This calculator highlights the exact two active outer wedges automatically as you type."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-950 transition-colors duration-150">
+
+  <!-- Sticky Minimalist Navbar (h-14) -->
+  <header class="sticky top-0 z-40 h-14 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+      <!-- Left: Brand Badge + Home Link -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="https://mohit-tools.com/" class="inline-flex items-center gap-2 group whitespace-nowrap shrink-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-amber-400 border-2 border-black dark:border-amber-300 text-slate-950 font-mono font-extrabold text-xs shadow-[2px_2px_0px_0px_#000000] dark:shadow-none">Ω</span>
+          <span class="font-bold tracking-tight text-sm sm:text-base text-slate-950 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">mohit-tools.com</span>
+        </a>
+      </div>
+
+      <!-- Center: Anchor Links (hidden on mobile) -->
+      <nav aria-label="Section navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#calculator" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Calculator</a>
+        <a href="#formula-wheel" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Formula Wheel</a>
+        <a href="#lookup-tables" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Lookup Tables</a>
+        <a href="#guide-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Guide</a>
+        <a href="#faq-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">FAQs</a>
+      </nav>
+
+      <!-- Right: 100% Browser-Local badge + Single Light/Dark Toggle -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 whitespace-nowrap shrink-0">
+          100% Browser-Local
+        </span>
+        <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark theme" class="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+          <span id="theme-label" class="hidden sm:inline">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+
+    <!-- Hero Title Block -->
+    <section aria-labelledby="page-title" class="space-y-3">
+      <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 sm:pl-5 py-0.5">
+        <h1 id="page-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span>Ohm's Law &amp; Power Calculator</span>
+          <span class="inline-flex items-center px-2.5 py-0.5 text-sm sm:text-base font-extrabold font-mono bg-amber-300 text-slate-950 border-2 border-black rounded-md dark:bg-transparent dark:border-transparent dark:text-amber-400 dark:px-0 dark:py-0">
+            (V, I, R, P · DC &amp; AC)
+          </span>
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl">
+          Enter any two known electrical parameters to instantaneously solve Voltage, Current, Resistance, and Power across DC, single-phase AC, and three-phase AC circuits—complete with live Formula Wheel highlighting, E12/E24 resistor matching, and NEC continuous breaker checks.
+        </p>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="scroll-mt-20 space-y-6">
+
+      <!-- Quick-Fill Project Presets Box -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border-2 border-black border-t-[5px] border-t-amber-400 shadow-[3px_3px_0px_0px_#000000] dark:border dark:border-slate-800 dark:border-t-[3px] dark:border-t-amber-400 dark:shadow-none p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">Quick-Fill Project Presets</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Load real-world DC, 1-Phase AC, or 3-Phase AC engineering scenarios in one click.</p>
+          </div>
+          <span id="preset-status-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold font-mono bg-amber-100 text-slate-950 border border-black dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/40 whitespace-nowrap shrink-0">
+            Active: 5V Arduino LED
+          </span>
+        </div>
+
+        <div id="presets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <button type="button" data-preset="arduino-led" class="preset-btn text-left px-3.5 py-2.5 rounded-lg border-2 border-black bg-amber-400 text-slate-950 font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:bg-amber-400 dark:text-slate-950 dark:border-amber-300 dark:shadow-none transition-all cursor-pointer">
+            <div class="text-xs sm:text-sm leading-snug">5V Arduino LED Current</div>
+            <div class="text-[11px] font-mono font-semibold opacity-85 mt-0.5">DC · 5V, 220Ω → 22.73 mA</div>
+          </button>
+
+          <button type="button" data-preset="auto-12v" class="preset-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 font-semibold transition-all cursor-pointer">
+            <div class="text-xs sm:text-sm leading-snug">12V Automotive Accessory</div>
+            <div class="text-[11px] font-mono opacity-80 mt-0.5">DC · 12V, 60W → 5.0 A</div>
+          </button>
+
+          <button type="button" data-preset="heater-120v" class="preset-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 font-semibold transition-all cursor-pointer">
+            <div class="text-xs sm:text-sm leading-snug">120V US Space Heater</div>
+            <div class="text-[11px] font-mono opacity-80 mt-0.5">1φ AC · 120V, 1500W → 12.5 A</div>
+          </button>
+
+          <button type="button" data-preset="ev-240v" class="preset-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 font-semibold transition-all cursor-pointer">
+            <div class="text-xs sm:text-sm leading-snug">240V EV / Dryer Circuit</div>
+            <div class="text-[11px] font-mono opacity-80 mt-0.5">1φ AC · 240V, 30A → 7.2 kW</div>
+          </button>
+
+          <button type="button" data-preset="esp32-pullup" class="preset-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 font-semibold transition-all cursor-pointer">
+            <div class="text-xs sm:text-sm leading-snug">3.3V ESP32 Pull-Up / Sensor</div>
+            <div class="text-[11px] font-mono opacity-80 mt-0.5">DC · 3.3V, 10kΩ → 330 µA</div>
+          </button>
+
+          <button type="button" data-preset="motor-480v-3ph" class="preset-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 font-semibold transition-all cursor-pointer">
+            <div class="text-xs sm:text-sm leading-snug">480V 3-Phase Motor Load</div>
+            <div class="text-[11px] font-mono opacity-80 mt-0.5">3φ AC · 480V, 15kW, PF 0.85 → 21.23 A</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Column Calculator Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: Interactive Input Console (5 cols on lg) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-4 sm:p-5 space-y-5">
+
+            <!-- 1. Circuit System Mode Segmented Switch -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">1. Circuit System Mode</label>
+                <span id="mode-k-badge" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">k = 1 · PF = 1.0</span>
+              </div>
+              <div role="radiogroup" aria-label="Circuit system mode" class="grid grid-cols-3 gap-1.5 p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                <button type="button" data-mode="dc" class="mode-btn py-2 px-2 rounded-md text-xs font-extrabold border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-300 dark:shadow-none transition-all whitespace-nowrap cursor-pointer">
+                  DC Circuit
+                </button>
+                <button type="button" data-mode="ac1" class="mode-btn py-2 px-2 rounded-md text-xs font-semibold border border-transparent text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all whitespace-nowrap cursor-pointer">
+                  1-Phase AC
+                </button>
+                <button type="button" data-mode="ac3" class="mode-btn py-2 px-2 rounded-md text-xs font-semibold border border-transparent text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all whitespace-nowrap cursor-pointer">
+                  3-Phase AC
+                </button>
+              </div>
+              <p id="mode-sublabel" class="text-[11px] text-slate-500 dark:text-slate-400">
+                DC Circuit (PF = 1.0) — Direct Voltage × Current.
+              </p>
+            </div>
+
+            <!-- Power Factor Panel (revealed for AC1 / AC3) -->
+            <div id="pf-panel" class="hidden rounded-lg border border-amber-300 dark:border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/20 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="input-pf" class="text-xs font-bold text-slate-900 dark:text-amber-200">Power Factor (PF = cos φ)</label>
+                <span class="text-[11px] font-mono text-slate-600 dark:text-slate-400">0.10 – 1.00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="input-pf" type="number" step="0.01" min="0.10" max="1.00" value="0.90" class="w-28 px-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-sm font-bold text-slate-950 dark:text-white tabular-nums" />
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-pf="1.00" class="pf-pill px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap">1.0 (Resistive)</button>
+                  <button type="button" data-pf="0.90" class="pf-pill px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap">0.90 (Motor/PSU)</button>
+                  <button type="button" data-pf="0.85" class="pf-pill px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap">0.85 (Industrial)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Last-2-Inputs Solver Indicator Banner -->
+            <div id="solver-banner" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900 dark:text-slate-100">Last-2-Inputs Solver</span>
+                <span id="lock-status-text" class="text-[11px] font-mono text-slate-600 dark:text-slate-400">Auto-tracking last 2 edits</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded bg-amber-300 text-slate-950 font-extrabold border border-black text-[10px] font-mono dark:bg-amber-400">INPUT</span>
+                  <span id="banner-given-list" class="font-mono font-bold text-slate-900 dark:text-white">V, R</span>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                  <span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold border border-slate-400 dark:border-slate-600 text-[10px] font-mono">SOLVED</span>
+                  <span id="banner-solved-list" class="font-mono font-bold text-slate-700 dark:text-slate-300">I, P</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Four Coupled Parameter Inputs -->
+            <div class="space-y-4">
+
+              <!-- Voltage (V) -->
+              <div id="card-V" class="param-card rounded-lg border-2 border-black dark:border-amber-400/70 bg-amber-50/50 dark:bg-slate-800/40 p-3.5 space-y-2.5 transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <label for="input-V" class="text-sm font-bold text-slate-950 dark:text-white">Voltage (V)</label>
+                    <span id="badge-V" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-extrabold bg-amber-300 text-slate-950 border border-black dark:bg-amber-400">INPUT</span>
+                  </div>
+                  <button type="button" id="lock-V" data-lock="V" aria-pressed="false" title="Lock Voltage fixed" class="lock-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap">
+                    <span class="lock-icon" aria-hidden="true">🔓</span>
+                    <span class="lock-text">Lock</span>
+                  </button>
+                </div>
+                <div class="flex items-stretch gap-2">
+                  <input id="input-V" data-param="V" type="number" step="any" min="0" value="5" class="flex-1 min-w-0 px-3 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-base font-bold text-slate-950 dark:text-white tabular-nums" />
+                  <select id="unit-V" data-unit="V" aria-label="Voltage unit" class="w-24 px-2.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-sm font-bold text-slate-900 dark:text-slate-100 cursor-pointer">
+                    <option value="mV">mV</option>
+                    <option value="V" selected>V</option>
+                    <option value="kV">kV</option>
+                  </select>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-quick="V" data-val="3.3" data-u="V" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">3.3V</button>
+                  <button type="button" data-quick="V" data-val="5" data-u="V" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">5V</button>
+                  <button type="button" data-quick="V" data-val="12" data-u="V" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">12V</button>
+                  <button type="button" data-quick="V" data-val="24" data-u="V" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">24V</button>
+                  <button type="button" data-quick="V" data-val="120" data-u="V" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">120V</button>
+                  <button type="button" data-quick="V" data-val="240" data-u="V" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">240V</button>
+                </div>
+              </div>
+
+              <!-- Current (I) -->
+              <div id="card-I" class="param-card rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/40 p-3.5 space-y-2.5 transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <label for="input-I" class="text-sm font-bold text-slate-950 dark:text-white">Current (I)</label>
+                    <span id="badge-I" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-400 dark:border-slate-600">SOLVED</span>
+                  </div>
+                  <button type="button" id="lock-I" data-lock="I" aria-pressed="false" title="Lock Current fixed" class="lock-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap">
+                    <span class="lock-icon" aria-hidden="true">🔓</span>
+                    <span class="lock-text">Lock</span>
+                  </button>
+                </div>
+                <div class="flex items-stretch gap-2">
+                  <input id="input-I" data-param="I" type="number" step="any" min="0" value="22.73" class="flex-1 min-w-0 px-3 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-base font-bold text-slate-950 dark:text-white tabular-nums" />
+                  <select id="unit-I" data-unit="I" aria-label="Current unit" class="w-24 px-2.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-sm font-bold text-slate-900 dark:text-slate-100 cursor-pointer">
+                    <option value="uA">µA</option>
+                    <option value="mA" selected>mA</option>
+                    <option value="A">A</option>
+                  </select>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-quick="I" data-val="20" data-u="mA" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">20 mA</button>
+                  <button type="button" data-quick="I" data-val="1" data-u="A" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">1 A</button>
+                  <button type="button" data-quick="I" data-val="5" data-u="A" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">5 A</button>
+                  <button type="button" data-quick="I" data-val="15" data-u="A" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">15 A</button>
+                  <button type="button" data-quick="I" data-val="20" data-u="A" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">20 A</button>
+                  <button type="button" data-quick="I" data-val="30" data-u="A" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">30 A</button>
+                </div>
+              </div>
+
+              <!-- Resistance (R) / Impedance (Z) -->
+              <div id="card-R" class="param-card rounded-lg border-2 border-black dark:border-amber-400/70 bg-amber-50/50 dark:bg-slate-800/40 p-3.5 space-y-2.5 transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <label id="label-R" for="input-R" class="text-sm font-bold text-slate-950 dark:text-white">Resistance (R)</label>
+                    <span id="badge-R" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-extrabold bg-amber-300 text-slate-950 border border-black dark:bg-amber-400">INPUT</span>
+                  </div>
+                  <button type="button" id="lock-R" data-lock="R" aria-pressed="false" title="Lock Resistance fixed" class="lock-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap">
+                    <span class="lock-icon" aria-hidden="true">🔓</span>
+                    <span class="lock-text">Lock</span>
+                  </button>
+                </div>
+                <div class="flex items-stretch gap-2">
+                  <input id="input-R" data-param="R" type="number" step="any" min="0" value="220" class="flex-1 min-w-0 px-3 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-base font-bold text-slate-950 dark:text-white tabular-nums" />
+                  <select id="unit-R" data-unit="R" aria-label="Resistance unit" class="w-24 px-2.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-sm font-bold text-slate-900 dark:text-slate-100 cursor-pointer">
+                    <option value="ohm" selected>Ω</option>
+                    <option value="kohm">kΩ</option>
+                    <option value="Mohm">MΩ</option>
+                  </select>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-quick="R" data-val="10" data-u="ohm" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">10 Ω</button>
+                  <button type="button" data-quick="R" data-val="100" data-u="ohm" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">100 Ω</button>
+                  <button type="button" data-quick="R" data-val="220" data-u="ohm" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">220 Ω</button>
+                  <button type="button" data-quick="R" data-val="1" data-u="kohm" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">1 kΩ</button>
+                  <button type="button" data-quick="R" data-val="4.7" data-u="kohm" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">4.7 kΩ</button>
+                  <button type="button" data-quick="R" data-val="10" data-u="kohm" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">10 kΩ</button>
+                </div>
+              </div>
+
+              <!-- Real Power (P) -->
+              <div id="card-P" class="param-card rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/40 p-3.5 space-y-2.5 transition-colors">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <label for="input-P" class="text-sm font-bold text-slate-950 dark:text-white">Real Power (P)</label>
+                    <span id="badge-P" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-400 dark:border-slate-600">SOLVED</span>
+                  </div>
+                  <button type="button" id="lock-P" data-lock="P" aria-pressed="false" title="Lock Power fixed" class="lock-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap">
+                    <span class="lock-icon" aria-hidden="true">🔓</span>
+                    <span class="lock-text">Lock</span>
+                  </button>
+                </div>
+                <div class="flex items-stretch gap-2">
+                  <input id="input-P" data-param="P" type="number" step="any" min="0" value="113.64" class="flex-1 min-w-0 px-3 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-base font-bold text-slate-950 dark:text-white tabular-nums" />
+                  <select id="unit-P" data-unit="P" aria-label="Power unit" class="w-24 px-2.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-sm font-bold text-slate-900 dark:text-slate-100 cursor-pointer">
+                    <option value="mW" selected>mW</option>
+                    <option value="W">W</option>
+                    <option value="kW">kW</option>
+                    <option value="HP">HP</option>
+                  </select>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-quick="P" data-val="0.25" data-u="W" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">0.25 W</button>
+                  <button type="button" data-quick="P" data-val="10" data-u="W" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">10 W</button>
+                  <button type="button" data-quick="P" data-val="60" data-u="W" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">60 W</button>
+                  <button type="button" data-quick="P" data-val="500" data-u="W" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">500 W</button>
+                  <button type="button" data-quick="P" data-val="1500" data-u="W" class="quick-pill px-2 py-0.5 rounded text-[11px] font-mono font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer">1500 W</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Dashboard, Engineering Insights, Formula Wheel & Cross-Tool Funnel (7 cols on lg) -->
+        <div class="lg:col-span-7 space-y-4">
+
+          <!-- Action Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl p-3 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-copy-url" type="button" class="px-3.5 py-2 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-amber-300 active:translate-y-0.5 transition-all whitespace-nowrap cursor-pointer dark:border-amber-300 dark:shadow-none">
+                Copy Shareable URL
+              </button>
+              <button id="btn-copy-results" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-colors whitespace-nowrap cursor-pointer">
+                Copy Results
+              </button>
+              <button id="btn-download-svg" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-colors whitespace-nowrap cursor-pointer">
+                Download Wheel SVG
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="action-feedback" aria-live="polite" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400"></span>
+              <button id="btn-reset" type="button" class="px-3 py-2 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Validation / Error Alert (hidden unless invalid input) -->
+          <div id="validation-banner" role="alert" class="hidden rounded-xl border-2 border-rose-600 bg-rose-50 dark:bg-rose-950/40 dark:border-rose-500/60 p-4 text-sm font-semibold text-rose-900 dark:text-rose-200">
+            Enter positive numeric values for both active inputs (and Power Factor between 0.10 and 1.00) to compute results.
+          </div>
+
+          <!-- Primary Hero Result Card -->
+          <div class="rounded-xl border-2 border-black bg-amber-50/85 shadow-[3px_3px_0px_0px_#000000] dark:border dark:border-slate-800 dark:border-t-[3px] dark:border-t-amber-400 dark:bg-slate-900 dark:shadow-none p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/15 dark:border-slate-800 pb-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-950 dark:text-white">Solved Circuit Summary</h2>
+                <p id="summary-subtitle" class="text-xs text-slate-700 dark:text-slate-400 font-mono">DC Circuit (PF = 1.0) · Solving I &amp; P from V, R</p>
+              </div>
+              <div id="apparent-power-pill" class="hidden px-2.5 py-1 rounded-md border border-black/25 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-bold text-slate-900 dark:text-amber-300 tabular-nums">
+                Apparent: <span id="out-apparent">—</span>
+              </div>
+            </div>
+
+            <!-- 4 Parameter Readout Tiles -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Voltage Output -->
+              <div id="res-box-V" class="rounded-lg border-2 border-black bg-white dark:bg-slate-950 dark:border-amber-400/60 p-3">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">Voltage (V)</span>
+                  <span id="res-tag-V" class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-amber-300 text-slate-950 border border-black dark:bg-amber-400">INPUT</span>
+                </div>
+                <div id="out-V" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono text-slate-950 dark:text-white tabular-nums truncate">5 V</div>
+                <div id="out-V-base" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums truncate">5.00 V</div>
+              </div>
+
+              <!-- Current Output -->
+              <div id="res-box-I" class="rounded-lg border border-slate-300 bg-white dark:bg-slate-950 dark:border-slate-800 p-3">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">Current (I)</span>
+                  <span id="res-tag-I" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SOLVED</span>
+                </div>
+                <div id="out-I" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono text-slate-950 dark:text-emerald-400 tabular-nums truncate">22.73 mA</div>
+                <div id="out-I-base" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums truncate">0.02273 A</div>
+              </div>
+
+              <!-- Resistance Output -->
+              <div id="res-box-R" class="rounded-lg border-2 border-black bg-white dark:bg-slate-950 dark:border-amber-400/60 p-3">
+                <div class="flex items-center justify-between gap-1">
+                  <span id="res-tag-label-R" class="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">Resistance</span>
+                  <span id="res-tag-R" class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-amber-300 text-slate-950 border border-black dark:bg-amber-400">INPUT</span>
+                </div>
+                <div id="out-R" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono text-slate-950 dark:text-white tabular-nums truncate">220 Ω</div>
+                <div id="out-R-base" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums truncate">220.0 Ω</div>
+              </div>
+
+              <!-- Power Output -->
+              <div id="res-box-P" class="rounded-lg border border-slate-300 bg-white dark:bg-slate-950 dark:border-slate-800 p-3">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">Power (P)</span>
+                  <span id="res-tag-P" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SOLVED</span>
+                </div>
+                <div id="out-P" class="mt-1.5 text-lg sm:text-xl font-extrabold font-mono text-slate-950 dark:text-emerald-400 tabular-nums truncate">113.6 mW</div>
+                <div id="out-P-base" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums truncate">0.1136 W</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Engineering Insight Sub-Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- 1. Active Equations Used -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 rounded-xl p-4 shadow-sm space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Active Equations Used</div>
+              <div id="insight-eq-1" class="font-mono text-sm font-bold text-slate-950 dark:text-amber-300 tabular-nums">I = V / R = 5 / 220</div>
+              <div id="insight-eq-2" class="font-mono text-sm font-bold text-slate-950 dark:text-amber-300 tabular-nums">P = V² / R = 25 / 220</div>
+              <p id="insight-eq-note" class="text-[11px] text-slate-500 dark:text-slate-400">DC system (k = 1, PF = 1.0).</p>
+            </div>
+
+            <!-- 2. Nearest E12 / E24 Resistor -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-emerald-500 rounded-xl p-4 shadow-sm space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Nearest E12 / E24 Resistor</div>
+              <div id="insight-resistor-val" class="font-mono text-sm font-bold text-slate-950 dark:text-emerald-400 tabular-nums">E12: 220 Ω · E24: 220 Ω</div>
+              <div id="insight-resistor-watt" class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 tabular-nums">Min Rating (2×): 1/4W (0.25 W)</div>
+              <p id="insight-resistor-note" class="text-[11px] text-slate-500 dark:text-slate-400">0.0% deviation · 0.114 W actual dissipation.</p>
+            </div>
+
+            <!-- 3. Energy Consumption -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-sky-500 rounded-xl p-4 shadow-sm space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Energy Consumption (24h)</div>
+              <div id="insight-energy-kwh" class="font-mono text-sm font-bold text-slate-950 dark:text-sky-300 tabular-nums">0.11 Wh/hr · 0.0027 kWh/day</div>
+              <div id="insight-energy-cost" class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 tabular-nums">Est. Cost (@ $0.16/kWh): $0.00/day</div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Based on continuous 24-hour duty cycle.</p>
+            </div>
+
+            <!-- 4. NEC 80% Continuous Breaker Check -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-violet-500 rounded-xl p-4 shadow-sm space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">NEC 80% Continuous Breaker Check</div>
+              <div id="insight-nec-breaker" class="font-mono text-sm font-bold text-slate-950 dark:text-violet-300 tabular-nums">Signal / Low Current (&lt; 1 A)</div>
+              <div id="insight-nec-wire" class="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 tabular-nums">PCB trace / 24–28 AWG hookup wire</div>
+              <p id="insight-nec-note" class="text-[11px] text-slate-500 dark:text-slate-400">NEC 125% continuous rule applies to branch loads ≥ 1 A.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Highlighted Ohm's Law & Joule's Law Formula Wheel SVG -->
+          <div id="formula-wheel" class="scroll-mt-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-950 dark:text-white">Interactive Ohm's Law &amp; Power Formula Wheel</h2>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Active solved equations highlight in solar amber. Click any outer wedge to solve using its pair of inputs.</p>
+              </div>
+              <span id="wheel-active-pair" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-100 text-slate-950 border border-black dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/40">
+                Highlighted: I = V/R · P = V²/R
+              </span>
+            </div>
+
+            <div class="relative flex justify-center items-center py-2">
+              <svg id="formula-wheel-svg" viewBox="0 0 500 500" role="img" aria-label="Interactive Ohm's Law and Joule's Power Law Formula Wheel" class="w-full max-w-[440px] h-auto select-none">
+                <!-- Dynamically populated by JS for crisp standalone export & live highlighting -->
+              </svg>
+            </div>
+          </div>
+
+          <!-- Internal Cross-Tool Funnel Card (Emerald Tactile CTA) -->
+          <div class="rounded-xl border-2 border-black bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-700/60 shadow-[3px_3px_0px_0px_#000000] dark:shadow-none p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-emerald-200">Next Step in Your Circuit Design</h2>
+              <span class="text-[11px] font-mono font-bold text-emerald-800 dark:text-emerald-300">Mohit Tools Suite</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
+              <a href="https://mohit-tools.com/tools/led-resistor-calculator/" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-slate-900 dark:text-emerald-200 dark:border-emerald-700 dark:hover:bg-emerald-900/40 dark:shadow-none transition-colors">
+                <span>Size LED Series/Parallel Array → LED Resistor Calculator</span>
+              </a>
+              <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-slate-900 dark:text-emerald-200 dark:border-emerald-700 dark:hover:bg-emerald-900/40 dark:shadow-none transition-colors">
+                <span>Size High-Current Cables → AWG Wire Gauge Calculator</span>
+              </a>
+              <a href="https://mohit-tools.com/tools/resistor-decoder/" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-slate-900 dark:text-emerald-200 dark:border-emerald-700 dark:hover:bg-emerald-900/40 dark:shadow-none transition-colors">
+                <span>Read Resistor Bands → Resistor Color Code Decoder</span>
+              </a>
+              <a href="https://mohit-tools.com/tools/voltage-divider-calculator/" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-slate-900 dark:text-emerald-200 dark:border-emerald-700 dark:hover:bg-emerald-900/40 dark:shadow-none transition-colors">
+                <span>Calculate 2-Resistor Drop → Voltage Divider Calculator</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Educational Guide & Lookup Tables -->
+    <article id="guide-section" class="scroll-mt-20 max-w-4xl mx-auto bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-5 sm:p-8 space-y-10 leading-relaxed">
+
+      <!-- Section 01 -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">01</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">What Is Ohm's Law &amp; Joule's Power Law? (Complete 12-Formula Matrix)</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Published by German physicist Georg Simon Ohm in 1827, <strong>Ohm's Law</strong> states that the electrical current (<span class="font-mono font-semibold">I</span>) flowing through a linear conductor between two points is directly proportional to the voltage (<span class="font-mono font-semibold">V</span>) across those two points and inversely proportional to the resistance (<span class="font-mono font-semibold">R</span>) between them: <span class="font-mono font-semibold">V = I × R</span>. Combining Ohm's Law with <strong>Joule's Power Law</strong> (<span class="font-mono font-semibold">P = V × I</span>) yields a complete closed system of twelve equations linking all four fundamental circuit quantities. If you know any two values, the other two are uniquely determined.
+        </p>
+
+        <!-- 4 Styled Equation Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Voltage (Volts, V)</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-amber-300">V = I × R</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-amber-300">V = P / I</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-amber-300">V = √(P × R)</div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Current (Amps, I)</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-emerald-300">I = V / R</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-emerald-300">I = P / V</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-emerald-300">I = √(P / R)</div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Resistance (Ohms, R)</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-sky-300">R = V / I</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-sky-300">R = V² / P</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-sky-300">R = P / I²</div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Power (Watts, P)</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-violet-300">P = V × I</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-violet-300">P = V² / R</div>
+            <div class="font-mono text-sm font-bold text-slate-950 dark:text-violet-300">P = I² × R</div>
+          </div>
+        </div>
+
+        <!-- Full 6-Input-Pair Formula Reference Table -->
+        <div class="overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-amber-300 text-slate-950 border-b-2 border-black dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700">
+                <th class="py-2.5 px-3 font-extrabold">Given Pair</th>
+                <th class="py-2.5 px-3 font-extrabold">DC / 1φ Resistive Formulas</th>
+                <th class="py-2.5 px-3 font-extrabold">AC with PF &amp; Phase Factor (k = 1 or √3)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs tabular-nums">
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900 dark:text-white">V &amp; I</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">R = V / I &nbsp;|&nbsp; P = V · I</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">Z = V / (k · I) &nbsp;|&nbsp; P = k · V · I · PF</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900 dark:text-white">V &amp; R</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">I = V / R &nbsp;|&nbsp; P = V² / R</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">I = V / (k · Z) &nbsp;|&nbsp; P = (V² / Z) · PF</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900 dark:text-white">I &amp; R</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">V = I · R &nbsp;|&nbsp; P = I² · R</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">V = k · I · Z &nbsp;|&nbsp; P = k² · I² · Z · PF</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900 dark:text-white">P &amp; V</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">I = P / V &nbsp;|&nbsp; R = V² / P</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">I = P / (k · V · PF) &nbsp;|&nbsp; Z = (V² · PF) / P</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900 dark:text-white">P &amp; I</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">V = P / I &nbsp;|&nbsp; R = P / I²</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">V = P / (k · I · PF) &nbsp;|&nbsp; Z = P / (k² · I² · PF)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-bold text-slate-900 dark:text-white">P &amp; R</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">V = √(P · R) &nbsp;|&nbsp; I = √(P / R)</td>
+                <td class="py-2 px-3 text-slate-700 dark:text-slate-300">V = √(P · Z / PF) &nbsp;|&nbsp; I = √(P / (k² · Z · PF))</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 02 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">02</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">How to Read the Ohm's Law Formula Wheel</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          The classic Ohm's Law &amp; Joule's Law wheel organizes all twelve formulas into a quick visual index so you never have to rearrange equations on paper at the workbench:
+        </p>
+        <ol class="list-decimal pl-5 space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          <li><strong>Locate your unknown target in the inner ring:</strong> Pick the quadrant labeled <span class="font-mono font-bold">V</span> (Voltage), <span class="font-mono font-bold">I</span> (Current), <span class="font-mono font-bold">R</span> (Resistance), or <span class="font-mono font-bold">P</span> (Power).</li>
+          <li><strong>Scan the three outer wedges of that quadrant:</strong> Each quadrant spans three 30° outer segments corresponding to the three pairs of other variables.</li>
+          <li><strong>Select the wedge that uses your two known measurements:</strong> For instance, if you know Power (<span class="font-mono">P</span>) and Resistance (<span class="font-mono">R</span>) and need Current (<span class="font-mono">I</span>), look in the <span class="font-mono font-bold">I</span> quadrant for the wedge containing only <span class="font-mono">P</span> and <span class="font-mono">R</span>: <span class="font-mono font-bold">I = √(P / R)</span>.</li>
+        </ol>
+      </section>
+
+      <!-- Section 03: Lookup Tables -->
+      <section id="lookup-tables" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">03</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Watts to Amps &amp; Amps to Watts Lookup Table (12V DC, 24V DC, 120V AC &amp; 240V AC)</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Use this reference chart for common battery inverters, automotive accessories, North American 120V appliances, and 240V UK/EU/AU or EV charging circuits (assuming resistive <span class="font-mono">PF = 1.0</span>; divide AC amps by <span class="font-mono">0.85–0.90</span> for inductive motors).
+        </p>
+
+        <!-- Desktop Table -->
+        <div class="hidden sm:block overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
+          <table class="w-full text-left text-sm border-collapse tabular-nums">
+            <thead>
+              <tr class="bg-amber-300 text-slate-950 border-b-2 border-black dark:bg-amber-400 dark:text-slate-950">
+                <th class="py-2.5 px-3 font-extrabold">Power (Watts)</th>
+                <th class="py-2.5 px-3 font-extrabold">12V DC Amps</th>
+                <th class="py-2.5 px-3 font-extrabold">24V DC Amps</th>
+                <th class="py-2.5 px-3 font-extrabold">120V AC Amps (1φ)</th>
+                <th class="py-2.5 px-3 font-extrabold">240V AC Amps (1φ)</th>
+              </tr>
+            </thead>
+            <tbody id="lookup-desktop-body" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs sm:text-sm">
+              <!-- Populated deterministically in HTML for zero-latency SEO & readability -->
+              <tr><td class="py-2 px-3 font-bold">60 W</td><td class="py-2 px-3">5.00 A</td><td class="py-2 px-3">2.50 A</td><td class="py-2 px-3">0.50 A</td><td class="py-2 px-3">0.25 A</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/40"><td class="py-2 px-3 font-bold">100 W</td><td class="py-2 px-3">8.33 A</td><td class="py-2 px-3">4.17 A</td><td class="py-2 px-3">0.83 A</td><td class="py-2 px-3">0.42 A</td></tr>
+              <tr><td class="py-2 px-3 font-bold">300 W</td><td class="py-2 px-3">25.00 A</td><td class="py-2 px-3">12.50 A</td><td class="py-2 px-3">2.50 A</td><td class="py-2 px-3">1.25 A</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/40"><td class="py-2 px-3 font-bold">500 W</td><td class="py-2 px-3">41.67 A</td><td class="py-2 px-3">20.83 A</td><td class="py-2 px-3">4.17 A</td><td class="py-2 px-3">2.08 A</td></tr>
+              <tr><td class="py-2 px-3 font-bold">1,000 W (1 kW)</td><td class="py-2 px-3">83.33 A</td><td class="py-2 px-3">41.67 A</td><td class="py-2 px-3">8.33 A</td><td class="py-2 px-3">4.17 A</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/40"><td class="py-2 px-3 font-bold">1,500 W (1.5 kW)</td><td class="py-2 px-3">125.00 A</td><td class="py-2 px-3">62.50 A</td><td class="py-2 px-3 font-bold text-amber-700 dark:text-amber-300">12.50 A</td><td class="py-2 px-3">6.25 A</td></tr>
+              <tr><td class="py-2 px-3 font-bold">2,000 W (2 kW)</td><td class="py-2 px-3">166.67 A</td><td class="py-2 px-3">83.33 A</td><td class="py-2 px-3">16.67 A</td><td class="py-2 px-3">8.33 A</td></tr>
+              <tr class="bg-slate-50 dark:bg-slate-800/40"><td class="py-2 px-3 font-bold">3,000 W (3 kW)</td><td class="py-2 px-3">250.00 A</td><td class="py-2 px-3">125.00 A</td><td class="py-2 px-3">25.00 A</td><td class="py-2 px-3">12.50 A</td></tr>
+              <tr><td class="py-2 px-3 font-bold">5,000 W (5 kW)</td><td class="py-2 px-3">416.67 A</td><td class="py-2 px-3">208.33 A</td><td class="py-2 px-3">41.67 A</td><td class="py-2 px-3">20.83 A</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Stacked Cards -->
+        <div class="sm:hidden space-y-2.5 font-mono text-xs tabular-nums">
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">60 W Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>5.00 A</strong></span><span>24V DC: <strong>2.50 A</strong></span><span>120V AC: <strong>0.50 A</strong></span><span>240V AC: <strong>0.25 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">100 W Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>8.33 A</strong></span><span>24V DC: <strong>4.17 A</strong></span><span>120V AC: <strong>0.83 A</strong></span><span>240V AC: <strong>0.42 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">300 W Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>25.00 A</strong></span><span>24V DC: <strong>12.50 A</strong></span><span>120V AC: <strong>2.50 A</strong></span><span>240V AC: <strong>1.25 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">500 W Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>41.67 A</strong></span><span>24V DC: <strong>20.83 A</strong></span><span>120V AC: <strong>4.17 A</strong></span><span>240V AC: <strong>2.08 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">1,000 W (1 kW) Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>83.33 A</strong></span><span>24V DC: <strong>41.67 A</strong></span><span>120V AC: <strong>8.33 A</strong></span><span>240V AC: <strong>4.17 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">1,500 W (1.5 kW) Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>125.00 A</strong></span><span>24V DC: <strong>62.50 A</strong></span><span>120V AC: <strong>12.50 A</strong></span><span>240V AC: <strong>6.25 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">2,000 W (2 kW) Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>166.67 A</strong></span><span>24V DC: <strong>83.33 A</strong></span><span>120V AC: <strong>16.67 A</strong></span><span>240V AC: <strong>8.33 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">3,000 W (3 kW) Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>250.00 A</strong></span><span>24V DC: <strong>125.00 A</strong></span><span>120V AC: <strong>25.00 A</strong></span><span>240V AC: <strong>12.50 A</strong></span></div>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300 mb-1.5">5,000 W (5 kW) Load</div>
+            <div class="grid grid-cols-2 gap-1 text-slate-700 dark:text-slate-300"><span>12V DC: <strong>416.67 A</strong></span><span>24V DC: <strong>208.33 A</strong></span><span>120V AC: <strong>41.67 A</strong></span><span>240V AC: <strong>20.83 A</strong></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 04 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">04</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">DC vs. Single-Phase AC vs. Three-Phase AC (Power Factor &amp; √3 Explained)</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          In <strong>Direct Current (DC)</strong> circuits, voltage and current maintain steady polarity, so Power Factor (<span class="font-mono">PF</span>) is always 1.0 and <span class="font-mono">P = V × I</span>. In <strong>Alternating Current (AC)</strong> circuits, reactive components like electric motors, transformers, and switched-mode power supplies create a phase shift or harmonic distortion between the voltage and current waveforms. As a result, <strong>Apparent Power</strong> (<span class="font-mono">S</span>, measured in Volt-Amps, VA) exceeds <strong>Real Power</strong> (<span class="font-mono">P</span>, measured in Watts, W) by the ratio <span class="font-mono">PF = P / S</span>.
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          For <strong>Three-Phase AC (3φ)</strong> industrial feeders (such as 208V, 400V, or 480V line-to-line systems), power is carried across three sinusoidal phases separated by 120°. Because line-to-line voltage equals <span class="font-mono">√3 × V<sub>phase</sub></span>, total real power carries the <span class="font-mono">√3 ≈ 1.73205</span> multiplier: <span class="font-mono font-semibold">P = √3 × V<sub>L-L</sub> × I × PF</span>. Neglecting <span class="font-mono">√3</span> or <span class="font-mono">PF</span> causes severe under-sizing of motor starters and feeders.
+        </p>
+      </section>
+
+      <!-- Section 05 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">05</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Worked Real-World Examples: 5V Arduino Circuit vs. 120V Space Heater vs. 12V Inverter Draw</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm">
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-950 dark:text-amber-300">5V Arduino &amp; 220Ω Resistor</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300">Across a pure 220 Ω resistor at 5 V DC: <span class="font-mono">I = 5 / 220 = 0.02273 A (22.73 mA)</span>. Power dissipated is <span class="font-mono">P = 5² / 220 = 113.6 mW</span>—safely under half of a standard 1/4W (250 mW) resistor.</p>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-950 dark:text-amber-300">120V / 1500W Space Heater</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300">A resistive heating coil has <span class="font-mono">PF = 1.0</span>. Current draw is <span class="font-mono">I = 1500 / 120 = 12.5 A</span> and element hot resistance is <span class="font-mono">R = 120² / 1500 = 9.6 Ω</span>. Continuous NEC margin: <span class="font-mono">12.5 × 1.25 = 15.63 A</span>.</p>
+          </div>
+          <div class="rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-2">
+            <h3 class="font-extrabold text-slate-950 dark:text-amber-300">12V / 1000W Battery Inverter</h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300">Ideal DC current at 12 V is <span class="font-mono">I = 1000 / 12 = 83.33 A</span>. Factoring 88% inverter efficiency raises battery draw to <span class="font-mono">~94.7 A</span>, requiring thick copper cable and a 125A–150A ANL fuse.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 06 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">06</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Ohmic vs. Non-Ohmic Devices (When Ohm's Law Does Not Apply)</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Ohm's Law describes <strong>linear (ohmic)</strong> components whose resistance stays constant regardless of applied voltage—such as carbon/metal-film resistors, copper busbars, and constant-temperature heating coils. However, many real electronic parts are <strong>non-ohmic</strong>:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          <li><strong>LEDs &amp; Semiconductor Diodes:</strong> Current increases exponentially once voltage passes the forward knee threshold (<span class="font-mono">V<sub>f</sub> ≈ 1.8V–3.3V</span>). Never model an LED as a fixed resistor; compute its series resistor with <span class="font-mono">R = (V<sub>supply</sub> − V<sub>f</sub>) / I<sub>led</sub></span>.</li>
+          <li><strong>Transistors &amp; Switching Regulators:</strong> Active buck/boost converters behave as <em>constant-power</em> loads—as input voltage drops, input current rises rather than falling.</li>
+          <li><strong>Cold Tungsten Incandescent Filaments:</strong> A bulb filament's cold resistance can be 10× lower than its glowing hot resistance, causing a brief high inrush current at switch-on.</li>
+        </ul>
+      </section>
+
+      <!-- Section 07 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">07</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Choosing Safe Resistor Wattage &amp; Breaker Ratings (2× Thermal Derating &amp; NEC 125% Rule)</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Component ratings represent maximum thermal limits in open ambient air, not comfortable continuous operating targets. For PCB and benchtop resistors, always apply a <strong>2× wattage derating rule</strong>: multiply calculated power dissipation (<span class="font-mono">P = I²R</span>) by 2 before selecting a standard package (<span class="font-mono">1/4W, 1/2W, 1W, 2W, 5W</span>). For example, a resistor dissipating <span class="font-mono">0.20 W</span> needs at least a <span class="font-mono">1/2W (0.50 W)</span> part to avoid scorching the board.
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          For mains branch circuits running continuously for 3 hours or more (EV chargers, space heaters, servers, commercial lighting), the <strong>National Electrical Code (NEC) 80% continuous load rule</strong> requires sizing overcurrent protection and conductors to at least <span class="font-mono">125% (1.25×)</span> of the load current—for example, a <span class="font-mono">24 A</span> continuous load requires a <span class="font-mono">30 A</span> breaker (<span class="font-mono">24 × 1.25 = 30 A</span>).
+        </p>
+      </section>
+
+      <!-- Section 08 -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-sm shrink-0 dark:border-amber-300">08</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">5 Common Ohm's Law &amp; Unit Conversion Mistakes to Avoid</h2>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-start gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-3.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-xs shrink-0">1</span>
+            <div>
+              <h3 class="font-bold text-sm text-slate-950 dark:text-white">Mixing milliamps (mA) with amps (A)</h3>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Plugging <span class="font-mono">20</span> instead of <span class="font-mono">0.02 A</span> into <span class="font-mono">R = V / I</span> creates a 1,000× error. Always normalize prefixes (<span class="font-mono">1 mA = 0.001 A</span>) or use the calculator's built-in unit dropdowns.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-3.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-xs shrink-0">2</span>
+            <div>
+              <h3 class="font-bold text-sm text-slate-950 dark:text-white">Confusing kilo-ohms (kΩ) with ohms (Ω)</h3>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Mistaking a <span class="font-mono">4.7 kΩ</span> pull-up resistor for <span class="font-mono">4.7 Ω</span> across 5V predicts over 1 amp instead of 1.06 mA.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-3.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-xs shrink-0">3</span>
+            <div>
+              <h3 class="font-bold text-sm text-slate-950 dark:text-white">Ignoring AC Power Factor on inductive motors</h3>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Dividing real watts by line voltage alone (<span class="font-mono">P / V</span>) underestimates actual AC wire current by 15%–30% on induction motors and compressors.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-3.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-xs shrink-0">4</span>
+            <div>
+              <h3 class="font-bold text-sm text-slate-950 dark:text-white">Forgetting the 125% continuous breaker margin</h3>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Running a 15A circuit right at 15A continuously violates NEC thermal limits and causes nuisance thermal trips.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-3.5">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-xs shrink-0">5</span>
+            <div>
+              <h3 class="font-bold text-sm text-slate-950 dark:text-white">Applying V = I × R directly to bare LEDs</h3>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">An LED's forward voltage is nearly constant; always subtract <span class="font-mono">V<sub>f</sub></span> from the supply voltage before sizing the current-limiting resistor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- 10-Item FAQ Accordion Section -->
+    <section id="faq-section" class="scroll-mt-20 max-w-4xl mx-auto bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-5 sm:p-8 space-y-5">
+      <div class="space-y-1">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Frequently Asked Questions</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Clear engineering answers to common Ohm's Law, wattage, and AC/DC circuit questions.</p>
+      </div>
+
+      <div class="divide-y divide-slate-200 dark:divide-slate-800 border-t border-b border-slate-200 dark:border-slate-800">
+        <details class="group py-3.5" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do I calculate amps from watts and volts?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            For DC or purely resistive single-phase AC circuits (PF = 1.0), divide watts by volts: I = P / V. For single-phase AC with a power factor, use I = P / (V × PF). For balanced three-phase AC loads, use I = P / (√3 × V × PF), where √3 ≈ 1.73205.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do I calculate resistance from voltage and current?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            By Ohm's Law, resistance in ohms equals voltage in volts divided by current in amperes: R = V / I. Make sure milliamps (mA) are converted to amps (divide by 1,000) before dividing, or enter mA directly into this calculator's multi-unit selector.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How many amps does a 1500W space heater draw on 120V?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            A 1500W resistive space heater on a standard 120V US circuit draws 12.5 amps (1500 ÷ 120 = 12.5 A), with an equivalent heating element resistance of 9.6 Ω. Under the NEC 80% continuous load rule, 12.5 A × 1.25 = 15.63 A, which is why running a 1500W heater continuously on a shared 15A breaker often trips it and a dedicated 20A circuit is preferred.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How many amps does a 1000W inverter draw from a 12V battery?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            At 12V DC, 1000W ideally draws 83.33 amps (1000 ÷ 12). Accounting for typical 85% to 90% inverter conversion efficiency and battery voltage sag under load (down to ~11.5V), real-world DC input draw is roughly 95 A to 105 A, requiring heavy 2 AWG or 1/0 AWG copper cabling and an appropriately rated fuse.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>What is the difference between DC and AC power factor (PF)?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            In DC circuits, voltage and current are constant polarity so Power Factor is always 1.0 and real power equals V × I. In AC circuits with inductive or capacitive loads (motors, compressors, switching power supplies), current shifts out of phase with voltage or becomes non-sinusoidal, so Real Power (W) = Apparent Power (VA) × PF, where PF ranges from 0.10 to 1.00.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do I convert horsepower (HP) to watts and amps?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            One mechanical horsepower equals 745.7 watts. Multiply HP by 745.7 to get watts, then divide by V (and by √3 × PF for 3-phase AC motors). Note that motor nameplate HP is shaft output power; electrical input watts are slightly higher due to motor efficiency (typically 80% to 95%).
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>Why do 1/4W resistors overheat and fail in circuits?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            A 1/4W (0.25 W) resistor reaches its maximum rated temperature right at 0.25 W in free air. Engineering practice applies a 2× thermal derating factor: never run a resistor above 50% of its rated wattage continuously (0.125 W max for a 1/4W part). Otherwise, PCB enclosures and poor airflow cause overheating, resistance drift, or charring.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>Does Ohm's Law apply directly to LEDs and diodes?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            No. LEDs, silicon diodes, Zener diodes, and transistors are non-ohmic semiconductors with exponential I-V curves and a relatively fixed forward voltage drop (e.g., ~2.0V for red LEDs, ~3.2V for white/blue LEDs). You cannot plug an LED directly into V = I × R; instead, use Ohm's Law on the series current-limiting resistor: R = (V_supply − V_f) / I_led.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do series vs. parallel resistors affect total resistance?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Resistors in series add directly (R_total = R1 + R2 + ...), increasing total resistance and sharing the same current. Resistors in parallel divide resistance (1 / R_total = 1 / R1 + 1 / R2 + ...), creating multiple current paths so total resistance is always smaller than the lowest individual branch resistor.
+          </p>
+        </details>
+
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do I use the Ohm's Law formula wheel?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Find the quantity you want to solve (V, I, R, or P) in one of the four inner quadrants of the wheel. Look at the three outer wedges attached to that quadrant and pick the formula that uses the two values you already know. This calculator highlights the exact two active outer wedges automatically as you type.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-extrabold text-sm text-slate-950 dark:text-white">Mohit Tools — Electrical &amp; Electronics Calculators</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-2xl">
+            Educational Disclaimer: Calculations follow standard Ohm's Law, Joule's Law, and NEC 80% continuous load guidelines for reference and educational use. Always verify electrical installations with local building codes and a licensed electrician.
+          </p>
+        </div>
+        <a href="https://www.buymeacoffee.com/crushedcorsair" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border-2 border-black bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-300 dark:shadow-none transition-colors whitespace-nowrap shrink-0">
+          ☕ Buy Me a Coffee
+        </a>
+      </div>
+
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-5">
+        <a href="https://mohit-tools.com/" class="hover:text-slate-950 dark:hover:text-amber-400">Home</a>
+        <a href="https://mohit-tools.com/privacy-policy.html" class="hover:text-slate-950 dark:hover:text-amber-400">Privacy Policy</a>
+        <a href="https://mohit-tools.com/tools/led-resistor-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400">LED Resistor Calculator</a>
+        <a href="https://mohit-tools.com/tools/resistor-decoder/" class="hover:text-slate-950 dark:hover:text-amber-400">Resistor Color Code Decoder</a>
+        <a href="https://mohit-tools.com/tools/smd-decoder/" class="hover:text-slate-950 dark:hover:text-amber-400">SMD Resistor Decoder</a>
+        <a href="https://mohit-tools.com/tools/voltage-divider-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400">Voltage Divider Calculator</a>
+        <a href="https://mohit-tools.com/tools/off-grid-solar-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400">Off-Grid Solar Calculator</a>
+        <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400">AWG Wire Gauge Calculator</a>
+        <a href="#guide-section" class="hover:text-slate-950 dark:hover:text-amber-400">Sizing Guide</a>
+        <a href="#faq-section" class="hover:text-slate-950 dark:hover:text-amber-400">FAQs</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pure Vanilla JS Solver & Interactive UI -->
+  <script id="ohms-law-app">
+  (function () {
+    'use strict';
+
+    // =========================================================
+    // 1. PURE MATHEMATICAL ENGINE & ENGINEERING HELPERS
+    // =========================================================
+    var SQRT3 = Math.sqrt(3);
+
+    var UNIT_MULT = {
+      V: { mV: 1e-3, V: 1, kV: 1e3 },
+      I: { uA: 1e-6, mA: 1e-3, A: 1 },
+      R: { ohm: 1, kohm: 1e3, Mohm: 1e6 },
+      P: { mW: 1e-3, W: 1, kW: 1e3, HP: 745.7 }
+    };
+
+    var UNIT_LABEL = {
+      mV: 'mV', V: 'V', kV: 'kV',
+      uA: 'µA', mA: 'mA', A: 'A',
+      ohm: 'Ω', kohm: 'kΩ', Mohm: 'MΩ',
+      mW: 'mW', W: 'W', kW: 'kW', HP: 'HP'
+    };
+
+    var E12_BASE = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+    var E24_BASE = [
+      1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0,
+      3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5, 8.2, 9.1
+    ];
+
+    var STANDARD_WATTAGES = [
+      { label: '1/4W (0.25 W)', maxW: 0.25 },
+      { label: '1/2W (0.50 W)', maxW: 0.5 },
+      { label: '1W (1.0 W)', maxW: 1.0 },
+      { label: '2W (2.0 W)', maxW: 2.0 },
+      { label: '5W (5.0 W)', maxW: 5.0 },
+      { label: '10W (10 W)', maxW: 10.0 },
+      { label: '25W (25 W)', maxW: 25.0 },
+      { label: '50W (50 W)', maxW: 50.0 },
+      { label: '100W (100 W)', maxW: 100.0 }
+    ];
+
+    var NEC_BREAKERS = [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200, 225, 250, 300, 350, 400];
+
+    function toBase(param, val, unit) {
+      var mult = UNIT_MULT[param] && UNIT_MULT[param][unit];
+      if (!mult || typeof val !== 'number' || !isFinite(val)) return NaN;
+      return val * mult;
+    }
+
+    function fromBase(param, baseVal, unit) {
+      var mult = UNIT_MULT[param] && UNIT_MULT[param][unit];
+      if (!mult || typeof baseVal !== 'number' || !isFinite(baseVal)) return NaN;
+      return baseVal / mult;
+    }
+
+    function formatSig(num) {
+      if (typeof num !== 'number' || !isFinite(num)) return '—';
+      if (num === 0) return '0';
+      return parseFloat(num.toPrecision(4)).toString();
+    }
+
+    function formatInputVal(num) {
+      if (typeof num !== 'number' || !isFinite(num)) return '';
+      if (num === 0) return '0';
+      var abs = Math.abs(num);
+      if (abs >= 1000) return String(parseFloat(num.toFixed(2)));
+      if (abs >= 1) return String(parseFloat(num.toFixed(4)));
+      return String(parseFloat(num.toPrecision(4)));
+    }
+
+    function formatOhms(ohms) {
+      if (!isFinite(ohms) || ohms <= 0) return '—';
+      if (ohms >= 1e6) return formatSig(ohms / 1e6) + ' MΩ';
+      if (ohms >= 1e3) return formatSig(ohms / 1e3) + ' kΩ';
+      return formatSig(ohms) + ' Ω';
+    }
+
+    function formatPower(watts) {
+      if (!isFinite(watts) || watts < 0) return '—';
+      if (watts >= 1e3) return formatSig(watts / 1e3) + ' kW';
+      if (watts < 1) return formatSig(watts * 1e3) + ' mW';
+      return formatSig(watts) + ' W';
+    }
+
+    function formatApparent(va) {
+      if (!isFinite(va) || va < 0) return '—';
+      if (va >= 1e3) return formatSig(va / 1e3) + ' kVA';
+      return formatSig(va) + ' VA';
+    }
+
+    function solveCircuit(opts) {
+      var mode = opts.mode || 'dc';
+      var pf = mode === 'dc' ? 1.0 : opts.pf;
+      var k = mode === 'ac3' ? SQRT3 : 1.0;
+      var g = opts.given; // array of 2 keys from ['V','I','R','P']
+      var base = opts.base; // { V, I, R, P }
+
+      if (!Array.isArray(g) || g.length !== 2 || g[0] === g[1]) {
+        return { valid: false, error: 'Select two distinct input variables.' };
+      }
+      if (!isFinite(pf) || pf < 0.1 || pf > 1.0) {
+        return { valid: false, error: 'Power Factor must be between 0.10 and 1.00.' };
+      }
+
+      var a = g[0];
+      var b = g[1];
+      var has = function (x, y) {
+        return (a === x && b === y) || (a === y && b === x);
+      };
+
+      var v1 = base[a];
+      var v2 = base[b];
+      if (!isFinite(v1) || !isFinite(v2) || v1 <= 0 || v2 <= 0) {
+        return { valid: false, error: 'Enter positive numeric values for both active inputs.' };
+      }
+
+      var V, I, R, P;
+      var eqs = [];
+      var solvedKeys = ['V', 'I', 'R', 'P'].filter(function (x) { return x !== a && x !== b; });
+      var pairId = '';
+
+      if (has('V', 'I')) {
+        V = base.V;
+        I = base.I;
+        R = V / (k * I);
+        P = k * V * I * pf;
+        pairId = 'V,I';
+        if (mode === 'dc') {
+          eqs = [
+            'R = V / I = ' + formatSig(V) + ' / ' + formatSig(I),
+            'P = V × I = ' + formatSig(V) + ' × ' + formatSig(I)
+          ];
+        } else {
+          var kLabel = mode === 'ac3' ? '√3 · ' : '';
+          eqs = [
+            'Z = V / (' + kLabel + 'I) = ' + formatSig(R) + ' Ω',
+            'P = ' + kLabel + 'V × I × PF = ' + formatSig(P) + ' W'
+          ];
+        }
+      } else if (has('V', 'R')) {
+        V = base.V;
+        R = base.R;
+        I = V / (k * R);
+        P = (V * V / R) * pf;
+        pairId = 'V,R';
+        if (mode === 'dc') {
+          eqs = [
+            'I = V / R = ' + formatSig(V) + ' / ' + formatSig(R),
+            'P = V² / R = ' + formatSig(V * V) + ' / ' + formatSig(R)
+          ];
+        } else {
+          var kLab2 = mode === 'ac3' ? '√3 · ' : '';
+          eqs = [
+            'I = V / (' + kLab2 + 'Z) = ' + formatSig(I) + ' A',
+            'P = (V² / Z) × PF = ' + formatSig(P) + ' W'
+          ];
+        }
+      } else if (has('I', 'R')) {
+        I = base.I;
+        R = base.R;
+        V = k * I * R;
+        P = k * k * I * I * R * pf;
+        pairId = 'I,R';
+        if (mode === 'dc') {
+          eqs = [
+            'V = I × R = ' + formatSig(I) + ' × ' + formatSig(R),
+            'P = I² × R = ' + formatSig(I * I) + ' × ' + formatSig(R)
+          ];
+        } else {
+          var kLab3 = mode === 'ac3' ? '√3 · ' : '';
+          var kSq3 = mode === 'ac3' ? '3 · ' : '';
+          eqs = [
+            'V = ' + kLab3 + 'I × Z = ' + formatSig(V) + ' V',
+            'P = ' + kSq3 + 'I² × Z × PF = ' + formatSig(P) + ' W'
+          ];
+        }
+      } else if (has('P', 'V')) {
+        P = base.P;
+        V = base.V;
+        I = P / (k * V * pf);
+        R = (V * V * pf) / P;
+        pairId = 'P,V';
+        if (mode === 'dc') {
+          eqs = [
+            'I = P / V = ' + formatSig(P) + ' / ' + formatSig(V),
+            'R = V² / P = ' + formatSig(V * V) + ' / ' + formatSig(P)
+          ];
+        } else {
+          var kLab4 = mode === 'ac3' ? '√3 · ' : '';
+          eqs = [
+            'I = P / (' + kLab4 + 'V × PF) = ' + formatSig(I) + ' A',
+            'Z = (V² × PF) / P = ' + formatSig(R) + ' Ω'
+          ];
+        }
+      } else if (has('P', 'I')) {
+        P = base.P;
+        I = base.I;
+        V = P / (k * I * pf);
+        R = P / (k * k * I * I * pf);
+        pairId = 'P,I';
+        if (mode === 'dc') {
+          eqs = [
+            'V = P / I = ' + formatSig(P) + ' / ' + formatSig(I),
+            'R = P / I² = ' + formatSig(P) + ' / ' + formatSig(I * I)
+          ];
+        } else {
+          var kLab5 = mode === 'ac3' ? '√3 · ' : '';
+          var kSq5 = mode === 'ac3' ? '3 · ' : '';
+          eqs = [
+            'V = P / (' + kLab5 + 'I × PF) = ' + formatSig(V) + ' V',
+            'Z = P / (' + kSq5 + 'I² × PF) = ' + formatSig(R) + ' Ω'
+          ];
+        }
+      } else if (has('P', 'R')) {
+        P = base.P;
+        R = base.R;
+        V = Math.sqrt((P * R) / pf);
+        I = Math.sqrt(P / (k * k * R * pf));
+        pairId = 'P,R';
+        if (mode === 'dc') {
+          eqs = [
+            'V = √(P × R) = √(' + formatSig(P * R) + ')',
+            'I = √(P / R) = √(' + formatSig(P / R) + ')'
+          ];
+        } else {
+          var kSq6 = mode === 'ac3' ? '3 · ' : '';
+          eqs = [
+            'V = √(P × Z / PF) = ' + formatSig(V) + ' V',
+            'I = √(P / (' + kSq6 + 'Z × PF)) = ' + formatSig(I) + ' A'
+          ];
+        }
+      }
+
+      var apparentVA = k * V * I;
+      return {
+        valid: true,
+        mode: mode,
+        k: k,
+        pf: pf,
+        given: g.slice(),
+        solved: solvedKeys,
+        pairId: pairId,
+        base: { V: V, I: I, R: R, P: P },
+        apparentVA: apparentVA,
+        eqs: eqs
+      };
+    }
+
+    function nearestFromSeries(ohms, series) {
+      var best = series[0];
+      var bestDiff = Infinity;
+      for (var exp = -2; exp <= 7; exp++) {
+        var scale = Math.pow(10, exp);
+        for (var i = 0; i < series.length; i++) {
+          var cand = Number((series[i] * scale).toPrecision(4));
+          var diff = Math.abs(cand - ohms);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            best = cand;
+          }
+        }
+      }
+      var pct = ((best - ohms) / ohms) * 100;
+      return { value: best, pct: pct };
+    }
+
+    function matchStandardResistor(ohms, watts) {
+      if (!isFinite(ohms) || ohms < 0.1 || ohms > 1e7) {
+        return {
+          inRange: false,
+          summary: 'Outside standard 0.1 Ω – 10 MΩ resistor range',
+          wattRating: 'N/A (Load / Busbar Impedance)',
+          note: 'Calculated resistance is ' + formatOhms(ohms) + '.'
+        };
+      }
+      var e12 = nearestFromSeries(ohms, E12_BASE);
+      var e24 = nearestFromSeries(ohms, E24_BASE);
+      var reqWatt = watts * 2;
+      var rating = STANDARD_WATTAGES[STANDARD_WATTAGES.length - 1].label;
+      for (var i = 0; i < STANDARD_WATTAGES.length; i++) {
+        if (STANDARD_WATTAGES[i].maxW >= reqWatt) {
+          rating = STANDARD_WATTAGES[i].label;
+          break;
+        }
+      }
+      if (reqWatt > 100) {
+        rating = formatSig(reqWatt) + ' W+ power chassis resistor';
+      }
+      var pctStr = (e24.pct >= 0 ? '+' : '') + e24.pct.toFixed(1) + '%';
+      return {
+        inRange: true,
+        e12: e12.value,
+        e24: e24.value,
+        summary: 'E12: ' + formatOhms(e12.value) + ' · E24: ' + formatOhms(e24.value),
+        wattRating: 'Min Rating (2×): ' + rating,
+        note: pctStr + ' E24 delta · ' + formatPower(watts) + ' actual dissipation.'
+      };
+    }
+
+    function necBreakerCheck(amps) {
+      if (!isFinite(amps) || amps <= 0) {
+        return {
+          headline: '—',
+          wire: '—',
+          note: 'Enter valid load values.'
+        };
+      }
+      if (amps < 1) {
+        return {
+          headline: 'Signal / Low Current (< 1 A)',
+          wire: 'PCB trace or 24–28 AWG hookup wire',
+          note: 'NEC 125% continuous breaker rule applies to branch loads ≥ 1 A.'
+        };
+      }
+      var minBreaker = amps * 1.25;
+      var std = null;
+      for (var i = 0; i < NEC_BREAKERS.length; i++) {
+        if (NEC_BREAKERS[i] >= minBreaker) {
+          std = NEC_BREAKERS[i];
+          break;
+        }
+      }
+      var wire = '14 AWG Cu (15 A)';
+      if (minBreaker > 300) wire = '350+ kcmil Cu (Consult NEC Table 310.16)';
+      else if (minBreaker > 200) wire = '3/0 – 250 kcmil Cu';
+      else if (minBreaker > 150) wire = '2/0 – 3/0 AWG Cu';
+      else if (minBreaker > 100) wire = '1 – 1/0 AWG Cu';
+      else if (minBreaker > 70) wire = '3 – 4 AWG Cu';
+      else if (minBreaker > 55) wire = '6 AWG Cu (55–65 A)';
+      else if (minBreaker > 40) wire = '8 AWG Cu (40–50 A)';
+      else if (minBreaker > 30) wire = '8 AWG Cu (40 A)';
+      else if (minBreaker > 20) wire = '10 AWG Cu (30 A)';
+      else if (minBreaker > 15) wire = '12 AWG Cu (20 A)';
+
+      return {
+        headline: 'Min 125%: ' + formatSig(minBreaker) + ' A → ' + (std ? std + ' A Breaker' : '> 400 A Switchgear'),
+        wire: 'Suggested Conductor: ' + wire,
+        note: 'NEC 80% rule: continuous load ≤ 80% of breaker rating (1.25 × ' + formatSig(amps) + ' A).'
+      };
+    }
+
+    // Export pure helpers on window for browser/test inspection if needed
+    window.__OHMS_ENGINE__ = {
+      solveCircuit: solveCircuit,
+      toBase: toBase,
+      fromBase: fromBase,
+      matchStandardResistor: matchStandardResistor,
+      necBreakerCheck: necBreakerCheck
+    };
+
+    // =========================================================
+    // 2. PRESETS & APPLICATION STATE
+    // =========================================================
+    var PRESETS = {
+      'arduino-led': {
+        label: '5V Arduino LED',
+        mode: 'dc',
+        pf: 1.0,
+        given: ['V', 'R'],
+        values: { V: 5, R: 220 },
+        units: { V: 'V', I: 'mA', R: 'ohm', P: 'mW' }
+      },
+      'auto-12v': {
+        label: '12V Automotive',
+        mode: 'dc',
+        pf: 1.0,
+        given: ['V', 'P'],
+        values: { V: 12, P: 60 },
+        units: { V: 'V', I: 'A', R: 'ohm', P: 'W' }
+      },
+      'heater-120v': {
+        label: '120V Space Heater',
+        mode: 'ac1',
+        pf: 1.0,
+        given: ['V', 'P'],
+        values: { V: 120, P: 1500 },
+        units: { V: 'V', I: 'A', R: 'ohm', P: 'W' }
+      },
+      'ev-240v': {
+        label: '240V EV / Dryer',
+        mode: 'ac1',
+        pf: 1.0,
+        given: ['V', 'I'],
+        values: { V: 240, I: 30 },
+        units: { V: 'V', I: 'A', R: 'ohm', P: 'kW' }
+      },
+      'esp32-pullup': {
+        label: '3.3V ESP32 Pull-Up',
+        mode: 'dc',
+        pf: 1.0,
+        given: ['V', 'R'],
+        values: { V: 3.3, R: 10 },
+        units: { V: 'V', I: 'uA', R: 'kohm', P: 'mW' }
+      },
+      'motor-480v-3ph': {
+        label: '480V 3-Phase Motor',
+        mode: 'ac3',
+        pf: 0.85,
+        given: ['V', 'P'],
+        values: { V: 480, P: 15 },
+        units: { V: 'V', I: 'A', R: 'ohm', P: 'kW' }
+      }
+    };
+
+    var state = {
+      activePreset: 'arduino-led',
+      mode: 'dc',
+      pf: 0.90,
+      given: ['V', 'R'], // given[0] = older, given[1] = newest
+      locked: null,      // null or 'V' | 'I' | 'R' | 'P'
+      units: { V: 'V', I: 'mA', R: 'ohm', P: 'mW' },
+      rawInputs: { V: '5', I: '22.73', R: '220', P: '113.64' }
+    };
+
+    // =========================================================
+    // 3. FORMULA WHEEL SVG DEFINITION & RENDERER
+    // =========================================================
+    // Angles in SVG space (0 = 3 o'clock, clockwise)
+    var WHEEL_QUADRANTS = [
+      { key: 'V', label: 'V', sub: 'Volts', start: 180, end: 270, colorLight: '#fef3c7', colorDark: '#292524' },
+      { key: 'I', label: 'I', sub: 'Amps',  start: 270, end: 360, colorLight: '#ecfdf5', colorDark: '#1e293b' },
+      { key: 'R', label: 'R', sub: 'Ohms',  start: 0,   end: 90,  colorLight: '#eff6ff', colorDark: '#1e293b' },
+      { key: 'P', label: 'P', sub: 'Watts', start: 90,  end: 180, colorLight: '#f5f3ff', colorDark: '#292524' }
+    ];
+
+    var WHEEL_WEDGES = [
+      // Quadrant V (180..270)
+      { target: 'V', pair: ['I', 'R'], formula: 'V = I × R',   hint: 'from I, R', start: 180, end: 210 },
+      { target: 'V', pair: ['P', 'I'], formula: 'V = P / I',   hint: 'from P, I', start: 210, end: 240 },
+      { target: 'V', pair: ['P', 'R'], formula: 'V = √(P·R)',  hint: 'from P, R', start: 240, end: 270 },
+      // Quadrant I (270..360)
+      { target: 'I', pair: ['V', 'R'], formula: 'I = V / R',   hint: 'from V, R', start: 270, end: 300 },
+      { target: 'I', pair: ['P', 'V'], formula: 'I = P / V',   hint: 'from P, V', start: 300, end: 330 },
+      { target: 'I', pair: ['P', 'R'], formula: 'I = √(P/R)',  hint: 'from P, R', start: 330, end: 360 },
+      // Quadrant R (0..90)
+      { target: 'R', pair: ['V', 'I'], formula: 'R = V / I',   hint: 'from V, I', start: 0,   end: 30  },
+      { target: 'R', pair: ['P', 'V'], formula: 'R = V² / P',  hint: 'from P, V', start: 30,  end: 60  },
+      { target: 'R', pair: ['P', 'I'], formula: 'R = P / I²',  hint: 'from P, I', start: 60,  end: 90  },
+      // Quadrant P (90..180)
+      { target: 'P', pair: ['V', 'I'], formula: 'P = V × I',   hint: 'from V, I', start: 90,  end: 120 },
+      { target: 'P', pair: ['V', 'R'], formula: 'P = V² / R',  hint: 'from V, R', start: 120, end: 150 },
+      { target: 'P', pair: ['I', 'R'], formula: 'P = I² × R',  hint: 'from I, R', start: 150, end: 180 }
+    ];
+
+    function polarToCartesian(cx, cy, r, deg) {
+      var rad = (deg * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function annularSectorPath(cx, cy, rInner, rOuter, startDeg, endDeg) {
+      var p1 = polarToCartesian(cx, cy, rOuter, startDeg);
+      var p2 = polarToCartesian(cx, cy, rOuter, endDeg);
+      var p3 = polarToCartesian(cx, cy, rInner, endDeg);
+      var p4 = polarToCartesian(cx, cy, rInner, startDeg);
+      var largeArc = endDeg - startDeg <= 180 ? 0 : 1;
+      return [
+        'M', p1.x.toFixed(2), p1.y.toFixed(2),
+        'A', rOuter, rOuter, 0, largeArc, 1, p2.x.toFixed(2), p2.y.toFixed(2),
+        'L', p3.x.toFixed(2), p3.y.toFixed(2),
+        'A', rInner, rInner, 0, largeArc, 0, p4.x.toFixed(2), p4.y.toFixed(2),
+        'Z'
+      ].join(' ');
+    }
+
+    function pairMatches(p1, p2) {
+      return (p1[0] === p2[0] && p1[1] === p2[1]) || (p1[0] === p2[1] && p1[1] === p2[0]);
+    }
+
+    function renderFormulaWheel(solution) {
+      var svg = document.getElementById('formula-wheel-svg');
+      if (!svg) return;
+      var isDark = document.documentElement.classList.contains('dark');
+      var cx = 250;
+      var cy = 250;
+      var strokeMain = isDark ? '#334155' : '#0f172a';
+      var activeFill = '#fbbf24';
+      var activeStroke = '#000000';
+      var bgWedge = isDark ? '#0f172a' : '#ffffff';
+      var textMain = isDark ? '#e2e8f0' : '#0f172a';
+      var textMuted = isDark ? '#94a3b8' : '#475569';
+
+      var activeWedges = [];
+      var html = [];
+      html.push('<rect x="0" y="0" width="500" height="500" rx="16" fill="' + (isDark ? '#0f172a' : '#f8fafc') + '" />');
+
+      // Outer 12 formula wedges
+      for (var i = 0; i < WHEEL_WEDGES.length; i++) {
+        var w = WHEEL_WEDGES[i];
+        var isActive = solution.valid && pairMatches(w.pair, solution.given);
+        if (isActive) activeWedges.push(w.formula);
+
+        var d = annularSectorPath(cx, cy, 120, 236, w.start, w.end);
+        var mid = (w.start + w.end) / 2;
+        var pos = polarToCartesian(cx, cy, 180, mid);
+
+        var fill = isActive ? activeFill : bgWedge;
+        var stroke = isActive ? activeStroke : strokeMain;
+        var sw = isActive ? '2.5' : '1.25';
+        var fTextColor = isActive ? '#000000' : textMain;
+        var hTextColor = isActive ? '#1e293b' : textMuted;
+        var fWeight = isActive ? '800' : '600';
+
+        html.push(
+          '<g class="wheel-wedge" data-pair="' + w.pair.join(',') + '" style="cursor:pointer;">' +
+            '<path d="' + d + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '" />' +
+            '<text x="' + pos.x.toFixed(1) + '" y="' + (pos.y - 4).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="' + fWeight + '" fill="' + fTextColor + '">' + w.formula + '</text>' +
+            '<text x="' + pos.x.toFixed(1) + '" y="' + (pos.y + 11).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="' + hTextColor + '">' + w.hint + '</text>' +
+          '</g>'
+        );
+      }
+
+      // Inner 4 quadrants
+      for (var q = 0; q < WHEEL_QUADRANTS.length; q++) {
+        var quad = WHEEL_QUADRANTS[q];
+        var isGiven = state.given.indexOf(quad.key) !== -1;
+        var qd = annularSectorPath(cx, cy, 52, 118, quad.start, quad.end);
+        var qMid = (quad.start + quad.end) / 2;
+        var qPos = polarToCartesian(cx, cy, 85, qMid);
+        var qFill = isGiven ? (isDark ? '#1e293b' : '#e2e8f0') : (isDark ? '#1e293b' : quad.colorLight);
+        var qBorder = isGiven ? strokeMain : strokeMain;
+        var qText = isDark ? '#f8fafc' : '#0f172a';
+        var qTag = isGiven ? 'INPUT' : 'SOLVED';
+
+        html.push(
+          '<g>' +
+            '<path d="' + qd + '" fill="' + qFill + '" stroke="' + qBorder + '" stroke-width="2" />' +
+            '<text x="' + qPos.x.toFixed(1) + '" y="' + (qPos.y - 6).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800" fill="' + qText + '">' + quad.label + '</text>' +
+            '<text x="' + qPos.x.toFixed(1) + '" y="' + (qPos.y + 11).toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="' + (isGiven ? (isDark ? '#fbbf24' : '#0f172a') : (isDark ? '#34d399' : '#047857')) + '">' + qTag + '</text>' +
+          '</g>'
+        );
+      }
+
+      // Center Hub
+      var modeTag = state.mode === 'dc' ? 'DC (PF 1.0)' : (state.mode === 'ac1' ? '1φ AC · PF ' + state.pf.toFixed(2) : '3φ AC · PF ' + state.pf.toFixed(2));
+      html.push(
+        '<circle cx="' + cx + '" cy="' + cy + '" r="50" fill="' + (isDark ? '#020617' : '#0f172a') + '" stroke="' + (isDark ? '#fbbf24' : '#000000') + '" stroke-width="2.5" />' +
+        '<text x="' + cx + '" y="' + (cy - 8) + '" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#fbbf24">OHM\'S LAW</text>' +
+        '<text x="' + cx + '" y="' + (cy + 9) + '" text-anchor="middle" dominant-baseline="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#ffffff">' + modeTag + '</text>'
+      );
+
+      // Subtle watermark label at bottom right
+      html.push(
+        '<text x="486" y="488" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="' + textMuted + '">mohit-tools.com</text>'
+      );
+
+      svg.innerHTML = html.join('');
+
+      var pill = document.getElementById('wheel-active-pair');
+      if (pill) {
+        if (activeWedges.length === 2) {
+          pill.textContent = state.mode === 'dc'
+            ? 'Highlighted: ' + activeWedges[0] + ' · ' + activeWedges[1]
+            : 'Wheel: ' + activeWedges[0] + ' · ' + activeWedges[1] + ' (scaled for ' + (state.mode === 'ac3' ? '√3 & ' : '') + 'PF ' + state.pf.toFixed(2) + ')';
+        } else {
+          pill.textContent = 'Select 2 inputs to highlight';
+        }
+      }
+
+      // Bind wedge clicks to select that pair as the active 2 inputs
+      var wedges = svg.querySelectorAll('.wheel-wedge');
+      for (var j = 0; j < wedges.length; j++) {
+        wedges[j].addEventListener('click', function () {
+          var pairStr = this.getAttribute('data-pair');
+          if (!pairStr) return;
+          var parts = pairStr.split(',');
+          state.activePreset = null;
+          state.locked = null;
+          state.given = [parts[0], parts[1]];
+          recalculateAndRender(true);
+        });
+      }
+    }
+
+    // =========================================================
+    // 4. UI SYNCHRONIZATION & EVENT HANDLERS
+    // =========================================================
+    var els = {
+      themeToggle: document.getElementById('theme-toggle'),
+      themeLabel: document.getElementById('theme-label'),
+      presetBadge: document.getElementById('preset-status-badge'),
+      modeKBadge: document.getElementById('mode-k-badge'),
+      modeSublabel: document.getElementById('mode-sublabel'),
+      pfPanel: document.getElementById('pf-panel'),
+      inputPF: document.getElementById('input-pf'),
+      bannerGiven: document.getElementById('banner-given-list'),
+      bannerSolved: document.getElementById('banner-solved-list'),
+      lockStatusText: document.getElementById('lock-status-text'),
+      validationBanner: document.getElementById('validation-banner'),
+      summarySubtitle: document.getElementById('summary-subtitle'),
+      apparentPill: document.getElementById('apparent-power-pill'),
+      outApparent: document.getElementById('out-apparent'),
+      actionFeedback: document.getElementById('action-feedback'),
+      labelR: document.getElementById('label-R'),
+      resTagLabelR: document.getElementById('res-tag-label-R')
+    };
+
+    var PARAMS = ['V', 'I', 'R', 'P'];
+
+    function getInputEl(p) { return document.getElementById('input-' + p); }
+    function getUnitEl(p) { return document.getElementById('unit-' + p); }
+
+    function updateThemeUI() {
+      var isDark = document.documentElement.classList.contains('dark');
+      if (els.themeLabel) els.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    function updatePresetButtons() {
+      var btns = document.querySelectorAll('.preset-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i];
+        var key = btn.getAttribute('data-preset');
+        var active = key === state.activePreset;
+        if (active) {
+          btn.className = 'preset-btn text-left px-3.5 py-2.5 rounded-lg border-2 border-black bg-amber-400 text-slate-950 font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:bg-amber-400 dark:text-slate-950 dark:border-amber-300 dark:shadow-none transition-all cursor-pointer';
+        } else {
+          btn.className = 'preset-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 font-semibold transition-all cursor-pointer';
+        }
+      }
+      if (els.presetBadge) {
+        els.presetBadge.textContent = state.activePreset && PRESETS[state.activePreset]
+          ? 'Active: ' + PRESETS[state.activePreset].label
+          : 'Custom Circuit';
+      }
+    }
+
+    function updateModeButtons() {
+      var btns = document.querySelectorAll('.mode-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var btn = btns[i];
+        var m = btn.getAttribute('data-mode');
+        var active = m === state.mode;
+        if (active) {
+          btn.className = 'mode-btn py-2 px-2 rounded-md text-xs font-extrabold border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-300 dark:shadow-none transition-all whitespace-nowrap cursor-pointer';
+        } else {
+          btn.className = 'mode-btn py-2 px-2 rounded-md text-xs font-semibold border border-transparent text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-all whitespace-nowrap cursor-pointer';
+        }
+      }
+
+      if (state.mode === 'dc') {
+        els.pfPanel.classList.add('hidden');
+        els.modeKBadge.textContent = 'k = 1 · PF = 1.0';
+        els.modeSublabel.textContent = 'DC Circuit (PF = 1.0) — Direct Voltage × Current.';
+        els.labelR.textContent = 'Resistance (R)';
+        els.resTagLabelR.textContent = 'Resistance';
+      } else if (state.mode === 'ac1') {
+        els.pfPanel.classList.remove('hidden');
+        els.modeKBadge.textContent = 'k = 1 · PF = ' + state.pf.toFixed(2);
+        els.modeSublabel.textContent = '1-Phase AC (with PF) — Real Power = V × I × PF.';
+        els.labelR.textContent = 'Impedance (Z / R)';
+        els.resTagLabelR.textContent = 'Impedance';
+      } else {
+        els.pfPanel.classList.remove('hidden');
+        els.modeKBadge.textContent = 'k = √3 · PF = ' + state.pf.toFixed(2);
+        els.modeSublabel.textContent = '3-Phase AC (√3 · PF) — Real Power = √3 × V × I × PF.';
+        els.labelR.textContent = 'Impedance (Z / R)';
+        els.resTagLabelR.textContent = 'Impedance';
+      }
+
+      // Highlight active PF pill
+      var pfPills = document.querySelectorAll('.pf-pill');
+      for (var j = 0; j < pfPills.length; j++) {
+        var pill = pfPills[j];
+        var val = parseFloat(pill.getAttribute('data-pf'));
+        if (Math.abs(val - state.pf) < 0.005) {
+          pill.className = 'pf-pill px-2 py-1 rounded text-[11px] font-extrabold border-2 border-black bg-amber-300 text-slate-950 dark:bg-amber-400 dark:border-amber-300 cursor-pointer whitespace-nowrap';
+        } else {
+          pill.className = 'pf-pill px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap';
+        }
+      }
+    }
+
+    function updateInputCardsAndLocks() {
+      var solved = PARAMS.filter(function (p) { return state.given.indexOf(p) === -1; });
+      els.bannerGiven.textContent = state.given.join(', ');
+      els.bannerSolved.textContent = solved.join(', ');
+      els.lockStatusText.textContent = state.locked
+        ? 'Locked: ' + state.locked + ' fixed'
+        : 'Auto-tracking last 2 edits';
+
+      for (var i = 0; i < PARAMS.length; i++) {
+        var p = PARAMS[i];
+        var isGiven = state.given.indexOf(p) !== -1;
+        var isLocked = state.locked === p;
+        var card = document.getElementById('card-' + p);
+        var badge = document.getElementById('badge-' + p);
+        var lockBtn = document.getElementById('lock-' + p);
+        var resBox = document.getElementById('res-box-' + p);
+        var resTag = document.getElementById('res-tag-' + p);
+
+        if (isGiven) {
+          card.className = 'param-card rounded-lg border-2 border-black dark:border-amber-400/70 bg-amber-50/50 dark:bg-slate-800/40 p-3.5 space-y-2.5 transition-colors';
+          badge.className = 'px-1.5 py-0.5 rounded text-[10px] font-mono font-extrabold bg-amber-300 text-slate-950 border border-black dark:bg-amber-400';
+          badge.textContent = isLocked ? 'LOCKED INPUT' : 'INPUT';
+          resBox.className = 'rounded-lg border-2 border-black bg-white dark:bg-slate-950 dark:border-amber-400/60 p-3';
+          resTag.className = 'text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-amber-300 text-slate-950 border border-black dark:bg-amber-400';
+          resTag.textContent = isLocked ? 'LOCKED' : 'INPUT';
+        } else {
+          card.className = 'param-card rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950/40 p-3.5 space-y-2.5 transition-colors';
+          badge.className = 'px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-400 dark:border-slate-600';
+          badge.textContent = 'SOLVED';
+          resBox.className = 'rounded-lg border border-slate-300 bg-white dark:bg-slate-950 dark:border-slate-800 p-3';
+          resTag.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+          resTag.textContent = 'SOLVED';
+        }
+
+        if (lockBtn) {
+          lockBtn.setAttribute('aria-pressed', isLocked ? 'true' : 'false');
+          lockBtn.querySelector('.lock-icon').textContent = isLocked ? '🔒' : '🔓';
+          lockBtn.querySelector('.lock-text').textContent = isLocked ? 'Locked' : 'Lock';
+          if (isLocked) {
+            lockBtn.className = 'lock-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-extrabold border-2 border-black bg-amber-400 text-slate-950 dark:border-amber-300 cursor-pointer whitespace-nowrap';
+          } else {
+            lockBtn.className = 'lock-btn inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-black dark:hover:border-amber-400 cursor-pointer whitespace-nowrap';
+          }
+        }
+      }
+    }
+
+    function recalculateAndRender(overwriteSolvedInputs) {
+      updatePresetButtons();
+      updateModeButtons();
+      updateInputCardsAndLocks();
+
+      // Convert active 2 inputs into base SI units
+      var baseInputs = {};
+      for (var i = 0; i < state.given.length; i++) {
+        var key = state.given[i];
+        var raw = parseFloat(state.rawInputs[key]);
+        baseInputs[key] = toBase(key, raw, state.units[key]);
+      }
+
+      var sol = solveCircuit({
+        mode: state.mode,
+        pf: state.pf,
+        given: state.given,
+        base: baseInputs
+      });
+
+      if (!sol.valid) {
+        els.validationBanner.textContent = sol.error;
+        els.validationBanner.classList.remove('hidden');
+        for (var j = 0; j < PARAMS.length; j++) {
+          var pk = PARAMS[j];
+          document.getElementById('out-' + pk).textContent = '—';
+          document.getElementById('out-' + pk + '-base').textContent = '—';
+        }
+        els.apparentPill.classList.add('hidden');
+        renderFormulaWheel(sol);
+        return;
+      }
+
+      els.validationBanner.classList.add('hidden');
+
+      // Update solved input fields and all dashboard outputs
+      for (var k = 0; k < PARAMS.length; k++) {
+        var p = PARAMS[k];
+        var isSolved = sol.solved.indexOf(p) !== -1;
+        var unit = state.units[p];
+        var dispVal = fromBase(p, sol.base[p], unit);
+
+        if (isSolved || overwriteSolvedInputs) {
+          var formatted = formatInputVal(dispVal);
+          state.rawInputs[p] = formatted;
+          var inp = getInputEl(p);
+          if (inp && document.activeElement !== inp) {
+            inp.value = formatted;
+          } else if (inp && overwriteSolvedInputs) {
+            inp.value = formatted;
+          }
+        }
+
+        document.getElementById('out-' + p).textContent = formatSig(dispVal) + ' ' + UNIT_LABEL[unit];
+        var baseUnitStr = p === 'V' ? 'V' : (p === 'I' ? 'A' : (p === 'R' ? 'Ω' : 'W'));
+        document.getElementById('out-' + p + '-base').textContent = formatSig(sol.base[p]) + ' ' + baseUnitStr;
+      }
+
+      // Summary subtitle & Apparent Power
+      var modeTitle = state.mode === 'dc'
+        ? 'DC Circuit (PF = 1.0)'
+        : (state.mode === 'ac1' ? '1-Phase AC (PF = ' + state.pf.toFixed(2) + ')' : '3-Phase AC (√3 · PF = ' + state.pf.toFixed(2) + ')');
+      els.summarySubtitle.textContent = modeTitle + ' · Solving ' + sol.solved.join(' & ') + ' from ' + sol.given.join(', ');
+
+      if (state.mode === 'dc') {
+        els.apparentPill.classList.add('hidden');
+      } else {
+        els.apparentPill.classList.remove('hidden');
+        els.outApparent.textContent = formatApparent(sol.apparentVA);
+      }
+
+      // 1. Active Equations Used
+      document.getElementById('insight-eq-1').textContent = sol.eqs[0];
+      document.getElementById('insight-eq-2').textContent = sol.eqs[1];
+      document.getElementById('insight-eq-note').textContent = state.mode === 'dc'
+        ? 'DC system (k = 1, PF = 1.0).'
+        : (state.mode === 'ac1' ? 'Single-phase AC (k = 1, PF = ' + state.pf.toFixed(2) + ').' : 'Three-phase AC (k = √3, PF = ' + state.pf.toFixed(2) + ').');
+
+      // 2. Nearest E12 / E24 Resistor
+      var resMatch = matchStandardResistor(sol.base.R, sol.base.P);
+      document.getElementById('insight-resistor-val').textContent = resMatch.inRange ? resMatch.summary : resMatch.summary;
+      document.getElementById('insight-resistor-watt').textContent = resMatch.wattRating;
+      document.getElementById('insight-resistor-note').textContent = resMatch.note;
+
+      // 3. Energy Consumption
+      var whPerHr = sol.base.P;
+      var kwhPerDay = (whPerHr * 24) / 1000;
+      var costPerDay = kwhPerDay * 0.16;
+      document.getElementById('insight-energy-kwh').textContent = formatSig(whPerHr) + ' Wh/hr · ' + formatSig(kwhPerDay) + ' kWh/day';
+      document.getElementById('insight-energy-cost').textContent = 'Est. Cost (@ $0.16/kWh): $' + costPerDay.toFixed(2) + '/day';
+
+      // 4. NEC 80% Continuous Breaker Check
+      var nec = necBreakerCheck(sol.base.I);
+      document.getElementById('insight-nec-breaker').textContent = nec.headline;
+      document.getElementById('insight-nec-wire').textContent = nec.wire;
+      document.getElementById('insight-nec-note').textContent = nec.note;
+
+      // Formula Wheel SVG
+      renderFormulaWheel(sol);
+    }
+
+    function promoteGivenInput(paramKey) {
+      if (state.given[0] === paramKey || state.given[1] === paramKey) {
+        if (state.given[0] === paramKey && !state.locked) {
+          state.given = [state.given[1], paramKey];
+        }
+        return;
+      }
+      if (state.locked) {
+        state.given = [state.locked, paramKey];
+      } else {
+        state.given = [state.given[1], paramKey];
+      }
+    }
+
+    function applyPreset(presetId) {
+      var p = PRESETS[presetId];
+      if (!p) return;
+      state.activePreset = presetId;
+      state.mode = p.mode;
+      state.pf = p.pf;
+      state.locked = null;
+      state.given = p.given.slice();
+      state.units = { V: p.units.V, I: p.units.I, R: p.units.R, P: p.units.P };
+
+      for (var i = 0; i < PARAMS.length; i++) {
+        var k = PARAMS[i];
+        getUnitEl(k).value = state.units[k];
+        if (p.values[k] !== undefined) {
+          state.rawInputs[k] = String(p.values[k]);
+          getInputEl(k).value = String(p.values[k]);
+        }
+      }
+      els.inputPF.value = state.pf.toFixed(2);
+      recalculateAndRender(true);
+    }
+
+    function showFeedback(msg) {
+      els.actionFeedback.textContent = msg;
+      setTimeout(function () {
+        if (els.actionFeedback.textContent === msg) {
+          els.actionFeedback.textContent = '';
+        }
+      }, 2600);
+    }
+
+    function buildShareableUrl() {
+      var params = new URLSearchParams();
+      params.set('mode', state.mode);
+      if (state.mode !== 'dc') params.set('pf', state.pf.toFixed(2));
+      params.set('g', state.given.join(','));
+      if (state.locked) params.set('lock', state.locked);
+      for (var i = 0; i < state.given.length; i++) {
+        var k = state.given[i];
+        params.set(k, state.rawInputs[k]);
+        params.set(k + 'u', state.units[k]);
+      }
+      // Preserve display units for solved fields as well
+      for (var j = 0; j < PARAMS.length; j++) {
+        var pk = PARAMS[j];
+        params.set(pk + 'u', state.units[pk]);
+      }
+      return window.location.origin + window.location.pathname + '?' + params.toString();
+    }
+
+    function loadFromQueryString() {
+      var search = window.location.search;
+      if (!search) return false;
+      var q = new URLSearchParams(search);
+      var mode = q.get('mode');
+      var gStr = q.get('g');
+      if (!mode || !gStr) return false;
+
+      var parts = gStr.split(',');
+      if (parts.length !== 2 || PARAMS.indexOf(parts[0]) === -1 || PARAMS.indexOf(parts[1]) === -1 || parts[0] === parts[1]) {
+        return false;
+      }
+
+      state.activePreset = null;
+      state.mode = (mode === 'ac1' || mode === 'ac3') ? mode : 'dc';
+      var pfVal = parseFloat(q.get('pf'));
+      state.pf = isFinite(pfVal) && pfVal >= 0.1 && pfVal <= 1.0 ? pfVal : 0.90;
+      els.inputPF.value = state.pf.toFixed(2);
+      state.given = parts;
+
+      var lockParam = q.get('lock');
+      state.locked = (lockParam && parts.indexOf(lockParam) !== -1) ? lockParam : null;
+
+      for (var i = 0; i < PARAMS.length; i++) {
+        var k = PARAMS[i];
+        var u = q.get(k + 'u');
+        if (u && UNIT_MULT[k][u]) {
+          state.units[k] = u;
+          getUnitEl(k).value = u;
+        }
+        var val = q.get(k);
+        if (val !== null && val !== '') {
+          state.rawInputs[k] = val;
+          getInputEl(k).value = val;
+        }
+      }
+      return true;
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback(msg);
+        }, function () {
+          fallbackCopy(text, msg);
+        });
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showFeedback(msg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Bind events
+    if (els.themeToggle) {
+      els.themeToggle.addEventListener('click', function () {
+        var html = document.documentElement;
+        var nextDark = !html.classList.contains('dark');
+        html.classList.toggle('dark', nextDark);
+        try { localStorage.setItem('theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+        updateThemeUI();
+        recalculateAndRender(false);
+      });
+    }
+
+    // Presets
+    var presetBtns = document.querySelectorAll('.preset-btn');
+    for (var pb = 0; pb < presetBtns.length; pb++) {
+      presetBtns[pb].addEventListener('click', function () {
+        applyPreset(this.getAttribute('data-preset'));
+      });
+    }
+
+    // Mode buttons
+    var modeBtns = document.querySelectorAll('.mode-btn');
+    for (var mb = 0; mb < modeBtns.length; mb++) {
+      modeBtns[mb].addEventListener('click', function () {
+        state.activePreset = null;
+        state.mode = this.getAttribute('data-mode');
+        if (state.mode !== 'dc' && state.pf === 1.0 && !els.inputPF.dataset.edited) {
+          state.pf = 0.90;
+          els.inputPF.value = '0.90';
+        }
+        recalculateAndRender(true);
+      });
+    }
+
+    // Power Factor input & pills
+    els.inputPF.addEventListener('input', function () {
+      state.activePreset = null;
+      els.inputPF.dataset.edited = '1';
+      state.pf = parseFloat(this.value);
+      recalculateAndRender(true);
+    });
+    var pfPills = document.querySelectorAll('.pf-pill');
+    for (var pp = 0; pp < pfPills.length; pp++) {
+      pfPills[pp].addEventListener('click', function () {
+        state.activePreset = null;
+        state.pf = parseFloat(this.getAttribute('data-pf'));
+        els.inputPF.value = state.pf.toFixed(2);
+        els.inputPF.dataset.edited = '1';
+        recalculateAndRender(true);
+      });
+    }
+
+    // Numeric inputs, unit selects, quick pills & locks
+    for (var i = 0; i < PARAMS.length; i++) {
+      (function (param) {
+        var inp = getInputEl(param);
+        var sel = getUnitEl(param);
+        var lockBtn = document.getElementById('lock-' + param);
+
+        inp.addEventListener('input', function () {
+          state.activePreset = null;
+          state.rawInputs[param] = this.value;
+          promoteGivenInput(param);
+          recalculateAndRender(false);
+        });
+
+        sel.addEventListener('change', function () {
+          var prevUnit = state.units[param];
+          var nextUnit = this.value;
+          state.units[param] = nextUnit;
+
+          // If this parameter is a Given Input, convert its displayed value seamlessly to the new unit
+          if (state.given.indexOf(param) !== -1) {
+            var curNum = parseFloat(state.rawInputs[param]);
+            if (isFinite(curNum)) {
+              var baseVal = toBase(param, curNum, prevUnit);
+              var converted = fromBase(param, baseVal, nextUnit);
+              var formatted = formatInputVal(converted);
+              state.rawInputs[param] = formatted;
+              inp.value = formatted;
+            }
+          }
+          recalculateAndRender(true);
+        });
+
+        lockBtn.addEventListener('click', function () {
+          if (state.locked === param) {
+            state.locked = null;
+          } else {
+            state.locked = param;
+            if (state.given.indexOf(param) === -1) {
+              // Promote locked field into active inputs alongside the most recent given input
+              state.given = [param, state.given[1]];
+            }
+          }
+          recalculateAndRender(false);
+        });
+      })(PARAMS[i]);
+    }
+
+    // Quick-fill pills per parameter
+    var quickPills = document.querySelectorAll('.quick-pill');
+    for (var qp = 0; qp < quickPills.length; qp++) {
+      quickPills[qp].addEventListener('click', function () {
+        var p = this.getAttribute('data-quick');
+        var val = this.getAttribute('data-val');
+        var u = this.getAttribute('data-u');
+        state.activePreset = null;
+        state.units[p] = u;
+        getUnitEl(p).value = u;
+        state.rawInputs[p] = val;
+        getInputEl(p).value = val;
+        promoteGivenInput(p);
+        recalculateAndRender(true);
+      });
+    }
+
+    // Action Toolbar Buttons
+    document.getElementById('btn-copy-url').addEventListener('click', function () {
+      var url = buildShareableUrl();
+      try { window.history.replaceState(null, '', url); } catch (e) {}
+      copyText(url, 'Shareable URL copied!');
+    });
+
+    document.getElementById('btn-copy-results').addEventListener('click', function () {
+      var summary = [
+        'Ohm\'s Law & Power Calculator (mohit-tools.com)',
+        'Mode: ' + els.summarySubtitle.textContent,
+        'Voltage (V): ' + document.getElementById('out-V').textContent,
+        'Current (I): ' + document.getElementById('out-I').textContent,
+        'Resistance (R): ' + document.getElementById('out-R').textContent,
+        'Power (P): ' + document.getElementById('out-P').textContent,
+        'Equations: ' + document.getElementById('insight-eq-1').textContent + ' | ' + document.getElementById('insight-eq-2').textContent,
+        'Resistor Match: ' + document.getElementById('insight-resistor-val').textContent + ' (' + document.getElementById('insight-resistor-watt').textContent + ')',
+        'NEC Breaker: ' + document.getElementById('insight-nec-breaker').textContent
+      ].join('\n');
+      copyText(summary, 'Results copied!');
+    });
+
+    document.getElementById('btn-download-svg').addEventListener('click', function () {
+      var svgEl = document.getElementById('formula-wheel-svg');
+      if (!svgEl) return;
+      var clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', '1000');
+      clone.setAttribute('height', '1000');
+      var serialized = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+      var blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'ohms-law-formula-wheel.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showFeedback('Wheel SVG downloaded!');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', function () {
+      try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+      applyPreset('arduino-led');
+      showFeedback('Reset to default.');
+    });
+
+    // Initial boot
+    updateThemeUI();
+    if (!loadFromQueryString()) {
+      applyPreset('arduino-led');
+    } else {
+      recalculateAndRender(true);
+    }
+  })();
+  </script>
+</body>
+</html>
