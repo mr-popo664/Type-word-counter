@@ -59,6 +59,7 @@
   </script>
 
   <style>
+    html, body { max-width: 100%; overflow-x: clip; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     input[type="range"] { accent-color: #f59e0b; }
     details summary::-webkit-details-marker { display: none; }
@@ -275,7 +276,7 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10 min-w-0">
 
     <!-- Hero Header -->
     <section aria-labelledby="hero-heading" class="space-y-3">
@@ -344,7 +345,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         <!-- LEFT COLUMN: Interactive Input Console -->
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-6">
+        <div class="lg:col-span-5 min-w-0 bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-6">
 
           <!-- 1. Capacity Input Mode Toggle -->
           <div class="space-y-2">
@@ -570,8 +571,8 @@
                   <label for="idle-watts" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Inverter Standby Idle Draw (<span class="font-mono">W</span>)</label>
                   <span class="text-[11px] text-slate-500 dark:text-slate-400">No-load tare</span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <input id="idle-watts" type="number" min="0" max="500" step="1" value="0" class="w-full px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                  <input id="idle-watts" type="number" min="0" max="500" step="1" value="0" class="min-w-0 flex-1 px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
                   <div class="flex gap-1 shrink-0">
                     <button type="button" data-idle="0" class="idle-pill px-2 py-1.5 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-white hover:border-black dark:border-slate-700 dark:bg-slate-800">0W</button>
                     <button type="button" data-idle="10" class="idle-pill px-2 py-1.5 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-white hover:border-black dark:border-slate-700 dark:bg-slate-800">10W</button>
@@ -625,7 +626,7 @@
         </div>
 
         <!-- RIGHT COLUMN: Results Dashboard & Visualization -->
-        <div class="lg:col-span-7 space-y-5">
+        <div class="lg:col-span-7 min-w-0 space-y-5">
 
           <!-- Action Toolbar -->
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -770,7 +771,7 @@
           <span id="compare-subtitle" class="text-xs font-mono font-semibold text-slate-600 dark:text-amber-300 tabular-nums">12.8V · 100Ah · 150W Load</span>
         </div>
 
-        <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+        <div class="hidden sm:block overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b-2 border-black dark:border-slate-700">
@@ -786,6 +787,7 @@
             <tbody id="chemistry-compare-body" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums"></tbody>
           </table>
         </div>
+        <div id="chemistry-compare-cards" class="sm:hidden space-y-2.5 font-mono tabular-nums text-xs"></div>
       </div>
 
       <!-- Internal Cross-Tool Funnel Card (Emerald Tactile CTA) -->
@@ -1015,7 +1017,7 @@
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">08</span>
           <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Typical RV, Marine &amp; Home Backup Appliance Wattage Reference Chart</h3>
         </div>
-        <div class="overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
+        <div class="hidden sm:block overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-slate-100 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 text-slate-900 dark:text-amber-300">
@@ -1037,6 +1039,53 @@
               <tr><td class="py-2 px-3 font-semibold">1/3 HP Sump Pump (Backup)</td><td class="py-2 px-3 font-mono">450–700 W</td><td class="py-2 px-3 font-mono">1,500W+ surge</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Use low-frequency pure sine inverter</td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="sm:hidden space-y-2.5 text-xs">
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">12V Compressor Fridge (50–80L)</div>
+            <div class="font-mono">Running: 45–60 W · Avg: 20–25 W</div>
+            <div class="text-slate-600 dark:text-slate-400">Direct 12V DC fused circuit</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">CPAP (No Humidifier / Heated Hose)</div>
+            <div class="font-mono">Running: 30–45 W · Avg: 35 W (80W heated)</div>
+            <div class="text-slate-600 dark:text-slate-400">Use 12V/24V DC CPAP converter</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">Starlink Standard Dish + Router</div>
+            <div class="font-mono">Running: 45–75 W · Avg: 55 W</div>
+            <div class="text-slate-600 dark:text-slate-400">Disable snow-melt heater in warm weather</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">Home Fiber ONT + Wi-Fi 6 Router</div>
+            <div class="font-mono">Running: 12–25 W · Avg: 18 W</div>
+            <div class="text-slate-600 dark:text-slate-400">12V DC barrel cable avoids inverter idle</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">RV Ceiling Vent Fan (MaxxFan)</div>
+            <div class="font-mono">Running: 4–35 W · Avg: 18 W</div>
+            <div class="text-slate-600 dark:text-slate-400">Direct 12V DC</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">LED Cabin Lighting (4–6 Fixtures)</div>
+            <div class="font-mono">Running: 10–30 W · Avg: 20 W</div>
+            <div class="text-slate-600 dark:text-slate-400">Direct 12V DC dimmer</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">Residential Refrigerator (Inverter)</div>
+            <div class="font-mono">Running: 120–180 W · Avg: 65–90 W</div>
+            <div class="text-slate-600 dark:text-slate-400">Needs 1,000W+ pure sine surge capacity</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">Microwave (900W Cooking Rating)</div>
+            <div class="font-mono">Running: 1,350–1,500 W · Intermittent</div>
+            <div class="text-slate-600 dark:text-slate-400">Requires 2,000W+ inverter &amp; 150A+ BMS</div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-slate-950 dark:text-amber-300">1/3 HP Sump Pump (Backup)</div>
+            <div class="font-mono">Running: 450–700 W · 1,500W+ surge</div>
+            <div class="text-slate-600 dark:text-slate-400">Use low-frequency pure sine inverter</div>
+          </div>
         </div>
       </section>
 
@@ -1350,7 +1399,8 @@
         insWireAwg: document.getElementById('ins-wire-awg'),
         dischargeSvg: document.getElementById('discharge-svg'),
         compareSubtitle: document.getElementById('compare-subtitle'),
-        compareBody: document.getElementById('chemistry-compare-body')
+        compareBody: document.getElementById('chemistry-compare-body'),
+        compareCards: document.getElementById('chemistry-compare-cards')
       };
 
       function fmtNum(val, decimals) {
@@ -1594,6 +1644,7 @@
       function renderCompareTable() {
         var order = ['lifepo4', 'liion', 'agm', 'flooded'];
         var rowsHtml = '';
+        var cardsHtml = '';
         order.forEach(function (chemKey) {
           var meta = CHEMISTRIES[chemKey];
           var simInput = Object.assign({}, state, {
@@ -1622,8 +1673,27 @@
             '<td class="py-2.5 px-3">' + fmtNum(res.deliveredWh, 0) + ' Wh</td>' +
             '<td class="py-2.5 px-3 font-extrabold text-slate-950 dark:text-white">' + dur.main + '</td>' +
             '</tr>';
+
+          var cardClass = isActive
+            ? 'p-3 rounded-lg border-2 border-black bg-amber-100/90 text-slate-950 dark:border-amber-400 dark:bg-amber-400/15 dark:text-amber-100 space-y-1.5'
+            : 'p-3 rounded-lg border border-slate-300 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 space-y-1.5';
+
+          cardsHtml += '' +
+            '<div class="' + cardClass + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-sans font-extrabold text-sm">' + meta.name + badge + '</span>' +
+                '<span class="font-extrabold text-sm text-slate-950 dark:text-amber-300">' + dur.main + '</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-x-3 gap-y-1 pt-1 border-t border-slate-200/80 dark:border-slate-800 text-[11px]">' +
+                '<div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">DoD / k:</span><span>' + meta.defaultDod + '% · ' + meta.defaultK.toFixed(2) + '</span></div>' +
+                '<div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Eff. Ah:</span><span>' + fmtNum(res.effectiveAh, 1) + ' Ah</span></div>' +
+                '<div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Usable:</span><span>' + fmtNum(res.usableWh, 0) + ' Wh</span></div>' +
+                '<div class="flex justify-between"><span class="font-sans text-slate-500 dark:text-slate-400">Delivered:</span><span>' + fmtNum(res.deliveredWh, 0) + ' Wh</span></div>' +
+              '</div>' +
+            '</div>';
         });
         els.compareBody.innerHTML = rowsHtml;
+        if (els.compareCards) els.compareCards.innerHTML = cardsHtml;
       }
 
       function syncInputsFromState() {
