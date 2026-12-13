@@ -1,0 +1,2098 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battery Runtime &amp; Ah to Wh Calculator | Mohit Tools</title>
+  <meta name="description" content="Free Battery Runtime &amp; Amp-Hours to Watt-Hours calculator for LiFePO4, AGM &amp; lead-acid banks with DoD, Peukert effect, inverter loss &amp; discharge timeline SVG." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/battery-runtime-calculator/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#fbbf24" />
+
+  <!-- Multi-region hreflang -->
+  <link rel="alternate" hreflang="en-US" href="https://mohit-tools.com/tools/battery-runtime-calculator/" />
+  <link rel="alternate" hreflang="en-CA" href="https://mohit-tools.com/tools/battery-runtime-calculator/" />
+  <link rel="alternate" hreflang="en-AU" href="https://mohit-tools.com/tools/battery-runtime-calculator/" />
+  <link rel="alternate" hreflang="en-GB" href="https://mohit-tools.com/tools/battery-runtime-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/battery-runtime-calculator/" />
+
+  <!-- Open Graph & Twitter -->
+  <meta property="og:title" content="Battery Runtime &amp; Ah to Wh Calculator | Mohit Tools" />
+  <meta property="og:description" content="Free Battery Runtime &amp; Amp-Hours to Watt-Hours calculator for LiFePO4, AGM &amp; lead-acid banks with DoD, Peukert effect, inverter loss &amp; discharge timeline SVG." />
+  <meta property="og:url" content="https://mohit-tools.com/tools/battery-runtime-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Battery Runtime &amp; Ah to Wh Calculator | Mohit Tools" />
+  <meta name="twitter:description" content="Free Battery Runtime &amp; Amp-Hours to Watt-Hours calculator for LiFePO4, AGM &amp; lead-acid banks with DoD, Peukert effect, inverter loss &amp; discharge timeline SVG." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="range"] { accent-color: #f59e0b; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+
+  <!-- Structured Data: WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Battery Runtime & Ah-to-Wh Calculator",
+    "url": "https://mohit-tools.com/tools/battery-runtime-calculator/",
+    "description": "Free Battery Runtime & Amp-Hours to Watt-Hours calculator for LiFePO4, AGM & lead-acid banks with DoD, Peukert effect, inverter loss & discharge timeline SVG.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mohit Tools",
+      "url": "https://mohit-tools.com/"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://mohit-tools.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Electronics",
+        "item": "https://mohit-tools.com/category/electronics/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Battery Runtime & Ah-to-Wh Calculator",
+        "item": "https://mohit-tools.com/tools/battery-runtime-calculator/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage (Matches all 12 visible FAQ items 1:1) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long will a 100Ah lithium battery last?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 12.8V 100Ah LiFePO4 battery stores 1,280 Wh nominally and roughly 1,152 Wh of usable energy at 90% Depth of Discharge (DoD). On an AC inverter at 90% efficiency, it runs a 100W load for about 10 hours 22 minutes, a 150W load for about 6 hours 55 minutes, or a 300W load for about 3 hours 27 minutes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I convert amp hours (Ah) to watt hours (Wh)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Multiply Amp-Hours by nominal battery Voltage: Wh = Ah × V. For example, a 12.8V 100Ah LiFePO4 battery equals 1,280 Wh, while a 25.6V 100Ah battery equals 2,560 Wh. To convert back from Watt-Hours to Amp-Hours, divide by Voltage: Ah = Wh ÷ V."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does a 100Ah AGM battery only give 50Ah usable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AGM and flooded lead-acid batteries suffer rapid plate sulfation and permanent capacity loss if routinely discharged below 50% Depth of Discharge. Limiting discharge to 50% protects cycle life, leaving 50Ah (about 600 Wh on a 12V battery) before Peukert high-rate losses are even deducted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long will a 12V 100Ah battery run a 12V fridge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A typical 12V DC compressor fridge draws 40W to 55W while running, but its compressor cycles on roughly 35% to 45% of the hour—an average draw of about 20W to 25W DC. At 25W direct DC draw, a 12.8V 100Ah LiFePO4 battery (1,152 Wh usable) runs the fridge for approximately 46 hours (nearly 2 full days), whereas a 12V 100Ah AGM battery at 50% DoD lasts roughly 22 to 24 hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long will a 100Ah battery run a 1000W inverter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At a full 1,000W AC load (around 1,111W DC draw at 90% inverter efficiency), a 12.8V 100Ah LiFePO4 battery provides roughly 1 hour and 2 minutes of runtime, drawing about 86.8 Amps DC (assuming a 100A+ BMS). Under that same 1,000W load, a 12V 100Ah AGM battery is heavily penalized by Peukert's Law and typically drops below cutoff voltage in just 15 to 20 minutes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between 12V 200Ah and 24V 100Ah?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both banks store the exact same energy in Watt-Hours (2,400 Wh lead-acid or 2,560 Wh LiFePO4). However, the 24V 100Ah system delivers power at half the DC current (Amps), cutting resistive cable heat losses by 75% and allowing thinner wiring and smaller MPPT solar charge controllers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does inverter idle draw affect overnight backup time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every AC inverter draws standby power just to keep its control board and transformer energized—typically 10W to 30W on 1,000W–3,000W units. Over a 12-hour night, a 20W idle draw consumes 240 Wh even if your connected devices draw very little, cutting overnight runtime on small loads like Wi-Fi routers or CPAP machines by 25% to 50%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Peukert's exponent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Peukert's exponent (k) measures how much usable battery capacity shrinks as discharge current increases above the manufacturer's 20-hour (C20) rating. Lithium LiFePO4 has a nearly flat curve (k ≈ 1.01–1.03), while AGM lead-acid averages k ≈ 1.12–1.20 and flooded lead-acid ranges from k ≈ 1.20–1.35."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long will a 1024Wh power station run a CPAP machine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A modern CPAP without heated humidifier or heated tubing draws roughly 30W to 45W on a DC cable, lasting 22 to 32 hours (3 to 4 nights) on a 1,024 Wh LiFePO4 power station. Turning on the heated humidifier and heated hose increases draw to 70W–95W, and powering it through the AC inverter adds ~15W–20W of conversion overhead, reducing runtime to roughly 9 to 11 hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many solar panels do I need to charge a 12V 100Ah battery?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Recharging 1,152 Wh of usable energy in 5 Peak Sun Hours with an 85% efficient MPPT charge controller requires at least 271W of solar panels (1,152 ÷ 4.25). In real-world conditions with clouds or winter sun angles, a 300W to 400W solar array comfortably refills a 12.8V 100Ah LiFePO4 battery in one sunny day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I wire lead-acid and LiFePO4 batteries together?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Never wire lead-acid (AGM/flooded) and LiFePO4 batteries in series or parallel. They have completely different resting voltages, internal resistances, charge absorption profiles, and discharge curves, which causes continuous cross-charging currents, BMS trips, and rapid cell degradation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What fuse and wire size do I need for a 12V 100Ah inverter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Size your fuse at 125% of maximum continuous DC current and match the wire gauge to the current and cable length. For a 1,000W 12V inverter (~93A DC continuous), use a 125A ANL or MRBF terminal fuse and 2 AWG copper cable (or 1/0 AWG for longer runs) to keep voltage drop below 3%."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-950">
+
+  <!-- Sticky Minimalist Navbar (h-14) -->
+  <header class="sticky top-0 z-40 h-14 bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+      <a href="https://mohit-tools.com/" class="inline-flex items-center gap-2 font-extrabold text-sm tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-amber-400 border-2 border-black dark:border-amber-300 text-slate-950 font-mono text-xs font-bold shadow-[2px_2px_0px_0px_#000000] dark:shadow-none">MT</span>
+        <span>mohit-tools.com</span>
+      </a>
+
+      <nav aria-label="Page sections" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#calculator" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Calculator</a>
+        <a href="#chemistry-compare" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Chemistry Compare</a>
+        <a href="#lookup-tables" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Lookup Tables</a>
+        <a href="#guide-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">Guide</a>
+        <a href="#faq-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0">FAQs</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800 whitespace-nowrap shrink-0">
+          100% Browser-Local
+        </span>
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle Light and Dark Theme"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-black bg-white text-slate-950 hover:bg-amber-300 shadow-[2px_2px_0px_0px_#000000] dark:border dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-amber-400 dark:shadow-none transition-colors whitespace-nowrap shrink-0"
+        >
+          <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:inline-block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" class="w-4 h-4 inline-block dark:hidden text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+
+    <!-- Hero Header -->
+    <section aria-labelledby="hero-heading" class="space-y-3">
+      <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 py-0.5">
+        <h1 id="hero-heading" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span>Battery Runtime &amp; Ah-to-Wh Calculator</span>
+          <span class="inline-block text-sm sm:text-base font-extrabold px-2.5 py-0.5 rounded-md bg-amber-300 text-slate-950 border-2 border-black dark:bg-transparent dark:border-0 dark:text-amber-400 dark:px-0 dark:py-0">
+            (LiFePO4, AGM &amp; Inverter Backup)
+          </span>
+        </h1>
+      </div>
+      <p class="max-w-3xl text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        Calculate exact battery backup runtime, convert Amp-Hours (<span class="font-mono font-semibold">Ah</span>) to Watt-Hours (<span class="font-mono font-semibold">Wh</span>), and model real-world Depth of Discharge (DoD), Peukert rate losses, inverter efficiency, standby idle draw, solar recharge sizing, and DC wire/fuse specs.
+      </p>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" aria-label="Interactive Battery Runtime Calculator" class="space-y-6">
+
+      <!-- Quick-Fill Project Presets Box -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border-2 border-black border-t-[5px] border-t-amber-400 shadow-[3px_3px_0px_0px_#000000] dark:border dark:border-slate-800 dark:border-t-[3px] dark:border-t-amber-400 dark:shadow-none p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">Quick-Fill Project Presets</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Load a real-world RV, solar backup, portable power station, or UPS scenario in one click.</p>
+          </div>
+          <span id="preset-status-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold border-2 border-black bg-amber-300 text-slate-950 dark:bg-amber-400/15 dark:border-amber-400/40 dark:text-amber-300 tabular-nums">
+            Active: 12.8V 100Ah LiFePO4
+          </span>
+        </div>
+
+        <div id="preset-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <button type="button" data-preset="lifepo4_12v" class="preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none">
+            <span class="block truncate">12.8V 100Ah LiFePO4 + 150W Fridge/Router</span>
+            <span class="block text-[11px] font-mono font-medium opacity-80 mt-0.5 tabular-nums">1,280 Wh · 90% DoD · 90% Inv · ~6h 55m</span>
+          </button>
+
+          <button type="button" data-preset="agm_12v" class="preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-amber-400">
+            <span class="block truncate">12V 100Ah AGM Lead-Acid + 150W Load</span>
+            <span class="block text-[11px] font-mono font-medium opacity-75 mt-0.5 tabular-nums">1,200 Wh · 50% DoD · k=1.15 · ~3h 05m</span>
+          </button>
+
+          <button type="button" data-preset="cabin_24v" class="preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-amber-400">
+            <span class="block truncate">24V 200Ah Off-Grid Cabin Bank (2S2P 12V)</span>
+            <span class="block text-[11px] font-mono font-medium opacity-75 mt-0.5 tabular-nums">5,120 Wh · 90% DoD · 350W · ~12h 07m</span>
+          </button>
+
+          <button type="button" data-preset="home_48v" class="preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-amber-400">
+            <span class="block truncate">48V 100Ah Home Solar Backup (5.12 kWh)</span>
+            <span class="block text-[11px] font-mono font-medium opacity-75 mt-0.5 tabular-nums">51.2V · 90% DoD · 600W · ~7h 09m</span>
+          </button>
+
+          <button type="button" data-preset="station_1024" class="preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-amber-400">
+            <span class="block truncate">1,024 Wh Portable Power Station + 200W Load</span>
+            <span class="block text-[11px] font-mono font-medium opacity-75 mt-0.5 tabular-nums">Direct Wh · 100% DoD · 85% Inv · ~4h 21m</span>
+          </button>
+
+          <button type="button" data-preset="ups_9ah" class="preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-amber-400">
+            <span class="block truncate">12V 9Ah Desktop UPS + 120W PC</span>
+            <span class="block text-[11px] font-mono font-medium opacity-75 mt-0.5 tabular-nums">108 Wh AGM · 60% DoD · k=1.15 · ~17m</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Column Workspace: Left Controls / Right Dashboard -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: Interactive Input Console -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-6">
+
+          <!-- 1. Capacity Input Mode Toggle -->
+          <div class="space-y-2">
+            <span class="block text-xs font-bold text-slate-700 dark:text-slate-300">1. Capacity Input Mode</span>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Capacity Input Mode">
+              <button type="button" id="mode-ah-btn" data-mode="ah_v" class="mode-btn py-2 px-3 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all whitespace-nowrap">
+                Battery Bank (Ah × V)
+              </button>
+              <button type="button" id="mode-wh-btn" data-mode="wh" class="mode-btn py-2 px-3 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-amber-400 transition-all whitespace-nowrap">
+                Power Station (Wh)
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Battery Chemistry Preset Selector -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="block text-xs font-bold text-slate-700 dark:text-slate-300">2. Battery Chemistry</span>
+              <span id="chemistry-hint" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Default: 90% DoD · k=1.02</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Battery Chemistry">
+              <button type="button" data-chem="lifepo4" class="chem-btn py-2 px-2.5 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-300 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all text-left">
+                <span class="block">LiFePO4 (LFP)</span>
+                <span class="block text-[11px] font-mono font-normal opacity-80">90% DoD · k=1.02</span>
+              </button>
+              <button type="button" data-chem="liion" class="chem-btn py-2 px-2.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-400 transition-all text-left">
+                <span class="block">Li-ion (NMC)</span>
+                <span class="block text-[11px] font-mono font-normal opacity-75">80% DoD · k=1.05</span>
+              </button>
+              <button type="button" data-chem="agm" class="chem-btn py-2 px-2.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-400 transition-all text-left">
+                <span class="block">AGM / Gel</span>
+                <span class="block text-[11px] font-mono font-normal opacity-75">50% DoD · k=1.15</span>
+              </button>
+              <button type="button" data-chem="flooded" class="chem-btn py-2 px-2.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-400 transition-all text-left">
+                <span class="block">Flooded Lead-Acid</span>
+                <span class="block text-[11px] font-mono font-normal opacity-75">50% DoD · k=1.25</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3A. Battery Bank Configuration (Ah x V mode) -->
+          <div id="bank-ah-section" class="space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300">3. Battery Bank Configuration</span>
+              <span id="bank-summary-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 tabular-nums">
+                1S × 1P = 12.8V · 100Ah · 1,280 Wh
+              </span>
+            </div>
+
+            <!-- Unit Nominal Voltage -->
+            <div class="space-y-1.5">
+              <label for="unit-voltage" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Unit Nominal Voltage (<span class="font-mono">V</span>)
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="unit-voltage" type="number" min="1" max="1000" step="0.1" value="12.8" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white font-mono text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <span class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-700 dark:text-slate-300">V</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5" aria-label="Quick Voltage Presets">
+                <button type="button" data-volt="3.2" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">3.2V</button>
+                <button type="button" data-volt="3.7" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">3.7V</button>
+                <button type="button" data-volt="6" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">6V</button>
+                <button type="button" data-volt="12" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">12V</button>
+                <button type="button" data-volt="12.8" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">12.8V</button>
+                <button type="button" data-volt="24" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">24V</button>
+                <button type="button" data-volt="25.6" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">25.6V</button>
+                <button type="button" data-volt="48" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">48V</button>
+                <button type="button" data-volt="51.2" class="volt-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">51.2V</button>
+              </div>
+            </div>
+
+            <!-- Unit Capacity -->
+            <div class="space-y-1.5">
+              <label for="unit-capacity" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Unit Capacity
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="unit-capacity" type="number" min="0.1" max="1000000" step="1" value="100" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white font-mono text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <select id="capacity-unit" aria-label="Capacity Unit" class="px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="Ah">Ah</option>
+                  <option value="mAh">mAh</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5" aria-label="Quick Capacity Presets">
+                <button type="button" data-cap="9" class="cap-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">9 Ah</button>
+                <button type="button" data-cap="50" class="cap-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">50 Ah</button>
+                <button type="button" data-cap="100" class="cap-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">100 Ah</button>
+                <button type="button" data-cap="200" class="cap-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">200 Ah</button>
+                <button type="button" data-cap="280" class="cap-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">280 Ah</button>
+              </div>
+            </div>
+
+            <!-- Series x Parallel Bank Wiring -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="series-count" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Series (<span class="font-mono">× Voltage</span>)
+                </label>
+                <select id="series-count" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white font-mono text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="1">1S (1× Voltage)</option>
+                  <option value="2">2S (2× Voltage)</option>
+                  <option value="3">3S (3× Voltage)</option>
+                  <option value="4">4S (4× Voltage)</option>
+                  <option value="5">5S (5× Voltage)</option>
+                  <option value="6">6S (6× Voltage)</option>
+                  <option value="7">7S (7× Voltage)</option>
+                  <option value="8">8S (8× Voltage)</option>
+                </select>
+              </div>
+              <div>
+                <label for="parallel-count" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Parallel (<span class="font-mono">× Ah</span>)
+                </label>
+                <select id="parallel-count" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white font-mono text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="1">1P (1× Ah)</option>
+                  <option value="2">2P (2× Ah)</option>
+                  <option value="3">3P (3× Ah)</option>
+                  <option value="4">4P (4× Ah)</option>
+                  <option value="5">5P (5× Ah)</option>
+                  <option value="6">6P (6× Ah)</option>
+                  <option value="7">7P (7× Ah)</option>
+                  <option value="8">8P (8× Ah)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3B. Direct Wh Pack Mode (Hidden when Ah x V active) -->
+          <div id="bank-wh-section" class="hidden space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300">3. Power Station / Pack Energy</span>
+              <span id="wh-summary-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700 tabular-nums">
+                1,024 Wh · 80.0 Ah @ 12.8V
+              </span>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="direct-wh" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Rated Energy Capacity
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="direct-wh" type="number" min="1" max="500000" step="1" value="1024" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white font-mono text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <select id="wh-unit" aria-label="Energy Unit" class="px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="Wh">Wh</option>
+                  <option value="kWh">kWh</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <button type="button" data-wh="512" class="wh-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">512 Wh</button>
+                <button type="button" data-wh="1024" class="wh-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">1,024 Wh</button>
+                <button type="button" data-wh="2048" class="wh-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">2,048 Wh</button>
+                <button type="button" data-wh="3600" class="wh-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">3,600 Wh</button>
+                <button type="button" data-wh="5120" class="wh-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">5,120 Wh</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="wh-ref-voltage" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Internal Pack Voltage (<span class="font-mono">for Current &amp; Ah readout</span>)
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="wh-ref-voltage" type="number" min="3" max="1000" step="0.1" value="12.8" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white font-mono text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <span class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-700 dark:text-slate-300">V</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Load & Real-World Efficiency Losses -->
+          <div class="space-y-4 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <span class="block text-xs font-bold text-slate-700 dark:text-slate-300">4. Load &amp; Real-World Efficiency Losses</span>
+
+            <!-- Load Power / Current -->
+            <div class="space-y-1.5">
+              <label for="load-value" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                Continuous Load Power or Current
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="load-value" type="number" min="0.1" max="100000" step="1" value="150" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white font-mono text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                <select id="load-unit" aria-label="Load Unit" class="px-2.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono text-xs font-bold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="W">Watts (W)</option>
+                  <option value="kW">kW</option>
+                  <option value="A">Amps (A)</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5" aria-label="Quick Load Presets">
+                <button type="button" data-load="30" class="load-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">30 W</button>
+                <button type="button" data-load="60" class="load-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">60 W</button>
+                <button type="button" data-load="150" class="load-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">150 W</button>
+                <button type="button" data-load="300" class="load-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">300 W</button>
+                <button type="button" data-load="600" class="load-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">600 W</button>
+                <button type="button" data-load="1500" class="load-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">1500 W</button>
+              </div>
+            </div>
+
+            <!-- Load Connection Type -->
+            <div class="space-y-1.5">
+              <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Load Connection Type</span>
+              <div class="grid grid-cols-2 gap-2" role="group" aria-label="Load Connection Type">
+                <button type="button" id="conn-ac-btn" data-conn="ac" class="conn-btn py-2 px-3 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-300 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all whitespace-nowrap">
+                  AC Inverter Load
+                </button>
+                <button type="button" id="conn-dc-btn" data-conn="dc" class="conn-btn py-2 px-3 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-amber-400 transition-all whitespace-nowrap">
+                  Direct DC Load
+                </button>
+              </div>
+            </div>
+
+            <!-- Inverter Efficiency & Idle Draw (Shown in AC mode) -->
+            <div id="inverter-controls" class="space-y-3 p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="inverter-eff-num" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Inverter Efficiency</label>
+                  <span class="text-xs font-mono font-bold text-slate-900 dark:text-amber-300 tabular-nums"><span id="eff-display">90</span>%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input id="inverter-eff-range" type="range" min="70" max="99" step="1" value="90" aria-label="Inverter Efficiency Slider" class="w-full cursor-pointer" />
+                  <input id="inverter-eff-num" type="number" min="70" max="99" step="1" value="90" class="w-16 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs font-bold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="idle-watts" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Inverter Standby Idle Draw (<span class="font-mono">W</span>)</label>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">No-load tare</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="idle-watts" type="number" min="0" max="500" step="1" value="0" class="w-full px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                  <div class="flex gap-1 shrink-0">
+                    <button type="button" data-idle="0" class="idle-pill px-2 py-1.5 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-white hover:border-black dark:border-slate-700 dark:bg-slate-800">0W</button>
+                    <button type="button" data-idle="10" class="idle-pill px-2 py-1.5 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-white hover:border-black dark:border-slate-700 dark:bg-slate-800">10W</button>
+                    <button type="button" data-idle="15" class="idle-pill px-2 py-1.5 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-white hover:border-black dark:border-slate-700 dark:bg-slate-800">15W</button>
+                    <button type="button" data-idle="25" class="idle-pill px-2 py-1.5 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-white hover:border-black dark:border-slate-700 dark:bg-slate-800">25W</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct DC Notice (Shown in DC mode) -->
+            <div id="dc-locked-notice" class="hidden p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800/60 text-xs text-emerald-900 dark:text-emerald-300 font-medium">
+              Direct DC Load active: Inverter efficiency locked to <span class="font-mono font-bold">100%</span> and standby idle draw locked to <span class="font-mono font-bold">0 W</span>.
+            </div>
+
+            <!-- Depth of Discharge (DoD %) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="dod-num" class="text-xs font-semibold text-slate-700 dark:text-slate-300">Usable Depth of Discharge (DoD %)</label>
+                <span class="text-xs font-mono font-bold text-slate-900 dark:text-amber-300 tabular-nums"><span id="dod-display">90</span>%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <input id="dod-range" type="range" min="10" max="100" step="1" value="90" aria-label="Depth of Discharge Slider" class="w-full cursor-pointer" />
+                <input id="dod-num" type="number" min="10" max="100" step="1" value="90" class="w-16 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs font-bold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">
+                <button type="button" data-dod="50" class="dod-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">50% (Lead-Acid)</button>
+                <button type="button" data-dod="80" class="dod-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">80% (Li-ion)</button>
+                <button type="button" data-dod="90" class="dod-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">90% (LiFePO4)</button>
+                <button type="button" data-dod="100" class="dod-pill px-2 py-1 rounded text-[11px] font-mono font-semibold border border-slate-300 bg-slate-50 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:hover:border-amber-400">100% (Full)</button>
+              </div>
+            </div>
+
+            <!-- Peukert Effect Correction -->
+            <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="peukert-enabled" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 dark:text-slate-200 cursor-pointer">
+                  <input id="peukert-enabled" type="checkbox" class="w-4 h-4 rounded border-slate-400 text-amber-500 focus:ring-amber-400" />
+                  <span>Peukert Effect Correction (<span class="font-mono">C₂₀</span> rate)</span>
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <label for="peukert-k" class="text-[11px] font-mono text-slate-600 dark:text-slate-400">k =</label>
+                  <input id="peukert-k" type="number" min="1.00" max="1.50" step="0.01" value="1.02" class="w-16 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs font-bold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-400" />
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                Auto-enabled for AGM (<span class="font-mono">k=1.15</span>) and Flooded Lead-Acid (<span class="font-mono">k=1.25</span>). High discharge currents above <span class="font-mono">C/20</span> reduce effective capacity.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Results Dashboard & Visualization -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- Action Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="copy-url-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-400 text-slate-950 hover:bg-amber-300 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300 dark:shadow-none transition-all whitespace-nowrap">
+                Copy Shareable URL
+              </button>
+              <button id="copy-results-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-400 transition-all whitespace-nowrap">
+                Copy Results
+              </button>
+              <button id="download-svg-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-amber-400 transition-all whitespace-nowrap">
+                Download Timeline SVG
+              </button>
+            </div>
+            <button id="reset-btn" type="button" class="px-3 py-2 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:text-rose-700 hover:border-rose-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-rose-400 transition-all whitespace-nowrap">
+              Reset
+            </button>
+          </div>
+
+          <!-- Primary Hero Result Card -->
+          <div class="rounded-xl border-2 border-black bg-amber-50/85 shadow-[3px_3px_0px_0px_#000000] dark:bg-slate-900 dark:border dark:border-slate-800 dark:shadow-none p-5 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-amber-400">Estimated Battery Runtime</p>
+                <div class="flex items-baseline gap-3 mt-1 flex-wrap">
+                  <span id="res-runtime-main" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white font-mono tabular-nums">6 h 55 min</span>
+                  <span id="res-runtime-decimal" class="text-sm sm:text-base font-mono font-bold text-slate-700 dark:text-slate-300 tabular-nums">6.91 hrs</span>
+                  <span id="res-runtime-days" class="hidden text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-300 text-slate-950 border border-black dark:bg-amber-400/20 dark:border-amber-400/40 dark:text-amber-300 tabular-nums"></span>
+                </div>
+              </div>
+              <div class="text-left sm:text-right">
+                <span id="res-crate-badge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-extrabold border-2 border-black bg-emerald-300 text-slate-950 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300">
+                  Gentle Load · Healthy C-Rate
+                </span>
+                <p id="res-bank-summary" class="text-xs font-mono text-slate-600 dark:text-slate-400 mt-1.5 tabular-nums">12.8 V · 100.0 Ah · LiFePO4 (LFP)</p>
+              </div>
+            </div>
+
+            <!-- 4 Crisp JetBrains Mono Stat Tiles -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+                <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Nominal Energy</span>
+                <span id="stat-nominal-wh" class="block mt-1 text-base sm:text-lg font-extrabold font-mono text-slate-950 dark:text-white tabular-nums">1,280 Wh</span>
+                <span id="stat-nominal-kwh" class="block text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">1.28 kWh</span>
+              </div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+                <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Usable Energy</span>
+                <span id="stat-usable-wh" class="block mt-1 text-base sm:text-lg font-extrabold font-mono text-slate-950 dark:text-amber-400 tabular-nums">1,152 Wh</span>
+                <span id="stat-usable-sub" class="block text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">90% DoD DC</span>
+              </div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+                <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Battery DC Draw</span>
+                <span id="stat-dc-amps" class="block mt-1 text-base sm:text-lg font-extrabold font-mono text-slate-950 dark:text-white tabular-nums">13.02 A</span>
+                <span id="stat-dc-watts" class="block text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">166.7 W DC</span>
+              </div>
+              <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
+                <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Discharge C-Rate</span>
+                <span id="stat-crate" class="block mt-1 text-base sm:text-lg font-extrabold font-mono text-slate-950 dark:text-emerald-400 tabular-nums">0.13 C</span>
+                <span id="stat-crate-sub" class="block text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">C/7.7 rate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Engineering Insight Sub-Cards (3px color-coded top accent bars) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Card 1: Ah <-> Wh Bidirectional Breakdown -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-400 p-4 space-y-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-amber-400">Ah ↔ Wh Bidirectional Breakdown</h3>
+              <div class="space-y-1.5 text-xs font-mono tabular-nums">
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Nominal Bank Ah:</span><span id="ins-nom-ah" class="font-bold text-slate-900 dark:text-white">100.0 Ah</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Peukert Effective Ah:</span><span id="ins-eff-ah" class="font-bold text-slate-900 dark:text-white">100.0 Ah</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Usable Ah (after DoD):</span><span id="ins-usable-ah" class="font-bold text-emerald-700 dark:text-emerald-400">90.0 Ah</span></div>
+                <div class="pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 font-sans">
+                  Equivalent: <span id="ins-equiv-volts" class="font-mono font-semibold text-slate-800 dark:text-slate-200">106.7 Ah @ 12V · 53.3 Ah @ 24V · 26.7 Ah @ 48V</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Loss & Derating Waterfall -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-rose-500 p-4 space-y-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-rose-400">Loss &amp; Derating Waterfall</h3>
+              <div class="space-y-1.5 text-xs font-mono tabular-nums">
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">DoD Safety Reserve:</span><span id="ins-loss-reserve" class="font-bold text-slate-700 dark:text-slate-300">128 Wh</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Peukert Rate Loss:</span><span id="ins-loss-peukert" class="font-bold text-amber-700 dark:text-amber-400">0 Wh</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Inverter Heat &amp; Idle Loss:</span><span id="ins-loss-inv" class="font-bold text-rose-700 dark:text-rose-400">115 Wh</span></div>
+                <div class="pt-1.5 border-t border-slate-200 dark:border-slate-800 flex justify-between font-bold">
+                  <span class="text-slate-700 dark:text-slate-200 font-sans">Net Delivered Load Energy:</span>
+                  <span id="ins-delivered-wh" class="text-emerald-700 dark:text-emerald-400">1,037 Wh</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Solar Recharge Sizing -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-emerald-500 p-4 space-y-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-emerald-400">Solar Recharge Sizing (5 Peak Sun Hrs)</h3>
+              <div class="space-y-1.5 text-xs font-mono tabular-nums">
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Min Solar Array (85% MPPT):</span><span id="ins-solar-min" class="font-bold text-emerald-700 dark:text-emerald-400">271 W</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Suggested Panel Kit:</span><span id="ins-solar-kit" class="font-bold text-slate-900 dark:text-white">300 W (or 2×200W)</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Energy to Replace:</span><span id="ins-solar-replace" class="font-bold text-slate-700 dark:text-slate-300">1,152 Wh</span></div>
+                <div class="pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 font-sans">
+                  Based on <span class="font-mono font-semibold">Usable Wh ÷ (5 h × 0.85)</span> daily full recharge.
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: DC Cable & Fuse Advisory -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-sky-500 p-4 space-y-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-900 dark:text-sky-400">DC Cable &amp; Fuse Advisory</h3>
+              <div class="space-y-1.5 text-xs font-mono tabular-nums">
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Continuous DC Current:</span><span id="ins-wire-amps" class="font-bold text-slate-900 dark:text-white">13.0 A</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">125% ANL / MRBF Fuse:</span><span id="ins-wire-fuse" class="font-bold text-sky-700 dark:text-sky-400">20 A</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400 font-sans">Min Copper Cable (≤6 ft):</span><span id="ins-wire-awg" class="font-bold text-slate-900 dark:text-white">14 AWG</span></div>
+                <div class="pt-1.5 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 font-sans">
+                  Size fuse at <span class="font-mono font-semibold">1.25× I_dc</span>; upsize wire for longer runs.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Discharge Energy Budget & Runtime Timeline SVG -->
+          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-950 dark:text-white">Discharge Energy Budget &amp; Runtime Scaling Timeline</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Live vector breakdown of usable energy, conversion losses, protected reserve, and runtime scaling from 0.5× to 2× load.</p>
+              </div>
+            </div>
+            <div class="w-full">
+              <svg id="discharge-svg" viewBox="0 0 760 320" class="w-full h-auto" role="img" aria-label="Battery Energy Budget and Runtime Scaling Chart"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live 4-Chemistry Comparison Table -->
+      <div id="chemistry-compare" class="bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">Live 4-Chemistry Comparison (Same Bank &amp; Load)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Automatically compares your exact battery bank capacity and load across all four common battery chemistries.</p>
+          </div>
+          <span id="compare-subtitle" class="text-xs font-mono font-semibold text-slate-600 dark:text-amber-300 tabular-nums">12.8V · 100Ah · 150W Load</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b-2 border-black dark:border-slate-700">
+                <th class="py-2.5 px-3 font-extrabold">Chemistry</th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">Rec. DoD</th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">Peukert k</th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">Effective Ah</th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">Usable Wh</th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">Delivered Wh</th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">Est. Runtime</th>
+              </tr>
+            </thead>
+            <tbody id="chemistry-compare-body" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Internal Cross-Tool Funnel Card (Emerald Tactile CTA) -->
+      <div class="rounded-xl border-2 border-black bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-700/60 shadow-[3px_3px_0px_0px_#000000] dark:shadow-none p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-emerald-300">Complete Your Off-Grid &amp; DC System Design</h2>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Pair your battery bank runtime calculations with Mohit Tools' solar array, wire gauge, and electrical calculators.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <a href="https://mohit-tools.com/tools/off-grid-solar-calculator/" class="group block p-3.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-300 shadow-[2px_2px_0px_0px_#000000] dark:border-emerald-700/70 dark:bg-slate-900 dark:hover:border-emerald-400 dark:shadow-none transition-all">
+            <span class="block text-[11px] font-bold text-emerald-800 dark:text-emerald-400">Size Solar Panels to Recharge</span>
+            <span class="block text-sm font-extrabold text-slate-950 dark:text-white mt-0.5">Off-Grid Solar Calculator →</span>
+          </a>
+          <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="group block p-3.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-300 shadow-[2px_2px_0px_0px_#000000] dark:border-emerald-700/70 dark:bg-slate-900 dark:hover:border-emerald-400 dark:shadow-none transition-all">
+            <span class="block text-[11px] font-bold text-emerald-800 dark:text-emerald-400">Size High-Current Battery Cables</span>
+            <span class="block text-sm font-extrabold text-slate-950 dark:text-white mt-0.5">AWG Wire Gauge Calculator →</span>
+          </a>
+          <a href="https://mohit-tools.com/tools/ohms-law-calculator/" class="group block p-3.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-300 shadow-[2px_2px_0px_0px_#000000] dark:border-emerald-700/70 dark:bg-slate-900 dark:hover:border-emerald-400 dark:shadow-none transition-all">
+            <span class="block text-[11px] font-bold text-emerald-800 dark:text-emerald-400">Convert Volts, Amps &amp; Watts</span>
+            <span class="block text-sm font-extrabold text-slate-950 dark:text-white mt-0.5">Ohm's Law &amp; Power Calculator →</span>
+          </a>
+          <a href="https://mohit-tools.com/tools/led-resistor-calculator/" class="group block p-3.5 rounded-lg border-2 border-black bg-white hover:bg-emerald-300 shadow-[2px_2px_0px_0px_#000000] dark:border-emerald-700/70 dark:bg-slate-900 dark:hover:border-emerald-400 dark:shadow-none transition-all">
+            <span class="block text-[11px] font-bold text-emerald-800 dark:text-emerald-400">Calculate Series LED Resistor</span>
+            <span class="block text-sm font-extrabold text-slate-950 dark:text-white mt-0.5">LED Resistor Calculator →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comprehensive Educational Guide & Lookup Tables -->
+    <article id="guide-section" class="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm p-5 sm:p-8 space-y-10 leading-relaxed">
+      <header class="border-b border-slate-200 dark:border-slate-800 pb-5 space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+          Complete Battery Runtime, Ah-to-Wh &amp; Inverter Sizing Guide
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Everything you need to convert Amp-Hours to Watt-Hours, compare LiFePO4 vs. AGM lead-acid banks, account for Peukert's Law and inverter standby losses, and avoid expensive off-grid sizing errors.
+        </p>
+      </header>
+
+      <!-- Section 01 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">01</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Battery Runtime Formula &amp; Amp-Hours (Ah) to Watt-Hours (Wh) Conversion</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Amp-Hours (<span class="font-mono font-semibold">Ah</span>) alone cannot tell you how much energy a battery stores because current depends on voltage. A <span class="font-mono">48V 100Ah</span> battery stores four times more total energy than a <span class="font-mono">12V 100Ah</span> battery. To compare batteries or calculate runtime against any watt-rated appliance, always convert Amp-Hours into <strong>Watt-Hours (<span class="font-mono">Wh</span>)</strong> first.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs sm:text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-4">
+          <div>
+            <span class="block text-slate-500 dark:text-slate-400 font-sans font-bold text-xs mb-1">Ah to Wh &amp; Reverse Equations</span>
+            <p class="font-bold text-slate-950 dark:text-amber-300">Wh = Ah × Nominal Voltage (V)</p>
+            <p class="font-bold text-slate-950 dark:text-amber-300 mt-1">Ah = Wh ÷ Nominal Voltage (V)</p>
+          </div>
+          <div>
+            <span class="block text-slate-500 dark:text-slate-400 font-sans font-bold text-xs mb-1">Real-World Runtime Equation</span>
+            <p class="font-bold text-slate-950 dark:text-emerald-400">Runtime (h) = (C_eff × V × DoD) ÷ P_dc</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">P_dc = (P_load ÷ η_inv) + P_idle</p>
+          </div>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          For example, a <span class="font-mono">12.8V 100Ah</span> LiFePO4 battery holds <span class="font-mono">12.8 × 100 = 1,280 Wh</span> nominally. Applying a conservative <span class="font-mono">90%</span> Depth of Discharge yields <span class="font-mono">1,152 Wh</span> of usable DC energy. Running a <span class="font-mono">150W</span> AC appliance through a <span class="font-mono">90%</span> efficient inverter draws <span class="font-mono">150 ÷ 0.90 = 166.7W</span> from the battery terminals, delivering <span class="font-mono">1,152 ÷ 166.7 = 6.91 hours</span> (<strong>6 hours 55 minutes</strong>).
+        </p>
+      </section>
+
+      <!-- Section 02 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">02</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Why 12V 100Ah LiFePO4 Runs Twice as Long as 12V 100Ah AGM / Lead-Acid</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          On paper, a 100Ah LiFePO4 battery and a 100Ah AGM battery appear identical. In real-world operation, the LiFePO4 pack routinely delivers <strong>1.9× to 2.4× more usable runtime</strong> for three compounding physical reasons:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          <li><strong>Higher Resting Voltage (<span class="font-mono">12.8V–13.2V</span> vs. <span class="font-mono">12.0V</span>):</strong> Four LFP cells in series sit at <span class="font-mono">12.8V</span> nominal (and hold <span class="font-mono">&gt;13.0V</span> for most of the discharge curve), giving an immediate <span class="font-mono">6.7%</span> Watt-Hour head start (<span class="font-mono">1,280 Wh</span> vs. <span class="font-mono">1,200 Wh</span>) and lowering current draw for the same wattage.</li>
+          <li><strong>Usable Depth of Discharge (<span class="font-mono">90%</span> vs. <span class="font-mono">50%</span>):</strong> Discharging AGM or flooded lead-acid below <span class="font-mono">50%</span> accelerates lead-sulfate crystal hardening, ruining the battery within a few hundred cycles. LiFePO4 cells tolerate <span class="font-mono">80%–90%</span> daily discharge for 3,000–5,000+ cycles.</li>
+          <li><strong>Near-Zero Peukert Penalty:</strong> Under a <span class="font-mono">500W</span> inverter load (~46A DC), an AGM battery loses roughly 20–30% of its rated <span class="font-mono">C₂₀</span> capacity to internal chemical diffusion bottlenecks, whereas LiFePO4 delivers nearly 100% of its nameplate Amp-Hours even at <span class="font-mono">0.5C–1.0C</span>.</li>
+        </ul>
+      </section>
+
+      <!-- Section 03: Lookup Tables -->
+      <section id="lookup-tables" class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">03</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">100Ah &amp; 200Ah Battery Runtime Lookup Table (12V, 24V &amp; 48V LiFePO4 vs. AGM)</h3>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Estimated backup runtime assuming a <span class="font-mono">90%</span> AC inverter efficiency and <span class="font-mono">0W</span> idle draw. LiFePO4 columns use <span class="font-mono">90% DoD</span> (<span class="font-mono">12.8V / 25.6V / 51.2V</span>); AGM column uses <span class="font-mono">50% DoD</span> and Peukert <span class="font-mono">k=1.15</span> at <span class="font-mono">12.0V</span>.
+        </p>
+
+        <!-- Desktop Lookup Table -->
+        <div class="hidden sm:block overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-amber-400 text-slate-950 border-b-2 border-black dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700">
+                <th class="py-2.5 px-3 font-extrabold">AC Load (W)</th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">12V 100Ah AGM<br><span class="text-[11px] font-normal">(600Wh @ 50% DoD)</span></th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">12.8V 100Ah LFP<br><span class="text-[11px] font-normal">(1,152Wh Usable)</span></th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">12.8V 200Ah LFP<br><span class="text-[11px] font-normal">(2,304Wh Usable)</span></th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">25.6V 200Ah LFP<br><span class="text-[11px] font-normal">(4,608Wh Usable)</span></th>
+                <th class="py-2.5 px-3 font-extrabold font-mono">51.2V 100Ah LFP<br><span class="text-[11px] font-normal">(4,608Wh Usable)</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums">
+              <tr class="hover:bg-amber-50/50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 font-bold">50 W</td><td class="py-2.5 px-3">10 h 57 min</td><td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">20 h 44 min</td><td class="py-2.5 px-3">41 h 28 min</td><td class="py-2.5 px-3">82 h 57 min</td><td class="py-2.5 px-3">82 h 57 min</td></tr>
+              <tr class="hover:bg-amber-50/50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 font-bold">100 W</td><td class="py-2.5 px-3">4 h 56 min</td><td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">10 h 22 min</td><td class="py-2.5 px-3">20 h 44 min</td><td class="py-2.5 px-3">41 h 28 min</td><td class="py-2.5 px-3">41 h 28 min</td></tr>
+              <tr class="hover:bg-amber-50/50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 font-bold">150 W</td><td class="py-2.5 px-3">3 h 05 min</td><td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">6 h 55 min</td><td class="py-2.5 px-3">13 h 49 min</td><td class="py-2.5 px-3">27 h 39 min</td><td class="py-2.5 px-3">27 h 39 min</td></tr>
+              <tr class="hover:bg-amber-50/50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 font-bold">300 W</td><td class="py-2.5 px-3">1 h 23 min</td><td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">3 h 27 min</td><td class="py-2.5 px-3">6 h 55 min</td><td class="py-2.5 px-3">13 h 49 min</td><td class="py-2.5 px-3">13 h 49 min</td></tr>
+              <tr class="hover:bg-amber-50/50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 font-bold">500 W</td><td class="py-2.5 px-3">46 min</td><td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">2 h 04 min</td><td class="py-2.5 px-3">4 h 09 min</td><td class="py-2.5 px-3">8 h 18 min</td><td class="py-2.5 px-3">8 h 18 min</td></tr>
+              <tr class="hover:bg-amber-50/50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 font-bold">1,000 W</td><td class="py-2.5 px-3 text-rose-700 dark:text-rose-400">21 min</td><td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">1 h 02 min</td><td class="py-2.5 px-3">2 h 04 min</td><td class="py-2.5 px-3">4 h 09 min</td><td class="py-2.5 px-3">4 h 09 min</td></tr>
+              <tr class="hover:bg-amber-50/50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-3 font-bold">1,500 W</td><td class="py-2.5 px-3 text-rose-700 dark:text-rose-400">13 min*</td><td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-400">41 min*</td><td class="py-2.5 px-3">1 h 23 min</td><td class="py-2.5 px-3">2 h 46 min</td><td class="py-2.5 px-3">2 h 46 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Lookup Stacked Cards (sm:hidden) -->
+        <div class="sm:hidden space-y-2.5 font-mono tabular-nums text-xs">
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300">50 W Load</div>
+            <div class="flex justify-between"><span>12V 100Ah AGM:</span><span>10 h 57 min</span></div>
+            <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-400"><span>12.8V 100Ah LFP:</span><span>20 h 44 min</span></div>
+            <div class="flex justify-between"><span>24V 200Ah / 48V 100Ah LFP:</span><span>82 h 57 min</span></div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300">100 W Load</div>
+            <div class="flex justify-between"><span>12V 100Ah AGM:</span><span>4 h 56 min</span></div>
+            <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-400"><span>12.8V 100Ah LFP:</span><span>10 h 22 min</span></div>
+            <div class="flex justify-between"><span>24V 200Ah / 48V 100Ah LFP:</span><span>41 h 28 min</span></div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300">150 W Load</div>
+            <div class="flex justify-between"><span>12V 100Ah AGM:</span><span>3 h 05 min</span></div>
+            <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-400"><span>12.8V 100Ah LFP:</span><span>6 h 55 min</span></div>
+            <div class="flex justify-between"><span>24V 200Ah / 48V 100Ah LFP:</span><span>27 h 39 min</span></div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300">300 W Load</div>
+            <div class="flex justify-between"><span>12V 100Ah AGM:</span><span>1 h 23 min</span></div>
+            <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-400"><span>12.8V 100Ah LFP:</span><span>3 h 27 min</span></div>
+            <div class="flex justify-between"><span>24V 200Ah / 48V 100Ah LFP:</span><span>13 h 49 min</span></div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300">500 W Load</div>
+            <div class="flex justify-between"><span>12V 100Ah AGM:</span><span>46 min</span></div>
+            <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-400"><span>12.8V 100Ah LFP:</span><span>2 h 04 min</span></div>
+            <div class="flex justify-between"><span>24V 200Ah / 48V 100Ah LFP:</span><span>8 h 18 min</span></div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300">1,000 W Load</div>
+            <div class="flex justify-between"><span>12V 100Ah AGM:</span><span>21 min</span></div>
+            <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-400"><span>12.8V 100Ah LFP:</span><span>1 h 02 min</span></div>
+            <div class="flex justify-between"><span>24V 200Ah / 48V 100Ah LFP:</span><span>4 h 09 min</span></div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 space-y-1">
+            <div class="font-extrabold text-sm text-slate-950 dark:text-amber-300">1,500 W Load</div>
+            <div class="flex justify-between"><span>12V 100Ah AGM:</span><span>13 min*</span></div>
+            <div class="flex justify-between font-bold text-emerald-700 dark:text-emerald-400"><span>12.8V 100Ah LFP:</span><span>41 min*</span></div>
+            <div class="flex justify-between"><span>24V 200Ah / 48V 100Ah LFP:</span><span>2 h 46 min</span></div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">*Note: A single 12.8V 100Ah LiFePO4 battery with a 100A BMS cannot safely run a 1,500W AC load (~130A DC); pair two 100Ah batteries in parallel or move to a 24V/48V bank.</p>
+      </section>
+
+      <!-- Section 04 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">04</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Understanding Depth of Discharge (DoD) &amp; Battery Cycle Life</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Depth of Discharge (DoD) is the percentage of a battery's nominal capacity you actually use before recharging. Every battery chemistry exhibits an inverse trade-off between daily DoD and total service life:
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Flooded and AGM lead-acid batteries typically deliver <strong>400–600 cycles at 50% DoD</strong>, but plunge to fewer than 200 cycles if regularly pulled down to 80% DoD due to irreversible lead-sulfate buildup on the plates. By contrast, Lithium Iron Phosphate (<span class="font-mono">LiFePO4</span>) utilizes an olivine crystal cathode that remains structurally stable through deep cycling—yielding <strong>3,000 to 5,000+ cycles at 80%–90% DoD</strong>, and up to 7,000 cycles at 50% DoD. Leaving a <span class="font-mono">10%</span> bottom reserve on LiFePO4 also prevents abrupt Battery Management System (BMS) low-voltage cutoff surprises and extends calendar longevity.
+        </p>
+      </section>
+
+      <!-- Section 05 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">05</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Peukert's Law Explained: Why Heavy Inverter Loads Shrink Lead-Acid Capacity</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Battery manufacturers print Amp-Hour ratings using the <span class="font-mono">C₂₀</span> standard—a slow, gentle 20-hour discharge (just <span class="font-mono">5 Amps</span> for a 100Ah battery). When you run a microwave, hair dryer, or coffee maker on a lead-acid bank, the electrolyte near the lead plates depletes faster than fresh acid can diffuse through the separator pores. Terminal voltage sags prematurely, triggering the inverter's low-voltage alarm long before 50Ah have left the battery.
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Wilhelm Peukert modeled this non-linear capacity drop as <span class="font-mono">C_eff = C_rated × (I_rated / I_dc)^(k − 1)</span>. An AGM battery with <span class="font-mono">k = 1.15</span> pulled at <span class="font-mono">50A</span> instead of <span class="font-mono">5A</span> loses nearly <span class="font-mono">30%</span> of its effective capacity before DoD limits are even applied. Lithium LiFePO4 cells (<span class="font-mono">k ≈ 1.02</span>) exhibit minimal diffusion lag, maintaining flat voltage until nearly empty.
+        </p>
+      </section>
+
+      <!-- Section 06 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">06</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Inverter Efficiency &amp; Standby Idle Draw (The Hidden Overnight Battery Drain)</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Converting 12V/24V/48V DC into 120V/230V AC sine-wave power always incurs two distinct losses. First, <strong>conversion efficiency</strong> (<span class="font-mono">85%–93%</span> on quality pure sine wave inverters) turns 7% to 15% of power into waste heat across MOSFETs and transformers. Second, <strong>no-load standby idle draw</strong> consumes constant DC power simply to keep the inverter switched on.
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          A large 3,000W inverter often pulls <span class="font-mono">20W to 35W</span> continuously at idle. Over a 12-hour night, a 25W idle draw burns <span class="font-mono">300 Wh</span> even if your actual load is only a 20W Wi-Fi router. Whenever possible, power low-wattage DC electronics (12V fridges, Starlink via DC PoE, CPAP DC adapters, USB-C laptops) directly from the battery via buck/boost converters to eliminate inverter losses completely.
+        </p>
+      </section>
+
+      <!-- Section 07 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">07</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Series vs. Parallel Battery Bank Wiring (12V, 24V &amp; 48V Configurations)</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Wiring identical batteries in <strong>Series (<span class="font-mono">2S, 3S, 4S</span>)</strong> connects positive-to-negative to multiply system voltage while keeping Amp-Hours unchanged—for example, two <span class="font-mono">12.8V 100Ah</span> batteries in series create a <span class="font-mono">25.6V 100Ah</span> (<span class="font-mono">2,560 Wh</span>) bank. Wiring in <strong>Parallel (<span class="font-mono">2P, 3P, 4P</span>)</strong> connects positive-to-positive and negative-to-negative to multiply Amp-Hours while holding voltage constant.
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          For systems above 1,500W, stepping up from 12V to 24V or 48V cuts DC amperage by 2× to 4×—shrinking copper cable thickness, reducing heat loss (<span class="font-mono">I²R</span>), and doubling the wattage a given MPPT solar charge controller can handle. Always match battery chemistry, age, capacity, and state of charge (within 0.1V) before paralleling or series-wiring, and confirm your LiFePO4 BMS explicitly allows series connections.
+        </p>
+      </section>
+
+      <!-- Section 08 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">08</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">Typical RV, Marine &amp; Home Backup Appliance Wattage Reference Chart</h3>
+        </div>
+        <div class="overflow-x-auto rounded-lg border border-slate-300 dark:border-slate-700">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 text-slate-900 dark:text-amber-300">
+                <th class="py-2 px-3 font-extrabold">Appliance / Device</th>
+                <th class="py-2 px-3 font-extrabold font-mono">Running Watts</th>
+                <th class="py-2 px-3 font-extrabold font-mono">Duty-Cycle Avg</th>
+                <th class="py-2 px-3 font-extrabold">Best Connection Tip</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr><td class="py-2 px-3 font-semibold">12V Compressor Fridge (50–80L)</td><td class="py-2 px-3 font-mono">45–60 W</td><td class="py-2 px-3 font-mono">20–25 W</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Direct 12V DC fused circuit</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">CPAP (No Humidifier / Heated Hose)</td><td class="py-2 px-3 font-mono">30–45 W</td><td class="py-2 px-3 font-mono">35 W (80W heated)</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Use 12V/24V DC CPAP converter</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Starlink Standard Dish + Router</td><td class="py-2 px-3 font-mono">45–75 W</td><td class="py-2 px-3 font-mono">55 W</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Disable snow-melt heater in warm weather</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Home Fiber ONT + Wi-Fi 6 Router</td><td class="py-2 px-3 font-mono">12–25 W</td><td class="py-2 px-3 font-mono">18 W</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">12V DC barrel cable avoids inverter idle</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">RV Ceiling Vent Fan (MaxxFan)</td><td class="py-2 px-3 font-mono">4–35 W</td><td class="py-2 px-3 font-mono">18 W</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Direct 12V DC</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">LED Cabin Lighting (4–6 Fixtures)</td><td class="py-2 px-3 font-mono">10–30 W</td><td class="py-2 px-3 font-mono">20 W</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Direct 12V DC dimmer</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Residential Refrigerator (Inverter)</td><td class="py-2 px-3 font-mono">120–180 W</td><td class="py-2 px-3 font-mono">65–90 W</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Needs 1,000W+ pure sine surge capacity</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">Microwave (900W Cooking Rating)</td><td class="py-2 px-3 font-mono">1,350–1,500 W</td><td class="py-2 px-3 font-mono">Intermittent</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Requires 2,000W+ inverter &amp; 150A+ BMS</td></tr>
+              <tr><td class="py-2 px-3 font-semibold">1/3 HP Sump Pump (Backup)</td><td class="py-2 px-3 font-mono">450–700 W</td><td class="py-2 px-3 font-mono">1,500W+ surge</td><td class="py-2 px-3 text-slate-600 dark:text-slate-400">Use low-frequency pure sine inverter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 09 -->
+      <section class="space-y-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">09</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">How to Size Solar Panels to Recharge Your Battery Bank</h3>
+        </div>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Knowing how long your battery lasts is half the equation; replacing those Watt-Hours before the next nightfall is the other half. To estimate minimum solar array wattage, divide your daily usable energy consumption (<span class="font-mono">Wh</span>) by your location's average Peak Sun Hours (commonly <span class="font-mono">4–5 hours</span>) multiplied by MPPT charge efficiency (<span class="font-mono">~85%</span>):
+        </p>
+        <p class="font-mono text-xs sm:text-sm font-bold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 text-slate-900 dark:text-emerald-400">
+          Minimum Solar Watts = Daily Usable Wh ÷ (Peak Sun Hours × 0.85)
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+          Refilling a <span class="font-mono">1,152 Wh</span> usable LiFePO4 battery in 5 Peak Sun Hours requires at least <span class="font-mono">1,152 ÷ 4.25 = 271W</span> of solar—so a <span class="font-mono">300W–400W</span> panel setup leaves healthy headroom for flat roof mounting and afternoon clouds.
+        </p>
+      </section>
+
+      <!-- Section 10: 5 Common Mistakes -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0">10</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white">5 Common Battery Runtime &amp; Sizing Mistakes to Avoid</h3>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+          <div class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0 mt-0.5">1</span>
+            <div class="text-sm text-slate-700 dark:text-slate-300"><strong class="text-slate-950 dark:text-white">Comparing Amp-Hours across different voltages without converting to Wh:</strong> A "50,000 mAh" 3.7V power bank is only <span class="font-mono">185 Wh</span>—barely 15% of a 12.8V 100Ah battery (<span class="font-mono">1,280 Wh</span>).</div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0 mt-0.5">2</span>
+            <div class="text-sm text-slate-700 dark:text-slate-300"><strong class="text-slate-950 dark:text-white">Ignoring the 50% DoD rule on AGM &amp; flooded lead-acid batteries:</strong> Planning around 100% of a lead-acid battery's nameplate Ah cuts runtime expectations in half and destroys the battery prematurely.</div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0 mt-0.5">3</span>
+            <div class="text-sm text-slate-700 dark:text-slate-300"><strong class="text-slate-950 dark:text-white">Forgetting inverter standby idle draw on overnight loads:</strong> Leaving a 2,000W inverter turned on overnight for a 20W device can double your hourly battery drain.</div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0 mt-0.5">4</span>
+            <div class="text-sm text-slate-700 dark:text-slate-300"><strong class="text-slate-950 dark:text-white">Using nameplate peak wattage instead of average duty-cycle watts:</strong> Refrigerators and freezers pull 60W–150W when the compressor runs, but average 25%–40% of that over 24 hours.</div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-amber-400 border-2 border-black text-slate-950 font-mono text-xs font-extrabold shrink-0 mt-0.5">5</span>
+            <div class="text-sm text-slate-700 dark:text-slate-300"><strong class="text-slate-950 dark:text-white">Undersizing 12V DC inverter cables and fuses:</strong> Thin cables cause excessive voltage drop under load, triggering false low-battery inverter shutdowns while overheating terminals.</div>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- 12-Item FAQ Accordion (Matches FAQPage JSON-LD 1:1) -->
+    <section id="faq-section" class="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-800 shadow-sm p-5 sm:p-8 space-y-5">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Frequently Asked Questions</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Clear engineering answers to the most common battery runtime, Ah-to-Wh conversion, and inverter wiring questions.</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How long will a 100Ah lithium battery last?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">A 12.8V 100Ah LiFePO4 battery stores 1,280 Wh nominally and roughly 1,152 Wh of usable energy at 90% Depth of Discharge (DoD). On an AC inverter at 90% efficiency, it runs a 100W load for about 10 hours 22 minutes, a 150W load for about 6 hours 55 minutes, or a 300W load for about 3 hours 27 minutes.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do I convert amp hours (Ah) to watt hours (Wh)?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Multiply Amp-Hours by nominal battery Voltage: Wh = Ah × V. For example, a 12.8V 100Ah LiFePO4 battery equals 1,280 Wh, while a 25.6V 100Ah battery equals 2,560 Wh. To convert back from Watt-Hours to Amp-Hours, divide by Voltage: Ah = Wh ÷ V.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>Why does a 100Ah AGM battery only give 50Ah usable?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">AGM and flooded lead-acid batteries suffer rapid plate sulfation and permanent capacity loss if routinely discharged below 50% Depth of Discharge. Limiting discharge to 50% protects cycle life, leaving 50Ah (about 600 Wh on a 12V battery) before Peukert high-rate losses are even deducted.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How long will a 12V 100Ah battery run a 12V fridge?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">A typical 12V DC compressor fridge draws 40W to 55W while running, but its compressor cycles on roughly 35% to 45% of the hour—an average draw of about 20W to 25W DC. At 25W direct DC draw, a 12.8V 100Ah LiFePO4 battery (1,152 Wh usable) runs the fridge for approximately 46 hours (nearly 2 full days), whereas a 12V 100Ah AGM battery at 50% DoD lasts roughly 22 to 24 hours.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How long will a 100Ah battery run a 1000W inverter?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">At a full 1,000W AC load (around 1,111W DC draw at 90% inverter efficiency), a 12.8V 100Ah LiFePO4 battery provides roughly 1 hour and 2 minutes of runtime, drawing about 86.8 Amps DC (assuming a 100A+ BMS). Under that same 1,000W load, a 12V 100Ah AGM battery is heavily penalized by Peukert's Law and typically drops below cutoff voltage in just 15 to 20 minutes.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>What is the difference between 12V 200Ah and 24V 100Ah?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Both banks store the exact same energy in Watt-Hours (2,400 Wh lead-acid or 2,560 Wh LiFePO4). However, the 24V 100Ah system delivers power at half the DC current (Amps), cutting resistive cable heat losses by 75% and allowing thinner wiring and smaller MPPT solar charge controllers.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How does inverter idle draw affect overnight backup time?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Every AC inverter draws standby power just to keep its control board and transformer energized—typically 10W to 30W on 1,000W–3,000W units. Over a 12-hour night, a 20W idle draw consumes 240 Wh even if your connected devices draw very little, cutting overnight runtime on small loads like Wi-Fi routers or CPAP machines by 25% to 50%.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>What is Peukert's exponent?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Peukert's exponent (k) measures how much usable battery capacity shrinks as discharge current increases above the manufacturer's 20-hour (C20) rating. Lithium LiFePO4 has a nearly flat curve (k ≈ 1.01–1.03), while AGM lead-acid averages k ≈ 1.12–1.20 and flooded lead-acid ranges from k ≈ 1.20–1.35.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How long will a 1024Wh power station run a CPAP machine?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">A modern CPAP without heated humidifier or heated tubing draws roughly 30W to 45W on a DC cable, lasting 22 to 32 hours (3 to 4 nights) on a 1,024 Wh LiFePO4 power station. Turning on the heated humidifier and heated hose increases draw to 70W–95W, and powering it through the AC inverter adds ~15W–20W of conversion overhead, reducing runtime to roughly 9 to 11 hours.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How many solar panels do I need to charge a 12V 100Ah battery?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Recharging 1,152 Wh of usable energy in 5 Peak Sun Hours with an 85% efficient MPPT charge controller requires at least 271W of solar panels (1,152 ÷ 4.25). In real-world conditions with clouds or winter sun angles, a 300W to 400W solar array comfortably refills a 12.8V 100Ah LiFePO4 battery in one sunny day.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>Can I wire lead-acid and LiFePO4 batteries together?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">No. Never wire lead-acid (AGM/flooded) and LiFePO4 batteries in series or parallel. They have completely different resting voltages, internal resistances, charge absorption profiles, and discharge curves, which causes continuous cross-charging currents, BMS trips, and rapid cell degradation.</p>
+        </details>
+
+        <details class="group rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>What fuse and wire size do I need for a 12V 100Ah inverter?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2.5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Size your fuse at 125% of maximum continuous DC current and match the wire gauge to the current and cable length. For a 1,000W 12V inverter (~93A DC continuous), use a 125A ANL or MRBF terminal fuse and 2 AWG copper cable (or 1/0 AWG for longer runs) to keep voltage drop below 3%.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-4xl leading-relaxed">
+        <strong>Educational Disclaimer:</strong> Battery runtime estimates, Peukert derating, solar recharge numbers, and wire/fuse advisories are provided for educational planning and preliminary system sizing. Actual battery performance varies with ambient temperature, battery age, BMS continuous/surge current limits, inverter power factor, and cable length. Always verify ratings with your equipment datasheets and follow applicable NEC / ABYC electrical safety standards.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <a href="https://www.buymeacoffee.com/crushedcorsair" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-400 text-slate-950 hover:bg-amber-300 shadow-[2px_2px_0px_0px_#000000] dark:shadow-none transition-all whitespace-nowrap">
+          Buy Me a Coffee
+        </a>
+
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <a href="https://mohit-tools.com/" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">Home</a>
+          <a href="https://mohit-tools.com/privacy-policy.html" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">Privacy Policy</a>
+          <a href="https://mohit-tools.com/tools/off-grid-solar-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">Off-Grid Solar Calculator</a>
+          <a href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">AWG Wire Gauge Calculator</a>
+          <a href="https://mohit-tools.com/tools/ohms-law-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">Ohm's Law &amp; Power Calculator</a>
+          <a href="https://mohit-tools.com/tools/led-resistor-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">LED Resistor Calculator</a>
+          <a href="https://mohit-tools.com/tools/voltage-divider-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">Voltage Divider Calculator</a>
+          <a href="#guide-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">Sizing Guide</a>
+          <a href="#faq-section" class="hover:text-slate-950 dark:hover:text-amber-400 transition-colors">FAQs</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client-Side Pure Vanilla JS Application -->
+  <script>
+    (function () {
+      'use strict';
+
+      var CHEMISTRIES = {
+        lifepo4: { name: 'LiFePO4 (LFP)', defaultDod: 90, defaultK: 1.02, peukertDefault: false, recVoltage: 12.8 },
+        liion:   { name: 'Li-ion (NMC)', defaultDod: 80, defaultK: 1.05, peukertDefault: false, recVoltage: 14.8 },
+        agm:     { name: 'AGM / Gel', defaultDod: 50, defaultK: 1.15, peukertDefault: true, recVoltage: 12.0 },
+        flooded: { name: 'Flooded Lead-Acid', defaultDod: 50, defaultK: 1.25, peukertDefault: true, recVoltage: 12.0 }
+      };
+
+      var PRESETS = {
+        lifepo4_12v: {
+          label: '12.8V 100Ah LiFePO4',
+          mode: 'ah_v', chemistry: 'lifepo4', unitVoltage: 12.8, unitCapacity: 100, capacityUnit: 'Ah',
+          seriesCount: 1, parallelCount: 1, directWh: 1024, whUnit: 'Wh',
+          loadValue: 150, loadUnit: 'W', connectionType: 'ac', inverterEffPct: 90, idleWatts: 0,
+          dodPct: 90, peukertEnabled: false, peukertK: 1.02
+        },
+        agm_12v: {
+          label: '12V 100Ah AGM Lead-Acid',
+          mode: 'ah_v', chemistry: 'agm', unitVoltage: 12, unitCapacity: 100, capacityUnit: 'Ah',
+          seriesCount: 1, parallelCount: 1, directWh: 1024, whUnit: 'Wh',
+          loadValue: 150, loadUnit: 'W', connectionType: 'ac', inverterEffPct: 90, idleWatts: 0,
+          dodPct: 50, peukertEnabled: true, peukertK: 1.15
+        },
+        cabin_24v: {
+          label: '24V 200Ah Off-Grid Cabin',
+          mode: 'ah_v', chemistry: 'lifepo4', unitVoltage: 12.8, unitCapacity: 100, capacityUnit: 'Ah',
+          seriesCount: 2, parallelCount: 2, directWh: 5120, whUnit: 'Wh',
+          loadValue: 350, loadUnit: 'W', connectionType: 'ac', inverterEffPct: 92, idleWatts: 0,
+          dodPct: 90, peukertEnabled: false, peukertK: 1.02
+        },
+        home_48v: {
+          label: '48V 100Ah Home Solar',
+          mode: 'ah_v', chemistry: 'lifepo4', unitVoltage: 51.2, unitCapacity: 100, capacityUnit: 'Ah',
+          seriesCount: 1, parallelCount: 1, directWh: 5120, whUnit: 'Wh',
+          loadValue: 600, loadUnit: 'W', connectionType: 'ac', inverterEffPct: 93, idleWatts: 0,
+          dodPct: 90, peukertEnabled: false, peukertK: 1.02
+        },
+        station_1024: {
+          label: '1,024 Wh Power Station',
+          mode: 'wh', chemistry: 'lifepo4', unitVoltage: 12.8, unitCapacity: 100, capacityUnit: 'Ah',
+          seriesCount: 1, parallelCount: 1, directWh: 1024, whUnit: 'Wh',
+          loadValue: 200, loadUnit: 'W', connectionType: 'ac', inverterEffPct: 85, idleWatts: 0,
+          dodPct: 100, peukertEnabled: false, peukertK: 1.02
+        },
+        ups_9ah: {
+          label: '12V 9Ah Desktop UPS',
+          mode: 'ah_v', chemistry: 'agm', unitVoltage: 12, unitCapacity: 9, capacityUnit: 'Ah',
+          seriesCount: 1, parallelCount: 1, directWh: 108, whUnit: 'Wh',
+          loadValue: 120, loadUnit: 'W', connectionType: 'ac', inverterEffPct: 85, idleWatts: 0,
+          dodPct: 60, peukertEnabled: true, peukertK: 1.15
+        }
+      };
+
+      var STANDARD_FUSES = [10, 15, 20, 25, 30, 40, 50, 60, 75, 80, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500];
+
+      var state = Object.assign({}, PRESETS.lifepo4_12v, { activePreset: 'lifepo4_12v' });
+
+      var els = {
+        themeToggle: document.getElementById('theme-toggle'),
+        themeLabel: document.getElementById('theme-label'),
+        presetStatusBadge: document.getElementById('preset-status-badge'),
+        presetBtns: document.querySelectorAll('.preset-btn'),
+        modeBtns: document.querySelectorAll('.mode-btn'),
+        chemBtns: document.querySelectorAll('.chem-btn'),
+        chemistryHint: document.getElementById('chemistry-hint'),
+        bankAhSection: document.getElementById('bank-ah-section'),
+        bankWhSection: document.getElementById('bank-wh-section'),
+        bankSummaryBadge: document.getElementById('bank-summary-badge'),
+        whSummaryBadge: document.getElementById('wh-summary-badge'),
+        unitVoltage: document.getElementById('unit-voltage'),
+        unitCapacity: document.getElementById('unit-capacity'),
+        capacityUnit: document.getElementById('capacity-unit'),
+        seriesCount: document.getElementById('series-count'),
+        parallelCount: document.getElementById('parallel-count'),
+        directWh: document.getElementById('direct-wh'),
+        whUnit: document.getElementById('wh-unit'),
+        whRefVoltage: document.getElementById('wh-ref-voltage'),
+        loadValue: document.getElementById('load-value'),
+        loadUnit: document.getElementById('load-unit'),
+        connBtns: document.querySelectorAll('.conn-btn'),
+        inverterControls: document.getElementById('inverter-controls'),
+        dcLockedNotice: document.getElementById('dc-locked-notice'),
+        inverterEffRange: document.getElementById('inverter-eff-range'),
+        inverterEffNum: document.getElementById('inverter-eff-num'),
+        effDisplay: document.getElementById('eff-display'),
+        idleWatts: document.getElementById('idle-watts'),
+        dodRange: document.getElementById('dod-range'),
+        dodNum: document.getElementById('dod-num'),
+        dodDisplay: document.getElementById('dod-display'),
+        peukertEnabled: document.getElementById('peukert-enabled'),
+        peukertK: document.getElementById('peukert-k'),
+        copyUrlBtn: document.getElementById('copy-url-btn'),
+        copyResultsBtn: document.getElementById('copy-results-btn'),
+        downloadSvgBtn: document.getElementById('download-svg-btn'),
+        resetBtn: document.getElementById('reset-btn'),
+        resRuntimeMain: document.getElementById('res-runtime-main'),
+        resRuntimeDecimal: document.getElementById('res-runtime-decimal'),
+        resRuntimeDays: document.getElementById('res-runtime-days'),
+        resCrateBadge: document.getElementById('res-crate-badge'),
+        resBankSummary: document.getElementById('res-bank-summary'),
+        statNominalWh: document.getElementById('stat-nominal-wh'),
+        statNominalKwh: document.getElementById('stat-nominal-kwh'),
+        statUsableWh: document.getElementById('stat-usable-wh'),
+        statUsableSub: document.getElementById('stat-usable-sub'),
+        statDcAmps: document.getElementById('stat-dc-amps'),
+        statDcWatts: document.getElementById('stat-dc-watts'),
+        statCrate: document.getElementById('stat-crate'),
+        statCrateSub: document.getElementById('stat-crate-sub'),
+        insNomAh: document.getElementById('ins-nom-ah'),
+        insEffAh: document.getElementById('ins-eff-ah'),
+        insUsableAh: document.getElementById('ins-usable-ah'),
+        insEquivVolts: document.getElementById('ins-equiv-volts'),
+        insLossReserve: document.getElementById('ins-loss-reserve'),
+        insLossPeukert: document.getElementById('ins-loss-peukert'),
+        insLossInv: document.getElementById('ins-loss-inv'),
+        insDeliveredWh: document.getElementById('ins-delivered-wh'),
+        insSolarMin: document.getElementById('ins-solar-min'),
+        insSolarKit: document.getElementById('ins-solar-kit'),
+        insSolarReplace: document.getElementById('ins-solar-replace'),
+        insWireAmps: document.getElementById('ins-wire-amps'),
+        insWireFuse: document.getElementById('ins-wire-fuse'),
+        insWireAwg: document.getElementById('ins-wire-awg'),
+        dischargeSvg: document.getElementById('discharge-svg'),
+        compareSubtitle: document.getElementById('compare-subtitle'),
+        compareBody: document.getElementById('chemistry-compare-body')
+      };
+
+      function fmtNum(val, decimals) {
+        if (!Number.isFinite(val)) return '0';
+        return val.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function recommendFuse(dcCurrent) {
+        var minFuse = Math.max(0, dcCurrent) * 1.25;
+        for (var i = 0; i < STANDARD_FUSES.length; i++) {
+          if (STANDARD_FUSES[i] >= minFuse) return STANDARD_FUSES[i];
+        }
+        return Math.ceil(minFuse / 50) * 50;
+      }
+
+      function recommendAwg(dcCurrent) {
+        if (dcCurrent <= 15) return '14 AWG';
+        if (dcCurrent <= 20) return '12 AWG';
+        if (dcCurrent <= 30) return '10 AWG';
+        if (dcCurrent <= 45) return '8 AWG';
+        if (dcCurrent <= 65) return '6 AWG';
+        if (dcCurrent <= 95) return '4 AWG';
+        if (dcCurrent <= 130) return '2 AWG';
+        if (dcCurrent <= 175) return '1/0 AWG';
+        if (dcCurrent <= 230) return '2/0 AWG';
+        return '4/0 AWG (or dual runs)';
+      }
+
+      function suggestSolarKit(minWatts) {
+        if (minWatts <= 100) return '100 W panel';
+        if (minWatts <= 200) return '200 W panel';
+        if (minWatts <= 300) return '300 W (or 2×200W)';
+        if (minWatts <= 400) return '400 W (2×200W)';
+        var panels400 = Math.ceil(minWatts / 400);
+        return (panels400 * 400).toLocaleString('en-US') + ' W (' + panels400 + '×400W)';
+      }
+
+      function formatDuration(hours) {
+        if (!Number.isFinite(hours) || hours <= 0) {
+          return { main: '0 min', decimal: '0.00 hrs', days: null };
+        }
+        var totalMinutes = Math.round(hours * 60);
+        var h = Math.floor(totalMinutes / 60);
+        var m = totalMinutes % 60;
+        var main = '';
+        if (h === 0) main = m + ' min';
+        else if (m === 0) main = h + ' h';
+        else main = h + ' h ' + m + ' min';
+        var days = hours >= 24 ? (hours / 24).toFixed(2) + ' days' : null;
+        return { main: main, decimal: hours.toFixed(2) + ' hrs', days: days };
+      }
+
+      function computeBattery(input) {
+        var unitV = Math.max(0.1, Number(input.unitVoltage) || 12.8);
+        var series = Math.max(1, Math.min(8, Math.round(Number(input.seriesCount) || 1)));
+        var parallel = Math.max(1, Math.min(8, Math.round(Number(input.parallelCount) || 1)));
+
+        var bankVoltage, bankAh, nominalWh;
+        if (input.mode === 'wh') {
+          bankVoltage = unitV;
+          var rawWh = Math.max(0, Number(input.directWh) || 0);
+          nominalWh = input.whUnit === 'kWh' ? rawWh * 1000 : rawWh;
+          bankAh = bankVoltage > 0 ? nominalWh / bankVoltage : 0;
+        } else {
+          var rawCap = Math.max(0, Number(input.unitCapacity) || 0);
+          var unitAh = input.capacityUnit === 'mAh' ? rawCap / 1000 : rawCap;
+          bankVoltage = unitV * series;
+          bankAh = unitAh * parallel;
+          nominalWh = bankVoltage * bankAh;
+        }
+
+        var rawLoad = Math.max(0, Number(input.loadValue) || 0);
+        var loadWatts = rawLoad;
+        if (input.loadUnit === 'kW') loadWatts = rawLoad * 1000;
+        else if (input.loadUnit === 'A') loadWatts = rawLoad * bankVoltage;
+
+        var effPct = Math.max(1, Math.min(100, Number(input.inverterEffPct) || 90));
+        var effectiveEff = input.connectionType === 'dc' ? 1.0 : effPct / 100;
+        var effectiveIdleWatts = input.connectionType === 'dc' ? 0 : Math.max(0, Number(input.idleWatts) || 0);
+
+        var dcPowerDraw = loadWatts / effectiveEff + effectiveIdleWatts;
+        var dcCurrent = bankVoltage > 0 ? dcPowerDraw / bankVoltage : 0;
+        var cRate = bankAh > 0 ? dcCurrent / bankAh : 0;
+
+        var ratedC20Current = bankAh / 20;
+        var k = Math.max(1.0, Math.min(1.5, Number(input.peukertK) || 1.0));
+        var effectiveAh = bankAh;
+        if (input.peukertEnabled && k > 1 && dcCurrent > ratedC20Current && ratedC20Current > 0) {
+          effectiveAh = bankAh * Math.pow(ratedC20Current / dcCurrent, k - 1);
+        }
+
+        var dod = Math.max(1, Math.min(100, Number(input.dodPct) || 90)) / 100;
+        var usableAh = effectiveAh * dod;
+        var usableWh = usableAh * bankVoltage;
+
+        var runtimeHours = dcPowerDraw > 0 ? usableWh / dcPowerDraw : 0;
+        var deliveredWh = loadWatts * runtimeHours;
+        var reserveWh = nominalWh * (1 - dod);
+        var peukertLossWh = Math.max(0, (bankAh - effectiveAh) * dod * bankVoltage);
+        var inverterLossWh = Math.max(0, loadWatts * (1 / effectiveEff - 1) * runtimeHours);
+        var idleLossWh = Math.max(0, effectiveIdleWatts * runtimeHours);
+        var totalLossesWh = peukertLossWh + inverterLossWh + idleLossWh;
+
+        return {
+          bankVoltage: bankVoltage,
+          bankAh: bankAh,
+          nominalWh: nominalWh,
+          loadWatts: loadWatts,
+          effectiveEff: effectiveEff,
+          effectiveIdleWatts: effectiveIdleWatts,
+          dcPowerDraw: dcPowerDraw,
+          dcCurrent: dcCurrent,
+          cRate: cRate,
+          effectiveAh: effectiveAh,
+          usableAh: usableAh,
+          usableWh: usableWh,
+          deliveredWh: deliveredWh,
+          reserveWh: reserveWh,
+          peukertLossWh: peukertLossWh,
+          inverterLossWh: inverterLossWh,
+          idleLossWh: idleLossWh,
+          totalLossesWh: totalLossesWh,
+          runtimeHours: runtimeHours,
+          solarMinWatts: usableWh / (5 * 0.85),
+          recommendedFuseA: recommendFuse(dcCurrent),
+          recommendedAwg: recommendAwg(dcCurrent)
+        };
+      }
+
+      function computeScalingRuntime(input, scaleFactor) {
+        var scaled = Object.assign({}, input);
+        scaled.loadValue = Math.max(0.1, Number(input.loadValue) * scaleFactor);
+        return computeBattery(scaled);
+      }
+
+      function renderSvg(res) {
+        var isDark = document.documentElement.classList.contains('dark');
+        var bg = isDark ? '#0f172a' : '#ffffff';
+        var panelBg = isDark ? '#1e293b' : '#f8fafc';
+        var textMain = isDark ? '#f8fafc' : '#0f172a';
+        var textMuted = isDark ? '#94a3b8' : '#475569';
+        var gridStroke = isDark ? '#334155' : '#cbd5e1';
+        var strokeBox = isDark ? '#475569' : '#0f172a';
+
+        var totalNom = Math.max(1, res.nominalWh);
+        var delivPct = Math.max(0, Math.min(100, (res.deliveredWh / totalNom) * 100));
+        var lossPct = Math.max(0, Math.min(100 - delivPct, (res.totalLossesWh / totalNom) * 100));
+        var resPct = Math.max(0, 100 - delivPct - lossPct);
+
+        var barX = 28;
+        var barY = 46;
+        var barW = 704;
+        var barH = 34;
+
+        var wDeliv = (delivPct / 100) * barW;
+        var wLoss = (lossPct / 100) * barW;
+        var wRes = Math.max(0, barW - wDeliv - wLoss);
+
+        // Runtime scaling points: 0.5x, 1.0x, 1.5x, 2.0x
+        var scales = [0.5, 1.0, 1.5, 2.0];
+        var points = scales.map(function (sf) {
+          var r = computeScalingRuntime(state, sf);
+          return {
+            scale: sf,
+            watts: r.loadWatts,
+            hours: r.runtimeHours
+          };
+        });
+
+        var maxHours = Math.max(1, points[0].hours * 1.25);
+        var chartX = 60;
+        var chartY = 158;
+        var chartW = 672;
+        var chartH = 122;
+        var plotX = chartX + 46;
+        var plotW = chartW - 84;
+
+        var coords = points.map(function (pt, idx) {
+          var x = plotX + (idx / (points.length - 1)) * plotW;
+          var y = chartY + chartH - (pt.hours / maxHours) * chartH;
+          return { x: x, y: y, pt: pt };
+        });
+
+        var pathD = coords.map(function (c, i) {
+          return (i === 0 ? 'M ' : 'L ') + c.x.toFixed(1) + ' ' + c.y.toFixed(1);
+        }).join(' ');
+
+        var areaD = pathD + ' L ' + coords[coords.length - 1].x.toFixed(1) + ' ' + (chartY + chartH) + ' L ' + coords[0].x.toFixed(1) + ' ' + (chartY + chartH) + ' Z';
+
+        var gridLines = '';
+        for (var g = 0; g <= 4; g++) {
+          var gy = chartY + (g / 4) * chartH;
+          var hVal = maxHours * (1 - g / 4);
+          gridLines += '<line x1="' + chartX + '" y1="' + gy.toFixed(1) + '" x2="' + (chartX + chartW) + '" y2="' + gy.toFixed(1) + '" stroke="' + gridStroke + '" stroke-dasharray="3 3" stroke-width="1" />';
+          gridLines += '<text x="' + (chartX - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" fill="' + textMuted + '" font-family="JetBrains Mono, monospace" font-size="10">' + hVal.toFixed(1) + 'h</text>';
+        }
+
+        var markers = coords.map(function (c, idx) {
+          var isActive = idx === 1;
+          var dur = formatDuration(c.pt.hours).main;
+          var fillCol = isActive ? '#fbbf24' : '#10b981';
+          var rad = isActive ? 6.5 : 4.5;
+          var labelY = Math.max(chartY + 14, c.y - 12);
+          return '' +
+            '<line x1="' + c.x.toFixed(1) + '" y1="' + chartY + '" x2="' + c.x.toFixed(1) + '" y2="' + (chartY + chartH) + '" stroke="' + (isActive ? '#f59e0b' : gridStroke) + '" stroke-width="' + (isActive ? '1.5' : '1') + '" stroke-dasharray="' + (isActive ? '4 2' : '2 3') + '" />' +
+            '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + rad + '" fill="' + fillCol + '" stroke="' + strokeBox + '" stroke-width="2" />' +
+            '<text x="' + c.x.toFixed(1) + '" y="' + labelY.toFixed(1) + '" text-anchor="middle" fill="' + textMain + '" font-family="JetBrains Mono, monospace" font-weight="' + (isActive ? '700' : '600') + '" font-size="11">' + dur + '</text>' +
+            '<text x="' + c.x.toFixed(1) + '" y="' + (chartY + chartH + 16) + '" text-anchor="middle" fill="' + (isActive ? textMain : textMuted) + '" font-family="JetBrains Mono, monospace" font-weight="' + (isActive ? '700' : '500') + '" font-size="10.5">' + c.pt.scale + '× (' + Math.round(c.pt.watts) + 'W)</text>';
+        }).join('');
+
+        var svgHtml = '' +
+          '<rect x="0" y="0" width="760" height="320" rx="10" fill="' + bg + '" />' +
+          '<text x="28" y="26" fill="' + textMain + '" font-family="Inter, sans-serif" font-weight="800" font-size="12.5">BATTERY ENERGY BUDGET (' + fmtNum(res.nominalWh, 0) + ' Wh NOMINAL)</text>' +
+          '<rect x="' + barX + '" y="' + barY + '" width="' + barW + '" height="' + barH + '" rx="6" fill="' + panelBg + '" stroke="' + strokeBox + '" stroke-width="1.5" />' +
+          (wDeliv > 0 ? '<rect x="' + barX + '" y="' + barY + '" width="' + wDeliv.toFixed(1) + '" height="' + barH + '" fill="#10b981" />' : '') +
+          (wLoss > 0 ? '<rect x="' + (barX + wDeliv).toFixed(1) + '" y="' + barY + '" width="' + wLoss.toFixed(1) + '" height="' + barH + '" fill="#f59e0b" />' : '') +
+          (wRes > 0 ? '<rect x="' + (barX + wDeliv + wLoss).toFixed(1) + '" y="' + barY + '" width="' + wRes.toFixed(1) + '" height="' + barH + '" fill="#64748b" />' : '') +
+          '<rect x="' + barX + '" y="' + barY + '" width="' + barW + '" height="' + barH + '" rx="6" fill="none" stroke="' + strokeBox + '" stroke-width="1.5" />' +
+
+          // Legend row
+          '<rect x="28" y="92" width="11" height="11" rx="2" fill="#10b981" />' +
+          '<text x="44" y="101.5" fill="' + textMain + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Delivered Load: ' + fmtNum(res.deliveredWh, 0) + ' Wh (' + delivPct.toFixed(1) + '%)</text>' +
+          '<rect x="280" y="92" width="11" height="11" rx="2" fill="#f59e0b" />' +
+          '<text x="296" y="101.5" fill="' + textMain + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Inv &amp; Peukert Loss: ' + fmtNum(res.totalLossesWh, 0) + ' Wh (' + lossPct.toFixed(1) + '%)</text>' +
+          '<rect x="546" y="92" width="11" height="11" rx="2" fill="#64748b" />' +
+          '<text x="562" y="101.5" fill="' + textMain + '" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Reserve: ' + fmtNum(res.reserveWh, 0) + ' Wh (' + resPct.toFixed(1) + '%)</text>' +
+
+          // Curve section header
+          '<text x="28" y="134" fill="' + textMain + '" font-family="Inter, sans-serif" font-weight="800" font-size="12.5">RUNTIME VS. LOAD SCALING CURVE (0.5× TO 2.0× ACTIVE LOAD)</text>' +
+          gridLines +
+          '<path d="' + areaD + '" fill="#fbbf24" fill-opacity="0.16" />' +
+          '<path d="' + pathD + '" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />' +
+          markers;
+
+        els.dischargeSvg.innerHTML = svgHtml;
+      }
+
+      function renderCompareTable() {
+        var order = ['lifepo4', 'liion', 'agm', 'flooded'];
+        var rowsHtml = '';
+        order.forEach(function (chemKey) {
+          var meta = CHEMISTRIES[chemKey];
+          var simInput = Object.assign({}, state, {
+            chemistry: chemKey,
+            dodPct: meta.defaultDod,
+            peukertK: meta.defaultK,
+            peukertEnabled: meta.peukertDefault
+          });
+          var res = computeBattery(simInput);
+          var dur = formatDuration(res.runtimeHours);
+          var isActive = state.chemistry === chemKey;
+          var trClass = isActive
+            ? 'bg-amber-100/90 dark:bg-amber-400/15 font-bold text-slate-950 dark:text-amber-200'
+            : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300';
+          var badge = isActive
+            ? ' <span class="ml-1.5 inline-block px-1.5 py-0.5 text-[10px] font-sans font-extrabold rounded bg-amber-400 text-slate-950 border border-black dark:border-amber-300">Active</span>'
+            : '';
+
+          rowsHtml += '' +
+            '<tr class="' + trClass + '">' +
+            '<td class="py-2.5 px-3 font-sans font-bold">' + meta.name + badge + '</td>' +
+            '<td class="py-2.5 px-3">' + meta.defaultDod + '%</td>' +
+            '<td class="py-2.5 px-3">' + (meta.peukertDefault ? meta.defaultK.toFixed(2) : meta.defaultK.toFixed(2) + ' (flat)') + '</td>' +
+            '<td class="py-2.5 px-3">' + fmtNum(res.effectiveAh, 1) + ' Ah</td>' +
+            '<td class="py-2.5 px-3">' + fmtNum(res.usableWh, 0) + ' Wh</td>' +
+            '<td class="py-2.5 px-3">' + fmtNum(res.deliveredWh, 0) + ' Wh</td>' +
+            '<td class="py-2.5 px-3 font-extrabold text-slate-950 dark:text-white">' + dur.main + '</td>' +
+            '</tr>';
+        });
+        els.compareBody.innerHTML = rowsHtml;
+      }
+
+      function syncInputsFromState() {
+        var isWh = state.mode === 'wh';
+        els.bankAhSection.classList.toggle('hidden', isWh);
+        els.bankWhSection.classList.toggle('hidden', !isWh);
+
+        els.modeBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-mode') === state.mode;
+          if (active) {
+            btn.className = 'mode-btn py-2 px-3 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all whitespace-nowrap';
+          } else {
+            btn.className = 'mode-btn py-2 px-3 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-amber-400 transition-all whitespace-nowrap';
+          }
+        });
+
+        els.chemBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-chem') === state.chemistry;
+          if (active) {
+            btn.className = 'chem-btn py-2 px-2.5 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-300 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all text-left';
+          } else {
+            btn.className = 'chem-btn py-2 px-2.5 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-400 transition-all text-left';
+          }
+        });
+
+        els.presetBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-preset') === state.activePreset;
+          if (active) {
+            btn.className = 'preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none';
+          } else {
+            btn.className = 'preset-btn text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all border border-slate-300 bg-slate-50 text-slate-800 hover:border-black dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-amber-400';
+          }
+        });
+
+        var isDc = state.connectionType === 'dc';
+        els.inverterControls.classList.toggle('hidden', isDc);
+        els.dcLockedNotice.classList.toggle('hidden', !isDc);
+        els.connBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-conn') === state.connectionType;
+          if (active) {
+            btn.className = 'conn-btn py-2 px-3 rounded-lg text-xs font-extrabold border-2 border-black bg-amber-300 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all whitespace-nowrap';
+          } else {
+            btn.className = 'conn-btn py-2 px-3 rounded-lg text-xs font-bold border border-slate-300 bg-slate-50 text-slate-700 hover:border-black dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-amber-400 transition-all whitespace-nowrap';
+          }
+        });
+
+        els.unitVoltage.value = state.unitVoltage;
+        els.whRefVoltage.value = state.unitVoltage;
+        els.unitCapacity.value = state.unitCapacity;
+        els.capacityUnit.value = state.capacityUnit;
+        els.seriesCount.value = state.seriesCount;
+        els.parallelCount.value = state.parallelCount;
+        els.directWh.value = state.directWh;
+        els.whUnit.value = state.whUnit;
+        els.loadValue.value = state.loadValue;
+        els.loadUnit.value = state.loadUnit;
+        els.inverterEffRange.value = state.inverterEffPct;
+        els.inverterEffNum.value = state.inverterEffPct;
+        els.effDisplay.textContent = state.inverterEffPct;
+        els.idleWatts.value = state.idleWatts;
+        els.dodRange.value = state.dodPct;
+        els.dodNum.value = state.dodPct;
+        els.dodDisplay.textContent = state.dodPct;
+        els.peukertEnabled.checked = state.peukertEnabled;
+        els.peukertK.value = state.peukertK;
+
+        var chemMeta = CHEMISTRIES[state.chemistry] || CHEMISTRIES.lifepo4;
+        els.chemistryHint.textContent = 'Default: ' + chemMeta.defaultDod + '% DoD · k=' + chemMeta.defaultK.toFixed(2);
+
+        if (state.activePreset && PRESETS[state.activePreset]) {
+          els.presetStatusBadge.textContent = 'Active: ' + PRESETS[state.activePreset].label;
+        } else {
+          els.presetStatusBadge.textContent = 'Custom Configuration';
+        }
+      }
+
+      function updateDashboard() {
+        syncInputsFromState();
+        var res = computeBattery(state);
+        var dur = formatDuration(res.runtimeHours);
+        var chemMeta = CHEMISTRIES[state.chemistry] || CHEMISTRIES.lifepo4;
+
+        els.bankSummaryBadge.textContent = state.seriesCount + 'S × ' + state.parallelCount + 'P = ' + fmtNum(res.bankVoltage, 1) + 'V · ' + fmtNum(res.bankAh, 1) + 'Ah · ' + fmtNum(res.nominalWh, 0) + ' Wh';
+        els.whSummaryBadge.textContent = fmtNum(res.nominalWh, 0) + ' Wh · ' + fmtNum(res.bankAh, 1) + ' Ah @ ' + fmtNum(res.bankVoltage, 1) + 'V';
+
+        els.resRuntimeMain.textContent = dur.main;
+        els.resRuntimeDecimal.textContent = dur.decimal;
+        if (dur.days) {
+          els.resRuntimeDays.textContent = dur.days;
+          els.resRuntimeDays.classList.remove('hidden');
+        } else {
+          els.resRuntimeDays.classList.add('hidden');
+        }
+
+        els.resBankSummary.textContent = fmtNum(res.bankVoltage, 1) + ' V · ' + fmtNum(res.bankAh, 1) + ' Ah · ' + chemMeta.name;
+
+        var cRateText = 'Gentle Load · Healthy C-Rate';
+        var cRateClasses = 'inline-flex items-center px-2.5 py-1 rounded-md text-xs font-extrabold border-2 border-black bg-emerald-300 text-slate-950 dark:bg-emerald-950/60 dark:border-emerald-700 dark:text-emerald-300';
+        if (res.cRate > 1.0) {
+          cRateText = 'Extreme Load (>1.0C) · Heavy Stress';
+          cRateClasses = 'inline-flex items-center px-2.5 py-1 rounded-md text-xs font-extrabold border-2 border-black bg-rose-300 text-slate-950 dark:bg-rose-950/60 dark:border-rose-700 dark:text-rose-300';
+        } else if (res.cRate > 0.5) {
+          cRateText = 'Heavy Load (0.5C–1.0C)';
+          cRateClasses = 'inline-flex items-center px-2.5 py-1 rounded-md text-xs font-extrabold border-2 border-black bg-amber-300 text-slate-950 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300';
+        } else if (res.cRate > 0.2) {
+          cRateText = 'Moderate Load (0.2C–0.5C)';
+        }
+        els.resCrateBadge.textContent = cRateText;
+        els.resCrateBadge.className = cRateClasses;
+
+        els.statNominalWh.textContent = fmtNum(res.nominalWh, 0) + ' Wh';
+        els.statNominalKwh.textContent = (res.nominalWh / 1000).toFixed(2) + ' kWh';
+        els.statUsableWh.textContent = fmtNum(res.usableWh, 0) + ' Wh';
+        els.statUsableSub.textContent = state.dodPct + '% DoD DC';
+        els.statDcAmps.textContent = fmtNum(res.dcCurrent, 2) + ' A';
+        els.statDcWatts.textContent = fmtNum(res.dcPowerDraw, 1) + ' W DC';
+        els.statCrate.textContent = res.cRate.toFixed(2) + ' C';
+        els.statCrateSub.textContent = res.cRate > 0 ? 'C/' + (1 / res.cRate).toFixed(1) + ' rate' : 'No load';
+
+        els.insNomAh.textContent = fmtNum(res.bankAh, 1) + ' Ah';
+        els.insEffAh.textContent = fmtNum(res.effectiveAh, 1) + ' Ah';
+        els.insUsableAh.textContent = fmtNum(res.usableAh, 1) + ' Ah';
+        els.insEquivVolts.textContent = fmtNum(res.nominalWh / 12, 1) + ' Ah @ 12V · ' + fmtNum(res.nominalWh / 24, 1) + ' Ah @ 24V · ' + fmtNum(res.nominalWh / 48, 1) + ' Ah @ 48V';
+
+        els.insLossReserve.textContent = fmtNum(res.reserveWh, 0) + ' Wh';
+        els.insLossPeukert.textContent = fmtNum(res.peukertLossWh, 0) + ' Wh';
+        els.insLossInv.textContent = fmtNum(res.inverterLossWh + res.idleLossWh, 0) + ' Wh';
+        els.insDeliveredWh.textContent = fmtNum(res.deliveredWh, 0) + ' Wh';
+
+        els.insSolarMin.textContent = fmtNum(Math.ceil(res.solarMinWatts), 0) + ' W';
+        els.insSolarKit.textContent = suggestSolarKit(Math.ceil(res.solarMinWatts));
+        els.insSolarReplace.textContent = fmtNum(res.usableWh, 0) + ' Wh';
+
+        els.insWireAmps.textContent = fmtNum(res.dcCurrent, 1) + ' A';
+        els.insWireFuse.textContent = res.recommendedFuseA + ' A';
+        els.insWireAwg.textContent = res.recommendedAwg;
+
+        els.compareSubtitle.textContent = fmtNum(res.bankVoltage, 1) + 'V · ' + fmtNum(res.bankAh, 1) + 'Ah · ' + fmtNum(res.loadWatts, 0) + 'W Load';
+
+        renderSvg(res);
+        renderCompareTable();
+      }
+
+      function markCustom() {
+        state.activePreset = null;
+      }
+
+      // Event Listeners: Presets
+      els.presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-preset');
+          if (PRESETS[key]) {
+            state = Object.assign({}, PRESETS[key], { activePreset: key });
+            updateDashboard();
+          }
+        });
+      });
+
+      // Mode Toggle
+      els.modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.mode = btn.getAttribute('data-mode');
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      // Chemistry Selector
+      els.chemBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-chem');
+          var meta = CHEMISTRIES[key];
+          if (meta) {
+            state.chemistry = key;
+            state.dodPct = meta.defaultDod;
+            state.peukertK = meta.defaultK;
+            state.peukertEnabled = meta.peukertDefault;
+            markCustom();
+            updateDashboard();
+          }
+        });
+      });
+
+      // Bank inputs
+      els.unitVoltage.addEventListener('input', function () {
+        state.unitVoltage = parseFloat(els.unitVoltage.value) || 0;
+        markCustom();
+        updateDashboard();
+      });
+      els.whRefVoltage.addEventListener('input', function () {
+        state.unitVoltage = parseFloat(els.whRefVoltage.value) || 0;
+        markCustom();
+        updateDashboard();
+      });
+      document.querySelectorAll('.volt-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.unitVoltage = parseFloat(btn.getAttribute('data-volt'));
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      els.unitCapacity.addEventListener('input', function () {
+        state.unitCapacity = parseFloat(els.unitCapacity.value) || 0;
+        markCustom();
+        updateDashboard();
+      });
+      els.capacityUnit.addEventListener('change', function () {
+        state.capacityUnit = els.capacityUnit.value;
+        markCustom();
+        updateDashboard();
+      });
+      document.querySelectorAll('.cap-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.capacityUnit = 'Ah';
+          state.unitCapacity = parseFloat(btn.getAttribute('data-cap'));
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      els.seriesCount.addEventListener('change', function () {
+        state.seriesCount = parseInt(els.seriesCount.value, 10) || 1;
+        markCustom();
+        updateDashboard();
+      });
+      els.parallelCount.addEventListener('change', function () {
+        state.parallelCount = parseInt(els.parallelCount.value, 10) || 1;
+        markCustom();
+        updateDashboard();
+      });
+
+      els.directWh.addEventListener('input', function () {
+        state.directWh = parseFloat(els.directWh.value) || 0;
+        markCustom();
+        updateDashboard();
+      });
+      els.whUnit.addEventListener('change', function () {
+        state.whUnit = els.whUnit.value;
+        markCustom();
+        updateDashboard();
+      });
+      document.querySelectorAll('.wh-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.whUnit = 'Wh';
+          state.directWh = parseFloat(btn.getAttribute('data-wh'));
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      // Load inputs
+      els.loadValue.addEventListener('input', function () {
+        state.loadValue = parseFloat(els.loadValue.value) || 0;
+        markCustom();
+        updateDashboard();
+      });
+      els.loadUnit.addEventListener('change', function () {
+        state.loadUnit = els.loadUnit.value;
+        markCustom();
+        updateDashboard();
+      });
+      document.querySelectorAll('.load-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.loadUnit = 'W';
+          state.loadValue = parseFloat(btn.getAttribute('data-load'));
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      // Connection type
+      els.connBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.connectionType = btn.getAttribute('data-conn');
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      // Inverter eff & idle
+      els.inverterEffRange.addEventListener('input', function () {
+        state.inverterEffPct = parseInt(els.inverterEffRange.value, 10) || 90;
+        markCustom();
+        updateDashboard();
+      });
+      els.inverterEffNum.addEventListener('input', function () {
+        state.inverterEffPct = parseInt(els.inverterEffNum.value, 10) || 90;
+        markCustom();
+        updateDashboard();
+      });
+      els.idleWatts.addEventListener('input', function () {
+        state.idleWatts = parseFloat(els.idleWatts.value) || 0;
+        markCustom();
+        updateDashboard();
+      });
+      document.querySelectorAll('.idle-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.idleWatts = parseFloat(btn.getAttribute('data-idle'));
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      // DoD
+      els.dodRange.addEventListener('input', function () {
+        state.dodPct = parseInt(els.dodRange.value, 10) || 90;
+        markCustom();
+        updateDashboard();
+      });
+      els.dodNum.addEventListener('input', function () {
+        state.dodPct = parseInt(els.dodNum.value, 10) || 90;
+        markCustom();
+        updateDashboard();
+      });
+      document.querySelectorAll('.dod-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.dodPct = parseInt(btn.getAttribute('data-dod'), 10);
+          markCustom();
+          updateDashboard();
+        });
+      });
+
+      // Peukert
+      els.peukertEnabled.addEventListener('change', function () {
+        state.peukertEnabled = els.peukertEnabled.checked;
+        markCustom();
+        updateDashboard();
+      });
+      els.peukertK.addEventListener('input', function () {
+        state.peukertK = parseFloat(els.peukertK.value) || 1.0;
+        markCustom();
+        updateDashboard();
+      });
+
+      // Toolbar Actions
+      function flashButtonText(btn, msg) {
+        var orig = btn.textContent;
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+
+      els.copyUrlBtn.addEventListener('click', function () {
+        var params = new URLSearchParams({
+          m: state.mode,
+          c: state.chemistry,
+          v: String(state.unitVoltage),
+          cap: String(state.unitCapacity),
+          cu: state.capacityUnit,
+          s: String(state.seriesCount),
+          p: String(state.parallelCount),
+          wh: String(state.directWh),
+          wu: state.whUnit,
+          l: String(state.loadValue),
+          lu: state.loadUnit,
+          ct: state.connectionType,
+          eff: String(state.inverterEffPct),
+          idle: String(state.idleWatts),
+          dod: String(state.dodPct),
+          pk: state.peukertEnabled ? '1' : '0',
+          k: String(state.peukertK)
+        });
+        var shareUrl = window.location.origin + window.location.pathname + '?' + params.toString();
+        try {
+          window.history.replaceState(null, '', '?' + params.toString());
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            flashButtonText(els.copyUrlBtn, 'URL Copied!');
+          }).catch(function () {
+            flashButtonText(els.copyUrlBtn, 'URL Updated!');
+          });
+        } else {
+          flashButtonText(els.copyUrlBtn, 'URL Updated!');
+        }
+      });
+
+      els.copyResultsBtn.addEventListener('click', function () {
+        var res = computeBattery(state);
+        var dur = formatDuration(res.runtimeHours);
+        var summary = [
+          'Battery Runtime & Ah-to-Wh Calculation (mohit-tools.com)',
+          'Bank: ' + fmtNum(res.bankVoltage, 1) + 'V · ' + fmtNum(res.bankAh, 1) + 'Ah (' + fmtNum(res.nominalWh, 0) + ' Wh nominal)',
+          'Chemistry: ' + (CHEMISTRIES[state.chemistry] ? CHEMISTRIES[state.chemistry].name : state.chemistry) + ' | DoD: ' + state.dodPct + '%',
+          'Usable Energy: ' + fmtNum(res.usableWh, 0) + ' Wh | Delivered Load Energy: ' + fmtNum(res.deliveredWh, 0) + ' Wh',
+          'Load: ' + fmtNum(res.loadWatts, 0) + 'W (' + (state.connectionType === 'dc' ? 'Direct DC' : 'AC Inverter @ ' + state.inverterEffPct + '% + ' + state.idleWatts + 'W idle') + ')',
+          'Battery DC Draw: ' + fmtNum(res.dcCurrent, 2) + 'A (' + fmtNum(res.dcPowerDraw, 1) + 'W) | C-Rate: ' + res.cRate.toFixed(2) + 'C',
+          'Estimated Runtime: ' + dur.main + ' (' + dur.decimal + ')',
+          'Min Solar Array (5 sun hrs): ' + Math.ceil(res.solarMinWatts) + 'W | Cable/Fuse: ' + res.recommendedAwg + ' + ' + res.recommendedFuseA + 'A fuse'
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(function () {
+            flashButtonText(els.copyResultsBtn, 'Copied!');
+          }).catch(function () {
+            flashButtonText(els.copyResultsBtn, 'Copied!');
+          });
+        }
+      });
+
+      els.downloadSvgBtn.addEventListener('click', function () {
+        var svgContent = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">' +
+          els.dischargeSvg.innerHTML +
+          '</svg>';
+        var blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'battery-runtime-timeline.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      els.resetBtn.addEventListener('click', function () {
+        state = Object.assign({}, PRESETS.lifepo4_12v, { activePreset: 'lifepo4_12v' });
+        try {
+          if (window.location.search) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        } catch (e) {}
+        updateDashboard();
+      });
+
+      // Theme Toggle
+      function updateThemeButtonLabel() {
+        var isDark = document.documentElement.classList.contains('dark');
+        els.themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      }
+      els.themeToggle.addEventListener('click', function () {
+        var html = document.documentElement;
+        var nextDark = !html.classList.contains('dark');
+        html.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+        updateThemeButtonLabel();
+        updateDashboard();
+      });
+
+      // Hydrate from URL Query Params if present
+      function hydrateFromQuery() {
+        var qs = new URLSearchParams(window.location.search);
+        if (!qs.has('v') && !qs.has('wh') && !qs.has('l')) return;
+        state.activePreset = null;
+        if (qs.get('m') === 'wh' || qs.get('m') === 'ah_v') state.mode = qs.get('m');
+        if (CHEMISTRIES[qs.get('c')]) state.chemistry = qs.get('c');
+        if (qs.has('v')) state.unitVoltage = parseFloat(qs.get('v')) || state.unitVoltage;
+        if (qs.has('cap')) state.unitCapacity = parseFloat(qs.get('cap')) || state.unitCapacity;
+        if (qs.get('cu') === 'Ah' || qs.get('cu') === 'mAh') state.capacityUnit = qs.get('cu');
+        if (qs.has('s')) state.seriesCount = Math.max(1, Math.min(8, parseInt(qs.get('s'), 10) || 1));
+        if (qs.has('p')) state.parallelCount = Math.max(1, Math.min(8, parseInt(qs.get('p'), 10) || 1));
+        if (qs.has('wh')) state.directWh = parseFloat(qs.get('wh')) || state.directWh;
+        if (qs.get('wu') === 'Wh' || qs.get('wu') === 'kWh') state.whUnit = qs.get('wu');
+        if (qs.has('l')) state.loadValue = parseFloat(qs.get('l')) || state.loadValue;
+        if (qs.get('lu') === 'W' || qs.get('lu') === 'kW' || qs.get('lu') === 'A') state.loadUnit = qs.get('lu');
+        if (qs.get('ct') === 'ac' || qs.get('ct') === 'dc') state.connectionType = qs.get('ct');
+        if (qs.has('eff')) state.inverterEffPct = Math.max(70, Math.min(99, parseInt(qs.get('eff'), 10) || 90));
+        if (qs.has('idle')) state.idleWatts = Math.max(0, parseFloat(qs.get('idle')) || 0);
+        if (qs.has('dod')) state.dodPct = Math.max(10, Math.min(100, parseInt(qs.get('dod'), 10) || 90));
+        if (qs.has('pk')) state.peukertEnabled = qs.get('pk') === '1';
+        if (qs.has('k')) state.peukertK = Math.max(1.0, Math.min(1.5, parseFloat(qs.get('k')) || 1.02));
+      }
+
+      hydrateFromQuery();
+      updateThemeButtonLabel();
+      updateDashboard();
+    })();
+  </script>
+</body>
+</html>
