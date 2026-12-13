@@ -180,6 +180,42 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(100, 116, 139, 0.55);
     }
+  
+    /* Guaranteed mobile table containment */
+    main, main section, main article, main div {
+      min-width: 0;
+    }
+    main section, main article {
+      max-width: 100%;
+    }
+    .mobile-table-box {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mobile-table-box > table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    @media (max-width: 639px) {
+      .mobile-table-box {
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+      }
+      html.dark .mobile-table-box {
+        border-color: #1e293b;
+      }
+      .mobile-table-box > table {
+        font-size: 0.76rem;
+      }
+      .mobile-table-box th,
+      .mobile-table-box td {
+        padding: 0.45rem 0.55rem;
+        white-space: nowrap;
+      }
+    }
   </style>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
@@ -951,6 +987,7 @@
           </div>
           <div class="overflow-x-auto">
             <div class="table-scroll-wrap">
+<div class="mobile-table-box">
 <table class="w-full text-left border-collapse text-xs sm:text-sm code-font tabular-nums">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
@@ -992,6 +1029,7 @@
               </tbody>
             </table>
 </div>
+</div>
           </div>
         </div>
 
@@ -1002,6 +1040,7 @@
           </div>
           <div class="overflow-x-auto">
             <div class="table-scroll-wrap">
+<div class="mobile-table-box">
 <table class="w-full text-left border-collapse text-xs sm:text-sm code-font tabular-nums">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
@@ -1025,6 +1064,7 @@
               </tbody>
             </table>
 </div>
+</div>
           </div>
         </div>
       </section>
@@ -1043,6 +1083,7 @@
         <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111A2E] overflow-hidden">
           <div class="overflow-x-auto">
             <div class="table-scroll-wrap">
+<div class="mobile-table-box">
 <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
               <thead>
                 <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300">
@@ -1065,6 +1106,7 @@
                 <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40"><td class="py-2.5 px-4 font-semibold text-emerald-700 dark:text-emerald-400">2512</td><td class="py-2.5 px-4">6332</td><td class="py-2.5 px-4">6.30 × 3.20 mm</td><td class="py-2.5 px-4">0.248 × 0.126 in</td><td class="py-2.5 px-4">1.00 W (1 W)</td><td class="py-2.5 px-4">200–250 V</td></tr>
               </tbody>
             </table>
+</div>
 </div>
           </div>
         </div>
@@ -1094,6 +1136,7 @@
             </div>
             <div class="overflow-x-auto">
               <div class="table-scroll-wrap">
+<div class="mobile-table-box">
 <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
@@ -1115,6 +1158,7 @@
                 </tbody>
               </table>
 </div>
+</div>
             </div>
           </div>
 
@@ -1125,6 +1169,7 @@
             </div>
             <div class="overflow-x-auto">
               <div class="table-scroll-wrap">
+<div class="mobile-table-box">
 <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 text-slate-500 dark:text-slate-400">
@@ -1161,6 +1206,7 @@
                   </tr>
                 </tbody>
               </table>
+</div>
 </div>
             </div>
             <div class="p-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">

@@ -151,6 +151,42 @@
       .lookup-desktop { display: block; }
       .lookup-mobile { display: none; }
     }
+  
+    /* Guaranteed mobile table containment */
+    main, main section, main article, main div {
+      min-width: 0;
+    }
+    main section, main article {
+      max-width: 100%;
+    }
+    .mobile-table-box {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mobile-table-box > table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    @media (max-width: 639px) {
+      .mobile-table-box {
+        border: 1px solid #cbd5e1;
+        border-radius: 0.5rem;
+      }
+      html.dark .mobile-table-box {
+        border-color: #1e293b;
+      }
+      .mobile-table-box > table {
+        font-size: 0.76rem;
+      }
+      .mobile-table-box th,
+      .mobile-table-box td {
+        padding: 0.45rem 0.55rem;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 
@@ -277,7 +313,8 @@
               IEC 60062 Resistor Color Code Reference Chart
             </h3>
             <div class="mt-surface rounded-xl overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <div class="mobile-table-box">
+<table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="border-b border-slate-200 dark:border-zinc-800 bg-slate-50/80 dark:bg-zinc-900/60 text-slate-900 dark:text-zinc-100 font-semibold">
                     <th class="py-3 px-4">Band Color</th>
@@ -374,6 +411,7 @@
                   </tr>
                 </tbody>
               </table>
+</div>
             </div>
           </section>
 
