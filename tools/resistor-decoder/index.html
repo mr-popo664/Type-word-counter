@@ -142,7 +142,8 @@
         ]
       }
     </script>
-  </head>
+    <style>html, body { max-width: 100%; overflow-x: clip; }</style>
+</head>
 
   <body
     data-tool-id="resistor-decoder"
@@ -458,8 +459,8 @@
         <div id="related-tools-grid" data-current-tool="resistor-decoder" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
       </section>
 
-      <section aria-labelledby="std-resistor-table-heading" class="max-w-5xl mx-auto px-4 sm:px-6 mt-10 mb-12">
-        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm space-y-4">
+      <section aria-labelledby="std-resistor-table-heading" style="margin-top: 3rem; margin-bottom: 3rem;" class="max-w-5xl mx-auto px-4 sm:px-6 mt-12 mb-12 min-w-0">
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-6 shadow-sm space-y-4">
           <div>
             <h2 id="std-resistor-table-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
               Standard 4-Band &amp; 5-Band Resistor Color Code Quick Reference
@@ -468,7 +469,7 @@
               Instant resistance checker lookup for the most common E12/E24 through-hole resistor values (5% Gold or 1% Brown tolerance).
             </p>
           </div>
-          <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
+          <div class="hidden sm:block overflow-x-auto rounded-lg border border-slate-200 dark:border-zinc-800">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-amber-300 dark:bg-zinc-800 text-slate-950 dark:text-amber-300 border-b border-slate-300 dark:border-zinc-700">
@@ -492,6 +493,118 @@
                 <tr><td class="py-2 px-3 font-mono font-bold">1 M&Omega;</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Green &ndash; Gold</td><td class="py-2 px-3">Brown &ndash; Black &ndash; Black &ndash; Yellow &ndash; Brown</td><td class="py-2 px-3 text-slate-600 dark:text-zinc-400">High-impedance op-amp &amp; piezo feedback</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="sm:hidden space-y-2.5">
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">100 &Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">3.3V LED current limiter, gate series</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Brown &ndash; Black &ndash; Brown &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Brown &ndash; Black &ndash; Black &ndash; Black &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">220 &Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">5V Arduino / MCU LED indicator</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Red &ndash; Red &ndash; Brown &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Red &ndash; Red &ndash; Black &ndash; Black &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">330 &Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">5V&ndash;9V LED &amp; logic line protection</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Orange &ndash; Orange &ndash; Brown &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Orange &ndash; Orange &ndash; Black &ndash; Black &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">470 &Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">Optocoupler &amp; transistor base drive</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Yellow &ndash; Violet &ndash; Brown &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Yellow &ndash; Violet &ndash; Black &ndash; Black &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">1 k&Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">12V LED, BJT base, UART series</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Brown &ndash; Black &ndash; Red &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Brown &ndash; Black &ndash; Black &ndash; Brown &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">2.2 k&Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">Fast I2C bus pull-up (3.3V)</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Red &ndash; Red &ndash; Red &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Red &ndash; Red &ndash; Black &ndash; Brown &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">4.7 k&Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">Standard I2C &amp; DS18B20 1-Wire pull-up</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Yellow &ndash; Violet &ndash; Red &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Yellow &ndash; Violet &ndash; Black &ndash; Brown &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">10 k&Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">MCU reset / GPIO pull-up &amp; pull-down</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Brown &ndash; Black &ndash; Orange &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Brown &ndash; Black &ndash; Black &ndash; Red &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">47 k&Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">Audio input bias &amp; low-power pull-up</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Yellow &ndash; Violet &ndash; Orange &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Yellow &ndash; Violet &ndash; Black &ndash; Red &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">100 k&Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">Battery voltage divider &amp; MOSFET gate bleed</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Brown &ndash; Black &ndash; Yellow &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Brown &ndash; Black &ndash; Black &ndash; Orange &ndash; Brown</div>
+            </div>
+          </div>
+          <div class="p-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sm text-slate-900 dark:text-amber-300">1 M&Omega;</span>
+              <span class="text-[11px] text-slate-600 dark:text-zinc-400">High-impedance op-amp &amp; piezo feedback</span>
+            </div>
+            <div class="pt-1 border-t border-slate-200/80 dark:border-zinc-800 space-y-0.5 text-[11px]">
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">4-Band:</span> Brown &ndash; Black &ndash; Green &ndash; Gold</div>
+              <div><span class="font-semibold text-slate-500 dark:text-zinc-400">5-Band:</span> Brown &ndash; Black &ndash; Black &ndash; Yellow &ndash; Brown</div>
+            </div>
+          </div>
           </div>
           <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
             <a href="/tools/smd-decoder/" class="text-amber-700 dark:text-amber-400 hover:underline">SMD Resistor &amp; Capacitor Code Calculator &rarr;</a>
