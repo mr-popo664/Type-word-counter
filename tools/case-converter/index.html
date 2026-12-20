@@ -25,66 +25,98 @@
   <!-- Structured Data: SoftwareApplication + FAQPage -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Smart Case Converter",
-        "url": "https://mohit-tools.com/tools/case-converter/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
-        "description": "Free browser-based text case converter with AP, Chicago (18th ed.), MLA (9th ed.), and APA Smart Title Case rules, Brand & Acronym Shield, visual letter diff highlighting, URL slug generator, and developer case formats.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Mohit Tools",
-          "url": "https://mohit-tools.com/"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Smart Case Converter",
+      "url": "https://mohit-tools.com/tools/case-converter/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
+      "description": "Free browser-based text case converter with AP, Chicago (18th ed.), MLA (9th ed.), and APA Smart Title Case rules, Brand & Acronym Shield, visual letter diff highlighting, URL slug generator, and developer case formats.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mohit Tools",
+        "url": "https://mohit-tools.com/"
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is my text private when using the Smart Case Converter?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Every conversion happens 100% locally inside your web browser using JavaScript. Zero bytes of your text are uploaded or stored on any server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the difference between AP, Chicago, and APA title case?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "AP Style capitalizes prepositions and words of 4 or more letters. Chicago (18th ed.) capitalizes prepositions of 5 or more letters and lowercases those with 4 or fewer. MLA (9th ed.) lowercases all articles, coordinating conjunctions, and prepositions regardless of length. APA Style capitalizes words of 4 or more letters and both parts of hyphenated major words."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does the Brand & Acronym Shield work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When enabled, Brand & Acronym Shield automatically recognizes common acronyms and stylized brands such as USA, AI, SEO, iPhone, macOS, YouTube, GitHub, ChatGPT, and Wi-Fi, plus any custom words you add, so they never get mangled by standard casing rules."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does the URL slug maker format text?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The url-slug-maker converts text to lowercase, strips accented characters into plain ASCII letters, removes punctuation, and joins words with single clean hyphens ready for SEO-friendly URLs."
-            }
-          }
-        ]
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
-    ]
-  }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my text private when using the Smart Case Converter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every conversion happens 100% locally inside your web browser using JavaScript. Zero bytes of your text are uploaded or stored on any server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between AP, Chicago, and APA title case?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AP Style capitalizes prepositions and words of 4 or more letters. Chicago (18th ed.) capitalizes prepositions of 5 or more letters and lowercases those with 4 or fewer. MLA (9th ed.) lowercases all articles, coordinating conjunctions, and prepositions regardless of length. APA Style capitalizes words of 4 or more letters and both parts of hyphenated major words."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Brand & Acronym Shield work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When enabled, Brand & Acronym Shield automatically recognizes common acronyms and stylized brands such as USA, AI, SEO, iPhone, macOS, YouTube, GitHub, ChatGPT, and Wi-Fi, plus any custom words you add, so they never get mangled by standard casing rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the URL slug maker format text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The url-slug-maker converts text to lowercase, strips accented characters into plain ASCII letters, removes punctuation, and joins words with single clean hyphens ready for SEO-friendly URLs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are 'with', 'from', and 'about' capitalized in title case?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your style guide. AP and APA capitalize prepositions of 4 or more letters (With, From, About). Chicago (18th ed.) capitalizes prepositions of 5 or more letters (About, Through) and lowercases 4-letter ones (with, from, into). MLA (9th ed.) lowercases all prepositions regardless of length unless first or last."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are short verbs like 'is', 'be', and 'are' capitalized in titles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Letter-length rules apply only to articles, coordinating conjunctions, and prepositions. Short verbs, pronouns, and adverbs like Is, Be, Are, It, He, and Not are major words and stay capitalized across AP, Chicago (18th ed.), MLA, and APA title case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert all caps to sentence case or fix accidental Caps Lock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste your all-caps text into the editor and click Sentence case. It lowercases the paragraph, capitalizes sentence starts and standalone 'I', and keeps protected acronyms and brands like USA, NASA, iPhone, and AI intact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I remove line breaks from PDF text or straighten curly quotes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under Quick Text Cleanup, click Remove Line Breaks to merge broken PDF or email lines, Fix Extra Spaces to collapse double spaces, and Straighten Curly Quotes to replace smart quotes with straight ASCII quotes."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <!-- Favicons & AdSense -->
@@ -692,6 +724,87 @@
       </div>
     </section>
 
+    <!-- Common Tasks & Long-Tail Examples -->
+    <section aria-labelledby="tasks-heading" class="mt-10 bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-5 sm:p-8">
+      <div class="max-w-3xl mb-6">
+        <h2 id="tasks-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white [text-wrap:balance]">
+          Common Text Fixes &amp; Before-and-After Examples
+        </h2>
+        <p class="mt-2 text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+          Whether you need to fix accidental Caps Lock, format an academic title, clean copied PDF lines, or turn a blog post headline into a web link, here is what each mode produces in one click.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] p-4 flex flex-col gap-2">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Convert All Caps to Sentence Case</h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Left Caps Lock on? Restore readable sentence capitalization instantly while keeping &ldquo;I&rdquo; and acronyms uppercase.
+          </p>
+          <div class="mt-auto pt-2 text-xs font-mono space-y-1">
+            <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-slate-700 dark:text-rose-200 border border-slate-300 dark:border-rose-800 break-words">I BOUGHT AN IPHONE IN THE USA.</div>
+            <div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-emerald-200 border border-slate-900 dark:border-emerald-700 font-bold break-words">I bought an iPhone in the USA.</div>
+          </div>
+        </article>
+
+        <article class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] p-4 flex flex-col gap-2">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">AP, Chicago 18th, MLA &amp; APA Titles</h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Match US publishing rules automatically—including 4-letter prepositions (<em>with, from</em>) and 5+ letter prepositions (<em>through, about</em>).
+          </p>
+          <div class="mt-auto pt-2 text-xs font-mono space-y-1">
+            <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-slate-700 dark:text-rose-200 border border-slate-300 dark:border-rose-800 break-words">seo tips from experts about ai</div>
+            <div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-emerald-200 border border-slate-900 dark:border-emerald-700 font-bold break-words">Chicago 18th: SEO Tips from Experts About AI</div>
+          </div>
+        </article>
+
+        <article class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] p-4 flex flex-col gap-2">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Keep Acronyms &amp; Brands Uppercase</h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Stop basic converters from turning <em>USA</em> into <em>Usa</em> or <em>iPhone</em> into <em>Iphone</em>. Add your own protected brand names anytime.
+          </p>
+          <div class="mt-auto pt-2 text-xs font-mono space-y-1">
+            <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-slate-700 dark:text-rose-200 border border-slate-300 dark:border-rose-800 break-words">using chatgpt on macos with wi-fi</div>
+            <div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-emerald-200 border border-slate-900 dark:border-emerald-700 font-bold break-words">Using ChatGPT on macOS with Wi-Fi</div>
+          </div>
+        </article>
+
+        <article class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] p-4 flex flex-col gap-2">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">SEO-Friendly URL Slug Generator</h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Convert any article title into a clean URL slug by stripping accents, symbols, and emojis into lowercase hyphenated words.
+          </p>
+          <div class="mt-auto pt-2 text-xs font-mono space-y-1">
+            <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-slate-700 dark:text-rose-200 border border-slate-300 dark:border-rose-800 break-words">Best Caf&eacute; Guide: 2026!</div>
+            <div class="px-2.5 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-slate-900 dark:text-sky-200 border border-slate-900 dark:border-sky-700 font-bold break-words">best-cafe-guide-2026</div>
+          </div>
+        </article>
+
+        <article class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] p-4 flex flex-col gap-2">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">camelCase, snake_case &amp; CONSTANT_CASE</h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Turn plain English labels into JavaScript variables, Python/SQL column names, class names, or environment variable keys.
+          </p>
+          <div class="mt-auto pt-2 text-xs font-mono space-y-1">
+            <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-slate-700 dark:text-rose-200 border border-slate-300 dark:border-rose-800 break-words">Max Retry Limit</div>
+            <div class="px-2.5 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950/40 text-slate-900 dark:text-sky-200 border border-slate-900 dark:border-sky-700 font-bold break-words">maxRetryLimit / MAX_RETRY_LIMIT</div>
+          </div>
+        </article>
+
+        <article class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] p-4 flex flex-col gap-2">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Remove PDF Line Breaks &amp; Curly Quotes</h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Fix broken line wraps copied from PDFs or emails, remove extra double spaces, and convert smart curly quotes into straight quotes for code.
+          </p>
+          <div class="mt-auto pt-2 text-xs font-mono space-y-1">
+            <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-slate-700 dark:text-rose-200 border border-slate-300 dark:border-rose-800 break-words">&ldquo;Hello&rdquo;  world
+from PDF</div>
+            <div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-emerald-200 border border-slate-900 dark:border-emerald-700 font-bold break-words">&quot;Hello&quot; world from PDF</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- FAQ Accordion Section -->
     <section aria-labelledby="faq-heading" class="mt-10 bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-5 sm:p-8">
       <h2 id="faq-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 [text-wrap:balance]">
@@ -740,6 +853,49 @@
           </button>
           <div id="faq-panel-4" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
             Most case converters turn <em>iPhone</em> into <em>Iphone</em> and <em>USA</em> into <em>Usa</em>. With Brand &amp; Acronym Shield enabled, Smart Title Case and Sentence case automatically restore real-world brands and acronyms—plus any custom words you save in the Custom Protected Words box.
+          </div>
+        </div>
+        <!-- FAQ 5 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="false" aria-controls="faq-panel-5" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>Are &ldquo;with&rdquo;, &ldquo;from&rdquo;, and &ldquo;about&rdquo; capitalized in title case?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-5" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            It depends on your style guide. <strong>AP</strong> and <strong>APA</strong> capitalize prepositions of 4 or more letters, so <em>With</em>, <em>From</em>, and <em>About</em> are capitalized. <strong>Chicago (18th ed.)</strong> capitalizes prepositions of 5 or more letters (<em>About</em>, <em>Through</em>) but lowercases 4-letter ones (<em>with</em>, <em>from</em>, <em>into</em>). <strong>MLA (9th ed.)</strong> lowercases all prepositions regardless of length unless they start or end the title.
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="false" aria-controls="faq-panel-6" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>Are short verbs like &ldquo;is&rdquo;, &ldquo;be&rdquo;, and &ldquo;are&rdquo; capitalized in titles?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-6" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Yes. Letter-length rules only apply to articles, coordinating conjunctions, and prepositions. Short verbs, pronouns, and adverbs—like <em>Is</em>, <em>Be</em>, <em>Are</em>, <em>It</em>, <em>He</em>, and <em>Not</em>—are major words and stay capitalized across AP, Chicago (18th ed.), MLA, and APA title case.
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="false" aria-controls="faq-panel-7" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>How do I convert all caps to sentence case or fix accidental Caps Lock?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-7" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Paste your ALL CAPS text into the editor and click <strong>Sentence case</strong>. It lowercases the paragraph, capitalizes the first letter of each sentence and standalone &ldquo;I&rdquo;, and leaves protected acronyms and brands (like <em>USA</em>, <em>NASA</em>, <em>iPhone</em>, and <em>AI</em>) properly formatted.
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="false" aria-controls="faq-panel-8" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>How do I remove line breaks from PDF text or straighten curly quotes?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-8" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Under <strong>Quick Text Cleanup</strong>, click <strong>Remove Line Breaks</strong> to merge broken lines copied from PDFs or emails into smooth paragraphs, <strong>Fix Extra Spaces</strong> to collapse double spaces, and <strong>Straighten Curly Quotes</strong> to replace smart quotes with plain straight quotes ready for code or web editors.
           </div>
         </div>
       </div>
