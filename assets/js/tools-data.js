@@ -599,6 +599,24 @@
       featured: true,
       iconSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w-5 h-5\" aria-hidden=\"true\"><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"22\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>",
     },
+    {
+      id: "subscription-audit-calculator",
+      title: "Subscription Audit Calculator & CSV Leak Scanner",
+      shortTitle: "Subscription Audit",
+      category: "Finance",
+      description: "Free client-side subscription audit calculator & bank CSV scanner. Spot unused recurring charges, see cost in work hours, and plan cancellations—100% private in your browser.",
+      url: "/tools/subscription-audit-calculator/",
+      keywords: [
+        "subscription audit calculator",
+        "unused subscription tracker",
+        "recurring charge scanner csv",
+        "cancel subscription directory",
+        "subscription cost calculator",
+      ],
+      badge: "CSV Scanner",
+      featured: true,
+      iconSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w-5 h-5\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><line x1=\"2\" y1=\"10\" x2=\"22\" y2=\"10\"/></svg>",
+    },
   ];
 
   const TOOL_CATEGORIES = [
