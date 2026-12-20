@@ -433,6 +433,74 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
     }
   </style>
+  <style id="mt-light-faq-polish">
+    /* Light mode: clean light code surface instead of a black block */
+    html:not(.dark) .mt-code-wrap {
+      background-color: #f8fafc !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+    html:not(.dark) .mt-code-box,
+    html:not(.dark) .mt-code-box code {
+      color-scheme: light;
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+    html:not(.dark) .mt-code-wrap .mt-code-box,
+    html:not(.dark) .mt-code-box code {
+      border: none !important;
+      padding: 0 !important;
+    }
+    html.dark .mt-code-box {
+      border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    }
+
+    /* FAQ items: lower dense borders & hard shadows in both Light and Dark mode */
+    html:not(.dark) .mt-faq-section details,
+    html:not(.dark) .mt-faq-section [class*="neo-card"],
+    html:not(.dark) .mt-faq-section [class*="border-2"],
+    html:not(.dark) .mt-faq-section [class*="border-["] {
+      border-width: 1px !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+    }
+    html:not(.dark) .mt-faq-section summary,
+    html:not(.dark) .mt-faq-section [class*="border-t"],
+    html:not(.dark) .mt-faq-section [class*="border-b"] {
+      border-color: #e2e8f0 !important;
+    }
+    html:not(.dark) .mt-faq-section [class*="border-t-2"] {
+      border-top-width: 1px !important;
+    }
+    html:not(.dark) .mt-faq-section [class*="border-b-2"] {
+      border-bottom-width: 1px !important;
+    }
+    html:not(.dark) .mt-faq-section [class*="border-t"] {
+      box-shadow: none !important;
+    }
+
+    html.dark .mt-faq-section details,
+    html.dark .mt-faq-section [class*="neo-card"],
+    html.dark .mt-faq-section [class*="border-2"],
+    html.dark .mt-faq-section [class*="border-["] {
+      border-width: 1px !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+    }
+    html.dark .mt-faq-section summary,
+    html.dark .mt-faq-section [class*="border-t"],
+    html.dark .mt-faq-section [class*="border-b"] {
+      border-color: rgba(148, 163, 184, 0.14) !important;
+    }
+    html.dark .mt-faq-section [class*="border-t-2"] {
+      border-top-width: 1px !important;
+    }
+    html.dark .mt-faq-section [class*="border-b-2"] {
+      border-bottom-width: 1px !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-[#f8fafc] dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 bg-dots-light antialiased overflow-x-hidden pb-20 md:pb-0">
 
@@ -777,7 +845,7 @@
             <span id="btnCopyHtmlLabel">Copy HTML Tags</span>
           </button>
         </div>
-        <pre id="htmlCodeOutput" class="break-words rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-950 text-emerald-300 font-mono text-xs sm:text-[13px] leading-relaxed p-4 overflow-x-auto whitespace-pre-wrap" style="white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;"></pre>
+        <pre id="htmlCodeOutput" class="mt-code-box break-words rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-950 text-emerald-300 font-mono text-xs sm:text-[13px] leading-relaxed p-4 overflow-x-auto whitespace-pre-wrap" style="white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;"></pre>
       </div>
     </section>
 
@@ -1063,7 +1131,7 @@
     </section>
 
     <!-- 3. 8-Item Interactive FAQ Accordion (Mirrors JSON-LD FAQPage) -->
-    <section class="mt-12 space-y-5">
+    <section class="mt-faq-section mt-12 space-y-5">
       <div class="max-w-2xl">
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Frequently Asked Questions</h2>
         <p class="mt-2 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">Clear answers about Google pixel limits, font widths, AI Overviews, and privacy.</p>
