@@ -583,7 +583,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[#f8fafc] dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 bg-dots-light antialiased overflow-x-hidden pb-20 md:pb-0">
+<body class="min-h-screen bg-[#f8fafc] dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 bg-dots-light antialiased overflow-x-hidden">
 
   <!-- Sticky Top Navbar -->
   <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-b-2 border-slate-900 dark:border-slate-600">
@@ -1373,8 +1373,8 @@
     </div>
   </footer>
 
-  <!-- Cookie Consent Banner (positioned above mobile sticky bar) -->
-  <div id="cookieBanner" role="region" aria-label="Cookie notice" class="hidden fixed left-0 right-0 bottom-16 md:bottom-0 z-50 border-t-2 border-slate-900 dark:border-slate-600 bg-white/95 dark:bg-[#111827]/95 backdrop-blur px-4 py-2.5">
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" role="region" aria-label="Cookie notice" class="hidden fixed left-0 right-0 bottom-0 z-50 border-t-2 border-slate-900 dark:border-slate-600 bg-white/95 dark:bg-[#111827]/95 backdrop-blur px-4 py-2.5">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-snug">
         We use local storage for your theme and draft, plus basic analytics/ads cookies to keep Mohit Tools free. See our <a href="/privacy-policy.html" class="font-bold underline text-indigo-600 dark:text-indigo-400">Privacy Policy</a>.
@@ -1383,24 +1383,9 @@
     </div>
   </div>
 
-  <!-- Sticky Mobile Bottom Action Bar -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-600 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-    <button id="mobileStickyBtn" type="button" class="neo-btn w-full min-h-[44px] px-4 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
-      <svg id="mobileStickyIconCopy" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-      </svg>
-      <svg id="mobileStickyIconExport" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" x2="12" y1="15" y2="3"></line>
-      </svg>
-      <span id="mobileStickyLabel">Copy HTML Tags</span>
-    </button>
-  </div>
 
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="toast-hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border-2 border-slate-900 dark:border-emerald-400 bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-[3px_3px_0px_#0f172a] whitespace-nowrap">
+  <div id="toast" role="status" aria-live="polite" class="toast-hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border-2 border-slate-900 dark:border-emerald-400 bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-[3px_3px_0px_#0f172a] whitespace-nowrap">
     Copied!
   </div>
 
@@ -1871,8 +1856,6 @@
 
         cookieBanner: document.getElementById('cookieBanner'),
         btnCookieAccept: document.getElementById('btnCookieAccept'),
-        mobileStickyBtn: document.getElementById('mobileStickyBtn'),
-        mobileStickyLabel: document.getElementById('mobileStickyLabel'),
         toast: document.getElementById('toast')
       };
 
@@ -2591,22 +2574,12 @@
         el.tabStudio.setAttribute('aria-selected', String(isStudio));
         el.tabBulk.setAttribute('aria-selected', String(!isStudio));
 
-        var iconCopy = document.getElementById('mobileStickyIconCopy');
-        var iconExport = document.getElementById('mobileStickyIconExport');
         if (isStudio) {
           el.tabStudio.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-indigo-500 text-white';
           el.tabBulk.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-white dark:bg-[#111827] text-slate-800 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800';
-          el.mobileStickyLabel.textContent = 'Copy HTML Tags';
-          el.mobileStickyBtn.className = 'neo-btn w-full min-h-[44px] px-4 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer';
-          if (iconCopy) iconCopy.classList.remove('hidden');
-          if (iconExport) iconExport.classList.add('hidden');
         } else {
           el.tabBulk.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-sky-500 text-slate-950';
           el.tabStudio.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-white dark:bg-[#111827] text-slate-800 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800';
-          el.mobileStickyLabel.textContent = 'Export CSV';
-          el.mobileStickyBtn.className = 'neo-btn w-full min-h-[44px] px-4 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer';
-          if (iconCopy) iconCopy.classList.add('hidden');
-          if (iconExport) iconExport.classList.remove('hidden');
           renderBulk();
         }
       }
@@ -2712,10 +2685,6 @@
 
       el.btnCopyHtml.addEventListener('click', copyHtmlTags);
 
-      el.mobileStickyBtn.addEventListener('click', function () {
-        if (state.mode === 'studio') copyHtmlTags();
-        else exportCsv();
-      });
 
       // Bulk actions
       el.bulkTextarea.addEventListener('input', renderBulk);
