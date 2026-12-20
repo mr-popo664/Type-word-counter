@@ -18,7 +18,7 @@
   <meta property="og:description" content="Fix Caps Lock mistakes, format headlines in AP, Chicago, or APA style with Brand &amp; Acronym Shield, and generate clean URL slugs in one click." />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Smart Case Converter – AP, Chicago &amp; APA Title Case | Mohit Tools" />
   <meta name="twitter:description" content="Convert text between Smart Title Case (AP, Chicago, APA), sentence case, URL slugs, and developer cases—100% private in your browser." />
 
@@ -34,7 +34,7 @@
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
-        "description": "Free browser-based text case converter with AP, Chicago/MLA, and APA Smart Title Case rules, Brand & Acronym Shield, visual letter diff highlighting, URL slug generator, and developer case formats.",
+        "description": "Free browser-based text case converter with AP, Chicago (18th ed.), MLA (9th ed.), and APA Smart Title Case rules, Brand & Acronym Shield, visual letter diff highlighting, URL slug generator, and developer case formats.",
         "publisher": {
           "@type": "Organization",
           "name": "Mohit Tools",
@@ -62,7 +62,7 @@
             "name": "What is the difference between AP, Chicago, and APA title case?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "AP Style capitalizes prepositions and words of 4 or more letters. Chicago/MLA Style lowercases all articles, coordinating conjunctions, and prepositions regardless of length. APA Style capitalizes words of 4 or more letters and capitalizes both parts of hyphenated major words."
+              "text": "AP Style capitalizes prepositions and words of 4 or more letters. Chicago (18th ed.) capitalizes prepositions of 5 or more letters and lowercases those with 4 or fewer. MLA (9th ed.) lowercases all articles, coordinating conjunctions, and prepositions regardless of length. APA Style capitalizes words of 4 or more letters and both parts of hyphenated major words."
             }
           },
           {
@@ -86,6 +86,12 @@
     ]
   }
   </script>
+
+  <!-- Favicons & AdSense -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
 
   <!-- Google Analytics (G-83D8V0E26W) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
@@ -145,9 +151,9 @@
       <!-- Zone 2: Nav Links (Desktop) -->
       <nav aria-label="Main navigation" class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-700 dark:text-slate-300">
         <a href="/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">Home</a>
-        <a href="/tools/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">All Tools</a>
-        <a href="/about/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">About</a>
-        <a href="/contact/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">Contact</a>
+        <a href="/#tools-directory" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">All Tools</a>
+        <a href="/about.html" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">About</a>
+        <a href="/contact.html" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">Contact</a>
       </nav>
 
       <!-- Zone 3: Theme Toggle + Mobile Menu Toggle -->
@@ -165,7 +171,7 @@
           <svg id="themeIconMoon" class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
-          <span id="themeToggleText">Dark Mode</span>
+          <span id="themeToggleText" class="hidden sm:inline">Dark Mode</span>
         </button>
 
         <button
@@ -189,9 +195,9 @@
     <nav id="mobileNavDrawer" aria-label="Mobile navigation" class="hidden md:hidden border-t-2 border-slate-900 dark:border-slate-700 bg-white dark:bg-[#111827] px-4 py-3">
       <div class="grid grid-cols-2 gap-2 text-sm font-bold">
         <a href="/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">Home</a>
-        <a href="/tools/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">All Tools</a>
-        <a href="/about/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">About</a>
-        <a href="/contact/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">Contact</a>
+        <a href="/#tools-directory" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">All Tools</a>
+        <a href="/about.html" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">About</a>
+        <a href="/contact.html" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">Contact</a>
       </div>
     </nav>
   </header>
@@ -352,6 +358,12 @@
             <span id="statReadTime" class="font-mono tabular-nums font-extrabold text-sky-700 dark:text-sky-300">0 sec</span>
           </div>
         </div>
+
+        <!-- Cross-link to Word Counter -->
+        <div class="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold">
+          <span class="text-slate-600 dark:text-slate-400">Need keyword density or social character limits?</span>
+          <a href="/tools/word-counter/" class="text-indigo-600 dark:text-indigo-400 font-extrabold hover:underline underline-offset-4 whitespace-nowrap">Open Advanced Word Counter &rarr;</a>
+        </div>
       </div>
 
       <!-- 3. Smart Title Case Engine (Hero Feature) -->
@@ -394,7 +406,16 @@
             role="radio"
             class="title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
-            Chicago / MLA
+            Chicago (18th)
+          </button>
+          <button
+            type="button"
+            data-title-style="mla"
+            aria-checked="false"
+            role="radio"
+            class="title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            MLA Style
           </button>
           <button
             type="button"
@@ -472,7 +493,7 @@
             class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
           <p class="mt-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
-            Built-in shield already protects: USA, UK, AI, SEO, HTML, CSS, JSON, API, NASA, iPhone, iPad, macOS, YouTube, GitHub, TikTok, ChatGPT, and Wi-Fi.
+            Built-in shield protects: USA, UK, AI, SEO, HTML, CSS, JSON, API, NASA, iPhone, iPad, macOS, YouTube, GitHub, TikTok, ChatGPT, and Wi-Fi. Matches single words or hyphenated terms without spaces.
           </p>
         </div>
 
@@ -506,38 +527,38 @@
             <span>Everyday Writing &amp; Headlines</span>
           </h3>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <button type="button" data-case-action="smart-title" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-900 dark:border-indigo-400 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">Smart Title Case</span>
+            <button type="button" data-case-action="smart-title" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-900 dark:border-indigo-400 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">Smart Title Case</span>
               <span class="text-[11px] font-semibold text-indigo-100 mt-0.5">Uses selected style</span>
             </button>
 
-            <button type="button" data-case-action="sentence" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">Sentence case</span>
+            <button type="button" data-case-action="sentence" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">Sentence case</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Like a normal sentence</span>
             </button>
 
-            <button type="button" data-case-action="upper" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">UPPERCASE</span>
+            <button type="button" data-case-action="upper" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">UPPERCASE</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">ALL CAPITAL LETTERS</span>
             </button>
 
-            <button type="button" data-case-action="lower" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">lowercase</span>
+            <button type="button" data-case-action="lower" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">lowercase</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">all small letters</span>
             </button>
 
-            <button type="button" data-case-action="capitalize-words" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">Capitalize Every Word</span>
+            <button type="button" data-case-action="capitalize-words" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">Capitalize Every Word</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Every Word Starts Big</span>
             </button>
 
-            <button type="button" data-case-action="inverse" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">iNVERSE cASE</span>
+            <button type="button" data-case-action="inverse" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">iNVERSE cASE</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">fLIPS cAPS lOCK</span>
             </button>
 
-            <button type="button" data-case-action="alternating" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">aLtErNaTiNg cAsE</span>
+            <button type="button" data-case-action="alternating" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">aLtErNaTiNg cAsE</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Playful SpongeBob text</span>
             </button>
           </div>
@@ -550,33 +571,33 @@
             <span>Developer &amp; URL Slugs</span>
           </h3>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <button type="button" data-case-action="slug" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/70 text-slate-900 dark:text-sky-100 border-2 border-slate-900 dark:border-sky-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#0ea5e9] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-mono font-bold leading-tight">url-slug-maker</span>
+            <button type="button" data-case-action="slug" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/70 text-slate-900 dark:text-sky-100 border-2 border-slate-900 dark:border-sky-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#0ea5e9] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-mono font-bold leading-tight break-words">url-slug-maker</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-sky-300 mt-0.5">Clean SEO web link</span>
             </button>
 
-            <button type="button" data-case-action="camel" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-mono font-bold leading-tight">camelCase</span>
+            <button type="button" data-case-action="camel" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-mono font-bold leading-tight break-words">camelCase</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">JS variables &amp; keys</span>
             </button>
 
-            <button type="button" data-case-action="pascal" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-mono font-bold leading-tight">PascalCase</span>
+            <button type="button" data-case-action="pascal" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-mono font-bold leading-tight break-words">PascalCase</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Classes &amp; components</span>
             </button>
 
-            <button type="button" data-case-action="snake" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-mono font-bold leading-tight">snake_case</span>
+            <button type="button" data-case-action="snake" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-mono font-bold leading-tight break-words">snake_case</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Python &amp; SQL fields</span>
             </button>
 
-            <button type="button" data-case-action="constant" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-mono font-bold leading-tight">CONSTANT_CASE</span>
+            <button type="button" data-case-action="constant" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-mono font-bold leading-tight break-words">CONSTANT_CASE</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Env vars &amp; constants</span>
             </button>
 
-            <button type="button" data-case-action="dot" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-mono font-bold leading-tight">dot.case</span>
+            <button type="button" data-case-action="dot" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-mono font-bold leading-tight break-words">dot.case</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Config &amp; object paths</span>
             </button>
           </div>
@@ -589,18 +610,18 @@
             <span>Quick Text Cleanup</span>
           </h3>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <button type="button" data-case-action="fix-spaces" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">Fix Extra Spaces</span>
+            <button type="button" data-case-action="fix-spaces" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">Fix Extra Spaces</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Removes double spaces</span>
             </button>
 
-            <button type="button" data-case-action="remove-breaks" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">Remove Line Breaks</span>
+            <button type="button" data-case-action="remove-breaks" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">Remove Line Breaks</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Joins PDF/email lines</span>
             </button>
 
-            <button type="button" data-case-action="straighten-quotes" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
-              <span class="text-sm font-extrabold leading-tight">Straighten Curly Quotes</span>
+            <button type="button" data-case-action="straighten-quotes" class="case-btn min-h-[48px] px-2.5 sm:px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight break-words">Straighten Curly Quotes</span>
               <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Fixes “smart” quotes</span>
             </button>
           </div>
@@ -612,7 +633,7 @@
     <section aria-labelledby="guide-heading" class="mt-10 bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-5 sm:p-8">
       <div class="max-w-3xl mb-6">
         <h2 id="guide-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white [text-wrap:balance]">
-          AP vs. Chicago vs. APA Title Case Rules
+          AP vs. Chicago (18th) vs. MLA vs. APA Title Case Rules
         </h2>
         <p class="mt-2 text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
           Not sure which headline style your blog, school paper, or news article needs? Here is a quick cheat sheet comparing how each major style handles short prepositions, long prepositions, and hyphenated words.
@@ -620,37 +641,49 @@
       </div>
 
       <div class="overflow-x-auto rounded-xl border-2 border-slate-900 dark:border-slate-600">
-        <table class="w-full text-left border-collapse min-w-[560px]">
+        <table class="w-full text-left border-collapse min-w-[700px]">
           <thead>
             <tr class="bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
               <th scope="col" class="py-3.5 px-4">Rule / Case</th>
               <th scope="col" class="py-3.5 px-4">AP Style</th>
-              <th scope="col" class="py-3.5 px-4">Chicago / MLA</th>
+              <th scope="col" class="py-3.5 px-4">Chicago (18th)</th>
+              <th scope="col" class="py-3.5 px-4">MLA (9th)</th>
               <th scope="col" class="py-3.5 px-4">APA Style</th>
             </tr>
           </thead>
           <tbody class="divide-y-2 divide-slate-200 dark:divide-slate-700 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
             <tr>
-              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Short prepositions (&lt;4 letters)</th>
+              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Short prepositions (&le;3 letters)</th>
+              <td class="py-3.5 px-4">Lowercase (<em>in, on, to, of</em>)</td>
               <td class="py-3.5 px-4">Lowercase (<em>in, on, to, of</em>)</td>
               <td class="py-3.5 px-4">Lowercase (<em>in, on, to, of</em>)</td>
               <td class="py-3.5 px-4">Lowercase (<em>in, on, to, of</em>)</td>
             </tr>
             <tr>
-              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Long prepositions (4+ letters)</th>
-              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, With, About</em>)</td>
-              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>through, with, about</em>)</td>
-              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, With, About</em>)</td>
+              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">4-letter prepositions</th>
+              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>With, From, Into</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>with, from, into</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>with, from, into</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>With, From, Into</em>)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">5+ letter prepositions</th>
+              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, About</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, About</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>through, about</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, About</em>)</td>
             </tr>
             <tr>
               <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Hyphenated words</th>
-              <td class="py-3.5 px-4"><em>Follow-up</em> or <em>Step-by-Step</em> (minor parts &lt;4 stay small)</td>
-              <td class="py-3.5 px-4"><em>Follow-up</em> (second part lower if minor)</td>
-              <td class="py-3.5 px-4 font-bold text-indigo-700 dark:text-indigo-300"><em>Follow-Up</em> (both major parts capitalized)</td>
+              <td class="py-3.5 px-4"><em>Follow-up</em> / <em>Step-by-Step</em></td>
+              <td class="py-3.5 px-4"><em>Anti-Aging</em> / <em>E-Commerce</em></td>
+              <td class="py-3.5 px-4"><em>Follow-up</em> (minor lower)</td>
+              <td class="py-3.5 px-4 font-bold text-indigo-700 dark:text-indigo-300"><em>Follow-Up</em> (both major big)</td>
             </tr>
             <tr>
               <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Real example</th>
               <td class="py-3.5 px-4 font-mono text-xs">How to Walk Through the City With an iPhone</td>
+              <td class="py-3.5 px-4 font-mono text-xs">How to Walk Through the City with an iPhone</td>
               <td class="py-3.5 px-4 font-mono text-xs">How to Walk through the City with an iPhone</td>
               <td class="py-3.5 px-4 font-mono text-xs">Follow-Up Guide on How to Walk Through the City</td>
             </tr>
@@ -684,7 +717,7 @@
             <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
           <div id="faq-panel-2" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
-            Pick <strong>AP Style</strong> for news stories, blog headlines, and marketing copy; <strong>Chicago / MLA</strong> for books, essays, and humanities papers; and <strong>APA Style</strong> for academic or scientific reports. If you just want quick everyday headline casing, AP or Simple Title Case works great.
+            Pick <strong>AP Style</strong> for news stories and blog headlines; <strong>Chicago (18th ed.)</strong> for books and publishing (capitalizes 5+ letter prepositions); <strong>MLA (9th ed.)</strong> for literature essays (lowercases all prepositions); and <strong>APA Style</strong> for academic or scientific reports. If you just want quick everyday headline casing, AP or Simple Title Case works great.
           </div>
         </div>
 
@@ -747,17 +780,17 @@
       <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
         <p>&copy; 2026 Mohit Tools. All rights reserved.</p>
         <div class="flex flex-wrap items-center gap-4 sm:gap-6">
-          <a href="/tools/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">All Tools</a>
+          <a href="/#tools-directory" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">All Tools</a>
           <a href="/category/writing-seo/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Writing &amp; SEO Tools</a>
-          <a href="/privacy-policy/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Privacy Policy</a>
-          <a href="/terms-of-service/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Terms of Service</a>
+          <a href="/privacy-policy.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Privacy Policy</a>
+          <a href="/terms.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Terms of Service</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- Mobile Sticky Bottom Copy Result Bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#f8fafc]/95 dark:bg-[#0b0f19]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-700 px-4 py-2">
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#f8fafc]/95 dark:bg-[#0b0f19]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-700 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
     <button
       id="mobileCopyBtn"
       type="button"
@@ -913,7 +946,13 @@
         if (ARTICLES[lowerWord] || CONJUNCTIONS[lowerWord]) {
           return true;
         }
+        if (style === 'mla') {
+          return Boolean(ALL_PREPOSITIONS[lowerWord]);
+        }
         if (style === 'chicago') {
+          if (lowerWord.length >= 5) {
+            return false;
+          }
           return Boolean(ALL_PREPOSITIONS[lowerWord]);
         }
         if (style === 'ap' || style === 'apa') {
@@ -1387,7 +1426,8 @@
 
       var STYLE_HINTS = {
         ap: 'AP Style: Capitalizes major words and any preposition or word with 4 or more letters.',
-        chicago: 'Chicago / MLA Style: Lowercases all articles, coordinating conjunctions, and prepositions regardless of length.',
+        chicago: 'Chicago (18th ed.): Capitalizes prepositions of 5 or more letters (Through, About) and lowercases those with 4 or fewer (with, from, into).',
+        mla: 'MLA Style (9th ed.): Lowercases all articles, coordinating conjunctions, and prepositions regardless of length.',
         apa: 'APA Style: Capitalizes words of 4 or more letters and capitalizes both parts of hyphenated major words.',
         simple: 'Simple Title Case: Capitalizes most words while keeping common short words lowercase.'
       };
@@ -1455,6 +1495,15 @@
         }
         if (!state.lastAfterText || state.lastBeforeText === state.lastAfterText) {
           diffViewerContent.textContent = textarea.value || 'No letters changed in the last step.';
+          return;
+        }
+        if (state.lastBeforeText.length !== state.lastAfterText.length) {
+          diffViewerContent.textContent = '';
+          var lenNote = document.createElement('span');
+          lenNote.className = 'block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5';
+          lenNote.textContent = 'Text length changed — showing updated result:';
+          diffViewerContent.appendChild(lenNote);
+          diffViewerContent.appendChild(document.createTextNode(state.lastAfterText));
           return;
         }
         var segments = computeDiffSegments(state.lastBeforeText, state.lastAfterText);
@@ -1634,7 +1683,10 @@
       // --- Event Listeners ---
       textarea.addEventListener('input', function () {
         showNotice('');
+        state.lastBeforeText = '';
+        state.lastAfterText = '';
         updateStatsUI();
+        renderDiffViewer();
       });
 
       pasteBtn.addEventListener('click', function () {
