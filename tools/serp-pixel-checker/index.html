@@ -502,30 +502,53 @@
     }
   </style>
   <style id="mt-theme-btn-polish">
-    /* Base pill shape & smooth transitions */
+    /* Circular icon-only theme button */
     header button[data-mt-theme-btn="1"] {
+      width: 38px !important;
+      min-width: 38px !important;
+      height: 38px !important;
+      min-height: 38px !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
       border-radius: 9999px !important;
       border-width: 1px !important;
-      padding: 0.45rem 0.95rem !important;
-      min-height: 38px !important;
-      font-weight: 600 !important;
-      letter-spacing: 0.01em !important;
-      white-space: nowrap !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      position: relative !important;
+      flex-shrink: 0 !important;
       transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 150ms ease !important;
     }
-    header button[data-mt-theme-btn="1"] span {
-      color: inherit !important;
+    /* Visually hide "Light Mode" / "Dark Mode" text while preserving screen-reader access */
+    header button[data-mt-theme-btn="1"] span:not(:has(svg)) {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    header button[data-mt-theme-btn="1"] svg {
+      width: 18px !important;
+      height: 18px !important;
+      margin: 0 !important;
+      flex-shrink: 0 !important;
     }
     header button[data-mt-theme-btn="1"]:focus-visible {
       outline: 2px solid #6366f1 !important;
       outline-offset: 2px !important;
     }
 
-    /* Light Mode -> "Dark Mode" button (twilight indigo pill + gold moon) */
+    /* Light Mode -> twilight indigo circle + gold moon */
     html:not(.dark) header button[data-mt-theme-btn="1"] {
       background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%) !important;
       border-color: #4338ca !important;
-      color: #f8fafc !important;
+      color: #fde68a !important;
       box-shadow: 0 2px 8px -2px rgba(49, 46, 129, 0.38) !important;
       transform: none !important;
     }
@@ -535,11 +558,8 @@
       box-shadow: 0 4px 12px -2px rgba(67, 56, 202, 0.45) !important;
       transform: translateY(-1px) !important;
     }
-    html:not(.dark) header button[data-mt-theme-btn="1"] svg {
-      color: #fde68a !important;
-    }
 
-    /* Dark Mode -> "Light Mode" button (warm amber-glass pill + gold sun) */
+    /* Dark Mode -> warm amber-glass circle + gold sun */
     html.dark header button[data-mt-theme-btn="1"] {
       background: linear-gradient(135deg, rgba(251, 191, 36, 0.18) 0%, rgba(245, 158, 11, 0.10) 100%) !important;
       border-color: rgba(251, 191, 36, 0.45) !important;
@@ -554,10 +574,10 @@
       box-shadow: 0 4px 14px -3px rgba(251, 191, 36, 0.36) !important;
       transform: translateY(-1px) !important;
     }
-    html.dark header button[data-mt-theme-btn="1"] svg {
+
+    header button[data-mt-theme-btn="1"] svg {
       color: #fde68a !important;
     }
-
     header button[data-mt-theme-btn="1"]:active {
       transform: translateY(0) !important;
     }
@@ -584,7 +604,7 @@
 
       <!-- Actions Zone -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="themeToggleBtn" type="button" aria-label="Toggle light and dark theme" class="neo-btn min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-amber-300 dark:bg-slate-800 text-slate-900 dark:text-amber-300 font-bold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500" data-mt-theme-btn="1">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle light and dark theme" class="neo-btn min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-amber-300 dark:bg-slate-800 text-slate-900 dark:text-amber-300 font-bold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500" data-mt-theme-btn="1" title="Toggle light/dark theme">
           <!-- Sun icon (shown in dark mode to switch to light) -->
           <svg id="iconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
