@@ -662,7 +662,7 @@
     </section>
 
     <!-- Below-the-Fold Educational Guide: AP vs Chicago vs APA Comparison Table -->
-    <section aria-labelledby="guide-heading" class="mt-10 bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-5 sm:p-8">
+    <section aria-labelledby="guide-heading" class="mt-10 bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-4 sm:p-8">
       <div class="max-w-3xl mb-6">
         <h2 id="guide-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white [text-wrap:balance]">
           AP vs. Chicago (18th) vs. MLA vs. APA Title Case Rules
@@ -672,7 +672,71 @@
         </p>
       </div>
 
-      <div class="overflow-x-auto rounded-xl border-2 border-slate-900 dark:border-slate-600">
+            <!-- Mobile Stacked Rule Cards (zero horizontal scroll) -->
+      <div id="rules-mobile-cards" class="md:hidden space-y-3">
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-sm font-extrabold text-slate-900 dark:text-white">
+            Short prepositions (&le;3 letters)
+          </div>
+          <dl class="divide-y divide-slate-200 dark:divide-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200">
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">AP Style</dt><dd class="text-right">Lowercase (<em>in, on, to, of</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">Chicago (18th)</dt><dd class="text-right">Lowercase (<em>in, on, to, of</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">MLA (9th)</dt><dd class="text-right">Lowercase (<em>in, on, to, of</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">APA Style</dt><dd class="text-right">Lowercase (<em>in, on, to, of</em>)</dd></div>
+          </dl>
+        </div>
+
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-sm font-extrabold text-slate-900 dark:text-white">
+            4-letter prepositions
+          </div>
+          <dl class="divide-y divide-slate-200 dark:divide-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200">
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">AP Style</dt><dd class="text-right font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>With, From, Into</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">Chicago (18th)</dt><dd class="text-right font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>with, from, into</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">MLA (9th)</dt><dd class="text-right font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>with, from, into</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">APA Style</dt><dd class="text-right font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>With, From, Into</em>)</dd></div>
+          </dl>
+        </div>
+
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-sm font-extrabold text-slate-900 dark:text-white">
+            5+ letter prepositions
+          </div>
+          <dl class="divide-y divide-slate-200 dark:divide-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200">
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">AP Style</dt><dd class="text-right font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, About</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">Chicago (18th)</dt><dd class="text-right font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, About</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">MLA (9th)</dt><dd class="text-right font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>through, about</em>)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">APA Style</dt><dd class="text-right font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, About</em>)</dd></div>
+          </dl>
+        </div>
+
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-sm font-extrabold text-slate-900 dark:text-white">
+            Hyphenated words
+          </div>
+          <dl class="divide-y divide-slate-200 dark:divide-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200">
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">AP Style</dt><dd class="text-right"><em>Follow-up</em> / <em>Step-by-Step</em></dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">Chicago (18th)</dt><dd class="text-right"><em>Anti-Aging</em> / <em>E-Commerce</em></dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">MLA (9th)</dt><dd class="text-right"><em>Follow-up</em> (minor lower)</dd></div>
+            <div class="px-3.5 py-2 flex items-baseline justify-between gap-3"><dt class="font-extrabold text-slate-600 dark:text-slate-400 shrink-0">APA Style</dt><dd class="text-right font-bold text-indigo-700 dark:text-indigo-300"><em>Follow-Up</em> (both major big)</dd></div>
+          </dl>
+        </div>
+
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-sm font-extrabold text-slate-900 dark:text-white">
+            Real example
+          </div>
+          <dl class="divide-y divide-slate-200 dark:divide-slate-700 text-xs text-slate-800 dark:text-slate-200">
+            <div class="px-3.5 py-2.5 space-y-0.5"><dt class="font-extrabold text-slate-600 dark:text-slate-400">AP Style</dt><dd class="font-mono break-words">How to Walk Through the City With an iPhone</dd></div>
+            <div class="px-3.5 py-2.5 space-y-0.5"><dt class="font-extrabold text-slate-600 dark:text-slate-400">Chicago (18th)</dt><dd class="font-mono break-words">How to Walk Through the City with an iPhone</dd></div>
+            <div class="px-3.5 py-2.5 space-y-0.5"><dt class="font-extrabold text-slate-600 dark:text-slate-400">MLA (9th)</dt><dd class="font-mono break-words">How to Walk through the City with an iPhone</dd></div>
+            <div class="px-3.5 py-2.5 space-y-0.5"><dt class="font-extrabold text-slate-600 dark:text-slate-400">APA Style</dt><dd class="font-mono break-words">Follow-Up Guide on How to Walk Through the City</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Desktop / Tablet Comparison Table -->
+      <div class="hidden md:block overflow-x-auto rounded-xl border-2 border-slate-900 dark:border-slate-600">
         <table class="w-full text-left border-collapse min-w-[700px]">
           <thead>
             <tr class="bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
