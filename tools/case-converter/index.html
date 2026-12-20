@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Case Converter – AP, Chicago &amp; APA Title Case | Mohit Tools</title>
+  <meta name="description" content="Convert text between Smart Title Case (AP, Chicago, APA), sentence case, URL slugs, camelCase, and snake_case instantly. 100% private in-browser tool with Brand &amp; Acronym Shield." />
+  <meta name="keywords" content="case converter, smart title case, AP title case, Chicago title case, APA title case, URL slug generator, camelCase converter, snake_case, Mohit Tools" />
+  <meta name="author" content="Mohit Tools" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://mohit-tools.com/tools/case-converter/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta property="og:url" content="https://mohit-tools.com/tools/case-converter/" />
+  <meta property="og:title" content="Smart Case Converter – AP, Chicago &amp; APA Title Case | Mohit Tools" />
+  <meta property="og:description" content="Fix Caps Lock mistakes, format headlines in AP, Chicago, or APA style with Brand &amp; Acronym Shield, and generate clean URL slugs in one click." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Smart Case Converter – AP, Chicago &amp; APA Title Case | Mohit Tools" />
+  <meta name="twitter:description" content="Convert text between Smart Title Case (AP, Chicago, APA), sentence case, URL slugs, and developer cases—100% private in your browser." />
+
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Smart Case Converter",
+        "url": "https://mohit-tools.com/tools/case-converter/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
+        "description": "Free browser-based text case converter with AP, Chicago/MLA, and APA Smart Title Case rules, Brand & Acronym Shield, visual letter diff highlighting, URL slug generator, and developer case formats.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mohit Tools",
+          "url": "https://mohit-tools.com/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my text private when using the Smart Case Converter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every conversion happens 100% locally inside your web browser using JavaScript. Zero bytes of your text are uploaded or stored on any server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between AP, Chicago, and APA title case?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AP Style capitalizes prepositions and words of 4 or more letters. Chicago/MLA Style lowercases all articles, coordinating conjunctions, and prepositions regardless of length. APA Style capitalizes words of 4 or more letters and capitalizes both parts of hyphenated major words."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Brand & Acronym Shield work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When enabled, Brand & Acronym Shield automatically recognizes common acronyms and stylized brands such as USA, AI, SEO, iPhone, macOS, YouTube, GitHub, ChatGPT, and Wi-Fi, plus any custom words you add, so they never get mangled by standard casing rules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the URL slug maker format text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The url-slug-maker converts text to lowercase, strips accented characters into plain ASCII letters, removes punctuation, and joins words with single clean hyphens ready for SEO-friendly URLs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics (G-83D8V0E26W) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flicker before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mt_theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-900 transition-colors duration-200 pb-24 md:pb-0">
+
+  <!-- Sticky Top Navigation Bar (Mohit Tools Standard) -->
+  <header class="sticky top-0 z-40 bg-[#f8fafc]/95 dark:bg-[#0b0f19]/95 backdrop-blur border-b-2 border-slate-900 dark:border-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+      <!-- Zone 1: Brand -->
+      <a href="/" class="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl">
+        <span class="w-9 h-9 rounded-xl bg-indigo-500 text-white font-extrabold text-lg flex items-center justify-center border-2 border-slate-900 dark:border-slate-500 shadow-[2px_2px_0px_#0f172a] dark:shadow-[2px_2px_0px_#6366f1] group-active:translate-x-[1px] group-active:translate-y-[1px] group-active:shadow-none transition-all">M</span>
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Mohit Tools</span>
+      </a>
+
+      <!-- Zone 2: Nav Links (Desktop) -->
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-700 dark:text-slate-300">
+        <a href="/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">Home</a>
+        <a href="/tools/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">All Tools</a>
+        <a href="/about/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">About</a>
+        <a href="/contact/" class="whitespace-nowrap shrink-0 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Zone 3: Theme Toggle + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Switch to dark mode"
+          class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all inline-flex items-center gap-2 text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          <svg id="themeIconSun" class="w-4 h-4 hidden text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="themeToggleText">Dark Mode</span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          class="md:hidden min-h-[44px] min-w-[44px] p-2 rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobileNavDrawer" aria-label="Mobile navigation" class="hidden md:hidden border-t-2 border-slate-900 dark:border-slate-700 bg-white dark:bg-[#111827] px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+        <a href="/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">Home</a>
+        <a href="/tools/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">All Tools</a>
+        <a href="/about/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">About</a>
+        <a href="/contact/" class="min-h-[44px] px-3 flex items-center rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-indigo-950">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-16">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 flex flex-wrap items-center gap-1.5">
+      <a href="/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Home</a>
+      <span aria-hidden="true" class="text-slate-400">&gt;</span>
+      <a href="/category/writing-seo/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Writing &amp; SEO</a>
+      <span aria-hidden="true" class="text-slate-400">&gt;</span>
+      <span class="text-slate-900 dark:text-white font-bold">Smart Case Converter</span>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-200 border-2 border-slate-900 dark:border-emerald-500 text-xs font-bold tracking-normal mb-3 shadow-[2px_2px_0px_#0f172a] dark:shadow-[2px_2px_0px_#10b981]">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>100% Private &nbsp;&bull;&nbsp; Runs in your browser &nbsp;&bull;&nbsp; 0 KB uploaded</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight [text-wrap:balance]">
+            Smart Case Converter
+          </h1>
+          <p class="mt-2 text-base sm:text-lg font-medium text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Oops, left Caps Lock on? Fix it in one tap! Format headlines in AP, Chicago, or APA style, keep brand names intact, or turn titles into clean URLs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace Card -->
+    <section aria-label="Case converter workspace" class="bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-4 sm:p-6">
+
+      <!-- 1. Top Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b-2 border-slate-200 dark:border-slate-700">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="pasteBtn"
+            type="button"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 dark:bg-sky-900/50 dark:hover:bg-sky-800/70 text-slate-900 dark:text-sky-100 border-2 border-slate-900 dark:border-sky-500/80 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>
+            <span>Paste</span>
+          </button>
+
+          <button
+            id="sampleBtn"
+            type="button"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 dark:hover:bg-amber-800/70 text-slate-900 dark:text-amber-100 border-2 border-slate-900 dark:border-amber-500/80 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 8h14"></path><path d="M7 16h10"></path></svg>
+            <span>Try Sample Text</span>
+          </button>
+
+          <button
+            id="undoBtn"
+            type="button"
+            disabled
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-45 disabled:pointer-events-none dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-500 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+            <span>Undo</span>
+            <span id="undoCountBadge" class="font-mono text-xs opacity-75"></span>
+          </button>
+
+          <button
+            id="clearBtn"
+            type="button"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/60 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-500 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+            <span>Clear</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="downloadBtn"
+            type="button"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-500 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+            <span>Download .txt</span>
+          </button>
+
+          <button
+            id="copyBtn"
+            type="button"
+            class="min-h-[44px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-900 dark:border-indigo-400 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            <span id="copyBtnLabel">Copy Text</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Clipboard Fallback Notice (hidden unless needed) -->
+      <div id="actionNotice" role="status" aria-live="polite" class="hidden mt-3 px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border-2 border-slate-900 dark:border-amber-500 text-xs sm:text-sm font-semibold text-slate-900 dark:text-amber-100"></div>
+
+      <!-- 2. Main Textarea + Auto-Copy Switch -->
+      <div class="mt-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label for="mainTextarea" class="text-sm font-extrabold text-slate-900 dark:text-white">
+            Your Text
+          </label>
+
+          <!-- Auto-Copy on Click Toggle -->
+          <button
+            id="autoCopyToggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            class="min-h-[44px] inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border-2 border-slate-900 dark:border-slate-600 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <span>Auto-Copy on Click</span>
+            <span id="autoCopyTrack" class="w-10 h-6 rounded-full bg-slate-300 dark:bg-slate-700 border-2 border-slate-900 dark:border-slate-500 p-0.5 flex items-center transition-colors">
+              <span id="autoCopyThumb" class="w-4 h-4 rounded-full bg-white border border-slate-900 transition-transform duration-150 translate-x-0"></span>
+            </span>
+          </button>
+        </div>
+
+        <textarea
+          id="mainTextarea"
+          rows="7"
+          placeholder="Paste or type your headline, blog post, or messy CAPS LOCK text right here..."
+          class="w-full min-h-[200px] p-4 rounded-2xl bg-[#f8fafc] dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border-2 border-slate-900 dark:border-slate-600 focus:outline-none focus:ring-4 focus:ring-indigo-500/25 focus:border-indigo-600 dark:focus:border-indigo-400 text-base sm:text-[17px] leading-relaxed font-medium resize-y transition-colors"
+        ></textarea>
+
+        <!-- Live Stats Pill Bar -->
+        <div aria-label="Live text statistics" class="mt-3 flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">Words</span>
+            <span id="statWords" class="font-mono tabular-nums font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">Characters</span>
+            <span id="statChars" class="font-mono tabular-nums font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">No Spaces</span>
+            <span id="statNoSpaces" class="font-mono tabular-nums font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">Sentences</span>
+            <span id="statSentences" class="font-mono tabular-nums font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 text-xs font-bold">
+            <span class="text-slate-600 dark:text-slate-300">Lines</span>
+            <span id="statLines" class="font-mono tabular-nums font-extrabold text-indigo-600 dark:text-indigo-400">0</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-100 dark:bg-sky-950/70 border-2 border-slate-900 dark:border-sky-600 text-xs font-bold">
+            <span class="text-slate-700 dark:text-sky-200">Read Time</span>
+            <span id="statReadTime" class="font-mono tabular-nums font-extrabold text-sky-700 dark:text-sky-300">0 sec</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Smart Title Case Engine (Hero Feature) -->
+      <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/35 border-2 border-slate-900 dark:border-indigo-500/80">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-extrabold border border-slate-900">Aa</span>
+              <span>Smart Title Case Engine</span>
+            </h2>
+            <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5">
+              Pick a headline style guide, keep brand names protected, and preview every changed letter.
+            </p>
+          </div>
+
+          <button
+            id="applySmartTitleBtn"
+            type="button"
+            class="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 border-2 border-slate-900 dark:border-emerald-300 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#10b981] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-sm font-extrabold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <span>Apply Smart Title Case</span>
+          </button>
+        </div>
+
+        <!-- Style Selector Pills -->
+        <div role="radiogroup" aria-label="Title case style guide" class="flex flex-wrap items-center gap-2 mb-4">
+          <button
+            type="button"
+            data-title-style="ap"
+            aria-checked="true"
+            role="radio"
+            class="title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-indigo-600 text-white shadow-[2px_2px_0px_#0f172a] dark:shadow-[2px_2px_0px_#6366f1]"
+          >
+            AP Style
+          </button>
+          <button
+            type="button"
+            data-title-style="chicago"
+            aria-checked="false"
+            role="radio"
+            class="title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            Chicago / MLA
+          </button>
+          <button
+            type="button"
+            data-title-style="apa"
+            aria-checked="false"
+            role="radio"
+            class="title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            APA Style
+          </button>
+          <button
+            type="button"
+            data-title-style="simple"
+            aria-checked="false"
+            role="radio"
+            class="title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            Simple Title Case
+          </button>
+        </div>
+
+        <p id="styleRuleHint" class="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-4">
+          AP Style: Capitalizes major words and any preposition or word with 4 or more letters.
+        </p>
+
+        <!-- Brand & Acronym Shield + Diff Highlight Toggles -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="brandShieldToggle"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            class="min-h-[44px] inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111827] border-2 border-slate-900 dark:border-slate-600 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <span id="brandShieldTrack" class="w-10 h-6 rounded-full bg-emerald-500 border-2 border-slate-900 dark:border-slate-400 p-0.5 flex items-center transition-colors">
+              <span id="brandShieldThumb" class="w-4 h-4 rounded-full bg-white border border-slate-900 transition-transform duration-150 translate-x-4"></span>
+            </span>
+            <span>Brand &amp; Acronym Shield</span>
+          </button>
+
+          <button
+            id="customWordsExpandBtn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="customWordsPanel"
+            class="min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <span>Custom Protected Words</span>
+            <svg id="customWordsChevron" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <button
+            id="diffHighlightToggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            class="min-h-[44px] inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#111827] border-2 border-slate-900 dark:border-slate-600 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+          >
+            <span id="diffTrack" class="w-10 h-6 rounded-full bg-slate-300 dark:bg-slate-700 border-2 border-slate-900 dark:border-slate-500 p-0.5 flex items-center transition-colors">
+              <span id="diffThumb" class="w-4 h-4 rounded-full bg-white border border-slate-900 transition-transform duration-150 translate-x-0"></span>
+            </span>
+            <span>Highlight Changed Letters</span>
+          </button>
+        </div>
+
+        <!-- Expandable Custom Protected Words Input -->
+        <div id="customWordsPanel" class="hidden mt-3 pt-3 border-t-2 border-indigo-200 dark:border-indigo-800">
+          <label for="customProtectedInput" class="block text-xs font-extrabold text-slate-800 dark:text-slate-200 mb-1.5">
+            Protected Words (comma-separated, saved automatically in your browser)
+          </label>
+          <input
+            id="customProtectedInput"
+            type="text"
+            placeholder="e.g., MohitTools, eBay, OpenAI, iOS, WordPress"
+            class="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <p class="mt-1.5 text-xs font-medium text-slate-600 dark:text-slate-400">
+            Built-in shield already protects: USA, UK, AI, SEO, HTML, CSS, JSON, API, NASA, iPhone, iPad, macOS, YouTube, GitHub, TikTok, ChatGPT, and Wi-Fi.
+          </p>
+        </div>
+
+        <!-- Highlight Changed Letters Visual Diff Box -->
+        <div id="diffViewerBox" class="hidden mt-4 p-4 rounded-xl bg-white dark:bg-[#0b0f19] border-2 border-slate-900 dark:border-slate-600">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <span class="text-xs font-extrabold text-slate-900 dark:text-white">Changed Letters Preview</span>
+            <div class="flex items-center gap-3 text-xs font-bold">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="inline-block w-3 h-3 rounded bg-emerald-300 dark:bg-emerald-700 border border-slate-900"></span>
+                <span class="text-slate-700 dark:text-slate-300">Capitalized / Added</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="inline-block w-3 h-3 rounded bg-amber-300 dark:bg-amber-700 border border-slate-900"></span>
+                <span class="text-slate-700 dark:text-slate-300">Lowercased</span>
+              </span>
+            </div>
+          </div>
+          <div id="diffViewerContent" class="text-sm sm:text-base font-medium leading-relaxed whitespace-pre-wrap break-words text-slate-800 dark:text-slate-200">
+            Click any conversion button to see every changed letter highlighted here.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Organized Case Conversion Grid -->
+      <div class="mt-7 space-y-6">
+        <!-- Group A: Everyday Writing & Headlines -->
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-indigo-500 border border-slate-900 inline-block" aria-hidden="true"></span>
+            <span>Everyday Writing &amp; Headlines</span>
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <button type="button" data-case-action="smart-title" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-900 dark:border-indigo-400 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">Smart Title Case</span>
+              <span class="text-[11px] font-semibold text-indigo-100 mt-0.5">Uses selected style</span>
+            </button>
+
+            <button type="button" data-case-action="sentence" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">Sentence case</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Like a normal sentence</span>
+            </button>
+
+            <button type="button" data-case-action="upper" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">UPPERCASE</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">ALL CAPITAL LETTERS</span>
+            </button>
+
+            <button type="button" data-case-action="lower" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">lowercase</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">all small letters</span>
+            </button>
+
+            <button type="button" data-case-action="capitalize-words" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">Capitalize Every Word</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Every Word Starts Big</span>
+            </button>
+
+            <button type="button" data-case-action="inverse" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">iNVERSE cASE</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">fLIPS cAPS lOCK</span>
+            </button>
+
+            <button type="button" data-case-action="alternating" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">aLtErNaTiNg cAsE</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Playful SpongeBob text</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Group B: Developer & URL Slugs -->
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-sky-500 border border-slate-900 inline-block" aria-hidden="true"></span>
+            <span>Developer &amp; URL Slugs</span>
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <button type="button" data-case-action="slug" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/50 dark:hover:bg-sky-900/70 text-slate-900 dark:text-sky-100 border-2 border-slate-900 dark:border-sky-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#0ea5e9] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-mono font-bold leading-tight">url-slug-maker</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-sky-300 mt-0.5">Clean SEO web link</span>
+            </button>
+
+            <button type="button" data-case-action="camel" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-mono font-bold leading-tight">camelCase</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">JS variables &amp; keys</span>
+            </button>
+
+            <button type="button" data-case-action="pascal" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-mono font-bold leading-tight">PascalCase</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Classes &amp; components</span>
+            </button>
+
+            <button type="button" data-case-action="snake" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-mono font-bold leading-tight">snake_case</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Python &amp; SQL fields</span>
+            </button>
+
+            <button type="button" data-case-action="constant" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-mono font-bold leading-tight">CONSTANT_CASE</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Env vars &amp; constants</span>
+            </button>
+
+            <button type="button" data-case-action="dot" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-mono font-bold leading-tight">dot.case</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Config &amp; object paths</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Group C: Quick Text Cleanup -->
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 border border-slate-900 inline-block" aria-hidden="true"></span>
+            <span>Quick Text Cleanup</span>
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <button type="button" data-case-action="fix-spaces" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">Fix Extra Spaces</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Removes double spaces</span>
+            </button>
+
+            <button type="button" data-case-action="remove-breaks" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">Remove Line Breaks</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Joins PDF/email lines</span>
+            </button>
+
+            <button type="button" data-case-action="straighten-quotes" class="case-btn min-h-[48px] px-3.5 py-3 rounded-xl bg-white hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border-2 border-slate-900 dark:border-slate-600 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-left flex flex-col justify-center">
+              <span class="text-sm font-extrabold leading-tight">Straighten Curly Quotes</span>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Fixes “smart” quotes</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold Educational Guide: AP vs Chicago vs APA Comparison Table -->
+    <section aria-labelledby="guide-heading" class="mt-10 bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-5 sm:p-8">
+      <div class="max-w-3xl mb-6">
+        <h2 id="guide-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white [text-wrap:balance]">
+          AP vs. Chicago vs. APA Title Case Rules
+        </h2>
+        <p class="mt-2 text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+          Not sure which headline style your blog, school paper, or news article needs? Here is a quick cheat sheet comparing how each major style handles short prepositions, long prepositions, and hyphenated words.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border-2 border-slate-900 dark:border-slate-600">
+        <table class="w-full text-left border-collapse min-w-[560px]">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800 border-b-2 border-slate-900 dark:border-slate-600 text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+              <th scope="col" class="py-3.5 px-4">Rule / Case</th>
+              <th scope="col" class="py-3.5 px-4">AP Style</th>
+              <th scope="col" class="py-3.5 px-4">Chicago / MLA</th>
+              <th scope="col" class="py-3.5 px-4">APA Style</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y-2 divide-slate-200 dark:divide-slate-700 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">
+            <tr>
+              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Short prepositions (&lt;4 letters)</th>
+              <td class="py-3.5 px-4">Lowercase (<em>in, on, to, of</em>)</td>
+              <td class="py-3.5 px-4">Lowercase (<em>in, on, to, of</em>)</td>
+              <td class="py-3.5 px-4">Lowercase (<em>in, on, to, of</em>)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Long prepositions (4+ letters)</th>
+              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, With, About</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-amber-700 dark:text-amber-300">Lowercase (<em>through, with, about</em>)</td>
+              <td class="py-3.5 px-4 font-bold text-emerald-700 dark:text-emerald-400">Capitalize (<em>Through, With, About</em>)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Hyphenated words</th>
+              <td class="py-3.5 px-4"><em>Follow-up</em> or <em>Step-by-Step</em> (minor parts &lt;4 stay small)</td>
+              <td class="py-3.5 px-4"><em>Follow-up</em> (second part lower if minor)</td>
+              <td class="py-3.5 px-4 font-bold text-indigo-700 dark:text-indigo-300"><em>Follow-Up</em> (both major parts capitalized)</td>
+            </tr>
+            <tr>
+              <th scope="row" class="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white bg-slate-50/70 dark:bg-slate-800/40">Real example</th>
+              <td class="py-3.5 px-4 font-mono text-xs">How to Walk Through the City With an iPhone</td>
+              <td class="py-3.5 px-4 font-mono text-xs">How to Walk through the City with an iPhone</td>
+              <td class="py-3.5 px-4 font-mono text-xs">Follow-Up Guide on How to Walk Through the City</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section aria-labelledby="faq-heading" class="mt-10 bg-white dark:bg-[#111827] rounded-2xl border-2 border-slate-900 dark:border-slate-600 shadow-[4px_4px_0px_#0f172a] dark:shadow-[4px_4px_0px_#6366f1] p-5 sm:p-8">
+      <h2 id="faq-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 [text-wrap:balance]">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-3" id="faqAccordion">
+        <!-- FAQ 1 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="true" aria-controls="faq-panel-1" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>Is my text private? Does anything get sent to a server?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-1" class="px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Yes, your text stays 100% private. Everything runs right inside your browser using JavaScript—nothing is uploaded, logged, or shared over the network.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="false" aria-controls="faq-panel-2" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>Which Title Case style should I pick: AP, Chicago, or APA?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-2" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Pick <strong>AP Style</strong> for news stories, blog headlines, and marketing copy; <strong>Chicago / MLA</strong> for books, essays, and humanities papers; and <strong>APA Style</strong> for academic or scientific reports. If you just want quick everyday headline casing, AP or Simple Title Case works great.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="false" aria-controls="faq-panel-3" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>How does the URL slug generator clean up messy titles?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-3" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Clicking <code class="font-mono font-bold">url-slug-maker</code> removes accents (so <em>café</em> becomes <em>cafe</em>), strips punctuation and emojis, converts spaces into single hyphens, and lowercases everything so your links stay clean and SEO-friendly.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="rounded-xl border-2 border-slate-900 dark:border-slate-600 overflow-hidden bg-[#f8fafc] dark:bg-[#0b0f19]">
+          <button type="button" aria-expanded="false" aria-controls="faq-panel-4" class="faq-trigger w-full min-h-[48px] px-4 py-3.5 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+            <span>How does Brand &amp; Acronym Shield keep words like iPhone or ChatGPT intact?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div id="faq-panel-4" class="hidden px-4 pb-4 text-sm font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
+            Most case converters turn <em>iPhone</em> into <em>Iphone</em> and <em>USA</em> into <em>Usa</em>. With Brand &amp; Acronym Shield enabled, Smart Title Case and Sentence case automatically restore real-world brands and acronyms—plus any custom words you save in the Custom Protected Words box.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Standard Mohit Tools Footer -->
+  <footer class="border-t-2 border-slate-900 dark:border-slate-700 bg-white dark:bg-[#111827] mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b-2 border-slate-200 dark:border-slate-800">
+        <div>
+          <a href="/" class="inline-flex items-center gap-2.5 font-extrabold text-lg text-slate-900 dark:text-white">
+            <span class="w-8 h-8 rounded-xl bg-indigo-500 text-white font-extrabold flex items-center justify-center border-2 border-slate-900 dark:border-slate-500">M</span>
+            <span>Mohit Tools</span>
+          </a>
+          <p class="mt-2 text-sm font-medium text-slate-600 dark:text-slate-400 max-w-md">
+            Fast, friendly, privacy-first web utilities that run completely inside your browser.
+          </p>
+        </div>
+
+        <a
+          href="https://buymeacoffee.com/crushedcorsair"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-sm font-extrabold inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+            <line x1="6" x2="6" y1="2" y2="4"></line>
+            <line x1="10" x2="10" y1="2" y2="4"></line>
+            <line x1="14" x2="14" y1="2" y2="4"></line>
+          </svg>
+          <span>Buy Me a Coffee</span>
+        </a>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
+        <p>&copy; 2026 Mohit Tools. All rights reserved.</p>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <a href="/tools/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">All Tools</a>
+          <a href="/category/writing-seo/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Writing &amp; SEO Tools</a>
+          <a href="/privacy-policy/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Privacy Policy</a>
+          <a href="/terms-of-service/" class="hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline underline-offset-4">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Copy Result Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#f8fafc]/95 dark:bg-[#0b0f19]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-700 px-4 py-2">
+    <button
+      id="mobileCopyBtn"
+      type="button"
+      class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-900 dark:border-indigo-400 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-sm font-extrabold inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+    >
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+      <span id="mobileCopyLabel">Copy Result</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastPopup"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed top-20 right-4 z-50 opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-xl bg-emerald-400 text-slate-950 border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] text-sm font-extrabold flex items-center gap-2"
+  >
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <!-- Dismissible Cookie Consent Banner -->
+  <aside
+    id="cookieBanner"
+    aria-label="Cookie consent"
+    class="hidden fixed bottom-16 md:bottom-0 inset-x-0 z-40 px-4 py-2.5 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-600"
+  >
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+      <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 leading-snug">
+        We use basic analytics cookies to improve Mohit Tools. Your converted text never leaves your browser.
+      </p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="cookieAcceptBtn"
+          type="button"
+          class="min-h-[44px] px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-900 dark:border-indigo-400 shadow-[2px_2px_0px_#0f172a] dark:shadow-[2px_2px_0px_#6366f1] text-xs font-extrabold whitespace-nowrap active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all"
+        >
+          Got it!
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Pure Case Conversion Engine + UI Wiring (Zero Dependencies) -->
+  <script>
+    (function (root) {
+      'use strict';
+
+      var BUILT_IN_BRANDS = {
+        'usa': 'USA',
+        'uk': 'UK',
+        'ai': 'AI',
+        'seo': 'SEO',
+        'html': 'HTML',
+        'css': 'CSS',
+        'json': 'JSON',
+        'api': 'API',
+        'nasa': 'NASA',
+        'iphone': 'iPhone',
+        'ipad': 'iPad',
+        'macos': 'macOS',
+        'youtube': 'YouTube',
+        'github': 'GitHub',
+        'tiktok': 'TikTok',
+        'chatgpt': 'ChatGPT',
+        'wi-fi': 'Wi-Fi',
+        'wifi': 'Wi-Fi'
+      };
+
+      var ARTICLES = { 'a': true, 'an': true, 'the': true };
+      var CONJUNCTIONS = { 'and': true, 'but': true, 'for': true, 'nor': true, 'or': true, 'so': true, 'yet': true };
+      var SHORT_PREPOSITIONS = {
+        'as': true, 'at': true, 'by': true, 'for': true, 'in': true, 'of': true,
+        'off': true, 'on': true, 'out': true, 'per': true, 'to': true, 'up': true, 'via': true
+      };
+      var ALL_PREPOSITIONS = {
+        'a': true, 'abaft': true, 'aboard': true, 'about': true, 'above': true, 'absent': true,
+        'across': true, 'afore': true, 'after': true, 'against': true, 'along': true, 'alongside': true,
+        'amid': true, 'amidst': true, 'among': true, 'amongst': true, 'an': true, 'anenst': true,
+        'apropos': true, 'apud': true, 'around': true, 'as': true, 'aside': true, 'astride': true,
+        'at': true, 'athwart': true, 'atop': true, 'barring': true, 'before': true, 'behind': true,
+        'below': true, 'beneath': true, 'beside': true, 'besides': true, 'between': true, 'beyond': true,
+        'but': true, 'by': true, 'circa': true, 'concerning': true, 'despite': true, 'down': true,
+        'during': true, 'except': true, 'excluding': true, 'failing': true, 'following': true, 'for': true,
+        'from': true, 'given': true, 'in': true, 'including': true, 'inside': true, 'into': true,
+        'lest': true, 'like': true, 'mid': true, 'midst': true, 'minus': true, 'modulo': true,
+        'near': true, 'next': true, 'notwithstanding': true, 'of': true, 'off': true, 'on': true,
+        'onto': true, 'opposite': true, 'out': true, 'outside': true, 'over': true, 'pace': true,
+        'past': true, 'per': true, 'plus': true, 'pro': true, 'qua': true, 'regarding': true,
+        'round': true, 'sans': true, 'save': true, 'since': true, 'than': true, 'through': true,
+        'throughout': true, 'till': true, 'times': true, 'to': true, 'toward': true, 'towards': true,
+        'under': true, 'underneath': true, 'unlike': true, 'until': true, 'unto': true, 'up': true,
+        'upon': true, 'versus': true, 'via': true, 'vice': true, 'with': true, 'within': true,
+        'without': true, 'worth': true
+      };
+
+      function buildBrandMap(useShield, customWordsStr) {
+        var map = {};
+        if (!useShield) {
+          return map;
+        }
+        var key;
+        for (key in BUILT_IN_BRANDS) {
+          if (Object.prototype.hasOwnProperty.call(BUILT_IN_BRANDS, key)) {
+            map[key] = BUILT_IN_BRANDS[key];
+          }
+        }
+        if (customWordsStr && typeof customWordsStr === 'string') {
+          var items = customWordsStr.split(',');
+          for (var i = 0; i < items.length; i++) {
+            var trimmed = items[i].trim();
+            if (trimmed.length > 0) {
+              map[trimmed.toLowerCase()] = trimmed;
+            }
+          }
+        }
+        return map;
+      }
+
+      function splitOuterPunctuation(token) {
+        var match = token.match(/^([^A-Za-z0-9\u00C0-\u024F]*)(.*?)([^A-Za-z0-9\u00C0-\u024F]*)$/);
+        if (!match) {
+          return { lead: '', core: token, trail: '' };
+        }
+        return { lead: match[1] || '', core: match[2] || '', trail: match[3] || '' };
+      }
+
+      function matchProtectedWord(core, brandMap) {
+        if (!core) return null;
+        var lower = core.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(brandMap, lower)) {
+          return brandMap[lower];
+        }
+        // Handle possessives like iphone's or usa’s
+        var possMatch = core.match(/^(.+?)([’']s)$/i);
+        if (possMatch) {
+          var stemLower = possMatch[1].toLowerCase();
+          if (Object.prototype.hasOwnProperty.call(brandMap, stemLower)) {
+            return brandMap[stemLower] + possMatch[2].toLowerCase();
+          }
+        }
+        return null;
+      }
+
+      function capitalizeFirstAlpha(word) {
+        var lower = word.toLowerCase();
+        return lower.replace(/[a-z\u00C0-\u024F]/i, function (ch) {
+          return ch.toUpperCase();
+        });
+      }
+
+      function isMinorWord(lowerWord, style) {
+        if (ARTICLES[lowerWord] || CONJUNCTIONS[lowerWord]) {
+          return true;
+        }
+        if (style === 'chicago') {
+          return Boolean(ALL_PREPOSITIONS[lowerWord]);
+        }
+        if (style === 'ap' || style === 'apa') {
+          if (lowerWord.length >= 4) {
+            return false;
+          }
+          return Boolean(SHORT_PREPOSITIONS[lowerWord]);
+        }
+        // simple style
+        return Boolean(SHORT_PREPOSITIONS[lowerWord]);
+      }
+
+      function formatHyphenatedPart(part, index, totalParts, style, forceMajorEdge, brandMap) {
+        var protectedMatch = matchProtectedWord(part, brandMap);
+        if (protectedMatch !== null) {
+          return protectedMatch;
+        }
+        var lower = part.toLowerCase();
+        if (style === 'apa') {
+          // APA capitalizes all major words and both parts of hyphenated compounds (except minor inside 3+ part compounds unless 4+ letters)
+          if (index === 0 || index === totalParts - 1 || lower.length >= 4 || !isMinorWord(lower, 'apa')) {
+            return capitalizeFirstAlpha(lower);
+          }
+          return lower;
+        }
+        if (index === 0 && forceMajorEdge) {
+          return capitalizeFirstAlpha(lower);
+        }
+        if (index === 0) {
+          return capitalizeFirstAlpha(lower);
+        }
+        if (isMinorWord(lower, style)) {
+          return lower;
+        }
+        return capitalizeFirstAlpha(lower);
+      }
+
+      function smartTitleCase(text, options) {
+        if (!text) return '';
+        var opts = options || {};
+        var style = opts.style || 'ap';
+        var useShield = opts.brandShield !== false;
+        var brandMap = buildBrandMap(useShield, opts.customWords || '');
+
+        var lines = text.split(/(\r?\n)/);
+        var outLines = [];
+
+        for (var l = 0; l < lines.length; l++) {
+          var line = lines[l];
+          if (line === '\n' || line === '\r\n' || line === '') {
+            outLines.push(line);
+            continue;
+          }
+
+          var tokens = line.split(/(\s+)/);
+          // Collect indices of non-whitespace tokens that contain alphanumeric chars
+          var wordTokenIndices = [];
+          for (var t = 0; t < tokens.length; t++) {
+            if (!/^\s+$/.test(tokens[t]) && tokens[t].length > 0) {
+              var partsCheck = splitOuterPunctuation(tokens[t]);
+              if (partsCheck.core.length > 0) {
+                wordTokenIndices.push(t);
+              }
+            }
+          }
+
+          var firstWordIdx = wordTokenIndices.length > 0 ? wordTokenIndices[0] : -1;
+          var lastWordIdx = wordTokenIndices.length > 0 ? wordTokenIndices[wordTokenIndices.length - 1] : -1;
+          var forceNextMajor = true;
+
+          for (var i = 0; i < tokens.length; i++) {
+            var tok = tokens[i];
+            if (/^\s+$/.test(tok) || tok === '') {
+              continue;
+            }
+            var parsed = splitOuterPunctuation(tok);
+            var core = parsed.core;
+            if (!core) {
+              // Standalone punctuation like ":" or "—"
+              if (/[:?!.—]$/.test(tok)) {
+                forceNextMajor = true;
+              }
+              continue;
+            }
+
+            var isEdgeWord = (i === firstWordIdx || i === lastWordIdx || forceNextMajor);
+            var protectedWhole = matchProtectedWord(core, brandMap);
+            var formattedCore;
+
+            if (protectedWhole !== null) {
+              formattedCore = protectedWhole;
+            } else if (core.indexOf('-') !== -1) {
+              var subParts = core.split('-');
+              var formattedSubs = [];
+              for (var s = 0; s < subParts.length; s++) {
+                formattedSubs.push(
+                  formatHyphenatedPart(subParts[s], s, subParts.length, style, isEdgeWord, brandMap)
+                );
+              }
+              formattedCore = formattedSubs.join('-');
+            } else {
+              var lowerCore = core.toLowerCase();
+              if (isEdgeWord || !isMinorWord(lowerCore, style)) {
+                formattedCore = capitalizeFirstAlpha(lowerCore);
+              } else {
+                formattedCore = lowerCore;
+              }
+            }
+
+            tokens[i] = parsed.lead + formattedCore + parsed.trail;
+            // Check if trailing punctuation starts a new clause/subtitle
+            if (/[:?!.]$/.test(parsed.trail)) {
+              forceNextMajor = true;
+            } else {
+              forceNextMajor = false;
+            }
+          }
+
+          outLines.push(tokens.join(''));
+        }
+
+        return outLines.join('');
+      }
+
+      function toSentenceCase(text, options) {
+        if (!text) return '';
+        var opts = options || {};
+        var useShield = opts.brandShield !== false;
+        var brandMap = buildBrandMap(useShield, opts.customWords || '');
+
+        var lower = text.toLowerCase();
+        // Capitalize start of text, after [.!?] + whitespace, and start of new lines
+        var result = lower.replace(/(^\s*|[.!?]\s+|\n\s*)([a-z\u00C0-\u024F])/g, function (_, prefix, ch) {
+          return prefix + ch.toUpperCase();
+        });
+
+        // Capitalize standalone pronoun "I"
+        result = result.replace(/\bi\b(?=(?:['’](?:m|ve|ll|d|re))?)/gi, function (match, offset, str) {
+          var prev = offset > 0 ? str[offset - 1] : ' ';
+          if (/[^A-Za-z0-9]/.test(prev) || offset === 0) {
+            return 'I';
+          }
+          return match;
+        });
+
+        if (useShield) {
+          result = applyBrandShieldOnly(result, brandMap);
+        }
+        return result;
+      }
+
+      function applyBrandShieldOnly(text, brandMap) {
+        return text.replace(/[^\s]+/g, function (tok) {
+          var parsed = splitOuterPunctuation(tok);
+          if (!parsed.core) return tok;
+          var protectedWhole = matchProtectedWord(parsed.core, brandMap);
+          if (protectedWhole !== null) {
+            return parsed.lead + protectedWhole + parsed.trail;
+          }
+          return tok;
+        });
+      }
+
+      function toUpperCase(text) {
+        return (text || '').toUpperCase();
+      }
+
+      function toLowerCase(text) {
+        return (text || '').toLowerCase();
+      }
+
+      function capitalizeEveryWord(text) {
+        if (!text) return '';
+        return text.toLowerCase().replace(/(^|[\s\-/("'“‘])([a-z\u00C0-\u024F])/g, function (_, sep, ch) {
+          return sep + ch.toUpperCase();
+        });
+      }
+
+      function toInverseCase(text) {
+        if (!text) return '';
+        var out = '';
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          var upper = ch.toUpperCase();
+          var lower = ch.toLowerCase();
+          if (ch === upper && ch !== lower) {
+            out += lower;
+          } else if (ch === lower && ch !== upper) {
+            out += upper;
+          } else {
+            out += ch;
+          }
+        }
+        return out;
+      }
+
+      function toAlternatingCase(text) {
+        if (!text) return '';
+        var out = '';
+        var letterIdx = 0;
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          if (/[a-z\u00C0-\u024F]/i.test(ch)) {
+            out += (letterIdx % 2 === 0) ? ch.toLowerCase() : ch.toUpperCase();
+            letterIdx++;
+          } else {
+            out += ch;
+          }
+        }
+        return out;
+      }
+
+      function extractDevWords(text) {
+        if (!text) return [];
+        var normalized = text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          // Split camelCase / PascalCase boundaries
+          .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+          .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+          .replace(/['’]/g, '');
+        var matches = normalized.match(/[A-Za-z0-9]+/g);
+        return matches || [];
+      }
+
+      function toUrlSlug(text) {
+        if (!text) return '';
+        var normalized = text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/['’]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .replace(/-{2,}/g, '-');
+        return normalized;
+      }
+
+      function toCamelCase(text) {
+        var words = extractDevWords(text);
+        if (words.length === 0) return '';
+        var out = words[0].toLowerCase();
+        for (var i = 1; i < words.length; i++) {
+          var w = words[i].toLowerCase();
+          out += w.charAt(0).toUpperCase() + w.slice(1);
+        }
+        return out;
+      }
+
+      function toPascalCase(text) {
+        var words = extractDevWords(text);
+        if (words.length === 0) return '';
+        var out = '';
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i].toLowerCase();
+          out += w.charAt(0).toUpperCase() + w.slice(1);
+        }
+        return out;
+      }
+
+      function toSnakeCase(text) {
+        var words = extractDevWords(text);
+        return words.map(function (w) { return w.toLowerCase(); }).join('_');
+      }
+
+      function toConstantCase(text) {
+        var words = extractDevWords(text);
+        return words.map(function (w) { return w.toUpperCase(); }).join('_');
+      }
+
+      function toDotCase(text) {
+        var words = extractDevWords(text);
+        return words.map(function (w) { return w.toLowerCase(); }).join('.');
+      }
+
+      function fixExtraSpaces(text) {
+        if (!text) return '';
+        return text
+          .split(/\r?\n/)
+          .map(function (line) {
+            return line.replace(/[ \t]+/g, ' ').trim();
+          })
+          .join('\n')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+      }
+
+      function removeLineBreaks(text) {
+        if (!text) return '';
+        return text
+          .replace(/\r?\n+/g, ' ')
+          .replace(/[ \t]{2,}/g, ' ')
+          .trim();
+      }
+
+      function straightenCurlyQuotes(text) {
+        if (!text) return '';
+        return text
+          .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+          .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+          .replace(/\u2026/g, '...');
+      }
+
+      function computeStats(text) {
+        var raw = text || '';
+        var chars = raw.length;
+        var noSpaces = raw.replace(/\s/g, '').length;
+        var trimmed = raw.trim();
+        var words = trimmed ? trimmed.split(/\s+/).length : 0;
+        var lines = raw.length === 0 ? 0 : raw.split(/\r?\n/).length;
+        var sentences = 0;
+        if (trimmed) {
+          var sentenceParts = trimmed
+            .split(/[.!?]+(?:\s|$)|\n+/)
+            .filter(function (s) { return s.trim().length > 0; });
+          sentences = sentenceParts.length;
+        }
+        var readSeconds = Math.ceil((words / 200) * 60);
+        var readTime;
+        if (words === 0) {
+          readTime = '0 sec';
+        } else if (readSeconds < 60) {
+          readTime = readSeconds + ' sec';
+        } else {
+          var mins = Math.ceil(words / 200);
+          readTime = mins + ' min';
+        }
+        return {
+          words: words,
+          chars: chars,
+          noSpaces: noSpaces,
+          sentences: sentences,
+          lines: lines,
+          readTime: readTime
+        };
+      }
+
+      function computeDiffSegments(beforeText, afterText) {
+        var a = beforeText || '';
+        var b = afterText || '';
+        if (!b) return [];
+        // Fast path when lengths match (majority of case conversions)
+        if (a.length === b.length) {
+          var segments = [];
+          for (var i = 0; i < b.length; i++) {
+            var chA = a[i];
+            var chB = b[i];
+            var kind = 'same';
+            if (chA !== chB) {
+              if (chB === chB.toUpperCase() && chB !== chB.toLowerCase()) {
+                kind = 'upper';
+              } else if (chB === chB.toLowerCase() && chB !== chB.toUpperCase()) {
+                kind = 'lower';
+              } else {
+                kind = 'upper';
+              }
+            }
+            if (segments.length > 0 && segments[segments.length - 1].kind === kind) {
+              segments[segments.length - 1].text += chB;
+            } else {
+              segments.push({ kind: kind, text: chB });
+            }
+          }
+          return segments;
+        }
+
+        // Token-level comparison when lengths differ (slugs, cleanup)
+        if (b.length > 4000) {
+          return [{ kind: 'upper', text: b }];
+        }
+        return [{ kind: 'upper', text: b }];
+      }
+
+      var Engine = {
+        BUILT_IN_BRANDS: BUILT_IN_BRANDS,
+        smartTitleCase: smartTitleCase,
+        toSentenceCase: toSentenceCase,
+        toUpperCase: toUpperCase,
+        toLowerCase: toLowerCase,
+        capitalizeEveryWord: capitalizeEveryWord,
+        toInverseCase: toInverseCase,
+        toAlternatingCase: toAlternatingCase,
+        toUrlSlug: toUrlSlug,
+        toCamelCase: toCamelCase,
+        toPascalCase: toPascalCase,
+        toSnakeCase: toSnakeCase,
+        toConstantCase: toConstantCase,
+        toDotCase: toDotCase,
+        fixExtraSpaces: fixExtraSpaces,
+        removeLineBreaks: removeLineBreaks,
+        straightenCurlyQuotes: straightenCurlyQuotes,
+        computeStats: computeStats,
+        computeDiffSegments: computeDiffSegments
+      };
+
+      root.CaseConverterEngine = Engine;
+
+      // Stop here if running in a headless unit test context without DOM
+      if (typeof document === 'undefined') {
+        return;
+      }
+
+      // --- UI Controller ---
+      var textarea = document.getElementById('mainTextarea');
+      var undoBtn = document.getElementById('undoBtn');
+      var undoCountBadge = document.getElementById('undoCountBadge');
+      var pasteBtn = document.getElementById('pasteBtn');
+      var sampleBtn = document.getElementById('sampleBtn');
+      var clearBtn = document.getElementById('clearBtn');
+      var downloadBtn = document.getElementById('downloadBtn');
+      var copyBtn = document.getElementById('copyBtn');
+      var copyBtnLabel = document.getElementById('copyBtnLabel');
+      var mobileCopyBtn = document.getElementById('mobileCopyBtn');
+      var mobileCopyLabel = document.getElementById('mobileCopyLabel');
+      var actionNotice = document.getElementById('actionNotice');
+
+      var statWords = document.getElementById('statWords');
+      var statChars = document.getElementById('statChars');
+      var statNoSpaces = document.getElementById('statNoSpaces');
+      var statSentences = document.getElementById('statSentences');
+      var statLines = document.getElementById('statLines');
+      var statReadTime = document.getElementById('statReadTime');
+
+      var autoCopyToggle = document.getElementById('autoCopyToggle');
+      var autoCopyTrack = document.getElementById('autoCopyTrack');
+      var autoCopyThumb = document.getElementById('autoCopyThumb');
+
+      var brandShieldToggle = document.getElementById('brandShieldToggle');
+      var brandShieldTrack = document.getElementById('brandShieldTrack');
+      var brandShieldThumb = document.getElementById('brandShieldThumb');
+
+      var customWordsExpandBtn = document.getElementById('customWordsExpandBtn');
+      var customWordsPanel = document.getElementById('customWordsPanel');
+      var customWordsChevron = document.getElementById('customWordsChevron');
+      var customProtectedInput = document.getElementById('customProtectedInput');
+
+      var diffHighlightToggle = document.getElementById('diffHighlightToggle');
+      var diffTrack = document.getElementById('diffTrack');
+      var diffThumb = document.getElementById('diffThumb');
+      var diffViewerBox = document.getElementById('diffViewerBox');
+      var diffViewerContent = document.getElementById('diffViewerContent');
+
+      var applySmartTitleBtn = document.getElementById('applySmartTitleBtn');
+      var styleRuleHint = document.getElementById('styleRuleHint');
+      var stylePills = document.querySelectorAll('.title-style-pill');
+      var caseButtons = document.querySelectorAll('.case-btn');
+
+      var themeToggleBtn = document.getElementById('themeToggleBtn');
+      var themeIconSun = document.getElementById('themeIconSun');
+      var themeIconMoon = document.getElementById('themeIconMoon');
+      var themeToggleText = document.getElementById('themeToggleText');
+
+      var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      var mobileNavDrawer = document.getElementById('mobileNavDrawer');
+
+      var toastPopup = document.getElementById('toastPopup');
+      var toastText = document.getElementById('toastText');
+
+      var cookieBanner = document.getElementById('cookieBanner');
+      var cookieAcceptBtn = document.getElementById('cookieAcceptBtn');
+
+      var state = {
+        titleStyle: 'ap',
+        brandShield: true,
+        autoCopy: false,
+        highlightDiff: false,
+        undoStack: [],
+        lastBeforeText: '',
+        lastAfterText: ''
+      };
+
+      var STYLE_HINTS = {
+        ap: 'AP Style: Capitalizes major words and any preposition or word with 4 or more letters.',
+        chicago: 'Chicago / MLA Style: Lowercases all articles, coordinating conjunctions, and prepositions regardless of length.',
+        apa: 'APA Style: Capitalizes words of 4 or more letters and capitalizes both parts of hyphenated major words.',
+        simple: 'Simple Title Case: Capitalizes most words while keeping common short words lowercase.'
+      };
+
+      var SAMPLE_TEXT = 'HOW TO BOOST SEO ON YOUR IPHONE IN THE USA: A STEP-BY-STEP GUIDE FOR YOUTUBE & CHATGPT WITH WI-FI AND NASA DATA\n\noops, left caps lock on?  this messy   “sample” text shows how smart title case protects iphone, usa, seo, and wi-fi automatically!';
+
+      var toastTimer = null;
+      function showToast(msg) {
+        toastText.textContent = msg || 'Copied!';
+        toastPopup.classList.remove('opacity-0', 'translate-y-2');
+        toastPopup.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastPopup.classList.add('opacity-0', 'translate-y-2');
+          toastPopup.classList.remove('opacity-100', 'translate-y-0');
+        }, 1800);
+      }
+
+      function showNotice(msg) {
+        if (!msg) {
+          actionNotice.classList.add('hidden');
+          actionNotice.textContent = '';
+          return;
+        }
+        actionNotice.textContent = msg;
+        actionNotice.classList.remove('hidden');
+      }
+
+      function updateStatsUI() {
+        var stats = computeStats(textarea.value);
+        statWords.textContent = String(stats.words);
+        statChars.textContent = String(stats.chars);
+        statNoSpaces.textContent = String(stats.noSpaces);
+        statSentences.textContent = String(stats.sentences);
+        statLines.textContent = String(stats.lines);
+        statReadTime.textContent = stats.readTime;
+      }
+
+      function updateUndoUI() {
+        var count = state.undoStack.length;
+        undoBtn.disabled = count === 0;
+        undoCountBadge.textContent = count > 0 ? '(' + count + ')' : '';
+      }
+
+      function pushUndo(previousText) {
+        if (state.undoStack.length > 0 && state.undoStack[state.undoStack.length - 1] === previousText) {
+          return;
+        }
+        state.undoStack.push(previousText);
+        if (state.undoStack.length > 5) {
+          state.undoStack.shift();
+        }
+        updateUndoUI();
+      }
+
+      function renderDiffViewer() {
+        if (!state.highlightDiff) {
+          diffViewerBox.classList.add('hidden');
+          return;
+        }
+        diffViewerBox.classList.remove('hidden');
+        if (!state.lastAfterText && !textarea.value) {
+          diffViewerContent.textContent = 'Type or paste some text and pick a case option to preview changed letters.';
+          return;
+        }
+        if (!state.lastAfterText || state.lastBeforeText === state.lastAfterText) {
+          diffViewerContent.textContent = textarea.value || 'No letters changed in the last step.';
+          return;
+        }
+        var segments = computeDiffSegments(state.lastBeforeText, state.lastAfterText);
+        diffViewerContent.textContent = '';
+        for (var i = 0; i < segments.length; i++) {
+          var seg = segments[i];
+          if (seg.kind === 'same') {
+            diffViewerContent.appendChild(document.createTextNode(seg.text));
+          } else {
+            var span = document.createElement('span');
+            span.textContent = seg.text;
+            if (seg.kind === 'upper') {
+              span.className = 'bg-emerald-200 dark:bg-emerald-900/80 text-emerald-950 dark:text-emerald-200 font-bold rounded px-0.5';
+            } else {
+              span.className = 'bg-amber-200 dark:bg-amber-900/80 text-amber-950 dark:text-amber-200 font-bold rounded px-0.5';
+            }
+            diffViewerContent.appendChild(span);
+          }
+        }
+      }
+
+      function copyCurrentText(triggerLabel) {
+        var value = textarea.value;
+        if (!value) {
+          showNotice('Nothing to copy yet — type or load sample text first.');
+          return;
+        }
+        showNotice('');
+
+        function onSuccess() {
+          showToast('Copied!');
+          copyBtnLabel.textContent = 'Copied!';
+          mobileCopyLabel.textContent = 'Copied!';
+          setTimeout(function () {
+            copyBtnLabel.textContent = 'Copy Text';
+            mobileCopyLabel.textContent = 'Copy Result';
+          }, 1500);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(onSuccess).catch(function () {
+            fallbackCopy(value, onSuccess);
+          });
+        } else {
+          fallbackCopy(value, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        try {
+          textarea.focus();
+          textarea.select();
+          var ok = document.execCommand('copy');
+          if (ok) {
+            onSuccess();
+          } else {
+            showNotice('Browser blocked automatic copy — press Ctrl+C (or Cmd+C) to copy your text.');
+          }
+        } catch (err) {
+          showNotice('Browser blocked automatic copy — press Ctrl+C (or Cmd+C) to copy your text.');
+        }
+      }
+
+      function runConversion(action) {
+        var current = textarea.value;
+        if (!current) {
+          showNotice('Type some text or click "Try Sample Text" first.');
+          return;
+        }
+        showNotice('');
+
+        var customWords = customProtectedInput.value || '';
+        var next = current;
+
+        switch (action) {
+          case 'smart-title':
+            next = smartTitleCase(current, {
+              style: state.titleStyle,
+              brandShield: state.brandShield,
+              customWords: customWords
+            });
+            break;
+          case 'sentence':
+            next = toSentenceCase(current, {
+              brandShield: state.brandShield,
+              customWords: customWords
+            });
+            break;
+          case 'upper':
+            next = toUpperCase(current);
+            break;
+          case 'lower':
+            next = toLowerCase(current);
+            break;
+          case 'capitalize-words':
+            next = capitalizeEveryWord(current);
+            break;
+          case 'inverse':
+            next = toInverseCase(current);
+            break;
+          case 'alternating':
+            next = toAlternatingCase(current);
+            break;
+          case 'slug':
+            next = toUrlSlug(current);
+            break;
+          case 'camel':
+            next = toCamelCase(current);
+            break;
+          case 'pascal':
+            next = toPascalCase(current);
+            break;
+          case 'snake':
+            next = toSnakeCase(current);
+            break;
+          case 'constant':
+            next = toConstantCase(current);
+            break;
+          case 'dot':
+            next = toDotCase(current);
+            break;
+          case 'fix-spaces':
+            next = fixExtraSpaces(current);
+            break;
+          case 'remove-breaks':
+            next = removeLineBreaks(current);
+            break;
+          case 'straighten-quotes':
+            next = straightenCurlyQuotes(current);
+            break;
+        }
+
+        if (next !== current) {
+          pushUndo(current);
+        }
+        state.lastBeforeText = current;
+        state.lastAfterText = next;
+        textarea.value = next;
+        updateStatsUI();
+        renderDiffViewer();
+
+        if (state.autoCopy) {
+          copyCurrentText();
+        }
+      }
+
+      function setSwitchVisual(button, track, thumb, activeOnColor, isOn) {
+        button.setAttribute('aria-checked', isOn ? 'true' : 'false');
+        if (isOn) {
+          track.classList.remove('bg-slate-300', 'dark:bg-slate-700');
+          track.classList.add(activeOnColor);
+          thumb.classList.remove('translate-x-0');
+          thumb.classList.add('translate-x-4');
+        } else {
+          track.classList.remove(activeOnColor);
+          track.classList.add('bg-slate-300', 'dark:bg-slate-700');
+          thumb.classList.remove('translate-x-4');
+          thumb.classList.add('translate-x-0');
+        }
+      }
+
+      function syncThemeUI() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (isDark) {
+          themeIconSun.classList.remove('hidden');
+          themeIconMoon.classList.add('hidden');
+          themeToggleText.textContent = 'Light Mode';
+          themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          themeIconSun.classList.add('hidden');
+          themeIconMoon.classList.remove('hidden');
+          themeToggleText.textContent = 'Dark Mode';
+          themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      // --- Event Listeners ---
+      textarea.addEventListener('input', function () {
+        showNotice('');
+        updateStatsUI();
+      });
+
+      pasteBtn.addEventListener('click', function () {
+        showNotice('');
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function (clipText) {
+            if (!clipText) {
+              showNotice('Your clipboard appears empty. Try copying some text first.');
+              return;
+            }
+            pushUndo(textarea.value);
+            textarea.value = clipText;
+            state.lastBeforeText = '';
+            state.lastAfterText = '';
+            updateStatsUI();
+            renderDiffViewer();
+            showToast('Pasted!');
+          }).catch(function () {
+            textarea.focus();
+            showNotice('Clipboard access was blocked by the browser — click the box and press Ctrl+V (or Cmd+V) to paste.');
+          });
+        } else {
+          textarea.focus();
+          showNotice('Click the box and press Ctrl+V (or Cmd+V) to paste your text.');
+        }
+      });
+
+      sampleBtn.addEventListener('click', function () {
+        showNotice('');
+        if (textarea.value && textarea.value !== SAMPLE_TEXT) {
+          pushUndo(textarea.value);
+        }
+        textarea.value = SAMPLE_TEXT;
+        state.lastBeforeText = '';
+        state.lastAfterText = '';
+        updateStatsUI();
+        renderDiffViewer();
+      });
+
+      undoBtn.addEventListener('click', function () {
+        if (state.undoStack.length === 0) return;
+        showNotice('');
+        var prev = state.undoStack.pop();
+        textarea.value = prev;
+        state.lastBeforeText = '';
+        state.lastAfterText = '';
+        updateUndoUI();
+        updateStatsUI();
+        renderDiffViewer();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        showNotice('');
+        if (textarea.value) {
+          pushUndo(textarea.value);
+        }
+        textarea.value = '';
+        state.lastBeforeText = '';
+        state.lastAfterText = '';
+        updateStatsUI();
+        renderDiffViewer();
+        textarea.focus();
+      });
+
+      downloadBtn.addEventListener('click', function () {
+        var text = textarea.value;
+        if (!text) {
+          showNotice('Nothing to download yet — type or paste some text first.');
+          return;
+        }
+        showNotice('');
+        var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'converted-text.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+        showToast('Downloaded!');
+      });
+
+      copyBtn.addEventListener('click', function () { copyCurrentText(); });
+      mobileCopyBtn.addEventListener('click', function () { copyCurrentText(); });
+
+      autoCopyToggle.addEventListener('click', function () {
+        state.autoCopy = !state.autoCopy;
+        setSwitchVisual(autoCopyToggle, autoCopyTrack, autoCopyThumb, 'bg-indigo-600', state.autoCopy);
+      });
+
+      brandShieldToggle.addEventListener('click', function () {
+        state.brandShield = !state.brandShield;
+        setSwitchVisual(brandShieldToggle, brandShieldTrack, brandShieldThumb, 'bg-emerald-500', state.brandShield);
+      });
+
+      diffHighlightToggle.addEventListener('click', function () {
+        state.highlightDiff = !state.highlightDiff;
+        setSwitchVisual(diffHighlightToggle, diffTrack, diffThumb, 'bg-amber-400', state.highlightDiff);
+        renderDiffViewer();
+      });
+
+      customWordsExpandBtn.addEventListener('click', function () {
+        var isExpanded = customWordsExpandBtn.getAttribute('aria-expanded') === 'true';
+        var nextState = !isExpanded;
+        customWordsExpandBtn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+        if (nextState) {
+          customWordsPanel.classList.remove('hidden');
+          customWordsChevron.classList.add('rotate-180');
+        } else {
+          customWordsPanel.classList.add('hidden');
+          customWordsChevron.classList.remove('rotate-180');
+        }
+      });
+
+      // Persist custom protected words in localStorage
+      try {
+        var savedCustomWords = localStorage.getItem('mt_custom_protected_words');
+        if (savedCustomWords) {
+          customProtectedInput.value = savedCustomWords;
+        }
+      } catch (e) {}
+
+      customProtectedInput.addEventListener('input', function () {
+        try {
+          localStorage.setItem('mt_custom_protected_words', customProtectedInput.value);
+        } catch (e) {}
+      });
+
+      // Style selector pills
+      for (var p = 0; p < stylePills.length; p++) {
+        stylePills[p].addEventListener('click', function () {
+          var selectedStyle = this.getAttribute('data-title-style');
+          state.titleStyle = selectedStyle;
+          styleRuleHint.textContent = STYLE_HINTS[selectedStyle] || '';
+
+          for (var j = 0; j < stylePills.length; j++) {
+            var pill = stylePills[j];
+            var isSelected = pill.getAttribute('data-title-style') === selectedStyle;
+            pill.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              pill.className = 'title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-indigo-600 text-white shadow-[2px_2px_0px_#0f172a] dark:shadow-[2px_2px_0px_#6366f1]';
+            } else {
+              pill.className = 'title-style-pill min-h-[44px] px-4 py-2 rounded-full border-2 border-slate-900 dark:border-slate-500 text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap shrink-0 bg-white dark:bg-[#111827] text-slate-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800';
+            }
+          }
+        });
+      }
+
+      applySmartTitleBtn.addEventListener('click', function () {
+        runConversion('smart-title');
+      });
+
+      for (var c = 0; c < caseButtons.length; c++) {
+        caseButtons[c].addEventListener('click', function () {
+          var action = this.getAttribute('data-case-action');
+          runConversion(action);
+        });
+      }
+
+      // Theme toggle
+      themeToggleBtn.addEventListener('click', function () {
+        var rootEl = document.documentElement;
+        var nextDark = !rootEl.classList.contains('dark');
+        if (nextDark) {
+          rootEl.classList.add('dark');
+        } else {
+          rootEl.classList.remove('dark');
+        }
+        try {
+          localStorage.setItem('mt_theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeUI();
+      });
+
+      // Mobile navigation drawer
+      mobileMenuBtn.addEventListener('click', function () {
+        var expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        if (expanded) {
+          mobileNavDrawer.classList.add('hidden');
+        } else {
+          mobileNavDrawer.classList.remove('hidden');
+        }
+      });
+
+      // FAQ Accordion
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      for (var f = 0; f < faqTriggers.length; f++) {
+        faqTriggers[f].addEventListener('click', function () {
+          var isExpanded = this.getAttribute('aria-expanded') === 'true';
+          var panelId = this.getAttribute('aria-controls');
+          var panel = document.getElementById(panelId);
+          var chevron = this.querySelector('.faq-chevron');
+          this.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+          if (isExpanded) {
+            panel.classList.add('hidden');
+            chevron.classList.remove('rotate-180');
+          } else {
+            panel.classList.remove('hidden');
+            chevron.classList.add('rotate-180');
+          }
+        });
+      }
+
+      // Cookie Consent Banner
+      try {
+        if (!localStorage.getItem('mt_cookie_consent')) {
+          cookieBanner.classList.remove('hidden');
+        }
+      } catch (e) {
+        cookieBanner.classList.remove('hidden');
+      }
+
+      cookieAcceptBtn.addEventListener('click', function () {
+        cookieBanner.classList.add('hidden');
+        try {
+          localStorage.setItem('mt_cookie_consent', 'accepted');
+        } catch (e) {}
+      });
+
+      // Initialize UI state
+      syncThemeUI();
+      updateStatsUI();
+      updateUndoUI();
+
+      // Auto-focus on desktop viewports only (prevents mobile virtual keyboard pop)
+      if (window.innerWidth >= 1024) {
+        textarea.focus();
+      }
+    })(typeof window !== 'undefined' ? window : globalThis);
+  </script>
+</body>
+</html>
+
