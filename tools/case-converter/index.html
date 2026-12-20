@@ -169,7 +169,7 @@
     };
   </script>
 </head>
-<body class="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-900 transition-colors duration-200 pb-24 md:pb-0">
+<body class="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-900 transition-colors duration-200">
 
   <!-- Sticky Top Navigation Bar (Mohit Tools Standard) -->
   <header class="sticky top-0 z-40 bg-[#f8fafc]/95 dark:bg-[#0b0f19]/95 backdrop-blur border-b-2 border-slate-900 dark:border-slate-700">
@@ -1009,17 +1009,6 @@ from PDF</div>
     </div>
   </footer>
 
-  <!-- Mobile Sticky Bottom Copy Result Bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#f8fafc]/95 dark:bg-[#0b0f19]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-700 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-    <button
-      id="mobileCopyBtn"
-      type="button"
-      class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-900 dark:border-indigo-400 shadow-[3px_3px_0px_#0f172a] dark:shadow-[3px_3px_0px_#6366f1] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-sm font-extrabold inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-    >
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
-      <span id="mobileCopyLabel">Copy Result</span>
-    </button>
-  </div>
 
   <!-- Toast Notification -->
   <div
@@ -1036,7 +1025,7 @@ from PDF</div>
   <aside
     id="cookieBanner"
     aria-label="Cookie consent"
-    class="hidden fixed bottom-16 md:bottom-0 inset-x-0 z-40 px-4 py-2.5 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-600"
+    class="hidden fixed bottom-0 inset-x-0 z-40 px-4 py-2.5 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-600"
   >
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
       <p class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 leading-snug">
@@ -1585,9 +1574,7 @@ from PDF</div>
       var downloadBtn = document.getElementById('downloadBtn');
       var copyBtn = document.getElementById('copyBtn');
       var copyBtnLabel = document.getElementById('copyBtnLabel');
-      var mobileCopyBtn = document.getElementById('mobileCopyBtn');
-      var mobileCopyLabel = document.getElementById('mobileCopyLabel');
-      var actionNotice = document.getElementById('actionNotice');
+var actionNotice = document.getElementById('actionNotice');
 
       var statWords = document.getElementById('statWords');
       var statChars = document.getElementById('statChars');
@@ -1756,11 +1743,9 @@ from PDF</div>
         function onSuccess() {
           showToast('Copied!');
           copyBtnLabel.textContent = 'Copied!';
-          mobileCopyLabel.textContent = 'Copied!';
-          setTimeout(function () {
+setTimeout(function () {
             copyBtnLabel.textContent = 'Copy Text';
-            mobileCopyLabel.textContent = 'Copy Result';
-          }, 1500);
+}, 1500);
         }
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2036,9 +2021,7 @@ from PDF</div>
       });
 
       copyBtn.addEventListener('click', function () { copyCurrentText(); });
-      mobileCopyBtn.addEventListener('click', function () { copyCurrentText(); });
-
-      autoCopyToggle.addEventListener('click', function () {
+autoCopyToggle.addEventListener('click', function () {
         state.autoCopy = !state.autoCopy;
         setSwitchVisual(autoCopyToggle, autoCopyTrack, autoCopyThumb, 'bg-indigo-600', state.autoCopy);
       });
