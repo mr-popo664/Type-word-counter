@@ -168,6 +168,19 @@
       }
     };
   </script>
+  <style id="dark-mode-button-polish">
+    /* Soften button borders & hard neo-brutalist shadows in dark mode only */
+    html.dark button,
+    html.dark [role="button"] {
+      border-width: 1px !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      box-shadow: none !important;
+    }
+    html.dark button:hover,
+    html.dark [role="button"]:hover {
+      border-color: rgba(148, 163, 184, 0.42) !important;
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-[#f8fafc] text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-900 transition-colors duration-200">
 
