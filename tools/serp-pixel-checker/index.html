@@ -1,0 +1,2556 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Title &amp; Meta Pixel Width Checker – Google SERP Preview</title>
+  <meta name="description" content="Check Google title tag and meta description pixel widths on desktop &amp; mobile. Preview AI Overviews, bulk-check CSV lists, and copy clean HTML tags." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/serp-pixel-checker/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta property="og:url" content="https://mohit-tools.com/tools/serp-pixel-checker/" />
+  <meta property="og:title" content="Title &amp; Meta Pixel Width Checker – Google SERP Preview" />
+  <meta property="og:description" content="Check Google title tag and meta description pixel widths on desktop &amp; mobile. Preview AI Overviews, bulk-check CSV lists, and copy clean HTML tags." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Title &amp; Meta Pixel Width Checker – Google SERP Preview" />
+  <meta name="twitter:description" content="Check Google title tag and meta description pixel widths on desktop &amp; mobile. Preview AI Overviews, bulk-check CSV lists, and copy clean HTML tags." />
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- Pre-paint theme persistence (defaults to Dark Mode when unset) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mt_theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            canvas: {
+              light: '#f8fafc',
+              dark: '#0b0f19'
+            },
+            card: {
+              light: '#ffffff',
+              dark: '#111827'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics (G-83D8V0E26W) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- Structured Data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Title & Meta Pixel Width Checker",
+        "url": "https://mohit-tools.com/tools/serp-pixel-checker/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "description": "Free client-side Google SERP preview and pixel width checker for title tags and meta descriptions on desktop and mobile, with AI Overview simulation, smart pixel-saver fixes, and bulk CSV checking.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mohit Tools",
+          "url": "https://mohit-tools.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does pixel width matter more than character count for SEO titles?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google truncates search snippets by rendered pixel width, not character count. Wide capital letters like W and M take roughly three times the horizontal space of narrow letters like i, l, or t. A 52-character title stuffed with uppercase Ws can exceed 600 px and get cut off with an ellipsis, while a 66-character title with lowercase letters and narrow words can display completely."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the Google desktop and mobile title tag pixel limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google does not publish an official fixed pixel limit, and display space can shift with query intent, device width, and SERP tests. In practice, desktop titles stay safest at 580 px or under (usually 50–60 characters), with truncation typically appearing between 581 px and 600 px. Mobile titles use a smaller font and can wrap across two lines, so keeping the main hook visible early (and total width within roughly 920 px across two lines) protects clicks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the desktop and mobile meta description pixel limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On desktop, meta descriptions commonly fit up to about 920 px (roughly 150–160 characters) before Google clips the end with ellipses around 921–960 px. On mobile, snippets are often shorter—around 680 px (about 120 characters). Front-loading your clearest benefit and call to action inside the first 680 px keeps your message intact on both phones and laptops."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What font does Google use in search results, and why can measurements vary slightly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desktop Google search results traditionally render titles in approximately 20 px Arial and descriptions in 14 px Arial (mobile titles render around 16 px). This tool measures real glyph widths using an offscreen HTML5 Canvas 2D context set to Arial. On Linux computers or phones that lack Arial installed natively, the browser falls back to the closest sans-serif face (such as Liberation Sans, Arimo, or Roboto), which may shift readings by a few pixels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Google AI Overviews affect organic click-through rate and visibility?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When an AI Overview appears above traditional organic listings—especially when expanded—it pushes standard blue links further down the page, reducing above-the-fold visibility on laptops and phones. Using the built-in AI Overview toggle lets you see how quickly your headline competes for attention and encourages sharper, higher-intent phrasing that earns the click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Google sometimes rewrite my title tag or meta description?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google rewrites titles and snippets when they appear too long, too short (descriptions under ~70 characters are rewritten frequently), stuffed with repeated keywords, mismatched with the page's main H1 heading, or less relevant to a specific long-tail search query. Writing clear, accurate, right-sized metadata lowers the odds of unwanted rewrites."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I check 50 or more title tags at once with Bulk CSV mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch to the Bulk Pixel Checker tab, paste one entry per line (plain titles or pipe-separated Title | Meta Description | URL), or upload a local CSV/TXT file. Every row is measured instantly in your browser with Fits, Tight, and Cut Off counts, filter buttons, one-click Edit in Studio round-tripping, and clean RFC-4180 CSV export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my SEO data private when I use this SERP pixel checker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes—100% of pixel measurement, preview rendering, bulk CSV parsing, and HTML generation runs locally inside your browser using JavaScript and the Canvas API. Nothing you type or upload is sent to any server (0 KB uploaded). Your optional single-mode draft is stored only in your own browser's localStorage."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Minimal Neo-Brutalist tactile helpers + SERP font fidelity */
+    :root {
+      --neo-border: #0f172a;
+      --neo-shadow: #0f172a;
+      --neo-shadow-sm: 2px 2px 0px #0f172a;
+      --neo-shadow-md: 4px 4px 0px #0f172a;
+      --neo-shadow-lg: 6px 6px 0px #0f172a;
+    }
+    html.dark {
+      --neo-border: #475569;
+      --neo-shadow: #6366f1;
+      --neo-shadow-sm: 2px 2px 0px #6366f1;
+      --neo-shadow-md: 4px 4px 0px #6366f1;
+      --neo-shadow-lg: 6px 6px 0px #6366f1;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .neo-card {
+      border: 2px solid var(--neo-border);
+      box-shadow: var(--neo-shadow-md);
+    }
+    .neo-card-sm {
+      border: 2px solid var(--neo-border);
+      box-shadow: var(--neo-shadow-sm);
+    }
+    .neo-btn {
+      border: 2px solid var(--neo-border);
+      box-shadow: var(--neo-shadow-sm);
+      transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, color 140ms ease;
+    }
+    .neo-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--neo-shadow);
+    }
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .neo-btn-md {
+      border: 2px solid var(--neo-border);
+      box-shadow: var(--neo-shadow-md);
+      transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, color 140ms ease;
+    }
+    .neo-btn-md:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+    .neo-input {
+      border: 2px solid var(--neo-border);
+      transition: box-shadow 140ms ease, border-color 140ms ease;
+    }
+    .neo-input:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 3px 3px 0px #6366f1;
+    }
+    .serp-font {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .meter-fill {
+      transition: width 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease;
+    }
+    .cutoff-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 63, 94, 0.14),
+        rgba(244, 63, 94, 0.14) 6px,
+        rgba(244, 63, 94, 0.04) 6px,
+        rgba(244, 63, 94, 0.04) 12px
+      );
+    }
+    /* Accordion reveal */
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq-panel[data-open="true"] {
+      grid-template-rows: 1fr;
+    }
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq-btn[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    /* Toast transition */
+    #toast {
+      transition: opacity 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #toast.toast-hidden {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      pointer-events: none;
+    }
+    #toast.toast-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    /* Subtle background dot grid */
+    .bg-dots-light {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    html.dark .bg-dots-light {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f8fafc] dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 bg-dots-light antialiased overflow-x-hidden pb-20 md:pb-0">
+
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-b-2 border-slate-900 dark:border-slate-600">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+      <!-- Brand Zone -->
+      <a href="/" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-indigo-500 rounded-xl">
+        <span class="w-9 h-9 rounded-xl bg-indigo-500 text-white font-extrabold text-lg flex items-center justify-center border-2 border-slate-900 dark:border-slate-300 shadow-[2px_2px_0px_#0f172a] dark:shadow-[2px_2px_0px_#6366f1]">M</span>
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">Mohit Tools</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-700 dark:text-slate-300">
+        <a href="/" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors whitespace-nowrap shrink-0">Home</a>
+        <a href="/#tools-directory" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors whitespace-nowrap shrink-0">All Tools</a>
+        <a href="/about.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors whitespace-nowrap shrink-0">About</a>
+        <a href="/contact.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors whitespace-nowrap shrink-0">Contact</a>
+      </nav>
+
+      <!-- Actions Zone -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle light and dark theme" class="neo-btn min-h-[44px] px-3 sm:px-3.5 rounded-xl bg-amber-300 dark:bg-slate-800 text-slate-900 dark:text-amber-300 font-bold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="themeToggleText" class="hidden sm:inline">Light Mode</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden neo-btn min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white inline-flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+          <svg id="iconMenuOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg id="iconMenuClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile 2x2 Link Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t-2 border-slate-900 dark:border-slate-600 bg-[#f8fafc] dark:bg-[#0b0f19] px-3 py-3">
+      <nav aria-label="Mobile navigation" class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+        <a href="/" class="neo-btn min-h-[44px] rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-white font-bold text-sm flex items-center justify-center">Home</a>
+        <a href="/#tools-directory" class="neo-btn min-h-[44px] rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-white font-bold text-sm flex items-center justify-center">All Tools</a>
+        <a href="/about.html" class="neo-btn min-h-[44px] rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-white font-bold text-sm flex items-center justify-center">About</a>
+        <a href="/contact.html" class="neo-btn min-h-[44px] rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-white font-bold text-sm flex items-center justify-center">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 pb-12">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-indigo-600 dark:hover:text-indigo-400 underline-offset-2 hover:underline">Home</a></li>
+        <li aria-hidden="true" class="text-slate-400 dark:text-slate-500">&gt;</li>
+        <li><a href="/category/writing-seo/" class="hover:text-indigo-600 dark:hover:text-indigo-400 underline-offset-2 hover:underline">Writing &amp; SEO</a></li>
+        <li aria-hidden="true" class="text-slate-400 dark:text-slate-500">&gt;</li>
+        <li aria-current="page" class="text-slate-900 dark:text-slate-100 font-bold">SERP Pixel Checker</li>
+      </ol>
+    </nav>
+
+    <!-- Hero -->
+    <section class="text-center max-w-3xl mx-auto mb-7">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-300 border-2 border-slate-900 dark:border-emerald-500 shadow-[2px_2px_0px_#0f172a] dark:shadow-[2px_2px_0px_#10b981] text-xs font-bold mb-4">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <span>100% Private &bull; Runs in your browser &bull; 0 KB uploaded</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]" style="text-wrap: balance;">
+        Title &amp; Meta <span class="text-indigo-600 dark:text-indigo-400">Pixel Width</span> Checker
+      </h1>
+      <p class="mt-3 text-base sm:text-lg font-medium text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto" style="text-wrap: balance;">
+        Will Google chop your title with '...'? Measure every real pixel&mdash;not just letters! Preview desktop, mobile, dark mode, and AI Overviews live.
+      </p>
+    </section>
+
+    <!-- Mode Tabs -->
+    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-6 max-w-md sm:max-w-none mx-auto" role="tablist" aria-label="Workspace mode">
+      <button id="tabStudio" type="button" role="tab" aria-selected="true" aria-controls="panelStudio" class="neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-indigo-500 text-white">
+        <svg class="hidden sm:block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span>Single SERP Studio</span>
+      </button>
+      <button id="tabBulk" type="button" role="tab" aria-selected="false" aria-controls="panelBulk" class="neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-white dark:bg-[#111827] text-slate-800 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800">
+        <svg class="hidden sm:block w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+        </svg>
+        <span>Bulk Pixel Checker</span>
+      </button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODE 1: SINGLE SERP STUDIO                                   -->
+    <!-- ============================================================ -->
+    <section id="panelStudio" role="tabpanel" aria-labelledby="tabStudio" class="space-y-6">
+      <!-- Quick Action Bar -->
+      <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnLoadDemo" type="button" class="neo-btn min-h-[44px] px-3.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-900 dark:text-indigo-200 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <span>Load Demo</span>
+          </button>
+          <button id="btnTestWide" type="button" class="neo-btn min-h-[44px] px-3.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <span>Test WWW vs iii</span>
+          </button>
+          <button id="btnClearStudio" type="button" class="neo-btn min-h-[44px] px-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <span>Clear</span>
+          </button>
+        </div>
+        <div id="draftStatus" class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
+          Auto-saved locally
+        </div>
+      </div>
+
+      <!-- Two-Column Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: Inputs + Smart Pixel Meters -->
+        <div class="lg:col-span-5 neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-slate-200 dark:border-slate-700">
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Your Page Snippet</h2>
+            <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">Canvas 2D px</span>
+          </div>
+
+          <!-- Page URL -->
+          <div>
+            <label for="inputUrl" class="block text-sm font-extrabold text-slate-800 dark:text-slate-100 mb-1.5">Page URL</label>
+            <input id="inputUrl" type="text" inputmode="url" placeholder="https://example.com/blog/best-running-shoes" autocomplete="off" spellcheck="false" class="neo-input w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-mono text-xs sm:text-sm" />
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Works with or without <span class="font-mono">https://</span> &mdash; auto-formats into Google breadcrumbs.</p>
+          </div>
+
+          <!-- SEO Title Tag -->
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <label for="inputTitle" class="text-sm font-extrabold text-slate-800 dark:text-slate-100">SEO Title Tag</label>
+              <div class="flex items-center gap-2 shrink-0">
+                <div id="titleMoodFace" class="w-9 h-9 shrink-0" aria-hidden="true"></div>
+                <span id="titleStatusBadge" class="px-2.5 py-1 rounded-lg border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold whitespace-nowrap">Fits!</span>
+              </div>
+            </div>
+            <input id="inputTitle" type="text" placeholder="Type your page title here..." autocomplete="off" class="neo-input w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-semibold text-sm sm:text-base" />
+
+            <!-- Title Pixel Meter -->
+            <div class="mt-2.5 space-y-1.5">
+              <div class="relative h-4 w-full rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 overflow-hidden">
+                <div id="titleMeterBar" class="meter-fill h-full bg-emerald-500 rounded-l-full" style="width: 0%;"></div>
+                <!-- 580px safe mark when bar represents 620px -->
+                <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/70 dark:bg-white/60" style="left: 93.55%;" title="580 px safe limit"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-xs font-bold tabular-nums">
+                <span id="titlePxReadout" class="text-slate-900 dark:text-slate-100">0 px / 580 px</span>
+                <span id="titleDeltaReadout" class="text-emerald-700 dark:text-emerald-400">580 px left</span>
+                <span id="titleCharReadout" class="text-slate-500 dark:text-slate-400">0 chars</span>
+              </div>
+              <p id="titleMobileReadout" class="text-xs font-semibold text-slate-600 dark:text-slate-400 tabular-nums"></p>
+            </div>
+
+            <!-- Smart 1-Click Title Saver Chips -->
+            <div id="titleSaverChips" class="mt-2.5 flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Meta Description -->
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <label for="inputDesc" class="text-sm font-extrabold text-slate-800 dark:text-slate-100">Meta Description</label>
+              <div class="flex items-center gap-2 shrink-0">
+                <div id="descMoodFace" class="w-9 h-9 shrink-0" aria-hidden="true"></div>
+                <span id="descStatusBadge" class="px-2.5 py-1 rounded-lg border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold whitespace-nowrap">Fits!</span>
+              </div>
+            </div>
+            <textarea id="inputDesc" rows="3" placeholder="Write a helpful, click-worthy summary in plain English..." class="neo-input w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-medium text-sm sm:text-base resize-y"></textarea>
+
+            <!-- Description Pixel Meter with 680px mobile hook tick -->
+            <div class="mt-2.5 space-y-1.5">
+              <div class="relative h-4 w-full rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 overflow-hidden">
+                <div id="descMeterBar" class="meter-fill h-full bg-emerald-500 rounded-l-full" style="width: 0%;"></div>
+                <!-- 680px mobile hook tick (out of 1000px bar scale = 68%) -->
+                <div class="absolute top-0 bottom-0 w-0.5 bg-sky-500 dark:bg-sky-300" style="left: 68%;" title="680 px mobile hook safe zone"></div>
+                <!-- 920px desktop safe tick (out of 1000px = 92%) -->
+                <div class="absolute top-0 bottom-0 w-0.5 bg-slate-900/70 dark:bg-white/60" style="left: 92%;" title="920 px desktop limit"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-xs font-bold tabular-nums">
+                <span id="descPxReadout" class="text-slate-900 dark:text-slate-100">0 px / 920 px</span>
+                <span id="descDeltaReadout" class="text-emerald-700 dark:text-emerald-400">920 px left</span>
+                <span id="descCharReadout" class="text-slate-500 dark:text-slate-400">0 chars</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1.5"><span class="inline-block w-2 h-2 bg-sky-500 rounded-sm"></span>680 px phone hook</span>
+                <span id="descMobileHookStatus" class="font-bold text-slate-700 dark:text-slate-300"></span>
+              </div>
+            </div>
+
+            <!-- Dynamic Description Tip -->
+            <div id="descTipBox" class="mt-2.5"></div>
+          </div>
+
+          <!-- Focus Keywords -->
+          <div>
+            <label for="inputKeywords" class="block text-sm font-extrabold text-slate-800 dark:text-slate-100 mb-1.5">Focus Keyword(s) <span class="font-semibold text-slate-500 dark:text-slate-400">(optional)</span></label>
+            <input id="inputKeywords" type="text" placeholder="e.g. pixel width, SERP preview" autocomplete="off" class="neo-input w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-medium text-sm" />
+            <p class="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Comma-separated. Bolded words are measured with <span class="font-mono">bold 14px Arial</span> for exact width.</p>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Live Google SERP Preview Card -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-dashed border-slate-200 dark:border-slate-700">
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Live Google Preview</h2>
+              <span id="serpMetaLabel" class="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">Desktop &bull; Arial 20px / 14px</span>
+            </div>
+
+            <!-- Preview Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Device Toggle -->
+              <div class="inline-flex rounded-xl border-2 border-slate-900 dark:border-slate-600 p-0.5 bg-slate-100 dark:bg-slate-800" role="group" aria-label="Preview device">
+                <button id="btnDeviceDesktop" type="button" class="min-h-[38px] px-3 rounded-lg text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors bg-indigo-500 text-white">Desktop</button>
+                <button id="btnDeviceMobile" type="button" class="min-h-[38px] px-3 rounded-lg text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors text-slate-700 dark:text-slate-300">Mobile</button>
+              </div>
+
+              <!-- SERP Light / Dark Toggle -->
+              <div class="inline-flex rounded-xl border-2 border-slate-900 dark:border-slate-600 p-0.5 bg-slate-100 dark:bg-slate-800" role="group" aria-label="SERP color scheme">
+                <button id="btnSerpLight" type="button" class="min-h-[38px] px-3 rounded-lg text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors bg-indigo-500 text-white">SERP Light</button>
+                <button id="btnSerpDark" type="button" class="min-h-[38px] px-3 rounded-lg text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors text-slate-700 dark:text-slate-300">SERP Dark</button>
+              </div>
+
+              <!-- AI Overview Toggle -->
+              <div class="flex flex-wrap items-center max-w-full rounded-xl border-2 border-slate-900 dark:border-slate-600 p-0.5 bg-slate-100 dark:bg-slate-800" role="group" aria-label="AI Overview simulation">
+                <span class="px-2 text-[11px] font-extrabold text-slate-500 dark:text-slate-400 whitespace-nowrap">AI Overview:</span>
+                <button id="btnAiOff" type="button" class="min-h-[38px] px-2.5 rounded-lg text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors bg-indigo-500 text-white">Off</button>
+                <button id="btnAiCollapsed" type="button" class="min-h-[38px] px-2.5 rounded-lg text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors text-slate-700 dark:text-slate-300">Collapsed</button>
+                <button id="btnAiExpanded" type="button" class="min-h-[38px] px-2.5 rounded-lg text-xs font-extrabold cursor-pointer whitespace-nowrap transition-colors text-slate-700 dark:text-slate-300">Expanded</button>
+              </div>
+            </div>
+
+            <!-- Rich Snippet Checkboxes -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label class="inline-flex items-center gap-2 min-h-[32px] cursor-pointer select-none">
+                <input id="chkDate" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+                <span>Date Prefix</span>
+              </label>
+              <label class="inline-flex items-center gap-2 min-h-[32px] cursor-pointer select-none">
+                <input id="chkStars" type="checkbox" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+                <span>Star Rating</span>
+              </label>
+              <label class="inline-flex items-center gap-2 min-h-[32px] cursor-pointer select-none">
+                <input id="chkCutoffZone" type="checkbox" class="w-4 h-4 accent-rose-500 rounded cursor-pointer" />
+                <span>Show Cut-Off Zone</span>
+              </label>
+            </div>
+
+            <!-- Simulated Google SERP Box (ALWAYS Arial, sans-serif inside!) -->
+            <div id="serpPreviewContainer" class="serp-font rounded-xl border-2 border-slate-900 dark:border-slate-500 p-4 sm:p-5 bg-white text-[#202124] overflow-hidden transition-colors">
+              <!-- Fake subtle search bar header for realism -->
+              <div id="serpTopBar" class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#dadce0]">
+                <span id="serpFakeQuery" class="text-[13px] text-[#4d5156] truncate"></span>
+                <span id="serpViewportTag" class="text-[11px] font-bold tracking-wide text-[#70757a] shrink-0">Desktop</span>
+              </div>
+
+              <!-- AI Overview Simulated Card -->
+              <div id="aiOverviewCard" class="hidden rounded-xl p-3.5 mb-4 border border-[#d2e3fc] bg-[#f0f6ff] text-[#1f1f1f]">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <svg class="w-4 h-4 text-[#1a73e8] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"></path>
+                  </svg>
+                  <span class="text-[13px] font-bold">AI Overview</span>
+                </div>
+                <p id="aiOverviewText" class="text-[13px] leading-[1.45]"></p>
+                <div id="aiOverviewExpandedBody" class="hidden mt-2.5 space-y-2 text-[13px] leading-[1.45]">
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li>Desktop titles truncate around 580&ndash;600 px in Arial 20 px.</li>
+                    <li>Mobile descriptions show roughly the first 680 px before clipping.</li>
+                    <li>Front-loading your keyword keeps meaning intact on small screens.</li>
+                  </ul>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="ai-chip inline-block px-2.5 py-1 rounded-lg bg-white/80 border border-[#c5d7f2] text-[#1f1f1f] text-[11px] font-bold">Search Guide</span>
+                    <span class="ai-chip inline-block px-2.5 py-1 rounded-lg bg-white/80 border border-[#c5d7f2] text-[#1f1f1f] text-[11px] font-bold">Pixel Specs</span>
+                  </div>
+                </div>
+                <div id="aiOverviewFoldNotice" class="mt-2.5 pt-2 border-t border-dashed border-[#a8c7fa] text-[11px] font-bold text-[#1967d2]"></div>
+              </div>
+
+              <!-- Actual Result Wrapper -->
+              <div id="serpResultInner" class="relative mx-auto w-full">
+                <!-- Optional Cut-Off Zone visual guide -->
+                <div id="cutoffOverlay" class="hidden pointer-events-none absolute top-0 bottom-0 right-0 cutoff-hatch border-l-2 border-dashed border-rose-500"></div>
+
+                <!-- Site Monogram + Name + Breadcrumb URL -->
+                <div class="flex items-center gap-2.5 mb-1.5 min-w-0">
+                  <div id="serpFavicon" class="w-7 h-7 rounded-full flex items-center justify-center text-[13px] font-bold bg-[#f1f3f4] text-[#202124] border border-[#dadce0] shrink-0">M</div>
+                  <div class="min-w-0 leading-tight">
+                    <div id="serpSiteName" class="text-[14px] text-[#202124] truncate">example.com</div>
+                    <div id="serpBreadcrumb" class="text-[12px] text-[#4d5156] truncate">example.com &rsaquo; blog &rsaquo; post</div>
+                  </div>
+                </div>
+
+                <!-- Clickable-style Google Title -->
+                <div id="serpTitlePreview" class="leading-[1.3] text-[#1a0dab] hover:underline cursor-pointer mb-1 break-words"></div>
+
+                <!-- Optional Star Rating Row -->
+                <div id="serpStarsRow" class="hidden items-center gap-1.5 text-[13px] text-[#70757a] mb-1">
+                  <span class="text-[#fbbc04]" aria-label="4.8 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span>Rating: 4.8 &middot; 124 reviews</span>
+                </div>
+
+                <!-- Description Snippet (built safely via DOM nodes!) -->
+                <div id="serpDescPreview" class="text-[14px] leading-[1.58] text-[#4d5156] break-words"></div>
+              </div>
+            </div>
+
+            <!-- Truncation Warning Badge (shown dynamically when clipped) -->
+            <div id="cutoffBadge" class="hidden rounded-xl border-2 border-dashed border-rose-500 bg-rose-50 dark:bg-rose-950/50 px-3.5 py-2.5 text-xs font-bold text-rose-800 dark:text-rose-200 flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"></path>
+              </svg>
+              <span id="cutoffBadgeText"></span>
+            </div>
+
+            <!-- Honest Font Fallback Footnote -->
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+              Measured with your browser&rsquo;s Canvas 2D API in <span class="font-mono">Arial, sans-serif</span>. Linux/mobile devices without Arial fall back to the nearest sans-serif, which can shift widths by a few pixels.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Click HTML Meta Tags Copy Panel -->
+      <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Ready-to-Paste HTML Meta Tags</h2>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Clean <span class="font-mono">&lt;title&gt;</span>, meta description, canonical, Open Graph, and Twitter Card tags generated safely.</p>
+          </div>
+          <button id="btnCopyHtml" type="button" class="neo-btn-md min-h-[44px] px-4 sm:px-5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <span id="btnCopyHtmlLabel">Copy HTML Tags</span>
+          </button>
+        </div>
+        <pre id="htmlCodeOutput" class="rounded-xl border-2 border-slate-900 dark:border-slate-600 bg-slate-950 text-emerald-300 font-mono text-xs sm:text-[13px] leading-relaxed p-4 overflow-x-auto whitespace-pre"></pre>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODE 2: BULK PIXEL CHECKER                                   -->
+    <!-- ============================================================ -->
+    <section id="panelBulk" role="tabpanel" aria-labelledby="tabBulk" class="hidden space-y-6">
+      <!-- Bulk Input Card -->
+      <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Bulk Title &amp; Meta Checker</h2>
+            <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">Paste 1 item per line: plain titles OR <span class="font-mono">Title | Meta Description | URL</span> (auto-detected).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="bulkFileInput" class="neo-btn min-h-[44px] px-3.5 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" x2="12" y1="3" y2="15"></line>
+              </svg>
+              <span>Upload CSV / TXT</span>
+            </label>
+            <input id="bulkFileInput" type="file" accept=".csv,.txt,text/csv,text/plain" class="sr-only" />
+            <button id="btnBulkSamples" type="button" class="neo-btn min-h-[44px] px-3.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-900 dark:text-indigo-200 font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap">Load 5 Sample Rows</button>
+            <button id="btnBulkClear" type="button" class="neo-btn min-h-[44px] px-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 font-bold text-xs sm:text-sm cursor-pointer whitespace-nowrap">Clear</button>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 min-h-[32px] text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+          <input id="chkBulkPlainTitles" type="checkbox" class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
+          <span>Plain titles only (keep <span class="font-mono">|</span> inside titles like &ldquo;Page | Brand&rdquo;)</span>
+        </label>
+        <label for="bulkTextarea" class="sr-only">Bulk titles and descriptions input</label>
+        <textarea id="bulkTextarea" rows="6" placeholder="Best Espresso Machines for Home (2026 Guide) | Compare 9 burr-grinder espresso setups tested side by side. | https://coffeelab.example/espresso&#10;How to Measure Title Tag Pixel Width in 10 Seconds" class="neo-input w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 font-mono text-xs sm:text-sm resize-y"></textarea>
+
+        <!-- Summary Pill Badges + Export CSV -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold tabular-nums">
+            <span class="px-3 py-1.5 rounded-xl border-2 border-slate-900 dark:border-slate-500 bg-sky-100 dark:bg-sky-950 text-sky-900 dark:text-sky-200">Total: <span id="bulkCountTotal">0</span></span>
+            <span class="px-3 py-1.5 rounded-xl border-2 border-slate-900 dark:border-emerald-500 bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200">Fits: <span id="bulkCountFits">0</span></span>
+            <span class="px-3 py-1.5 rounded-xl border-2 border-slate-900 dark:border-amber-500 bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200">Tight: <span id="bulkCountTight">0</span></span>
+            <span class="px-3 py-1.5 rounded-xl border-2 border-slate-900 dark:border-rose-500 bg-rose-100 dark:bg-rose-950 text-rose-900 dark:text-rose-200">Cut Off: <span id="bulkCountCut">0</span></span>
+          </div>
+
+          <button id="btnExportCsv" type="button" class="neo-btn-md min-h-[44px] px-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-slate-950 font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t-2 border-dashed border-slate-200 dark:border-slate-700" role="group" aria-label="Filter bulk results">
+          <button type="button" data-filter="all" class="bulk-filter-btn min-h-[44px] px-3.5 rounded-xl border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold cursor-pointer whitespace-nowrap bg-indigo-500 text-white">All</button>
+          <button type="button" data-filter="cut" class="bulk-filter-btn min-h-[44px] px-3.5 rounded-xl border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold cursor-pointer whitespace-nowrap bg-white dark:bg-[#0b0f19] text-slate-800 dark:text-slate-200">Cut Off Only</button>
+          <button type="button" data-filter="tight" class="bulk-filter-btn min-h-[44px] px-3.5 rounded-xl border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold cursor-pointer whitespace-nowrap bg-white dark:bg-[#0b0f19] text-slate-800 dark:text-slate-200">Tight</button>
+          <button type="button" data-filter="fits" class="bulk-filter-btn min-h-[44px] px-3.5 rounded-xl border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold cursor-pointer whitespace-nowrap bg-white dark:bg-[#0b0f19] text-slate-800 dark:text-slate-200">Fits</button>
+        </div>
+      </div>
+
+      <!-- Bulk Empty State -->
+      <div id="bulkEmptyState" class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-8 text-center">
+        <p class="text-base font-extrabold text-slate-800 dark:text-slate-100">No rows to measure yet</p>
+        <p class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">Paste titles above, upload a local CSV/TXT file, or click <strong>Load 5 Sample Rows</strong> to see instant pixel checks.</p>
+      </div>
+
+      <!-- Bulk Results: Mobile Stacked Cards (md:hidden) -->
+      <div id="bulkMobileCards" class="md:hidden space-y-3"></div>
+
+      <!-- Bulk Results: Desktop Table (hidden when empty, md:block when populated) -->
+      <div id="bulkDesktopWrap" class="hidden neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-slate-900 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                <th class="py-3 px-4 w-12">#</th>
+                <th class="py-3 px-4">Title &amp; Preview Meter</th>
+                <th class="py-3 px-4 text-right whitespace-nowrap">Title px</th>
+                <th class="py-3 px-4 text-right whitespace-nowrap">Desc px</th>
+                <th class="py-3 px-4 text-right whitespace-nowrap">Chars</th>
+                <th class="py-3 px-4 text-center whitespace-nowrap">Status</th>
+                <th class="py-3 px-4 text-right whitespace-nowrap">Action</th>
+              </tr>
+            </thead>
+            <tbody id="bulkDesktopBody" class="divide-y divide-slate-200 dark:divide-slate-700 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Link Bar -->
+    <section class="mt-8 neo-card rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Polish Your Copy Before Publishing</h2>
+        <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">Pair pixel checks with our free companion writing tools:</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a href="/tools/word-counter/" class="neo-btn min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center whitespace-nowrap">Advanced Word &amp; Character Counter</a>
+        <a href="/tools/case-converter/" class="neo-btn min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#111827] text-slate-900 dark:text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center whitespace-nowrap">Smart Case Converter</a>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- BELOW-THE-FOLD SEO CONTENT                                   -->
+    <!-- ============================================================ -->
+
+    <!-- 1. Google SERP Pixel Width Reference (2026-2027) -->
+    <section class="mt-12 space-y-5">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Google SERP Pixel Width Reference (2026&ndash;2027)</h2>
+        <p class="mt-2 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+          Quick benchmarks to help your pages avoid unexpected ellipsis cut-offs. Note: Google publishes no official fixed pixel limits, so treat these as reliable real-world guardrails.
+        </p>
+      </div>
+
+      <!-- Mobile & Tablet Stacked Reference Cards -->
+      <div class="lg:hidden space-y-3">
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 space-y-2">
+          <h3 class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">Title Tag</h3>
+          <dl class="grid grid-cols-2 gap-2 text-xs">
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Desktop Limit</dt><dd class="font-mono font-extrabold text-slate-900 dark:text-white">580 px (max 600 px)</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Mobile Limit</dt><dd class="font-mono font-extrabold text-slate-900 dark:text-white">~920 px (2 lines)</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Ideal Characters</dt><dd class="font-semibold text-slate-800 dark:text-slate-200">50&ndash;60 chars</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Font Used</dt><dd class="font-mono font-semibold text-slate-800 dark:text-slate-200">Arial 20px / 16px</dd></div>
+          </dl>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-300 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700"><strong>CTR Tip:</strong> Put your main keyword and benefit in the first 480 px so phones and desktop users both see it immediately.</p>
+        </article>
+
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 space-y-2">
+          <h3 class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">Meta Description</h3>
+          <dl class="grid grid-cols-2 gap-2 text-xs">
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Desktop Limit</dt><dd class="font-mono font-extrabold text-slate-900 dark:text-white">920 px (max 960 px)</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Mobile Limit</dt><dd class="font-mono font-extrabold text-slate-900 dark:text-white">~680 px safe hook</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Ideal Characters</dt><dd class="font-semibold text-slate-800 dark:text-slate-200">120&ndash;155 chars</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Font Used</dt><dd class="font-mono font-semibold text-slate-800 dark:text-slate-200">Arial 14px (bold kw)</dd></div>
+          </dl>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-300 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700"><strong>CTR Tip:</strong> Remember bolded search keywords run wider than regular text&mdash;leave ~40 px of breathing room.</p>
+        </article>
+
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 space-y-2">
+          <h3 class="text-base font-extrabold text-indigo-600 dark:text-indigo-400">URL Breadcrumb</h3>
+          <dl class="grid grid-cols-2 gap-2 text-xs">
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Desktop Limit</dt><dd class="font-mono font-extrabold text-slate-900 dark:text-white">~350&ndash;400 px</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Mobile Limit</dt><dd class="font-mono font-extrabold text-slate-900 dark:text-white">~260&ndash;300 px</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Ideal Characters</dt><dd class="font-semibold text-slate-800 dark:text-slate-200">Short 2&ndash;4 word slug</dd></div>
+            <div><dt class="font-bold text-slate-500 dark:text-slate-400">Font Used</dt><dd class="font-mono font-semibold text-slate-800 dark:text-slate-200">Arial 12px</dd></div>
+          </dl>
+          <p class="text-xs font-medium text-slate-600 dark:text-slate-300 pt-2 border-t border-dashed border-slate-200 dark:border-slate-700"><strong>CTR Tip:</strong> Skip dates and deep subfolders so Google shows clean topic breadcrumbs shoppers trust.</p>
+        </article>
+      </div>
+
+      <!-- Desktop 6-Column Reference Table -->
+      <div class="hidden lg:block neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+        <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b-2 border-slate-900 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              <th class="py-3.5 px-5">SERP Element</th>
+              <th class="py-3.5 px-4">Desktop Limit</th>
+              <th class="py-3.5 px-4">Mobile Limit</th>
+              <th class="py-3.5 px-4">Ideal Characters</th>
+              <th class="py-3.5 px-4">Font Used</th>
+              <th class="py-3.5 px-5">CTR Tip</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-sm">
+            <tr>
+              <td class="py-4 px-5 font-extrabold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">Title Tag</td>
+              <td class="py-4 px-4 font-mono font-bold whitespace-nowrap tabular-nums">580 px (600 max)</td>
+              <td class="py-4 px-4 font-mono font-bold whitespace-nowrap tabular-nums">~920 px (2 lines)</td>
+              <td class="py-4 px-4 font-semibold whitespace-nowrap">50&ndash;60 chars</td>
+              <td class="py-4 px-4 font-mono text-xs whitespace-nowrap">Arial 20px / 16px</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Keep your primary keyword inside the first 480 px.</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-extrabold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">Meta Description</td>
+              <td class="py-4 px-4 font-mono font-bold whitespace-nowrap tabular-nums">920 px (960 max)</td>
+              <td class="py-4 px-4 font-mono font-bold whitespace-nowrap tabular-nums">~680 px safe hook</td>
+              <td class="py-4 px-4 font-semibold whitespace-nowrap">120&ndash;155 chars</td>
+              <td class="py-4 px-4 font-mono text-xs whitespace-nowrap">Arial 14px (bold kw)</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Front-load your benefit inside the first 680 px for phones.</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-5 font-extrabold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">URL Breadcrumb</td>
+              <td class="py-4 px-4 font-mono font-bold whitespace-nowrap tabular-nums">~350&ndash;400 px</td>
+              <td class="py-4 px-4 font-mono font-bold whitespace-nowrap tabular-nums">~260&ndash;300 px</td>
+              <td class="py-4 px-4 font-semibold whitespace-nowrap">2&ndash;4 word slug</td>
+              <td class="py-4 px-4 font-mono text-xs whitespace-nowrap">Arial 12px</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Drop clutter words so breadcrumbs look crisp and trustworthy.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Six-Card Common SEO Fixes & Before-and-After Examples -->
+    <section class="mt-12 space-y-5">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Common SEO Fixes &amp; Before-and-After Examples</h2>
+        <p class="mt-2 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+          Real tweaks you can apply in seconds whenever a title tag pixel width checker or meta description pixel width checker flashes amber or red.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Card 1 -->
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-5 flex flex-col gap-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Title Tag Pixel Width Checker</h3>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            Trim filler phrases like &ldquo;The Ultimate Complete Guide to&rdquo; so your core promise survives intact without an ellipsis.
+          </p>
+          <div class="mt-auto space-y-1.5 text-xs font-mono">
+            <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700">Before: Ultimate Complete Guide to Best Running Shoes for 2026</div>
+            <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">After: Best Running Shoes for 2026 (Tested by Runners)</div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-5 flex flex-col gap-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Meta Description Pixel Width Checker</h3>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            Move your strongest number and action verb before the 680 px phone cut line instead of burying it at the end.
+          </p>
+          <div class="mt-auto space-y-1.5 text-xs font-mono">
+            <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700">Before: Welcome to our blog where today we talk about budgeting apps...</div>
+            <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">After: Save $200/month with 7 free budgeting apps tested on iOS &amp; Android.</div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-5 flex flex-col gap-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Google SERP Preview with AI Overview</h3>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            AI Overviews push blue links downward on phones and laptops. Specific numbers, years, and original data win clicks below the box.
+          </p>
+          <div class="mt-auto space-y-1.5 text-xs font-mono">
+            <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700">Before: Coffee Grind Size Explained</div>
+            <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">After: Coffee Grind Chart: 9 Brew Methods &amp; Exact Ratios</div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-5 flex flex-col gap-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Pipe vs. Em-Dash Pixel Savings</h3>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            An em-dash (&mdash;) eats 20 px while a clean pipe (|) takes just 5 px in 20 px Arial&mdash;often rescuing a whole brand name!
+          </p>
+          <div class="mt-auto space-y-1.5 text-xs font-mono">
+            <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700">Before: Email Marketing Tips &mdash; Growth Lab</div>
+            <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">After: Email Marketing Tips | Growth Lab</div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-5 flex flex-col gap-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Bulk Title Tag Pixel Checker</h3>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            Auditing 50 blog posts one by one wastes hours. Paste a CSV export into Bulk mode, filter Cut Off Only, and fix the worst offenders first.
+          </p>
+          <div class="mt-auto space-y-1.5 text-xs font-mono">
+            <div class="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-900 dark:text-sky-200 border border-sky-300 dark:border-sky-700">Format: Title | Meta Description | URL</div>
+            <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">Click &ldquo;Edit in Studio&rdquo; to tune any row live.</div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="neo-card rounded-2xl bg-white dark:bg-[#111827] p-5 flex flex-col gap-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Why W &amp; M Truncate Faster Than i &amp; l</h3>
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            In proportional fonts like Arial, wide uppercase letters consume roughly 3&ndash;4&times; more horizontal pixels than narrow lowercase letters.
+          </p>
+          <div class="mt-auto space-y-1.5 text-xs font-mono">
+            <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700">&ldquo;WWWWWWWWWW&rdquo; (10 chars) &approx; 189 px</div>
+            <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-700">&ldquo;iiiiiiiiii&rdquo; (10 chars) &approx; 44 px</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 8-Item Interactive FAQ Accordion (Mirrors JSON-LD FAQPage) -->
+    <section class="mt-12 space-y-5">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Frequently Asked Questions</h2>
+        <p class="mt-2 text-sm sm:text-base font-medium text-slate-600 dark:text-slate-300">Clear answers about Google pixel limits, font widths, AI Overviews, and privacy.</p>
+      </div>
+
+      <div id="faqList" class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-1">
+            <span>Why does pixel width matter more than character count for SEO titles?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-1" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                Google truncates search snippets by rendered pixel width, not character count. Wide capital letters like W and M take roughly three times the horizontal space of narrow letters like i, l, or t. A 52-character title stuffed with uppercase Ws can exceed 600 px and get cut off with an ellipsis, while a 66-character title with lowercase letters and narrow words can display completely.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-2">
+            <span>What are the Google desktop and mobile title tag pixel limits?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-2" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                Google does not publish an official fixed pixel limit, and display space can shift with query intent, device width, and SERP tests. In practice, desktop titles stay safest at 580 px or under (usually 50&ndash;60 characters), with truncation typically appearing between 581 px and 600 px. Mobile titles use a smaller font and can wrap across two lines, so keeping the main hook visible early (and total width within roughly 920 px across two lines) protects clicks.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-3">
+            <span>What are the desktop and mobile meta description pixel limits?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-3" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                On desktop, meta descriptions commonly fit up to about 920 px (roughly 150&ndash;160 characters) before Google clips the end with ellipses around 921&ndash;960 px. On mobile, snippets are often shorter&mdash;around 680 px (about 120 characters). Front-loading your clearest benefit and call to action inside the first 680 px keeps your message intact on both phones and laptops.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-4">
+            <span>What font does Google use in search results, and why can measurements vary slightly?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-4" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                Desktop Google search results traditionally render titles in approximately 20 px Arial and descriptions in 14 px Arial (mobile titles render around 16 px). This tool measures real glyph widths using an offscreen HTML5 Canvas 2D context set to Arial. On Linux computers or phones that lack Arial installed natively, the browser falls back to the closest sans-serif face (such as Liberation Sans, Arimo, or Roboto), which may shift readings by a few pixels.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-5">
+            <span>How do Google AI Overviews affect organic click-through rate and visibility?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-5" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                When an AI Overview appears above traditional organic listings&mdash;especially when expanded&mdash;it pushes standard blue links further down the page, reducing above-the-fold visibility on laptops and phones. Using the built-in AI Overview toggle lets you see how quickly your headline competes for attention and encourages sharper, higher-intent phrasing that earns the click.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-6">
+            <span>Why does Google sometimes rewrite my title tag or meta description?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-6" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                Google rewrites titles and snippets when they appear too long, too short (descriptions under ~70 characters are rewritten frequently), stuffed with repeated keywords, mismatched with the page&rsquo;s main H1 heading, or less relevant to a specific long-tail search query. Writing clear, accurate, right-sized metadata lowers the odds of unwanted rewrites.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-7">
+            <span>How can I check 50 or more title tags at once with Bulk CSV mode?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-7" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                Switch to the Bulk Pixel Checker tab, paste one entry per line (plain titles or pipe-separated Title | Meta Description | URL), or upload a local CSV/TXT file. Every row is measured instantly in your browser with Fits, Tight, and Cut Off counts, filter buttons, one-click Edit in Studio round-tripping, and clean RFC-4180 CSV export.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="neo-card rounded-2xl bg-white dark:bg-[#111827] overflow-hidden">
+          <button type="button" class="faq-btn w-full min-h-[56px] px-5 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer" aria-expanded="false" aria-controls="faq-panel-8">
+            <span>Is my SEO data private when I use this SERP pixel checker?</span>
+            <svg class="faq-chevron w-5 h-5 shrink-0 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-panel-8" class="faq-panel" data-open="false">
+            <div class="faq-panel-inner">
+              <p class="px-5 pb-4 text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                Yes&mdash;100% of pixel measurement, preview rendering, bulk CSV parsing, and HTML generation runs locally inside your browser using JavaScript and the Canvas API. Nothing you type or upload is sent to any server (0 KB uploaded). Your optional single-mode draft is stored only in your own browser&rsquo;s localStorage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t-2 border-slate-900 dark:border-slate-600 bg-white dark:bg-[#111827] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <span class="w-8 h-8 rounded-lg bg-indigo-500 text-white font-extrabold text-base flex items-center justify-center border-2 border-slate-900 dark:border-slate-300">M</span>
+        <div>
+          <div class="font-extrabold text-sm text-slate-900 dark:text-white">Mohit Tools</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Fast, private browser utilities &bull; 0 KB uploaded.</div>
+        </div>
+      </div>
+
+      <nav aria-label="Footer links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
+        <a href="/#tools-directory" class="hover:text-indigo-600 dark:hover:text-indigo-400">All Tools</a>
+        <a href="/category/writing-seo/" class="hover:text-indigo-600 dark:hover:text-indigo-400">Writing &amp; SEO Tools</a>
+        <a href="/privacy-policy.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Terms of Service</a>
+      </nav>
+
+      <a href="https://buymeacoffee.com/crushedcorsair" target="_blank" rel="noopener noreferrer" class="neo-btn min-h-[44px] px-4 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+          <line x1="6" x2="6" y1="2" y2="4"></line>
+          <line x1="10" x2="10" y1="2" y2="4"></line>
+          <line x1="14" x2="14" y1="2" y2="4"></line>
+        </svg>
+        <span>Buy Me a Coffee</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Cookie Consent Banner (positioned above mobile sticky bar) -->
+  <div id="cookieBanner" role="region" aria-label="Cookie notice" class="hidden fixed left-0 right-0 bottom-16 md:bottom-0 z-50 border-t-2 border-slate-900 dark:border-slate-600 bg-white/95 dark:bg-[#111827]/95 backdrop-blur px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <p class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-snug">
+        We use local storage for your theme and draft, plus basic analytics/ads cookies to keep Mohit Tools free. See our <a href="/privacy-policy.html" class="font-bold underline text-indigo-600 dark:text-indigo-400">Privacy Policy</a>.
+      </p>
+      <button id="btnCookieAccept" type="button" class="neo-btn min-h-[40px] px-4 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer whitespace-nowrap shrink-0">Got It!</button>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur border-t-2 border-slate-900 dark:border-slate-600 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+    <button id="mobileStickyBtn" type="button" class="neo-btn w-full min-h-[44px] px-4 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+      <svg id="mobileStickyIconCopy" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+      </svg>
+      <svg id="mobileStickyIconExport" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" x2="12" y1="15" y2="3"></line>
+      </svg>
+      <span id="mobileStickyLabel">Copy HTML Tags</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="toast-hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border-2 border-slate-900 dark:border-emerald-400 bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-[3px_3px_0px_#0f172a] whitespace-nowrap">
+    Copied!
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------
+       * 1. Pure Measurement, Formatting & Analysis Engine
+       * ---------------------------------------------------------- */
+      var LIMITS = {
+        TITLE_DESKTOP_SAFE: 580,
+        TITLE_DESKTOP_MAX: 600,
+        TITLE_DESKTOP_SCALE: 620,
+        TITLE_MOBILE_WARN: 520,
+        TITLE_MOBILE_MAX: 920,
+        DESC_DESKTOP_SAFE: 920,
+        DESC_DESKTOP_MAX: 960,
+        DESC_DESKTOP_SCALE: 1000,
+        DESC_MOBILE_SAFE: 680,
+        DESC_SHORT_WARN: 70
+      };
+
+      var DEMO_DATA = {
+        url: 'https://mohit-tools.com/blog/best-mechanical-keyboards-2026',
+        title: '10 Best Mechanical Keyboards for Writers (2026) — Tested Live',
+        desc: 'We typed 50,000 words on 10 top mechanical keyboards to compare switch feel, noise, and battery life. Find your quiet daily driver inside.',
+        keywords: 'mechanical keyboards, writers'
+      };
+
+      var WIDE_DEMO_DATA = {
+        url: 'https://www.webworkshop.example/MMMM-comparison-guide',
+        title: 'WWW vs iii: Why WIDE uppercase LETTERS eat MORE pixels — FAST!',
+        desc: 'MMMMMMMMMM (10 chars) is way wider than iiiiiiiiii (10 chars). Compare real pixel widths side by side so Google never chops your headline unexpectedly.',
+        keywords: 'pixel widths, Google'
+      };
+
+      var BULK_SAMPLES = [
+        '10 Best Mechanical Keyboards for Writers (2026) | Compare quiet switches, battery life, and ergonomics after 30 days of testing. | https://deskcraft.example/blog/keyboards',
+        'WWW vs iii: WHY WIDE UPPERCASE LETTERS BREAK YOUR GOOGLE TITLE TAGS FAST — TEST NOW | See how uppercase M and W consume far more pixel space than narrow letters inside real search snippets. | https://seolab.example/guides/pixel-width',
+        'Simple Sourdough Bread Recipe for Busy Home Bakers (2026 Guide) | Bake crusty artisan loaves in 4 easy steps with zero fancy gear—perfect for weekend baking. | https://crumbkitchen.example/recipes/sourdough',
+        'Title Tag Pixel Width Checker — Free SERP Preview for Desktop & Mobile SEO Audits | Check exact title and meta description pixel limits before you publish any page. | https://mohit-tools.com/tools/serp-pixel-checker/',
+        'Home | Welcome to our site.'
+      ];
+
+      var TITLE_CASE_MINOR = {
+        a: true, an: true, and: true, as: true, at: true, but: true, by: true,
+        for: true, if: true, in: true, into: true, nor: true, of: true, on: true,
+        or: true, per: true, so: true, the: true, to: true, up: true, via: true,
+        vs: true, 'vs.': true, with: true, yet: true
+      };
+
+      // Shared offscreen Canvas 2D context for real glyph measurement
+      var canvas = document.createElement('canvas');
+      var ctx = canvas.getContext('2d');
+
+      function measurePx(text, font) {
+        if (!text) return 0;
+        if (!ctx) return Math.round(text.length * 8);
+        ctx.font = font;
+        return Math.ceil(ctx.measureText(text).width);
+      }
+
+      function parseUrlParts(rawUrl) {
+        var trimmed = (rawUrl || '').trim();
+        if (!trimmed) {
+          return {
+            canonical: 'https://example.com/',
+            host: 'example.com',
+            siteName: 'example.com',
+            breadcrumb: 'example.com',
+            monogram: 'E'
+          };
+        }
+        var normalized = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+        try {
+          var parsed = new URL(normalized);
+          var host = parsed.hostname.replace(/^www\./i, '') || 'example.com';
+          var segments = parsed.pathname
+            .split('/')
+            .filter(Boolean)
+            .map(function (s) {
+              try { return decodeURIComponent(s); } catch (e) { return s; }
+            })
+            .slice(0, 3);
+          var crumb = segments.length > 0 ? host + ' › ' + segments.join(' › ') : host;
+          var firstChar = (host.replace(/[^a-z0-9]/gi, '').charAt(0) || 'E').toUpperCase();
+          return {
+            canonical: parsed.href,
+            host: host,
+            siteName: host,
+            breadcrumb: crumb,
+            monogram: firstChar
+          };
+        } catch (e) {
+          var fallbackHost = trimmed.replace(/^https?:\/\//i, '').split('/')[0] || 'example.com';
+          return {
+            canonical: 'https://' + fallbackHost,
+            host: fallbackHost,
+            siteName: fallbackHost,
+            breadcrumb: fallbackHost,
+            monogram: (fallbackHost.charAt(0) || 'E').toUpperCase()
+          };
+        }
+      }
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function parseKeywords(raw) {
+        return (raw || '')
+          .split(',')
+          .map(function (k) { return k.trim(); })
+          .filter(function (k) { return k.length > 0; })
+          .sort(function (a, b) { return b.length - a.length; });
+      }
+
+      function splitTextByKeywords(text, keywords) {
+        if (!text) return [];
+        if (!keywords || keywords.length === 0) return [{ text: text, bold: false }];
+        var pattern = new RegExp('(' + keywords.map(escapeRegex).join('|') + ')', 'gi');
+        var parts = text.split(pattern);
+        var kwLower = keywords.map(function (k) { return k.toLowerCase(); });
+        var result = [];
+        for (var i = 0; i < parts.length; i++) {
+          if (!parts[i]) continue;
+          var isBold = kwLower.indexOf(parts[i].toLowerCase()) !== -1;
+          result.push({ text: parts[i], bold: isBold });
+        }
+        return result;
+      }
+
+      function measureSegments(segments, regularFont, boldFont) {
+        var total = 0;
+        for (var i = 0; i < segments.length; i++) {
+          total += measurePx(segments[i].text, segments[i].bold ? boldFont : regularFont);
+        }
+        return total;
+      }
+
+      function truncateToPx(text, maxPx, font) {
+        var fullPx = measurePx(text, font);
+        if (fullPx <= maxPx) {
+          return { text: text, truncated: false, cutChars: 0, widthPx: fullPx };
+        }
+        var ellipsis = '...';
+        var ellipsisPx = measurePx(ellipsis, font);
+        var target = Math.max(0, maxPx - ellipsisPx);
+        var lo = 0;
+        var hi = text.length;
+        var best = 0;
+        while (lo <= hi) {
+          var mid = Math.floor((lo + hi) / 2);
+          var w = measurePx(text.slice(0, mid), font);
+          if (w <= target) {
+            best = mid;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        // Prefer snapping back to last space if within reasonable range
+        var sliced = text.slice(0, best);
+        var lastSpace = sliced.lastIndexOf(' ');
+        if (lastSpace > Math.floor(best * 0.72)) {
+          sliced = sliced.slice(0, lastSpace);
+        }
+        sliced = sliced.replace(/[\s.,;:\-–—|]+$/, '');
+        var cutChars = Math.max(0, text.length - sliced.length);
+        return {
+          text: sliced + ellipsis,
+          truncated: true,
+          cutChars: cutChars,
+          widthPx: measurePx(sliced + ellipsis, font)
+        };
+      }
+
+      function truncateSegmentsToPx(segments, maxPx, regularFont, boldFont) {
+        var fullWidth = measureSegments(segments, regularFont, boldFont);
+        if (fullWidth <= maxPx) {
+          return { segments: segments, truncated: false, cutChars: 0, widthPx: fullWidth };
+        }
+        var ellipsis = '...';
+        var ellipsisPx = measurePx(ellipsis, regularFont);
+        var budget = Math.max(0, maxPx - ellipsisPx);
+        var out = [];
+        var usedPx = 0;
+        var keptChars = 0;
+        var totalChars = 0;
+        for (var t = 0; t < segments.length; t++) totalChars += segments[t].text.length;
+
+        for (var i = 0; i < segments.length; i++) {
+          var seg = segments[i];
+          var f = seg.bold ? boldFont : regularFont;
+          var segW = measurePx(seg.text, f);
+          if (usedPx + segW <= budget) {
+            out.push({ text: seg.text, bold: seg.bold });
+            usedPx += segW;
+            keptChars += seg.text.length;
+          } else {
+            // Binary search inside this segment
+            var lo = 0;
+            var hi = seg.text.length;
+            var best = 0;
+            while (lo <= hi) {
+              var mid = Math.floor((lo + hi) / 2);
+              if (usedPx + measurePx(seg.text.slice(0, mid), f) <= budget) {
+                best = mid;
+                lo = mid + 1;
+              } else {
+                hi = mid - 1;
+              }
+            }
+            var piece = seg.text.slice(0, best);
+            var sp = piece.lastIndexOf(' ');
+            if (sp > Math.floor(best * 0.65)) {
+              piece = piece.slice(0, sp);
+            }
+            piece = piece.replace(/[\s.,;:\-–—|]+$/, '');
+            if (piece) {
+              out.push({ text: piece, bold: seg.bold });
+              keptChars += piece.length;
+            }
+            break;
+          }
+        }
+        out.push({ text: ellipsis, bold: false });
+        return {
+          segments: out,
+          truncated: true,
+          cutChars: Math.max(0, totalChars - keptChars),
+          widthPx: measureSegments(out, regularFont, boldFont)
+        };
+      }
+
+      function computeUppercaseRatio(title) {
+        var words = (title || '').split(/\s+/).filter(Boolean);
+        var letters = 0;
+        var upper = 0;
+        for (var i = 0; i < words.length; i++) {
+          var clean = words[i].replace(/[^A-Za-z]/g, '');
+          // Exclude short <=3-letter acronyms (e.g. SEO, CSV, USA, API)
+          if (clean.length <= 3 && clean === clean.toUpperCase()) continue;
+          for (var c = 0; c < clean.length; c++) {
+            var ch = clean.charAt(c);
+            letters++;
+            if (ch >= 'A' && ch <= 'Z') upper++;
+          }
+        }
+        return letters > 0 ? upper / letters : 0;
+      }
+
+      function toSmartTitleCase(text) {
+        var tokens = (text || '').split(/(\s+)/);
+        var wordIdx = 0;
+        return tokens.map(function (tok, i) {
+          if (/^\s+$/.test(tok)) return tok;
+          var clean = tok.replace(/[^A-Za-z]/g, '');
+          // Keep <=3-letter all-caps acronyms untouched
+          if (clean.length > 0 && clean.length <= 3 && clean === clean.toUpperCase() && !TITLE_CASE_MINOR[clean.toLowerCase()]) {
+            wordIdx++;
+            return tok;
+          }
+          var lower = tok.toLowerCase();
+          var prevToken = i >= 2 ? tokens[i - 2] : '';
+          var afterBreak = wordIdx === 0 || /[:\-–—|!?]$/.test(prevToken);
+          wordIdx++;
+          if (!afterBreak && TITLE_CASE_MINOR[lower]) {
+            return lower;
+          }
+          return lower.replace(/[a-z]/, function (m) { return m.toUpperCase(); });
+        }).join('');
+      }
+
+      function getStatus(px, safeLimit, maxLimit) {
+        if (px <= safeLimit) return 'fits';
+        if (px <= maxLimit) return 'tight';
+        return 'cut';
+      }
+
+      function statusMeta(status) {
+        if (status === 'fits') {
+          return {
+            label: 'Fits!',
+            barClass: 'bg-emerald-500',
+            badgeClass: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border-slate-900 dark:border-emerald-500',
+            deltaClass: 'text-emerald-700 dark:text-emerald-400'
+          };
+        }
+        if (status === 'tight') {
+          return {
+            label: 'Tight',
+            barClass: 'bg-amber-500',
+            badgeClass: 'bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 border-slate-900 dark:border-amber-500',
+            deltaClass: 'text-amber-700 dark:text-amber-400'
+          };
+        }
+        return {
+          label: 'Cut Off!',
+          barClass: 'bg-rose-500',
+          badgeClass: 'bg-rose-100 dark:bg-rose-950 text-rose-900 dark:text-rose-200 border-slate-900 dark:border-rose-500',
+          deltaClass: 'text-rose-600 dark:text-rose-400'
+        };
+      }
+
+      function buildMoodSvg(status) {
+        if (status === 'fits') {
+          // Happy grinning green face
+          return '<svg viewBox="0 0 40 40" class="w-9 h-9" role="img" aria-label="Fits happily">' +
+            '<circle cx="20" cy="20" r="17" fill="#10b981" stroke="#0f172a" stroke-width="2.5"/>' +
+            '<circle cx="14" cy="16" r="2.4" fill="#0f172a"/>' +
+            '<circle cx="26" cy="16" r="2.4" fill="#0f172a"/>' +
+            '<circle cx="13.2" cy="15.2" r="0.8" fill="#ffffff"/>' +
+            '<circle cx="25.2" cy="15.2" r="0.8" fill="#ffffff"/>' +
+            '<path d="M11.5 22.5 C13.5 29, 26.5 29, 28.5 22.5 Z" fill="#0f172a"/>' +
+            '<path d="M14.5 25.5 C17 27.5, 23 27.5, 25.5 25.5 C23.5 24, 16.5 24, 14.5 25.5 Z" fill="#fda4af"/>' +
+            '</svg>';
+        }
+        if (status === 'tight') {
+          // Nervous sweating amber face
+          return '<svg viewBox="0 0 40 40" class="w-9 h-9" role="img" aria-label="Tight borderline">' +
+            '<circle cx="20" cy="20" r="17" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>' +
+            '<path d="M11 13.5 L16 15" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<path d="M29 13.5 L24 15" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<circle cx="14" cy="18" r="2.2" fill="#0f172a"/>' +
+            '<circle cx="26" cy="18" r="2.2" fill="#0f172a"/>' +
+            '<path d="M12.5 26 Q16 23.5 20 26 Q24 28.5 27.5 26" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<path d="M32 9 C32 9 36 14 36 16.5 A4 4 0 0 1 28 16.5 C28 14 32 9 32 9 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1.8"/>' +
+            '</svg>';
+        }
+        // Shocked scissor-cut rose face
+        return '<svg viewBox="0 0 40 40" class="w-9 h-9" role="img" aria-label="Too long and truncated">' +
+          '<circle cx="20" cy="20" r="17" fill="#f43f5e" stroke="#0f172a" stroke-width="2.5"/>' +
+          '<circle cx="14" cy="16.5" r="3.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>' +
+          '<circle cx="26" cy="16.5" r="3.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>' +
+          '<circle cx="14" cy="16.5" r="1.4" fill="#0f172a"/>' +
+          '<circle cx="26" cy="16.5" r="1.4" fill="#0f172a"/>' +
+          '<ellipse cx="20" cy="26.5" rx="4.2" ry="5" fill="#0f172a"/>' +
+          '<path d="M29.5 4 L35.5 11 M35.5 4 L29.5 11" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>' +
+          '</svg>';
+      }
+
+      function csvEscape(value) {
+        var str = String(value == null ? '' : value);
+        if (/[",\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function parseBulkLine(line) {
+        var trimmed = line.trim();
+        if (!trimmed) return null;
+        var plainToggle = document.getElementById('chkBulkPlainTitles');
+        if ((!plainToggle || !plainToggle.checked) && trimmed.indexOf('|') !== -1) {
+          var parts = trimmed.split('|');
+          return {
+            title: (parts[0] || '').trim(),
+            desc: (parts[1] || '').trim(),
+            url: (parts[2] || '').trim()
+          };
+        }
+        return { title: trimmed, desc: '', url: '' };
+      }
+
+      /* ----------------------------------------------------------
+       * 2. State & DOM References
+       * ---------------------------------------------------------- */
+      var state = {
+        mode: 'studio', // 'studio' | 'bulk'
+        device: 'desktop', // 'desktop' | 'mobile'
+        serpTheme: 'light', // 'light' | 'dark'
+        aiOverview: 'off', // 'off' | 'collapsed' | 'expanded'
+        bulkFilter: 'all', // 'all' | 'cut' | 'tight' | 'fits'
+        bulkRows: []
+      };
+
+      var el = {
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeToggleText: document.getElementById('themeToggleText'),
+        mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+        mobileDrawer: document.getElementById('mobileDrawer'),
+        iconMenuOpen: document.getElementById('iconMenuOpen'),
+        iconMenuClose: document.getElementById('iconMenuClose'),
+
+        tabStudio: document.getElementById('tabStudio'),
+        tabBulk: document.getElementById('tabBulk'),
+        panelStudio: document.getElementById('panelStudio'),
+        panelBulk: document.getElementById('panelBulk'),
+
+        btnLoadDemo: document.getElementById('btnLoadDemo'),
+        btnTestWide: document.getElementById('btnTestWide'),
+        btnClearStudio: document.getElementById('btnClearStudio'),
+        draftStatus: document.getElementById('draftStatus'),
+
+        inputUrl: document.getElementById('inputUrl'),
+        inputTitle: document.getElementById('inputTitle'),
+        inputDesc: document.getElementById('inputDesc'),
+        inputKeywords: document.getElementById('inputKeywords'),
+
+        titleMoodFace: document.getElementById('titleMoodFace'),
+        titleStatusBadge: document.getElementById('titleStatusBadge'),
+        titleMeterBar: document.getElementById('titleMeterBar'),
+        titlePxReadout: document.getElementById('titlePxReadout'),
+        titleDeltaReadout: document.getElementById('titleDeltaReadout'),
+        titleCharReadout: document.getElementById('titleCharReadout'),
+        titleMobileReadout: document.getElementById('titleMobileReadout'),
+        titleSaverChips: document.getElementById('titleSaverChips'),
+
+        descMoodFace: document.getElementById('descMoodFace'),
+        descStatusBadge: document.getElementById('descStatusBadge'),
+        descMeterBar: document.getElementById('descMeterBar'),
+        descPxReadout: document.getElementById('descPxReadout'),
+        descDeltaReadout: document.getElementById('descDeltaReadout'),
+        descCharReadout: document.getElementById('descCharReadout'),
+        descMobileHookStatus: document.getElementById('descMobileHookStatus'),
+        descTipBox: document.getElementById('descTipBox'),
+
+        btnDeviceDesktop: document.getElementById('btnDeviceDesktop'),
+        btnDeviceMobile: document.getElementById('btnDeviceMobile'),
+        btnSerpLight: document.getElementById('btnSerpLight'),
+        btnSerpDark: document.getElementById('btnSerpDark'),
+        btnAiOff: document.getElementById('btnAiOff'),
+        btnAiCollapsed: document.getElementById('btnAiCollapsed'),
+        btnAiExpanded: document.getElementById('btnAiExpanded'),
+        chkDate: document.getElementById('chkDate'),
+        chkStars: document.getElementById('chkStars'),
+        chkCutoffZone: document.getElementById('chkCutoffZone'),
+
+        serpMetaLabel: document.getElementById('serpMetaLabel'),
+        serpPreviewContainer: document.getElementById('serpPreviewContainer'),
+        serpTopBar: document.getElementById('serpTopBar'),
+        serpFakeQuery: document.getElementById('serpFakeQuery'),
+        serpViewportTag: document.getElementById('serpViewportTag'),
+        aiOverviewCard: document.getElementById('aiOverviewCard'),
+        aiOverviewText: document.getElementById('aiOverviewText'),
+        aiOverviewExpandedBody: document.getElementById('aiOverviewExpandedBody'),
+        aiOverviewFoldNotice: document.getElementById('aiOverviewFoldNotice'),
+        serpResultInner: document.getElementById('serpResultInner'),
+        cutoffOverlay: document.getElementById('cutoffOverlay'),
+        serpFavicon: document.getElementById('serpFavicon'),
+        serpSiteName: document.getElementById('serpSiteName'),
+        serpBreadcrumb: document.getElementById('serpBreadcrumb'),
+        serpTitlePreview: document.getElementById('serpTitlePreview'),
+        serpStarsRow: document.getElementById('serpStarsRow'),
+        serpDescPreview: document.getElementById('serpDescPreview'),
+        cutoffBadge: document.getElementById('cutoffBadge'),
+        cutoffBadgeText: document.getElementById('cutoffBadgeText'),
+
+        htmlCodeOutput: document.getElementById('htmlCodeOutput'),
+        btnCopyHtml: document.getElementById('btnCopyHtml'),
+        btnCopyHtmlLabel: document.getElementById('btnCopyHtmlLabel'),
+
+        bulkFileInput: document.getElementById('bulkFileInput'),
+        btnBulkSamples: document.getElementById('btnBulkSamples'),
+        btnBulkClear: document.getElementById('btnBulkClear'),
+        bulkTextarea: document.getElementById('bulkTextarea'),
+        bulkCountTotal: document.getElementById('bulkCountTotal'),
+        bulkCountFits: document.getElementById('bulkCountFits'),
+        bulkCountTight: document.getElementById('bulkCountTight'),
+        bulkCountCut: document.getElementById('bulkCountCut'),
+        btnExportCsv: document.getElementById('btnExportCsv'),
+        bulkEmptyState: document.getElementById('bulkEmptyState'),
+        bulkMobileCards: document.getElementById('bulkMobileCards'),
+        bulkDesktopWrap: document.getElementById('bulkDesktopWrap'),
+        bulkDesktopBody: document.getElementById('bulkDesktopBody'),
+
+        cookieBanner: document.getElementById('cookieBanner'),
+        btnCookieAccept: document.getElementById('btnCookieAccept'),
+        mobileStickyBtn: document.getElementById('mobileStickyBtn'),
+        mobileStickyLabel: document.getElementById('mobileStickyLabel'),
+        toast: document.getElementById('toast')
+      };
+
+      /* ----------------------------------------------------------
+       * 3. UI Helpers (Safe DOM, Toast, Theme, Draft)
+       * ---------------------------------------------------------- */
+      var toastTimer = null;
+      function showToast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.remove('toast-hidden');
+        el.toast.classList.add('toast-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.toast.classList.remove('toast-visible');
+          el.toast.classList.add('toast-hidden');
+        }, 2000);
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function syncThemeButtonLabel() {
+        var isDark = document.documentElement.classList.contains('dark');
+        el.themeToggleText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      }
+
+      function toggleTheme() {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (isDark) {
+          document.documentElement.classList.remove('dark');
+          try { localStorage.setItem('mt_theme', 'light'); } catch (e) {}
+        } else {
+          document.documentElement.classList.add('dark');
+          try { localStorage.setItem('mt_theme', 'dark'); } catch (e) {}
+        }
+        syncThemeButtonLabel();
+      }
+
+      function saveDraft() {
+        try {
+          var payload = {
+            url: el.inputUrl.value,
+            title: el.inputTitle.value,
+            desc: el.inputDesc.value,
+            keywords: el.inputKeywords.value
+          };
+          localStorage.setItem('mt_serp_draft', JSON.stringify(payload));
+          el.draftStatus.textContent = 'Auto-saved locally';
+        } catch (e) {
+          el.draftStatus.textContent = 'Browser memory only';
+        }
+      }
+
+      function loadDraft() {
+        try {
+          var raw = localStorage.getItem('mt_serp_draft');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              el.inputUrl.value = typeof parsed.url === 'string' ? parsed.url : '';
+              el.inputTitle.value = typeof parsed.title === 'string' ? parsed.title : '';
+              el.inputDesc.value = typeof parsed.desc === 'string' ? parsed.desc : '';
+              el.inputKeywords.value = typeof parsed.keywords === 'string' ? parsed.keywords : '';
+              return true;
+            }
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function setToggleActive(buttons, activeBtn) {
+        for (var i = 0; i < buttons.length; i++) {
+          var b = buttons[i];
+          if (b === activeBtn) {
+            b.className = b.className
+              .replace(/\btext-slate-700\b|\bdark:text-slate-300\b|\bbg-white\b|\bdark:bg-\[#0b0f19\]\b/g, '')
+              .trim();
+            if (!/\bbg-indigo-500\b/.test(b.className)) {
+              b.classList.add('bg-indigo-500', 'text-white');
+            }
+          } else {
+            b.classList.remove('bg-indigo-500', 'text-white');
+            b.classList.add('text-slate-700', 'dark:text-slate-300');
+          }
+        }
+      }
+
+      /* ----------------------------------------------------------
+       * 4. Studio Rendering (100% Safe DOM Construction)
+       * ---------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildHtmlSnippet(urlParts, title, desc) {
+        var safeTitle = escapeHtml(title || 'Your Page Title');
+        var safeDesc = escapeHtml(desc || 'Write a concise, helpful meta description for your page.');
+        var safeUrl = escapeHtml(urlParts.canonical);
+        var lines = [
+          '<title>' + safeTitle + '</title>',
+          '<meta name="description" content="' + safeDesc + '" />',
+          '<link rel="canonical" href="' + safeUrl + '" />',
+          '',
+          '<!-- Open Graph -->',
+          '<meta property="og:type" content="website" />',
+          '<meta property="og:title" content="' + safeTitle + '" />',
+          '<meta property="og:description" content="' + safeDesc + '" />',
+          '<meta property="og:url" content="' + safeUrl + '" />',
+          '',
+          '<!-- Twitter Card -->',
+          '<meta name="twitter:card" content="summary" />',
+          '<meta name="twitter:title" content="' + safeTitle + '" />',
+          '<meta name="twitter:description" content="' + safeDesc + '" />'
+        ];
+        return lines.join('\n');
+      }
+
+      function renderSaverChips(title, titlePxDesktop) {
+        clearNode(el.titleSaverChips);
+        if (!title) return;
+
+        // Chip 1: Swap em-dash/en-dash for pipe
+        if (/\s[—–]\s/.test(title)) {
+          var swapped = title.replace(/\s[—–]\s/g, ' | ');
+          var savedDashPx = Math.max(0, titlePxDesktop - measurePx(swapped, '20px Arial, sans-serif'));
+          if (savedDashPx > 0) {
+            var dashBtn = document.createElement('button');
+            dashBtn.type = 'button';
+            dashBtn.className = 'neo-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-950 dark:text-amber-200 text-xs font-extrabold cursor-pointer text-left break-words';
+            dashBtn.appendChild(document.createTextNode('Swap "—" for "|" (saves ' + savedDashPx + ' px!)'));
+            dashBtn.addEventListener('click', function () {
+              el.inputTitle.value = swapped;
+              saveDraft();
+              renderStudio();
+              showToast('Saved ' + savedDashPx + ' px!');
+            });
+            el.titleSaverChips.appendChild(dashBtn);
+          }
+        }
+
+        // Chip 2: Convert excessive UPPERCASE to Title Case
+        var upperRatio = computeUppercaseRatio(title);
+        if (upperRatio > 0.35) {
+          var fixedCase = toSmartTitleCase(title);
+          if (fixedCase !== title) {
+            var savedCasePx = Math.max(0, titlePxDesktop - measurePx(fixedCase, '20px Arial, sans-serif'));
+            var caseBtn = document.createElement('button');
+            caseBtn.type = 'button';
+            caseBtn.className = 'neo-btn min-h-[40px] px-3 py-1.5 rounded-xl bg-sky-100 dark:bg-sky-950/80 text-sky-950 dark:text-sky-200 text-xs font-extrabold cursor-pointer text-left break-words';
+            var labelText = savedCasePx > 0
+              ? 'Convert to Title Case (saves ' + savedCasePx + ' px!)'
+              : 'Convert to Title Case';
+            caseBtn.appendChild(document.createTextNode(labelText));
+            caseBtn.addEventListener('click', function () {
+              el.inputTitle.value = fixedCase;
+              saveDraft();
+              renderStudio();
+              showToast(savedCasePx > 0 ? 'Saved ' + savedCasePx + ' px!' : 'Title Case applied!');
+            });
+            el.titleSaverChips.appendChild(caseBtn);
+          }
+        }
+      }
+
+      function renderStudio() {
+        var rawUrl = el.inputUrl.value;
+        var title = el.inputTitle.value;
+        var rawDesc = el.inputDesc.value;
+        var keywords = parseKeywords(el.inputKeywords.value);
+        var urlParts = parseUrlParts(rawUrl);
+
+        var titleDesktopFont = '20px Arial, sans-serif';
+        var titleMobileFont = '16px Arial, sans-serif';
+        var descFont = '14px Arial, sans-serif';
+        var descBoldFont = 'bold 14px Arial, sans-serif';
+
+        // Date prefix affects real description pixel width!
+        var datePrefix = el.chkDate.checked ? 'Dec 20, 2026 — ' : '';
+        var effectiveDesc = rawDesc ? (datePrefix + rawDesc) : '';
+
+        // 1. Measure Title
+        var titlePxDesktop = measurePx(title, titleDesktopFont);
+        var titlePxMobile = measurePx(title, titleMobileFont);
+        var titleStatus = getStatus(titlePxDesktop, LIMITS.TITLE_DESKTOP_SAFE, LIMITS.TITLE_DESKTOP_MAX);
+        var titleMeta = statusMeta(titleStatus);
+
+        el.titleMoodFace.innerHTML = buildMoodSvg(titleStatus);
+        el.titleStatusBadge.textContent = titleMeta.label;
+        el.titleStatusBadge.className = 'px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold whitespace-nowrap ' + titleMeta.badgeClass;
+
+        var titleBarPct = Math.min(100, Math.round((titlePxDesktop / LIMITS.TITLE_DESKTOP_SCALE) * 100));
+        el.titleMeterBar.style.width = titleBarPct + '%';
+        el.titleMeterBar.className = 'meter-fill h-full rounded-l-full ' + titleMeta.barClass;
+
+        el.titlePxReadout.textContent = titlePxDesktop + ' px / ' + LIMITS.TITLE_DESKTOP_SAFE + ' px';
+        var titleDelta = LIMITS.TITLE_DESKTOP_SAFE - titlePxDesktop;
+        el.titleDeltaReadout.textContent = titleDelta >= 0 ? titleDelta + ' px left' : Math.abs(titleDelta) + ' px over';
+        el.titleDeltaReadout.className = titleMeta.deltaClass;
+        el.titleCharReadout.textContent = title.length + ' chars';
+
+        var mobileTitleNote = 'Mobile 16px: ' + titlePxMobile + ' px';
+        if (titlePxMobile > LIMITS.TITLE_MOBILE_MAX) {
+          mobileTitleNote += ' — exceeds 2-line phone budget (~920 px)!';
+        } else if (titlePxMobile > LIMITS.TITLE_MOBILE_WARN) {
+          mobileTitleNote += ' — wraps cleanly to 2 lines on narrow phones.';
+        } else {
+          mobileTitleNote += ' — fits comfortably on mobile.';
+        }
+        el.titleMobileReadout.textContent = mobileTitleNote;
+
+        renderSaverChips(title, titlePxDesktop);
+
+        // 2. Measure Description (with exact bold keyword widths!)
+        var descSegments = splitTextByKeywords(effectiveDesc, keywords);
+        var descPxDesktop = measureSegments(descSegments, descFont, descBoldFont);
+        var descStatus = getStatus(descPxDesktop, LIMITS.DESC_DESKTOP_SAFE, LIMITS.DESC_DESKTOP_MAX);
+        var descMeta = statusMeta(descStatus);
+
+        el.descMoodFace.innerHTML = buildMoodSvg(descStatus);
+        el.descStatusBadge.textContent = descMeta.label;
+        el.descStatusBadge.className = 'px-2.5 py-1 rounded-lg border-2 text-xs font-extrabold whitespace-nowrap ' + descMeta.badgeClass;
+
+        var descBarPct = Math.min(100, Math.round((descPxDesktop / LIMITS.DESC_DESKTOP_SCALE) * 100));
+        el.descMeterBar.style.width = descBarPct + '%';
+        el.descMeterBar.className = 'meter-fill h-full rounded-l-full ' + descMeta.barClass;
+
+        el.descPxReadout.textContent = descPxDesktop + ' px / ' + LIMITS.DESC_DESKTOP_SAFE + ' px';
+        var descDelta = LIMITS.DESC_DESKTOP_SAFE - descPxDesktop;
+        el.descDeltaReadout.textContent = descDelta >= 0 ? descDelta + ' px left' : Math.abs(descDelta) + ' px over';
+        el.descDeltaReadout.className = descMeta.deltaClass;
+        el.descCharReadout.textContent = rawDesc.length + ' chars';
+
+        if (!rawDesc) {
+          el.descMobileHookStatus.textContent = '';
+        } else if (descPxDesktop <= LIMITS.DESC_MOBILE_SAFE) {
+          el.descMobileHookStatus.textContent = 'Full snippet fits inside phone hook!';
+          el.descMobileHookStatus.className = 'font-bold text-emerald-700 dark:text-emerald-400';
+        } else {
+          el.descMobileHookStatus.textContent = 'Phones may clip past ~680 px — lead with your hook.';
+          el.descMobileHookStatus.className = 'font-bold text-amber-700 dark:text-amber-400';
+        }
+
+        // Dynamic short description tip
+        clearNode(el.descTipBox);
+        if (rawDesc.length > 0 && rawDesc.length < LIMITS.DESC_SHORT_WARN) {
+          var tip = document.createElement('div');
+          tip.className = 'rounded-xl border-2 border-amber-500 bg-amber-50 dark:bg-amber-950/60 px-3 py-2 text-xs font-bold text-amber-900 dark:text-amber-200';
+          tip.appendChild(document.createTextNode('Short descriptions are more likely to be rewritten by Google—aim for 120–155 chars.'));
+          el.descTipBox.appendChild(tip);
+        }
+
+        // 3. Render Live Google SERP Preview (Safe DOM nodes only!)
+        var isMobile = state.device === 'mobile';
+        var isSerpDark = state.serpTheme === 'dark';
+
+        el.serpMetaLabel.textContent = isMobile
+          ? 'Mobile • Arial 16px / 14px'
+          : 'Desktop • Arial 20px / 14px';
+        el.serpViewportTag.textContent = isMobile ? 'Mobile (360px)' : 'Desktop (600px)';
+
+        var firstKw = keywords[0] || (title ? title.split(/\s+/).slice(0, 4).join(' ') : 'your search query');
+        el.serpFakeQuery.textContent = firstKw;
+
+        // SERP theme colors independent of site theme
+        if (isSerpDark) {
+          el.serpPreviewContainer.style.backgroundColor = '#202124';
+          el.serpPreviewContainer.style.color = '#e8eaed';
+          el.serpTopBar.style.borderColor = '#3c4043';
+          el.serpFakeQuery.style.color = '#bdc1c6';
+          el.serpViewportTag.style.color = '#9aa0a6';
+          el.serpFavicon.style.backgroundColor = '#303134';
+          el.serpFavicon.style.color = '#e8eaed';
+          el.serpFavicon.style.borderColor = '#5f6368';
+          el.serpSiteName.style.color = '#dadce0';
+          el.serpBreadcrumb.style.color = '#bdc1c6';
+          el.serpTitlePreview.style.color = '#8ab4f8';
+          el.serpDescPreview.style.color = '#bdc1c6';
+          el.serpStarsRow.style.color = '#9aa0a6';
+          el.aiOverviewCard.style.backgroundColor = '#1e293b';
+          el.aiOverviewCard.style.borderColor = '#334155';
+          el.aiOverviewCard.style.color = '#e2e8f0';
+          el.aiOverviewFoldNotice.style.borderColor = '#475569';
+          el.aiOverviewFoldNotice.style.color = '#93c5fd';
+          document.querySelectorAll('.ai-chip').forEach(function (c) {
+            c.style.backgroundColor = '#0f172a'; c.style.borderColor = '#475569'; c.style.color = '#e2e8f0';
+          });
+        } else {
+          el.serpPreviewContainer.style.backgroundColor = '#ffffff';
+          el.serpPreviewContainer.style.color = '#202124';
+          el.serpTopBar.style.borderColor = '#dadce0';
+          el.serpFakeQuery.style.color = '#4d5156';
+          el.serpViewportTag.style.color = '#70757a';
+          el.serpFavicon.style.backgroundColor = '#f1f3f4';
+          el.serpFavicon.style.color = '#202124';
+          el.serpFavicon.style.borderColor = '#dadce0';
+          el.serpSiteName.style.color = '#202124';
+          el.serpBreadcrumb.style.color = '#4d5156';
+          el.serpTitlePreview.style.color = '#1a0dab';
+          el.serpDescPreview.style.color = '#4d5156';
+          el.serpStarsRow.style.color = '#70757a';
+          el.aiOverviewCard.style.backgroundColor = '#f0f6ff';
+          el.aiOverviewCard.style.borderColor = '#d2e3fc';
+          el.aiOverviewCard.style.color = '#1f1f1f';
+          el.aiOverviewFoldNotice.style.borderColor = '#a8c7fa';
+          el.aiOverviewFoldNotice.style.color = '#1967d2';
+          document.querySelectorAll('.ai-chip').forEach(function (c) {
+            c.style.backgroundColor = 'rgba(255,255,255,0.85)'; c.style.borderColor = '#c5d7f2'; c.style.color = '#1f1f1f';
+          });
+        }
+
+        // Constrain inner preview width for realistic Mobile simulation
+        el.serpResultInner.style.maxWidth = isMobile ? '360px' : '600px';
+
+        // AI Overview Simulation
+        if (state.aiOverview === 'off') {
+          el.aiOverviewCard.classList.add('hidden');
+        } else {
+          el.aiOverviewCard.classList.remove('hidden');
+          el.aiOverviewText.textContent = 'Google summarizes top answers for "' + firstKw + '" directly above organic results.';
+          if (state.aiOverview === 'expanded') {
+            el.aiOverviewExpandedBody.classList.remove('hidden');
+            el.aiOverviewFoldNotice.textContent = isMobile
+              ? 'Below the fold on most phones — your link sits ~520 px down.'
+              : 'Expanded AI Overview pushes organic #1 near the bottom of a laptop screen.';
+          } else {
+            el.aiOverviewExpandedBody.classList.add('hidden');
+            el.aiOverviewFoldNotice.textContent = 'Collapsed AI Overview — your snippet stays visible, but competes for eye contact.';
+          }
+        }
+
+        // Favicon, site name, breadcrumb
+        el.serpFavicon.textContent = urlParts.monogram;
+        el.serpSiteName.textContent = urlParts.siteName;
+        el.serpBreadcrumb.textContent = urlParts.breadcrumb;
+
+        // Title truncation matching device
+        var displayTitleText = title || 'Your page title will appear here in Google Search';
+        var titleTrunc;
+        if (isMobile) {
+          el.serpTitlePreview.style.fontSize = '16px';
+          titleTrunc = truncateToPx(displayTitleText, LIMITS.TITLE_MOBILE_MAX, titleMobileFont);
+        } else {
+          el.serpTitlePreview.style.fontSize = '20px';
+          titleTrunc = truncateToPx(displayTitleText, LIMITS.TITLE_DESKTOP_MAX, titleDesktopFont);
+        }
+        el.serpTitlePreview.textContent = titleTrunc.text;
+
+        // Stars row
+        if (el.chkStars.checked) {
+          el.serpStarsRow.classList.remove('hidden');
+          el.serpStarsRow.classList.add('flex');
+        } else {
+          el.serpStarsRow.classList.add('hidden');
+          el.serpStarsRow.classList.remove('flex');
+        }
+
+        // Description truncation + safe bold keyword DOM creation
+        clearNode(el.serpDescPreview);
+        var maxDescPreviewPx = isMobile ? LIMITS.DESC_MOBILE_SAFE : LIMITS.DESC_DESKTOP_SAFE;
+        var descTrunc;
+        if (!effectiveDesc) {
+          var placeholderSpan = document.createElement('span');
+          placeholderSpan.textContent = 'Add a meta description on the left to preview how your snippet reads on Google.';
+          el.serpDescPreview.appendChild(placeholderSpan);
+          descTrunc = { truncated: false, cutChars: 0 };
+        } else {
+          descTrunc = truncateSegmentsToPx(descSegments, maxDescPreviewPx, descFont, descBoldFont);
+          for (var s = 0; s < descTrunc.segments.length; s++) {
+            var seg = descTrunc.segments[s];
+            if (seg.bold) {
+              var strong = document.createElement('strong');
+              strong.style.fontWeight = '700';
+              strong.textContent = seg.text;
+              el.serpDescPreview.appendChild(strong);
+            } else {
+              el.serpDescPreview.appendChild(document.createTextNode(seg.text));
+            }
+          }
+        }
+
+        // Cut-Off Zone Visual Overlay
+        if (el.chkCutoffZone.checked) {
+          el.cutoffOverlay.classList.remove('hidden');
+          // Highlight the right ~12% danger zone on desktop or ~15% on mobile
+          el.cutoffOverlay.style.width = isMobile ? '14%' : '11%';
+        } else {
+          el.cutoffOverlay.classList.add('hidden');
+        }
+
+        // Dashed truncation badge beneath preview
+        var cutParts = [];
+        if (title && titleTrunc.truncated && titleTrunc.cutChars > 0) {
+          cutParts.push(titleTrunc.cutChars + ' title chars');
+        }
+        if (effectiveDesc && descTrunc.truncated && descTrunc.cutChars > 0) {
+          cutParts.push(descTrunc.cutChars + ' description chars');
+        }
+        if (cutParts.length > 0) {
+          el.cutoffBadge.classList.remove('hidden');
+          el.cutoffBadgeText.textContent = 'Preview shows ' + cutParts.join(' and ') + ' cut off on ' + (isMobile ? 'mobile' : 'desktop') + '.';
+        } else {
+          el.cutoffBadge.classList.add('hidden');
+        }
+
+        // 4. Safe HTML Meta Tags Code Block (textContent only!)
+        el.htmlCodeOutput.textContent = buildHtmlSnippet(urlParts, title, rawDesc);
+      }
+
+      /* ----------------------------------------------------------
+       * 5. Bulk Pixel Checker Logic & Safe Rendering
+       * ---------------------------------------------------------- */
+      function computeBulkRows() {
+        var lines = (el.bulkTextarea.value || '').split(/\r?\n/);
+        var rows = [];
+        var idx = 0;
+        for (var i = 0; i < lines.length; i++) {
+          var parsed = parseBulkLine(lines[i]);
+          if (!parsed) continue;
+          idx++;
+          var titlePx = measurePx(parsed.title, '20px Arial, sans-serif');
+          var descPx = measurePx(parsed.desc, '14px Arial, sans-serif');
+          var titleStatus = getStatus(titlePx, LIMITS.TITLE_DESKTOP_SAFE, LIMITS.TITLE_DESKTOP_MAX);
+          var descStatus = parsed.desc ? getStatus(descPx, LIMITS.DESC_DESKTOP_SAFE, LIMITS.DESC_DESKTOP_MAX) : 'fits';
+          // Row status reflects worst of title or description
+          var overall = 'fits';
+          if (titleStatus === 'cut' || descStatus === 'cut') {
+            overall = 'cut';
+          } else if (titleStatus === 'tight' || descStatus === 'tight') {
+            overall = 'tight';
+          }
+          rows.push({
+            index: idx,
+            title: parsed.title,
+            desc: parsed.desc,
+            url: parsed.url,
+            titlePx: titlePx,
+            descPx: descPx,
+            titleChars: parsed.title.length,
+            titleStatus: titleStatus,
+            descStatus: descStatus,
+            status: overall
+          });
+        }
+        state.bulkRows = rows;
+      }
+
+      function loadRowIntoStudio(row) {
+        el.inputTitle.value = row.title;
+        el.inputDesc.value = row.desc;
+        el.inputUrl.value = row.url;
+        saveDraft();
+        switchMode('studio');
+        renderStudio();
+        showToast('Loaded row #' + row.index + ' in Studio!');
+      }
+
+      function renderBulk() {
+        computeBulkRows();
+        var rows = state.bulkRows;
+        var countFits = 0;
+        var countTight = 0;
+        var countCut = 0;
+
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i].status === 'fits') countFits++;
+          else if (rows[i].status === 'tight') countTight++;
+          else countCut++;
+        }
+
+        el.bulkCountTotal.textContent = String(rows.length);
+        el.bulkCountFits.textContent = String(countFits);
+        el.bulkCountTight.textContent = String(countTight);
+        el.bulkCountCut.textContent = String(countCut);
+
+        var filtered = rows.filter(function (r) {
+          if (state.bulkFilter === 'all') return true;
+          return r.status === state.bulkFilter;
+        });
+
+        clearNode(el.bulkMobileCards);
+        clearNode(el.bulkDesktopBody);
+
+        if (filtered.length === 0) {
+          el.bulkEmptyState.classList.remove('hidden');
+          el.bulkDesktopWrap.classList.remove('md:block');
+          el.bulkDesktopWrap.classList.add('hidden');
+          el.bulkMobileCards.classList.add('hidden');
+          var emptyPs = el.bulkEmptyState.querySelectorAll('p');
+          if (rows.length > 0) {
+            emptyPs[0].textContent = 'No rows match this filter';
+            if (emptyPs[1]) emptyPs[1].textContent = 'Switch back to All to view your measured rows.';
+          } else {
+            emptyPs[0].textContent = 'No rows to measure yet';
+            if (emptyPs[1]) emptyPs[1].textContent = 'Paste titles above, upload a local CSV/TXT file, or click Load 5 Sample Rows to see instant pixel checks.';
+          }
+          return;
+        }
+
+        el.bulkEmptyState.classList.add('hidden');
+        el.bulkMobileCards.classList.remove('hidden');
+        el.bulkDesktopWrap.classList.add('md:block');
+
+        filtered.forEach(function (row) {
+          var meta = statusMeta(row.status);
+          var barPct = Math.min(100, Math.round((row.titlePx / LIMITS.TITLE_DESKTOP_SCALE) * 100));
+
+          // --- Mobile Stacked Card ---
+          var card = document.createElement('article');
+          card.className = 'neo-card rounded-2xl bg-white dark:bg-[#111827] p-4 space-y-3';
+
+          var cardHead = document.createElement('div');
+          cardHead.className = 'flex items-center justify-between gap-2';
+
+          var num = document.createElement('span');
+          num.className = 'font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400';
+          num.textContent = '#' + row.index;
+
+          var badge = document.createElement('span');
+          badge.className = 'px-2.5 py-0.5 rounded-lg border-2 text-xs font-extrabold ' + meta.badgeClass;
+          badge.textContent = meta.label;
+
+          cardHead.appendChild(num);
+          cardHead.appendChild(badge);
+
+          var cardTitle = document.createElement('p');
+          cardTitle.className = 'font-bold text-sm text-slate-900 dark:text-white break-words leading-snug';
+          cardTitle.textContent = row.title;
+
+          var mBarWrap = document.createElement('div');
+          mBarWrap.className = 'h-3 w-full rounded-full bg-slate-200 dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-600 overflow-hidden';
+          var mBarFill = document.createElement('div');
+          mBarFill.className = 'h-full ' + meta.barClass;
+          mBarFill.style.width = barPct + '%';
+          mBarWrap.appendChild(mBarFill);
+
+          var statsGrid = document.createElement('div');
+          statsGrid.className = 'grid grid-cols-3 gap-2 font-mono text-xs tabular-nums';
+          [
+            ['Title px', row.titlePx + ' px'],
+            ['Desc px', row.desc ? row.descPx + ' px' : '—'],
+            ['Chars', String(row.titleChars)]
+          ].forEach(function (pair) {
+            var box = document.createElement('div');
+            var lbl = document.createElement('div');
+            lbl.className = 'text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase';
+            lbl.textContent = pair[0];
+            var val = document.createElement('div');
+            val.className = 'font-extrabold text-slate-900 dark:text-slate-100';
+            val.textContent = pair[1];
+            box.appendChild(lbl);
+            box.appendChild(val);
+            statsGrid.appendChild(box);
+          });
+
+          var editBtnM = document.createElement('button');
+          editBtnM.type = 'button';
+          editBtnM.className = 'neo-btn w-full min-h-[44px] rounded-xl bg-indigo-500 text-white font-extrabold text-xs cursor-pointer';
+          editBtnM.textContent = 'Edit in Studio';
+          editBtnM.addEventListener('click', function () { loadRowIntoStudio(row); });
+
+          card.appendChild(cardHead);
+          card.appendChild(cardTitle);
+          card.appendChild(mBarWrap);
+          card.appendChild(statsGrid);
+          card.appendChild(editBtnM);
+          el.bulkMobileCards.appendChild(card);
+
+          // --- Desktop Table Row ---
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors';
+
+          var tdIdx = document.createElement('td');
+          tdIdx.className = 'py-3.5 px-4 font-mono text-xs font-extrabold text-slate-500 dark:text-slate-400 align-top';
+          tdIdx.textContent = String(row.index);
+
+          var tdTitle = document.createElement('td');
+          tdTitle.className = 'py-3.5 px-4 align-top max-w-md';
+          var titleDiv = document.createElement('div');
+          titleDiv.className = 'font-bold text-slate-900 dark:text-white break-words leading-snug';
+          titleDiv.textContent = row.title;
+          tdTitle.appendChild(titleDiv);
+
+          if (row.desc) {
+            var descDiv = document.createElement('div');
+            descDiv.className = 'mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-md';
+            descDiv.textContent = row.desc;
+            tdTitle.appendChild(descDiv);
+          }
+
+          var dBarWrap = document.createElement('div');
+          dBarWrap.className = 'mt-2 h-2.5 w-full max-w-xs rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-900 dark:border-slate-600 overflow-hidden';
+          var dBarFill = document.createElement('div');
+          dBarFill.className = 'h-full ' + meta.barClass;
+          dBarFill.style.width = barPct + '%';
+          dBarWrap.appendChild(dBarFill);
+          tdTitle.appendChild(dBarWrap);
+
+          var titleColor = row.titleStatus === 'cut' ? 'text-rose-600 dark:text-rose-400' : (row.titleStatus === 'tight' ? 'text-amber-700 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400');
+          var descColor = row.desc ? (row.descStatus === 'cut' ? 'text-rose-600 dark:text-rose-400' : (row.descStatus === 'tight' ? 'text-amber-700 dark:text-amber-400' : 'text-slate-700 dark:text-slate-200')) : 'text-slate-500 dark:text-slate-400';
+
+          var tdTitlePx = document.createElement('td');
+          tdTitlePx.className = 'py-3.5 px-4 text-right font-mono text-xs font-extrabold tabular-nums whitespace-nowrap align-top ' + titleColor;
+          tdTitlePx.textContent = row.titlePx + ' px';
+
+          var tdDescPx = document.createElement('td');
+          tdDescPx.className = 'py-3.5 px-4 text-right font-mono text-xs font-bold tabular-nums whitespace-nowrap align-top ' + descColor;
+          tdDescPx.textContent = row.desc ? row.descPx + ' px' : '—';
+
+          var tdChars = document.createElement('td');
+          tdChars.className = 'py-3.5 px-4 text-right font-mono text-xs font-bold tabular-nums whitespace-nowrap align-top text-slate-600 dark:text-slate-300';
+          tdChars.textContent = String(row.titleChars);
+
+          var tdStatus = document.createElement('td');
+          tdStatus.className = 'py-3.5 px-4 text-center whitespace-nowrap align-top';
+          var stSpan = document.createElement('span');
+          stSpan.className = 'inline-block px-2.5 py-0.5 rounded-lg border-2 text-xs font-extrabold ' + meta.badgeClass;
+          stSpan.textContent = meta.label;
+          tdStatus.appendChild(stSpan);
+
+          var tdAct = document.createElement('td');
+          tdAct.className = 'py-3.5 px-4 text-right whitespace-nowrap align-top';
+          var editBtnD = document.createElement('button');
+          editBtnD.type = 'button';
+          editBtnD.className = 'neo-btn min-h-[38px] px-3 rounded-xl bg-indigo-500 text-white font-extrabold text-xs cursor-pointer whitespace-nowrap';
+          editBtnD.textContent = 'Edit in Studio';
+          editBtnD.addEventListener('click', function () { loadRowIntoStudio(row); });
+          tdAct.appendChild(editBtnD);
+
+          tr.appendChild(tdIdx);
+          tr.appendChild(tdTitle);
+          tr.appendChild(tdTitlePx);
+          tr.appendChild(tdDescPx);
+          tr.appendChild(tdChars);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdAct);
+          el.bulkDesktopBody.appendChild(tr);
+        });
+      }
+
+      function exportCsv() {
+        computeBulkRows();
+        if (state.bulkRows.length === 0) {
+          showToast('Add rows first to export CSV!');
+          return;
+        }
+        var header = ['#', 'Title', 'Meta Description', 'URL', 'Title px (Desktop)', 'Desc px (Desktop)', 'Title Chars', 'Status'];
+        var lines = [header.map(csvEscape).join(',')];
+        state.bulkRows.forEach(function (r) {
+          lines.push([
+            r.index,
+            r.title,
+            r.desc,
+            r.url,
+            r.titlePx,
+            r.desc ? r.descPx : '',
+            r.titleChars,
+            statusMeta(r.status).label
+          ].map(csvEscape).join(','));
+        });
+        var blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'serp-pixel-report.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('Exported CSV report!');
+      }
+
+      function copyHtmlTags() {
+        var text = el.htmlCodeOutput.textContent || '';
+        function done() {
+          el.btnCopyHtmlLabel.textContent = 'Copied!';
+          showToast('Copied HTML tags!');
+          setTimeout(function () { el.btnCopyHtmlLabel.textContent = 'Copy HTML Tags'; }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text, done);
+          });
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      /* ----------------------------------------------------------
+       * 6. Mode Switcher
+       * ---------------------------------------------------------- */
+      function switchMode(mode) {
+        state.mode = mode;
+        var isStudio = mode === 'studio';
+        el.panelStudio.classList.toggle('hidden', !isStudio);
+        el.panelBulk.classList.toggle('hidden', isStudio);
+        el.tabStudio.setAttribute('aria-selected', String(isStudio));
+        el.tabBulk.setAttribute('aria-selected', String(!isStudio));
+
+        var iconCopy = document.getElementById('mobileStickyIconCopy');
+        var iconExport = document.getElementById('mobileStickyIconExport');
+        if (isStudio) {
+          el.tabStudio.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-indigo-500 text-white';
+          el.tabBulk.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-white dark:bg-[#111827] text-slate-800 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800';
+          el.mobileStickyLabel.textContent = 'Copy HTML Tags';
+          el.mobileStickyBtn.className = 'neo-btn w-full min-h-[44px] px-4 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer';
+          if (iconCopy) iconCopy.classList.remove('hidden');
+          if (iconExport) iconExport.classList.add('hidden');
+        } else {
+          el.tabBulk.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-sky-500 text-slate-950';
+          el.tabStudio.className = 'neo-btn-md min-h-[44px] px-2 sm:px-5 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer text-center leading-tight sm:whitespace-nowrap bg-white dark:bg-[#111827] text-slate-800 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800';
+          el.mobileStickyLabel.textContent = 'Export CSV';
+          el.mobileStickyBtn.className = 'neo-btn w-full min-h-[44px] px-4 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer';
+          if (iconCopy) iconCopy.classList.add('hidden');
+          if (iconExport) iconExport.classList.remove('hidden');
+          renderBulk();
+        }
+      }
+
+      /* ----------------------------------------------------------
+       * 7. Event Wiring
+       * ---------------------------------------------------------- */
+      syncThemeButtonLabel();
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+
+      el.mobileMenuBtn.addEventListener('click', function () {
+        var expanded = el.mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        el.mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
+        el.mobileDrawer.classList.toggle('hidden', expanded);
+        el.iconMenuOpen.classList.toggle('hidden', !expanded);
+        el.iconMenuClose.classList.toggle('hidden', expanded);
+      });
+
+      el.tabStudio.addEventListener('click', function () { switchMode('studio'); });
+      el.tabBulk.addEventListener('click', function () { switchMode('bulk'); });
+
+      // Studio inputs
+      [el.inputUrl, el.inputTitle, el.inputDesc, el.inputKeywords].forEach(function (input) {
+        input.addEventListener('input', function () {
+          saveDraft();
+          renderStudio();
+        });
+      });
+
+      // Quick actions
+      el.btnLoadDemo.addEventListener('click', function () {
+        el.inputUrl.value = DEMO_DATA.url;
+        el.inputTitle.value = DEMO_DATA.title;
+        el.inputDesc.value = DEMO_DATA.desc;
+        el.inputKeywords.value = DEMO_DATA.keywords;
+        saveDraft();
+        renderStudio();
+        showToast('Demo snippet loaded!');
+      });
+
+      el.btnTestWide.addEventListener('click', function () {
+        el.inputUrl.value = WIDE_DEMO_DATA.url;
+        el.inputTitle.value = WIDE_DEMO_DATA.title;
+        el.inputDesc.value = WIDE_DEMO_DATA.desc;
+        el.inputKeywords.value = WIDE_DEMO_DATA.keywords;
+        saveDraft();
+        renderStudio();
+        showToast('Compare W vs i widths!');
+      });
+
+      el.btnClearStudio.addEventListener('click', function () {
+        el.inputUrl.value = '';
+        el.inputTitle.value = '';
+        el.inputDesc.value = '';
+        el.inputKeywords.value = '';
+        saveDraft();
+        renderStudio();
+        showToast('Cleared!');
+      });
+
+      // Preview toggles
+      el.btnDeviceDesktop.addEventListener('click', function () {
+        state.device = 'desktop';
+        setToggleActive([el.btnDeviceDesktop, el.btnDeviceMobile], el.btnDeviceDesktop);
+        renderStudio();
+      });
+      el.btnDeviceMobile.addEventListener('click', function () {
+        state.device = 'mobile';
+        setToggleActive([el.btnDeviceDesktop, el.btnDeviceMobile], el.btnDeviceMobile);
+        renderStudio();
+      });
+
+      el.btnSerpLight.addEventListener('click', function () {
+        state.serpTheme = 'light';
+        setToggleActive([el.btnSerpLight, el.btnSerpDark], el.btnSerpLight);
+        renderStudio();
+      });
+      el.btnSerpDark.addEventListener('click', function () {
+        state.serpTheme = 'dark';
+        setToggleActive([el.btnSerpLight, el.btnSerpDark], el.btnSerpDark);
+        renderStudio();
+      });
+
+      el.btnAiOff.addEventListener('click', function () {
+        state.aiOverview = 'off';
+        setToggleActive([el.btnAiOff, el.btnAiCollapsed, el.btnAiExpanded], el.btnAiOff);
+        renderStudio();
+      });
+      el.btnAiCollapsed.addEventListener('click', function () {
+        state.aiOverview = 'collapsed';
+        setToggleActive([el.btnAiOff, el.btnAiCollapsed, el.btnAiExpanded], el.btnAiCollapsed);
+        renderStudio();
+      });
+      el.btnAiExpanded.addEventListener('click', function () {
+        state.aiOverview = 'expanded';
+        setToggleActive([el.btnAiOff, el.btnAiCollapsed, el.btnAiExpanded], el.btnAiExpanded);
+        renderStudio();
+      });
+
+      [el.chkDate, el.chkStars, el.chkCutoffZone].forEach(function (chk) {
+        chk.addEventListener('change', renderStudio);
+      });
+
+      el.btnCopyHtml.addEventListener('click', copyHtmlTags);
+
+      el.mobileStickyBtn.addEventListener('click', function () {
+        if (state.mode === 'studio') copyHtmlTags();
+        else exportCsv();
+      });
+
+      // Bulk actions
+      el.bulkTextarea.addEventListener('input', renderBulk);
+      document.getElementById('chkBulkPlainTitles').addEventListener('change', renderBulk);
+
+      el.btnBulkSamples.addEventListener('click', function () {
+        el.bulkTextarea.value = BULK_SAMPLES.join('\n');
+        renderBulk();
+        showToast('Loaded 5 sample rows!');
+      });
+
+      el.btnBulkClear.addEventListener('click', function () {
+        el.bulkTextarea.value = '';
+        renderBulk();
+        showToast('Cleared bulk list!');
+      });
+
+      el.btnExportCsv.addEventListener('click', exportCsv);
+
+      el.bulkFileInput.addEventListener('change', function (evt) {
+        var file = evt.target.files && evt.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (loadEvt) {
+          var content = String(loadEvt.target.result || '');
+          // Convert CSV comma lines with 1-3 columns cleanly if no pipe exists
+          var normalizedLines = content.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; }).map(function (line) {
+            if (line.indexOf('|') !== -1 || line.indexOf(',') === -1) return line;
+            var cols = [];
+            var cur = '';
+            var inQ = false;
+            for (var i = 0; i < line.length; i++) {
+              var ch = line.charAt(i);
+              if (ch === '"') {
+                if (inQ && line.charAt(i + 1) === '"') { cur += '"'; i++; }
+                else { inQ = !inQ; }
+              } else if (ch === ',' && !inQ) {
+                cols.push(cur.trim());
+                cur = '';
+              } else {
+                cur += ch;
+              }
+            }
+            cols.push(cur.trim());
+            return cols.slice(0, 3).join(' | ');
+          });
+          el.bulkTextarea.value = normalizedLines.join('\n');
+          renderBulk();
+          showToast('Loaded ' + normalizedLines.length + ' lines locally!');
+        };
+        reader.readAsText(file);
+        evt.target.value = '';
+      });
+
+      // Bulk filter pills
+      var filterBtns = document.querySelectorAll('.bulk-filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.bulkFilter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(function (b) {
+            if (b === btn) {
+              b.className = 'bulk-filter-btn min-h-[44px] px-3.5 rounded-xl border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold cursor-pointer whitespace-nowrap bg-indigo-500 text-white';
+            } else {
+              b.className = 'bulk-filter-btn min-h-[44px] px-3.5 rounded-xl border-2 border-slate-900 dark:border-slate-500 text-xs font-extrabold cursor-pointer whitespace-nowrap bg-white dark:bg-[#0b0f19] text-slate-800 dark:text-slate-200';
+            }
+          });
+          renderBulk();
+        });
+      });
+
+      // FAQ Accordion
+      var faqBtns = document.querySelectorAll('.faq-btn');
+      faqBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('aria-controls');
+          var panel = document.getElementById(targetId);
+          var isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          if (panel) panel.setAttribute('data-open', String(!isOpen));
+        });
+      });
+
+      // Cookie Consent Banner
+      try {
+        if (localStorage.getItem('mt_cookie_consent') !== 'accepted') {
+          el.cookieBanner.classList.remove('hidden');
+        }
+      } catch (e) {
+        el.cookieBanner.classList.remove('hidden');
+      }
+      el.btnCookieAccept.addEventListener('click', function () {
+        el.cookieBanner.classList.add('hidden');
+        try { localStorage.setItem('mt_cookie_consent', 'accepted'); } catch (e) {}
+      });
+
+      // Boot: restore draft or pre-fill realistic demo
+      if (!loadDraft()) {
+        el.inputUrl.value = DEMO_DATA.url;
+        el.inputTitle.value = DEMO_DATA.title;
+        el.inputDesc.value = DEMO_DATA.desc;
+        el.inputKeywords.value = DEMO_DATA.keywords;
+      }
+      renderStudio();
+      renderBulk();
+    })();
+  </script>
+</body>
+</html>
+

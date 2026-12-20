@@ -56,6 +56,28 @@
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>',
     },
     {
+      id: 'serp-pixel-checker',
+      title: 'Title & Meta Pixel Width Checker',
+      shortTitle: 'SERP Pixel Checker',
+      category: 'Writing & SEO',
+      description:
+        'Measure real Google title tag and meta description pixel widths on desktop and mobile. Preview AI Overviews, bulk-check CSV lists, and copy clean HTML meta tags locally.',
+      url: '/tools/serp-pixel-checker/',
+      keywords: [
+        'title tag pixel width checker',
+        'meta description pixel width checker',
+        'google serp preview',
+        'ai overview serp simulator',
+        'bulk title tag checker',
+        'meta title length pixels',
+        'serp snippet tool',
+      ],
+      badge: 'Canvas 2D',
+      featured: false,
+      iconSvg:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>',
+    },
+    {
       id: 'subnet-calculator',
       title: 'IPv4 Subnet Calculator & CIDR Visualizer',
       shortTitle: 'IPv4 Subnet Calc',
