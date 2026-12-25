@@ -5179,52 +5179,62 @@
         }
       }, { passive: true });
 
+      var gObs = null;
+
       function enhanceGallery() {
         var grid = document.getElementById('galleryGrid');
         if (!grid) return;
-        var cards = Array.prototype.slice.call(grid.querySelectorAll('article.mini-card:not(.mini-card-surprise)'));
-        cards.forEach(function (card) {
-          var box = card.querySelector('.mini-canvas-box');
-          var pill = card.querySelector('.pill');
-          if (box && pill && pill.textContent.trim() === 'Fun') {
-            box.classList.add('is-sky');
-          }
-        });
-        var oldFiller = grid.querySelector('.mini-card-surprise');
-        if (oldFiller) oldFiller.remove();
-
-        var activeFilterBtn = document.querySelector('[data-gallery-filter].active');
-        var activeFilter = activeFilterBtn ? activeFilterBtn.getAttribute('data-gallery-filter') : 'All';
-        if (activeFilter === 'All' && cards.length >= 2 && cards.length % 3 === 2) {
-          var filler = document.createElement('button');
-          filler.type = 'button';
-          filler.className = 'mini-card mini-card-surprise';
-          filler.setAttribute('aria-label', 'Roll a random pro or fun crosshair');
-          filler.innerHTML =
-            '<span class="mini-surprise-icon" aria-hidden="true">' +
-              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-                '<path d="M12 5v14M5 12h14"/>' +
-              '</svg>' +
-            '</span>' +
-            '<span class="mini-card-title">Roll Random Look</span>' +
-            '<span class="mini-card-meta">Need inspiration? Generate a fresh playable crosshair right on the canvas.</span>';
-          filler.addEventListener('click', function () {
-            var surprise = document.getElementById('surpriseBtn');
-            if (surprise) surprise.click();
-            window.scrollTo({ top: 140, behavior: 'smooth' });
+        if (gObs) gObs.disconnect();
+        try {
+          var cards = Array.prototype.slice.call(grid.querySelectorAll('article.mini-card:not(.mini-card-surprise)'));
+          cards.forEach(function (card) {
+            var box = card.querySelector('.mini-canvas-box');
+            var pill = card.querySelector('.pill');
+            if (box && pill && pill.textContent.trim() === 'Fun' && !box.classList.contains('is-sky')) {
+              box.classList.add('is-sky');
+            }
           });
-          grid.appendChild(filler);
+
+          var oldFiller = grid.querySelector('.mini-card-surprise');
+          var activeFilterBtn = document.querySelector('[data-gallery-filter].active');
+          var activeFilter = activeFilterBtn ? activeFilterBtn.getAttribute('data-gallery-filter') : 'All';
+          var needFiller = activeFilter === 'All' && cards.length >= 2 && cards.length % 3 === 2;
+
+          if (!needFiller) {
+            if (oldFiller) oldFiller.remove();
+          } else if (oldFiller) {
+            if (grid.lastElementChild !== oldFiller) grid.appendChild(oldFiller);
+          } else {
+            var filler = document.createElement('button');
+            filler.type = 'button';
+            filler.className = 'mini-card mini-card-surprise';
+            filler.setAttribute('aria-label', 'Roll a random pro or fun crosshair');
+            filler.innerHTML =
+              '<span class="mini-surprise-icon" aria-hidden="true">' +
+                '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                  '<path d="M12 5v14M5 12h14"/>' +
+                '</svg>' +
+              '</span>' +
+              '<span class="mini-card-title">Roll Random Look</span>' +
+              '<span class="mini-card-meta">Need inspiration? Generate a fresh playable crosshair right on the canvas.</span>';
+            filler.addEventListener('click', function () {
+              var surprise = document.getElementById('surpriseBtn');
+              if (surprise) surprise.click();
+              window.scrollTo({ top: 140, behavior: 'smooth' });
+            });
+            grid.appendChild(filler);
+          }
+        } finally {
+          if (gObs) {
+            gObs.takeRecords();
+            gObs.observe(grid, { childList: true });
+          }
         }
       }
 
       var galleryGrid = document.getElementById('galleryGrid');
       if (galleryGrid && window.MutationObserver) {
-        var obsLock = false;
-        var gObs = new MutationObserver(function () {
-          if (obsLock) return;
-          obsLock = true;
-          try { enhanceGallery(); } finally { obsLock = false; }
-        });
+        gObs = new MutationObserver(enhanceGallery);
         gObs.observe(galleryGrid, { childList: true });
       }
 
