@@ -515,8 +515,99 @@
       color: var(--cyan);
     }
 
+    .theme-toggle-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 12px;
+      border: 2.5px solid var(--ink);
+      background: linear-gradient(145deg, #2B3458 0%, #171D33 100%);
+      color: #FDE047;
+      box-shadow: 2.5px 2.5px 0px var(--shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.28s ease, color 0.28s ease;
+    }
+    .theme-toggle-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.26), transparent 68%);
+      pointer-events: none;
+      transition: opacity 0.28s ease, background 0.28s ease;
+    }
+    [data-theme="light"] .theme-toggle-btn {
+      background: linear-gradient(145deg, #EEF2FF 0%, #DDE5FF 100%);
+      color: #4F46E5;
+      box-shadow: 2.5px 2.5px 0px var(--shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+    }
+    [data-theme="light"] .theme-toggle-btn::before {
+      background: radial-gradient(circle at 50% 45%, rgba(79, 70, 229, 0.16), transparent 68%);
+    }
+    .theme-toggle-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3.5px 3.5px 0px var(--shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.22);
+    }
+    [data-theme="light"] .theme-toggle-btn:hover {
+      box-shadow: 3.5px 3.5px 0px var(--shadow), inset 0 1.5px 0 #FFFFFF;
+    }
+    .theme-toggle-btn:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0px var(--shadow);
+    }
+    .theme-toggle-btn:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .theme-icon {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease, filter 0.22s ease;
+    }
+    .theme-icon-sun {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.45));
+    }
+    .theme-icon-moon {
+      opacity: 0;
+      transform: scale(0.4) rotate(-90deg);
+    }
+    .theme-toggle-btn:hover .theme-icon-sun {
+      transform: scale(1.08) rotate(22deg);
+    }
+    [data-theme="light"] .theme-icon-sun {
+      opacity: 0;
+      transform: scale(0.4) rotate(90deg);
+    }
+    [data-theme="light"] .theme-icon-moon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: drop-shadow(0 0 4px rgba(79, 70, 229, 0.28));
+    }
+    [data-theme="light"] .theme-toggle-btn:hover .theme-icon-moon {
+      transform: scale(1.08) rotate(-14deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle-btn, .theme-toggle-btn::before, .theme-icon {
+        transition: none;
+      }
+    }
+
     .mobile-menu-btn {
       display: inline-flex;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
     }
     @media (min-width: 640px) {
       .mobile-menu-btn { display: none; }
@@ -1590,9 +1681,16 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="themeToggleBtn" type="button" class="btn btn-sm" aria-label="Switch color theme">
-          <span id="themeToggleIcon" aria-hidden="true">☀️</span>
-          <span id="themeToggleText">Light</span>
+        <button id="themeToggleBtn" type="button" class="theme-toggle-btn" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.3"/>
+            <path d="M12 2.7v2.1M12 19.2v2.1M2.7 12h2.1M19.2 12h2.1M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M5.6 18.4l1.5-1.5M16.9 7.1l1.5-1.5"/>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fill-opacity="0.22"/>
+            <path d="M19 3.4v3.2M17.4 5h3.2" stroke-width="1.75"/>
+            <circle cx="15.7" cy="8.6" r="0.9" fill="currentColor" stroke="none"/>
+          </svg>
         </button>
         <button id="mobileMenuBtn" type="button" class="btn btn-sm mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
           <span aria-hidden="true">☰</span>
@@ -4017,8 +4115,12 @@
 
       function syncThemeButton() {
         var cur = document.documentElement.getAttribute('data-theme') || 'dark';
-        document.getElementById('themeToggleIcon').textContent = cur === 'dark' ? '☀️' : '🌙';
-        document.getElementById('themeToggleText').textContent = cur === 'dark' ? 'Light' : 'Dark';
+        var btn = document.getElementById('themeToggleBtn');
+        var label = cur === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+        if (btn) {
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('title', label);
+        }
         var metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute('content', cur === 'dark' ? '#121521' : '#FFFBF2');
       }
