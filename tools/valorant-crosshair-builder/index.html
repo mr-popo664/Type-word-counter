@@ -2314,6 +2314,130 @@
       color: #6EE7B7 !important;
     }
 
+  
+    /* ======================================================================
+       MOBILE OVERHAUL (<= 767px) — Native-app feel, desktop 100% untouched
+       ====================================================================== */
+    @media (max-width: 767px) {
+      /* 1. Kill the irritating sticky header on mobile so users get full screen */
+      header.site-nav,
+      .site-header {
+        position: relative !important;
+        top: auto !important;
+      }
+
+      /* 2. Tighter mobile page & card gutters (less wasted horizontal space) */
+      main.container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        padding-top: 12px !important;
+      }
+      .hud-card {
+        padding: 12px !important;
+        border-radius: 14px !important;
+        box-shadow: 3px 3px 0px var(--shadow) !important;
+      }
+
+      /* 3. Smaller, punchier mobile hero so the canvas shows up faster */
+      h1 {
+        font-size: 1.55rem !important;
+        line-height: 1.15 !important;
+      }
+
+      /* 4. Compact horizontal button rows (no giant stacked pill walls) */
+      .btn-row,
+      .code-actions,
+      .history-actions {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+      }
+      .code-actions > *,
+      .history-actions > * {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        padding: 8px 6px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+      }
+
+      /* 5. Single-line swipeable chip strips (Wall, Gallery Filters, Screen/Zoom) */
+      .env-chips,
+      .filter-row,
+      .gallery-filters,
+      .stage-extras-hideable:has([data-env]),
+      .stage-extras-hideable:has([data-gallery-filter]) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px !important;
+        padding-bottom: 4px !important;
+        max-width: 100% !important;
+      }
+      .env-chips::-webkit-scrollbar,
+      .filter-row::-webkit-scrollbar,
+      .gallery-filters::-webkit-scrollbar,
+      .stage-extras-hideable:has([data-env])::-webkit-scrollbar,
+      .stage-extras-hideable:has([data-gallery-filter])::-webkit-scrollbar {
+        display: none;
+      }
+      .env-chip,
+      [data-gallery-filter],
+      [data-env] {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+      }
+
+      /* 6. Fix stranded "Copy" button on all 14 mobile gallery cards */
+      .mini-card {
+        padding: 12px !important;
+        box-shadow: 3px 3px 0px var(--shadow) !important;
+      }
+      .mini-card-actions,
+      .mini-card .actions,
+      .mini-card > div:last-child {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+      .mini-card-actions button,
+      .mini-card .actions button,
+      .mini-card > div:last-child button {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        padding: 8px 6px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+        justify-content: center !important;
+      }
+
+      /* 7. Clean 2x2 grid for the 4 readout stat cards */
+      .stat-grid,
+      .readout-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+
+      /* 8. Full-width, tidy Locker controls */
+      .locker-controls,
+      .locker-form {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+      .locker-controls > *,
+      .locker-form > * {
+        width: 100% !important;
+      }
+    }
+
   </style>
 </head>
 <body>
