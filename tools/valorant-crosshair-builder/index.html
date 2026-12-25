@@ -2472,6 +2472,67 @@
       }
     }
 
+  
+    /* ======================================================================
+       FIX: Stop #stageQuickReset and Shrink button from overlapping on mobile
+       ====================================================================== */
+    .stage-quick-reset {
+      margin-left: auto;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid var(--border, #111827);
+      border-radius: 999px;
+      background: var(--surface, #FFFFFF);
+      color: var(--text, #111827);
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      line-height: 1.2;
+      position: static;
+    }
+    .stage-quick-reset:hover {
+      background: #EEF2FF;
+    }
+    [data-theme="dark"] .stage-quick-reset {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.6);
+      color: #F8FAFC;
+    }
+    @media (max-width: 767px) {
+      /* Allow top bar wrapper(s) to wrap cleanly instead of crushing buttons */
+      #stageSticky div:has(> #mobileSizeBtn),
+      #stageSticky div:has(> #stageQuickReset) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      /* Pull both buttons cleanly into normal flex flow with zero overlap */
+      #stageQuickReset,
+      .stage-quick-reset,
+      #mobileSizeBtn {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        transform: none !important;
+        margin: 0 !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        width: auto !important;
+        max-width: none !important;
+        z-index: auto !important;
+      }
+      #stageQuickReset {
+        padding: 5px 11px !important;
+        font-size: 12px !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2567,7 +2628,7 @@
               <button type="button" class="seg-btn active" data-preview-mode="primary" aria-pressed="true">Primary</button>
               <button type="button" class="seg-btn" data-preview-mode="ads" aria-pressed="false">ADS Zoom</button>
               <button type="button" class="seg-btn" data-preview-mode="sniper" aria-pressed="false">Sniper Scope</button>
-            <button type="button" id="stageQuickReset" title="Reset crosshair to default" style="margin-left:auto;padding:5px 11px;font-size:12px;font-weight:700;border:2px solid var(--border,#111827);border-radius:999px;background:transparent;color:var(--text,#111827);cursor:pointer;">↺ Reset</button>
+            <button type="button" id="stageQuickReset" class="stage-quick-reset" title="Reset crosshair to default">↺ Reset</button>
             </div>
             <button id="mobileSizeBtn" type="button" class="btn btn-sm mobile-size-btn" aria-pressed="false">Shrink</button>
           </div>
