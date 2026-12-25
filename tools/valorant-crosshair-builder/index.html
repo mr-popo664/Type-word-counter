@@ -2567,6 +2567,7 @@
               <button type="button" class="seg-btn active" data-preview-mode="primary" aria-pressed="true">Primary</button>
               <button type="button" class="seg-btn" data-preview-mode="ads" aria-pressed="false">ADS Zoom</button>
               <button type="button" class="seg-btn" data-preview-mode="sniper" aria-pressed="false">Sniper Scope</button>
+            <button type="button" id="stageQuickReset" title="Reset crosshair to default" style="margin-left:auto;padding:5px 11px;font-size:12px;font-weight:700;border:2px solid var(--border,#111827);border-radius:999px;background:transparent;color:var(--text,#111827);cursor:pointer;">↺ Reset</button>
             </div>
             <button id="mobileSizeBtn" type="button" class="btn btn-sm mobile-size-btn" aria-pressed="false">Shrink</button>
           </div>
@@ -5574,6 +5575,26 @@
       document.addEventListener('change', scheduleVis, { passive: true });
       document.addEventListener('DOMContentLoaded', syncVisibilityTint);
       syncVisibilityTint();
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('stageQuickReset');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var origReset = document.getElementById('resetBtn');
+        if (origReset) origReset.click();
+        // Also snap Screen / Zoom / Wall back to defaults if they exist
+        var defaults = [
+          '[data-env="sand"]',
+          '[data-aspect="16:9"]',
+          '[data-zoom="1"]'
+        ];
+        defaults.forEach(function (sel) {
+          var el = document.querySelector(sel);
+          if (el && !el.classList.contains('active')) el.click();
+        });
+      });
     })();
   </script>
 </body>
