@@ -2688,7 +2688,7 @@
               <button type="button" class="seg-btn active" data-preview-mode="primary" aria-pressed="true">Primary</button>
               <button type="button" class="seg-btn" data-preview-mode="ads" aria-pressed="false">ADS Zoom</button>
               <button type="button" class="seg-btn" data-preview-mode="sniper" aria-pressed="false">Sniper Scope</button>
-            <button type="button" id="stageQuickReset" class="stage-quick-reset" title="Reset crosshair to default">↺ Reset</button>
+            <button type="button" id="stageQuickReset" class="stage-quick-reset" title="Reset crosshair and preview stage to defaults">↺ Reset</button>
             </div>
             <button id="mobileSizeBtn" type="button" class="btn btn-sm mobile-size-btn" aria-pressed="false">Shrink</button>
           </div>
@@ -5702,19 +5702,40 @@
     (function () {
       var btn = document.getElementById('stageQuickReset');
       if (!btn) return;
+
+      function ensurePressed(sel, wantPressed) {
+        var el = document.querySelector(sel);
+        if (!el) return;
+        var pressed = el.getAttribute('aria-pressed');
+        var isOn = pressed !== null
+          ? pressed === 'true'
+          : (el.classList.contains('active') || el.classList.contains('active-mint'));
+        if (isOn !== wantPressed) el.click();
+      }
+
       btn.addEventListener('click', function () {
+        // 1. Reset preview stage tabs & controls to initial defaults
+        ensurePressed('[data-preview-mode="primary"]', true);
+        ensurePressed('[data-aspect="1"]', true);
+        ensurePressed('[data-zoom="1"]', true);
+
+        // Turn off motion toggles
+        ensurePressed('#sprayBtn', false);
+        ensurePressed('#walkBtn', false);
+        ensurePressed('#peekBtn', false);
+
+        // Wall, Enemy Target, Range, Enemy Outline
+        ensurePressed('[data-env="sand"]', true);
+        ensurePressed('#targetToggleBtn', true);
+        ensurePressed('[data-range="mid"]', true);
+        ensurePressed('[data-outline="red"]', true);
+
+        // Turn off Split View if active
+        ensurePressed('#splitViewBtn', false);
+
+        // 2. Reset crosshair profile + drag offset (keeps Undo history intact)
         var origReset = document.getElementById('resetBtn');
         if (origReset) origReset.click();
-        // Also snap Screen / Zoom / Wall back to defaults if they exist
-        var defaults = [
-          '[data-env="sand"]',
-          '[data-aspect="16:9"]',
-          '[data-zoom="1"]'
-        ];
-        defaults.forEach(function (sel) {
-          var el = document.querySelector(sel);
-          if (el && !el.classList.contains('active')) el.click();
-        });
       });
     })();
   </script>
