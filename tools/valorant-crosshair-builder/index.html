@@ -2260,6 +2260,60 @@
       box-shadow: 6px 7px 0px var(--shadow);
     }
 
+  
+    /* ======================================================================
+       LIGHT MODE MICRO-POLISH: Swatch Ring, Empty Locker, Wall Row, Visibility
+       ====================================================================== */
+    /* 1. Crisp universal selection ring on every color swatch (including yellow & white) */
+    [data-theme="light"] .swatch-btn[aria-checked="true"] {
+      outline: none;
+      border-color: #111827 !important;
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4.5px #111827 !important;
+      transform: translateY(-1px) scale(1.04);
+    }
+
+    /* 2. Stronger contrast on the empty Crosshair Locker box */
+    [data-theme="light"] .empty-locker {
+      border: 2px dashed rgba(30, 41, 59, 0.38) !important;
+      background: #F8FAFC !important;
+      color: #334155 !important;
+    }
+
+    /* 3. Neater Wall chips row */
+    .stage-extras-hideable:has([data-env]) {
+      gap: 6px;
+    }
+    .stage-extras-hideable:has([data-env]) .env-chip {
+      padding: 5px 10px;
+      font-size: 12.5px;
+    }
+
+    /* 4. Dynamic color-coding on the Visibility stat card */
+    [data-theme="light"] .stat-card.vis-warn,
+    [data-theme="light"] .readout-card.vis-warn,
+    [data-theme="light"] .vis-warn {
+      background: #FEF3C7 !important;
+      border-color: #D97706 !important;
+      color: #78350F !important;
+    }
+    [data-theme="light"] .stat-card.vis-good,
+    [data-theme="light"] .readout-card.vis-good,
+    [data-theme="light"] .vis-good {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #14532D !important;
+    }
+    [data-theme="dark"] .vis-warn {
+      background: rgba(250, 204, 21, 0.14) !important;
+      border-color: rgba(250, 204, 21, 0.52) !important;
+      color: #FEF08A !important;
+    }
+    [data-theme="dark"] .vis-good {
+      background: rgba(52, 211, 153, 0.14) !important;
+      border-color: rgba(52, 211, 153, 0.48) !important;
+      color: #6EE7B7 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -5331,6 +5385,42 @@
         syncReticleGlow();
         enhanceGallery();
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      function syncVisibilityTint() {
+        var nodes = document.querySelectorAll('.stage-card [class*="stat"], .stage-card [class*="readout"], .stage-card > div > div');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          if (el.children.length > 3) continue;
+          var txt = (el.textContent || '').trim();
+          if (!/Visibility/i.test(txt)) continue;
+          if (/Add Outlines|Low|Hard|Blend|Weak/i.test(txt)) {
+            el.classList.add('vis-warn');
+            el.classList.remove('vis-good');
+          } else if (/Crisp|Great|High|Strong|Clear|Good|Pop/i.test(txt)) {
+            el.classList.add('vis-good');
+            el.classList.remove('vis-warn');
+          } else {
+            el.classList.remove('vis-warn', 'vis-good');
+          }
+        }
+      }
+      var raf = false;
+      function scheduleVis() {
+        if (raf) return;
+        raf = true;
+        requestAnimationFrame(function () {
+          raf = false;
+          syncVisibilityTint();
+        });
+      }
+      document.addEventListener('click', scheduleVis, { passive: true });
+      document.addEventListener('input', scheduleVis, { passive: true });
+      document.addEventListener('change', scheduleVis, { passive: true });
+      document.addEventListener('DOMContentLoaded', syncVisibilityTint);
+      syncVisibilityTint();
     })();
   </script>
 </body>
