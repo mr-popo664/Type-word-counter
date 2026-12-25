@@ -2914,7 +2914,6 @@ html[data-theme="dark"] {
   --mm-track: #27272A;
 }
 
-/* Base matte canvas & subtle hairline borders */
 html[data-theme="dark"] body {
   background-color: var(--mm-bg) !important;
   color: var(--mm-text) !important;
@@ -2922,28 +2921,28 @@ html[data-theme="dark"] body {
 
 html[data-theme="dark"] header,
 html[data-theme="dark"] footer,
-html[data-theme="dark"] nav {
-  border-color: var(--mm-border) !important;
-}
-
-/* Quiet down card / panel wireframe borders */
-html[data-theme="dark"] .ctrl-group {
-  background-color: var(--mm-surface) !important;
-  border-color: var(--mm-border) !important;
-  border-radius: 12px !important;
-}
-
+html[data-theme="dark"] nav,
+html[data-theme="dark"] .hud-card,
+html[data-theme="dark"] .modal-panel,
+html[data-theme="dark"] .ctrl-group,
 html[data-theme="dark"] .ctrl-group-head {
   border-color: var(--mm-border) !important;
 }
 
-/* Slider layout, readable value chip, and hint clearance */
-html[data-theme="dark"] .slider-block {
-  margin-bottom: 16px !important;
+html[data-theme="dark"] .hud-card,
+html[data-theme="dark"] .modal-panel,
+html[data-theme="dark"] .ctrl-group {
+  background-color: var(--mm-surface) !important;
 }
-html[data-theme="dark"] .slider-block:last-child {
-  margin-bottom: 0 !important;
+
+html[data-theme="dark"] .mini-label,
+html[data-theme="dark"] .slider-hint {
+  color: var(--mm-muted) !important;
 }
+
+/* Slider layout & crisp round sliders */
+html[data-theme="dark"] .slider-block { margin-bottom: 16px !important; }
+html[data-theme="dark"] .slider-block:last-child { margin-bottom: 0 !important; }
 html[data-theme="dark"] .slider-top {
   display: flex !important;
   align-items: center !important;
@@ -2966,13 +2965,10 @@ html[data-theme="dark"] .slider-val {
   font-variant-numeric: tabular-nums !important;
 }
 html[data-theme="dark"] .slider-hint {
-  color: var(--mm-muted) !important;
   font-size: 0.78rem !important;
   line-height: 1.4 !important;
   margin-top: 6px !important;
 }
-
-/* Crisp circular - / + stepper buttons (replaces tall capsules) */
 html[data-theme="dark"] .slider-controls {
   display: flex !important;
   align-items: center !important;
@@ -3003,7 +2999,6 @@ html[data-theme="dark"] .slider-controls button:hover {
   color: #FFFFFF !important;
 }
 
-/* Override Sharp Tactical Range Sliders -> slim round monochrome */
 html[data-theme="dark"] input[type="range"],
 html[data-theme="dark"] input[type="range"].hud-range {
   -webkit-appearance: none !important;
@@ -3019,13 +3014,11 @@ html[data-theme="dark"] input[type="range"].hud-range {
   accent-color: var(--mm-fill) !important;
   cursor: pointer !important;
 }
-
 html[data-theme="dark"] input[type="range"]:focus,
 html[data-theme="dark"] input[type="range"]:focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
-
 html[data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track,
 html[data-theme="dark"] input[type="range"].hud-range::-webkit-slider-runnable-track {
   height: 6px !important;
@@ -3039,7 +3032,6 @@ html[data-theme="dark"] input[type="range"].hud-range::-webkit-slider-runnable-t
     var(--mm-track) 100%
   ) !important;
 }
-
 html[data-theme="dark"] input[type="range"]::-webkit-slider-thumb,
 html[data-theme="dark"] input[type="range"].hud-range::-webkit-slider-thumb {
   -webkit-appearance: none !important;
@@ -3052,17 +3044,13 @@ html[data-theme="dark"] input[type="range"].hud-range::-webkit-slider-thumb {
   background: #FFFFFF !important;
   border: 2px solid var(--mm-bg) !important;
   box-shadow: 0 0 0 1px rgba(244, 244, 245, 0.55) !important;
-  outline: none !important;
   transition: transform 120ms ease;
 }
-
 html[data-theme="dark"] input[type="range"]:hover::-webkit-slider-thumb,
-html[data-theme="dark"] input[type="range"]:focus-visible::-webkit-slider-thumb,
-html[data-theme="dark"] input[type="range"].hud-range:hover::-webkit-slider-thumb {
+html[data-theme="dark"] input[type="range"]:focus-visible::-webkit-slider-thumb {
   transform: scale(1.12);
   box-shadow: 0 0 0 2px #FFFFFF !important;
 }
-
 html[data-theme="dark"] input[type="range"]::-moz-range-track,
 html[data-theme="dark"] input[type="range"].hud-range::-moz-range-track {
   height: 6px !important;
@@ -3070,14 +3058,12 @@ html[data-theme="dark"] input[type="range"].hud-range::-moz-range-track {
   border: none !important;
   background: var(--mm-track) !important;
 }
-
 html[data-theme="dark"] input[type="range"]::-moz-range-progress,
 html[data-theme="dark"] input[type="range"].hud-range::-moz-range-progress {
   height: 6px !important;
   border-radius: 9999px !important;
   background: var(--mm-fill) !important;
 }
-
 html[data-theme="dark"] input[type="range"]::-moz-range-thumb,
 html[data-theme="dark"] input[type="range"].hud-range::-moz-range-thumb {
   box-sizing: border-box !important;
@@ -3089,120 +3075,77 @@ html[data-theme="dark"] input[type="range"].hud-range::-moz-range-thumb {
   box-shadow: 0 0 0 1px rgba(244, 244, 245, 0.55) !important;
 }
 
-/* Segmented pills: quiet dark inactive, crisp off-white active */
-html[data-theme="dark"] .seg-btn {
-  background: var(--mm-elevated) !important;
-  border-color: var(--mm-border) !important;
-  color: var(--mm-muted) !important;
-  border-radius: 8px !important;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
-}
-html[data-theme="dark"] .seg-btn:hover {
-  background: var(--mm-hover) !important;
-  border-color: var(--mm-border-strong) !important;
-  color: var(--mm-text) !important;
-}
-html[data-theme="dark"] .seg-btn.active,
-html[data-theme="dark"] .seg-btn[aria-pressed="true"] {
-  background: var(--mm-text) !important;
-  border-color: var(--mm-text) !important;
-  color: var(--mm-bg) !important;
-  font-weight: 600 !important;
-}
-</style>
-<style id="matte-mono-buttons">
-/* Outer card & modal surfaces */
-html[data-theme="dark"] .hud-card,
-html[data-theme="dark"] .modal-panel {
-  background-color: #111113 !important;
-  border-color: #27272A !important;
-}
-
-html[data-theme="dark"] .mini-label {
-  color: #A1A1AA !important;
-}
-
-/* Show Enemy Target toggle (active = crisp off-white, inactive = dark neutral) */
-html[data-theme="dark"] button.seg-btn.active-mint,
-html[data-theme="dark"] #targetToggleBtn[aria-pressed="true"] {
-  background: #F4F4F5 !important;
-  border-color: #F4F4F5 !important;
-  color: #09090B !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-}
-
-html[data-theme="dark"] #targetToggleBtn[aria-pressed="false"] {
+/* Inactive pills & chips: subtle dark hairline borders */
+html[data-theme="dark"] body .seg-btn,
+html[data-theme="dark"] body .env-chip {
   background: #18181B !important;
-  border-color: #27272A !important;
-  color: #A1A1AA !important;
-  font-weight: 500 !important;
-  box-shadow: none !important;
-}
-
-/* Wall & Enemy Outline chips (keeps .env-dot colors intact, kills solid pink/red fills) */
-html[data-theme="dark"] .env-chip {
-  background: #18181B !important;
+  background-image: none !important;
   border-color: #27272A !important;
   color: #A1A1AA !important;
   border-radius: 8px !important;
   box-shadow: none !important;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
-
-html[data-theme="dark"] .env-chip:hover {
+html[data-theme="dark"] body .seg-btn:hover,
+html[data-theme="dark"] body .env-chip:hover {
   background: #222226 !important;
   border-color: #3F3F46 !important;
   color: #F4F4F5 !important;
 }
 
-html[data-theme="dark"] button.env-chip.active,
-html[data-theme="dark"] button.env-chip[aria-pressed="true"],
-html[data-theme="dark"] button.env-chip[data-outline].active,
-html[data-theme="dark"] button.env-chip[data-env].active {
-  background: #222226 !important;
+/* Active tabs, segmented pills, Show Enemy Target, & Enemy Outline chips:
+   ALWAYS white text on elevated charcoal with a crisp border (never black text!) */
+html[data-theme="dark"] body button.seg-btn.active,
+html[data-theme="dark"] body button.seg-btn[aria-pressed="true"],
+html[data-theme="dark"] body button.seg-btn.active-mint,
+html[data-theme="dark"] body #targetToggleBtn[aria-pressed="true"],
+html[data-theme="dark"] body [role="tab"][aria-selected="true"],
+html[data-theme="dark"] body button.env-chip.active,
+html[data-theme="dark"] body button.env-chip[aria-pressed="true"],
+html[data-theme="dark"] body button.env-chip[data-outline].active,
+html[data-theme="dark"] body button.env-chip[data-env].active {
+  background: #27272A !important;
+  background-image: none !important;
   border-color: #E4E4E7 !important;
   color: #FFFFFF !important;
+  font-weight: 600 !important;
   box-shadow: none !important;
 }
 
-/* Secondary actions: Compare A vs B, Save to Locker, Share/Backup buttons */
-html[data-theme="dark"] .btn-yellow,
-html[data-theme="dark"] .btn-cyan,
-html[data-theme="dark"] .btn-mint {
+/* Action buttons: clean monochrome hierarchy with white text */
+html[data-theme="dark"] body .btn-yellow,
+html[data-theme="dark"] body .btn-cyan,
+html[data-theme="dark"] body .btn-mint {
   background: #18181B !important;
+  background-image: none !important;
   border-color: #3F3F46 !important;
   color: #F4F4F5 !important;
   box-shadow: none !important;
 }
-
-html[data-theme="dark"] .btn-yellow:hover,
-html[data-theme="dark"] .btn-cyan:hover,
-html[data-theme="dark"] .btn-mint:hover {
+html[data-theme="dark"] body .btn-yellow:hover,
+html[data-theme="dark"] body .btn-cyan:hover,
+html[data-theme="dark"] body .btn-mint:hover {
   background: #222226 !important;
   border-color: #52525B !important;
   color: #FFFFFF !important;
 }
-
-/* Single primary CTA: Save Share Card */
-html[data-theme="dark"] .btn-coral {
-  background: #F4F4F5 !important;
+html[data-theme="dark"] body .btn-coral {
+  background: #27272A !important;
+  background-image: none !important;
   border-color: #F4F4F5 !important;
-  color: #09090B !important;
+  color: #FFFFFF !important;
   font-weight: 600 !important;
   box-shadow: none !important;
 }
-
-html[data-theme="dark"] .btn-coral:hover {
-  background: #FFFFFF !important;
+html[data-theme="dark"] body .btn-coral:hover {
+  background: #3F3F46 !important;
   border-color: #FFFFFF !important;
-  color: #09090B !important;
+  color: #FFFFFF !important;
 }
 
-/* Neutral focus ring */
-html[data-theme="dark"] .btn:focus-visible,
-html[data-theme="dark"] .seg-btn:focus-visible,
-html[data-theme="dark"] .env-chip:focus-visible {
+html[data-theme="dark"] body .btn:focus-visible,
+html[data-theme="dark"] body .seg-btn:focus-visible,
+html[data-theme="dark"] body .env-chip:focus-visible {
   outline: 2px solid #71717A !important;
   outline-offset: 2px !important;
 }
