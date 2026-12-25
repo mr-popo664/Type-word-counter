@@ -3287,6 +3287,15 @@ html[data-theme="dark"] ::-webkit-scrollbar-corner {
   }
 }
 </style>
+<style id="a11y-contrast-fix">
+/* Raise light-mode contrast for .readout-k and .slider-hint above WCAG AA (4.5:1)
+   without altering dark mode, layout, cards, borders, or buttons. */
+html:not([data-theme="dark"]) .readout-k,
+html:not([data-theme="dark"]) .slider-hint {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+</style>
 </head>
 <body>
   <!-- Sticky Top Navbar -->
