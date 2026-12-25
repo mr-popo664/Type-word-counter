@@ -3150,6 +3150,52 @@ html[data-theme="dark"] body .env-chip:focus-visible {
   outline-offset: 2px !important;
 }
 </style>
+<link id="matte-mono-fonts-pc1" rel="preconnect" href="https://fonts.googleapis.com">
+<link id="matte-mono-fonts-pc2" rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="matte-mono-fonts-css" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="matte-mono-fonts">
+/* Dark-mode typography ONLY — light mode is untouched */
+html[data-theme="dark"] body,
+html[data-theme="dark"] body h1,
+html[data-theme="dark"] body h2,
+html[data-theme="dark"] body h3,
+html[data-theme="dark"] body h4,
+html[data-theme="dark"] body p,
+html[data-theme="dark"] body a,
+html[data-theme="dark"] body label,
+html[data-theme="dark"] body button,
+html[data-theme="dark"] body input,
+html[data-theme="dark"] body select,
+html[data-theme="dark"] body textarea,
+html[data-theme="dark"] body .btn,
+html[data-theme="dark"] body .seg-btn,
+html[data-theme="dark"] body .env-chip,
+html[data-theme="dark"] body .slider-label,
+html[data-theme="dark"] body .slider-hint,
+html[data-theme="dark"] body .mini-label {
+  font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+}
+
+/* Crisp white-on-dark stroke rendering */
+html[data-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Matched monospace for crosshair code, hex color, & slider readouts */
+html[data-theme="dark"] body code,
+html[data-theme="dark"] body pre,
+html[data-theme="dark"] body .font-mono,
+html[data-theme="dark"] body .slider-val,
+html[data-theme="dark"] body input[id*="code" i],
+html[data-theme="dark"] body input[id*="hex" i],
+html[data-theme="dark"] body .code-input,
+html[data-theme="dark"] body .code-box {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+</style>
 </head>
 <body>
   <!-- Sticky Top Navbar -->
