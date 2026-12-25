@@ -29,7 +29,8 @@
   <!-- Google Fonts: Chakra Petch (dark HUD), Fredoka (light), Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
@@ -3150,9 +3151,33 @@ html[data-theme="dark"] body .env-chip:focus-visible {
   outline-offset: 2px !important;
 }
 </style>
-<link id="matte-mono-fonts-pc1" rel="preconnect" href="https://fonts.googleapis.com">
-<link id="matte-mono-fonts-pc2" rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="matte-mono-fonts-css" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script id="matte-mono-fonts-loader">
+(function () {
+  var loaded = false;
+  var href = 'https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap';
+  function loadGeist() {
+    if (loaded || document.documentElement.getAttribute('data-theme') !== 'dark') return;
+    loaded = true;
+    var link = document.createElement('link');
+    link.id = 'matte-mono-fonts-css';
+    link.rel = 'stylesheet';
+    link.media = 'print';
+    link.onload = function () { this.media = 'all'; };
+    link.href = href;
+    document.head.appendChild(link);
+  }
+  loadGeist();
+  if (!loaded && window.MutationObserver) {
+    var obs = new MutationObserver(function () {
+      if (document.documentElement.getAttribute('data-theme') === 'dark') {
+        loadGeist();
+        obs.disconnect();
+      }
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+})();
+</script>
 <style id="matte-mono-fonts">
 /* Dark-mode typography ONLY — light mode is untouched */
 html[data-theme="dark"] body,
@@ -6176,7 +6201,7 @@ html[data-theme="dark"] ::-webkit-scrollbar-corner {
       });
 
       // Start compact on phones/tablets so the sticky preview leaves room for sliders
-      if (window.innerWidth < 1024) {
+      if (window.matchMedia ? window.matchMedia('(max-width: 1023px)').matches : window.innerWidth < 1024) {
         state.mobileCompact = true;
         document.getElementById('stageSticky').classList.add('stage-compact');
         var mobileBtn = document.getElementById('mobileSizeBtn');
@@ -6313,11 +6338,13 @@ html[data-theme="dark"] ::-webkit-scrollbar-corner {
             }
           });
         }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        var toReveal = [];
         targets.forEach(function (el) {
-          if (el.getBoundingClientRect().top > fold) {
-            el.classList.add('hud-reveal');
-            io.observe(el);
-          }
+          if (el.getBoundingClientRect().top > fold) toReveal.push(el);
+        });
+        toReveal.forEach(function (el) {
+          el.classList.add('hud-reveal');
+          io.observe(el);
         });
       }
 
