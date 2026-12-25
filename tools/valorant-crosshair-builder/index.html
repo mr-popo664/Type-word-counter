@@ -2195,6 +2195,71 @@
       }
     }
 
+  
+    /* ======================================================================
+       LIGHT MODE POLISH — Crisper hierarchy & calmer neo-brutalist finish
+       ====================================================================== */
+    [data-theme="light"] .site-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Make gallery cards crisp white like Locker, How-To, FAQ & Level Up cards */
+    [data-theme="light"] .mini-card {
+      background: #FFFFFF;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    [data-theme="light"] .mini-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 7px 0px var(--shadow);
+    }
+
+    /* Calm secondary yellow buttons so primary CTAs stand out cleanly */
+    [data-theme="light"] #shareLinkBtn,
+    [data-theme="light"] #compareOpenBtn,
+    [data-theme="light"] .mini-card .btn-yellow {
+      background: #FFF7D6;
+      color: #422006;
+    }
+    [data-theme="light"] #shareLinkBtn:hover,
+    [data-theme="light"] #compareOpenBtn:hover,
+    [data-theme="light"] .mini-card .btn-yellow:hover {
+      background: #FEF08A;
+    }
+
+    /* Slightly lighter card shadow weight so nested borders breathe better */
+    [data-theme="light"] .hud-card {
+      box-shadow: 4px 4px 0px var(--shadow);
+    }
+
+    /* Match the 15th Roll Random Look card to light-mode indigo/cream aesthetic */
+    [data-theme="light"] .mini-card-surprise {
+      background: #F8FAFF;
+      border: 2px dashed rgba(79, 70, 229, 0.42);
+      box-shadow: none;
+    }
+    [data-theme="light"] .mini-card-surprise:hover {
+      background: #EEF2FF;
+      border-style: solid;
+      border-color: #4F46E5;
+      box-shadow: 5px 5px 0px rgba(79, 70, 229, 0.22);
+    }
+    [data-theme="light"] .mini-surprise-icon {
+      border: 2px solid #4F46E5;
+      background: #EEF2FF;
+      color: #4F46E5;
+    }
+
+    /* Smooth tactile lift on cross-link cards */
+    [data-theme="light"] a.hud-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    [data-theme="light"] a.hud-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 7px 0px var(--shadow);
+    }
+
   </style>
 </head>
 <body>
