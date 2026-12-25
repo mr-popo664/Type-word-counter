@@ -3110,6 +3110,103 @@ html[data-theme="dark"] .seg-btn[aria-pressed="true"] {
   font-weight: 600 !important;
 }
 </style>
+<style id="matte-mono-buttons">
+/* Outer card & modal surfaces */
+html[data-theme="dark"] .hud-card,
+html[data-theme="dark"] .modal-panel {
+  background-color: #111113 !important;
+  border-color: #27272A !important;
+}
+
+html[data-theme="dark"] .mini-label {
+  color: #A1A1AA !important;
+}
+
+/* Show Enemy Target toggle (active = crisp off-white, inactive = dark neutral) */
+html[data-theme="dark"] button.seg-btn.active-mint,
+html[data-theme="dark"] #targetToggleBtn[aria-pressed="true"] {
+  background: #F4F4F5 !important;
+  border-color: #F4F4F5 !important;
+  color: #09090B !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] #targetToggleBtn[aria-pressed="false"] {
+  background: #18181B !important;
+  border-color: #27272A !important;
+  color: #A1A1AA !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+/* Wall & Enemy Outline chips (keeps .env-dot colors intact, kills solid pink/red fills) */
+html[data-theme="dark"] .env-chip {
+  background: #18181B !important;
+  border-color: #27272A !important;
+  color: #A1A1AA !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+html[data-theme="dark"] .env-chip:hover {
+  background: #222226 !important;
+  border-color: #3F3F46 !important;
+  color: #F4F4F5 !important;
+}
+
+html[data-theme="dark"] button.env-chip.active,
+html[data-theme="dark"] button.env-chip[aria-pressed="true"],
+html[data-theme="dark"] button.env-chip[data-outline].active,
+html[data-theme="dark"] button.env-chip[data-env].active {
+  background: #222226 !important;
+  border-color: #E4E4E7 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+/* Secondary actions: Compare A vs B, Save to Locker, Share/Backup buttons */
+html[data-theme="dark"] .btn-yellow,
+html[data-theme="dark"] .btn-cyan,
+html[data-theme="dark"] .btn-mint {
+  background: #18181B !important;
+  border-color: #3F3F46 !important;
+  color: #F4F4F5 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .btn-yellow:hover,
+html[data-theme="dark"] .btn-cyan:hover,
+html[data-theme="dark"] .btn-mint:hover {
+  background: #222226 !important;
+  border-color: #52525B !important;
+  color: #FFFFFF !important;
+}
+
+/* Single primary CTA: Save Share Card */
+html[data-theme="dark"] .btn-coral {
+  background: #F4F4F5 !important;
+  border-color: #F4F4F5 !important;
+  color: #09090B !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .btn-coral:hover {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #09090B !important;
+}
+
+/* Neutral focus ring */
+html[data-theme="dark"] .btn:focus-visible,
+html[data-theme="dark"] .seg-btn:focus-visible,
+html[data-theme="dark"] .env-chip:focus-visible {
+  outline: 2px solid #71717A !important;
+  outline-offset: 2px !important;
+}
+</style>
 </head>
 <body>
   <!-- Sticky Top Navbar -->
