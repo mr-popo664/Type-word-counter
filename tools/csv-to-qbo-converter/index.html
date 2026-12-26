@@ -80,9 +80,24 @@
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohit-tools.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Finance", "item": "https://mohit-tools.com/category/finance/" },
-          { "@type": "ListItem", "position": 3, "name": "CSV to QBO Converter", "item": "https://mohit-tools.com/tools/csv-to-qbo-converter/" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mohit-tools.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Finance",
+            "item": "https://mohit-tools.com/category/finance/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "CSV to QBO Converter",
+            "item": "https://mohit-tools.com/tools/csv-to-qbo-converter/"
+          }
         ]
       },
       {
@@ -110,6 +125,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Drop multiple .csv, .tsv, or .txt files together. Overlapping export rows are deduplicated automatically while legitimate identical same-day charges within the same statement are preserved with distinct FITID values."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I bypass the QuickBooks Online 350 KB CSV upload limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "QuickBooks Online caps manual CSV bank imports at roughly 350 KB (under 1,000 rows is a safe target, though some files fit up to about 1,500 transactions). Converting your CSV to a Web Connect .qbo file uses QuickBooks' native banking import instead, so you can upload a full year in one pass without splitting monthly files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are my credit card charges showing up as payments in QuickBooks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many credit card portals (including American Express and Chase) export purchases as positive numbers and payments or refunds as negative numbers. Enable Flip Signs (+/-) before exporting so charges and debits are negative (-) and payments or credits are positive (+), then verify with the running balance check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fix QuickBooks Error OL-222 after converting a CSV to QBO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Error OL-222 usually occurs when a Web Connect file contains invalid characters (such as unescaped &, <, or >), non-ASCII UTF-8 text, or malformed SGML tags, or when QuickBooks' FIDIR.txt bank list is outdated. This converter transliterates text to 7-bit US-ASCII, escapes SGML entities safely within the 32-character NAME limit, and generates a valid OFX 1.0.2 header."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Web Connect .qbo import still work in QuickBooks Desktop 2023?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Intuit discontinued online bank feeds and transaction uploads in QuickBooks Desktop 2023 (Pro Plus, Premier Plus, Mac Plus, and Enterprise Solutions 23.0) after May 31, 2026. Supported versions (QuickBooks Desktop 2024 / Enterprise 24.0) and QuickBooks Online continue to accept manual uploads."
             }
           }
         ]
@@ -2715,6 +2762,22 @@
         <details class="faq-item">
           <summary>When should I use INTU.BID 3000 instead of my bank's ID?</summary>
           <p>QuickBooks Desktop validates <code>INTU.BID</code> against its local <code>FIDIR.txt</code> directory. If a bank-specific ID triggers Error OL-221-A, switching to <code>3000</code> (Wells Fargo) often resolves the bank-ID check without changing your QuickBooks account association.</p>
+        </details>
+              <details class="faq-item">
+          <summary>How do I bypass the QuickBooks Online 350 KB CSV upload limit?</summary>
+          <p>QuickBooks Online caps manual CSV bank imports at roughly 350 KB (under 1,000 rows is a safe target, though some files fit up to about 1,500 transactions). Converting your CSV to a Web Connect .qbo file uses QuickBooks&#x27; native banking import instead, so you can upload a full year in one pass without splitting monthly files.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why are my credit card charges showing up as payments in QuickBooks?</summary>
+          <p>Many credit card portals (including American Express and Chase) export purchases as positive numbers and payments or refunds as negative numbers. Enable Flip Signs (+/-) before exporting so charges and debits are negative (-) and payments or credits are positive (+), then verify with the running balance check.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I fix QuickBooks Error OL-222 after converting a CSV to QBO?</summary>
+          <p>Error OL-222 usually occurs when a Web Connect file contains invalid characters (such as unescaped &amp;, &lt;, or &gt;), non-ASCII UTF-8 text, or malformed SGML tags, or when QuickBooks&#x27; FIDIR.txt bank list is outdated. This converter transliterates text to 7-bit US-ASCII, escapes SGML entities safely within the 32-character NAME limit, and generates a valid OFX 1.0.2 header.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Web Connect .qbo import still work in QuickBooks Desktop 2023?</summary>
+          <p>No. Intuit discontinued online bank feeds and transaction uploads in QuickBooks Desktop 2023 (Pro Plus, Premier Plus, Mac Plus, and Enterprise Solutions 23.0) after May 31, 2026. Supported versions (QuickBooks Desktop 2024 / Enterprise 24.0) and QuickBooks Online continue to accept manual uploads.</p>
         </details>
       </div>
     </section>
