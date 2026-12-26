@@ -2222,6 +2222,577 @@
     }
   }
 </style>
+
+  <style id="mobile-ux-styles">
+    /* ==================== GLOBAL MOBILE & ALIGNMENT SAFETY ==================== */
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    main.container,
+    main.container > *,
+    .workspace,
+    .step-panel,
+    .docs-section,
+    .edu-guide,
+    .edu-guide .edu-card {
+      min-width: 0;
+    }
+
+    .btn, .seg-btn, .step-btn, .chip-btn, .preset-card,
+    .theme-btn, .menu-toggle, .faq-item summary, .file-remove {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Align educational guide cleanly with main container */
+    .edu-guide {
+      max-width: 100%; padding: 0;
+      margin: 2rem auto 1.5rem;
+    }
+
+    /* Pure-CSS horizontal scroll-shadow hint for interactive transaction table */
+    .table-scroll {
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      background:
+        linear-gradient(to right, var(--surface) 24%, rgba(255, 255, 255, 0)) left center / 28px 100% no-repeat local,
+        linear-gradient(to left, var(--surface) 24%, rgba(255, 255, 255, 0)) right center / 28px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0)) left center / 14px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0)) right center / 14px 100% no-repeat scroll,
+        var(--surface);
+    }
+
+    html[data-theme="dark"] .table-scroll {
+      background:
+        linear-gradient(to right, var(--surface) 24%, rgba(15, 23, 36, 0)) left center / 28px 100% no-repeat local,
+        linear-gradient(to left, var(--surface) 24%, rgba(15, 23, 36, 0)) right center / 28px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0)) left center / 14px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0)) right center / 14px 100% no-repeat scroll,
+        var(--surface);
+    }
+
+    .preview-code {
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Safe-area notch padding for phones */
+    .site-header .container,
+    .site-footer .container {
+      padding-left: max(24px, env(safe-area-inset-left));
+      padding-right: max(24px, env(safe-area-inset-right));
+    }
+
+    /* ==================== MOBILE LAYOUT (<= 720px) ==================== */
+    @media (max-width: 720px) {
+      .site-header .container,
+      .site-footer .container {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+      }
+
+      .nav-bar { height: 58px; }
+      .theme-btn, .menu-toggle { height: 40px; min-width: 40px; }
+      .mobile-nav a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+
+      /* Tighter hero so stepper + upload sit comfortably above the fold */
+      .hero { padding: 20px 0 16px; }
+      .hero h1 { font-size: clamp(23px, 6.5vw, 30px); line-height: 1.14; margin-bottom: 10px; }
+      .hero-sub { font-size: 14.5px; line-height: 1.55; margin-bottom: 14px; }
+      .trust-line { gap: 7px; }
+      .trust-item { font-size: 12px; padding: 5px 10px; }
+
+      /* Compact horizontal 3-step rail (saves ~110px of vertical height) */
+      .step-rail {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        padding: 5px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+      .step-btn {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 5px;
+        padding: 9px 4px;
+        min-height: 60px;
+        border-radius: 10px;
+      }
+      .step-btn:not(:last-child)::after { display: none; }
+      .step-btn .step-num {
+        width: 24px;
+        height: 24px;
+        font-size: 11.5px;
+      }
+      .step-btn.is-active .step-num {
+        box-shadow: 0 0 0 3px var(--accent-soft-2);
+      }
+      .step-btn .step-label {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        font-size: 11px;
+        line-height: 1.22;
+        letter-spacing: -0.01em;
+      }
+
+      .workspace { border-radius: 16px; }
+      .step-panel { padding: 18px 14px; }
+      .panel-header { padding-bottom: 14px; margin-bottom: 16px; gap: 12px; }
+      .panel-title { font-size: 18px; }
+      .panel-desc { font-size: 13.5px; }
+
+      /* Prevent iOS Safari auto-zoom on input focus */
+      .input, .select, .paste-area, .input-sm, .select-sm {
+        font-size: 16px;
+      }
+      .input, .select { height: 44px; }
+      .input-sm, .select-sm { height: 38px; }
+      .paste-area { min-height: 190px; padding: 12px 13px; line-height: 1.5; }
+
+      /* Touch-friendly controls & buttons */
+      .btn { min-height: 44px; padding: 0 15px; font-size: 14px; }
+      .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13px; }
+      .seg-btn { height: 38px; font-size: 13px; padding: 0 10px; }
+      .file-remove { width: 26px; height: 26px; font-size: 15px; }
+      .file-pill { padding: 6px 8px 6px 11px; font-size: 12px; }
+      .file-pill-name { max-width: 155px; }
+
+      .inline-group { width: 100%; }
+      .panel-header .inline-group .btn { flex: 1 1 auto; }
+      .step-footer .btn { flex: 1 1 auto; }
+      .pagination { justify-content: center; gap: 8px; }
+      .table-toolbar { flex-direction: column; align-items: stretch; }
+      .search-input { min-width: 0; max-width: none; width: 100%; flex: none; }
+
+      /* Swipeable horizontal bank-preset chip strip */
+      .chip-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 2px 2px 6px;
+        margin-left: -2px;
+        margin-right: -2px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .chip-row::-webkit-scrollbar { display: none; }
+      .chip-btn {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+
+      .well-band { padding: 14px 12px; margin: 14px 0; }
+      .controls-bar { padding: 12px; gap: 10px; }
+      .preset-card { padding: 14px 15px; }
+      .empty-state { min-height: 220px; padding: 30px 16px; }
+      .linter-row { flex-direction: column; gap: 8px; padding: 12px 13px; }
+      .preview-code { font-size: 11px; padding: 12px; max-height: 280px; }
+
+      /* Responsive Step 2 table readability + mobile swipe cue */
+      .table-scroll {
+        border-radius: 12px;
+      }
+      .table-scroll::after {
+        content: "";
+        display: block;
+        height: 1px;
+      }
+      .tx-table {
+        font-size: 12.5px;
+      }
+      .tx-table thead th,
+      .tx-table tbody td {
+        padding: 10px 10px;
+      }
+      .payee-cell {
+        min-width: 155px;
+        max-width: 240px;
+      }
+
+      /* Mobile Card Transformation: QuickBooks Error Reference (.ref-table) */
+      .ref-table-wrap {
+        overflow-x: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .ref-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+      .ref-table thead {
+        display: none;
+      }
+      .ref-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ref-table tbody tr {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: var(--shadow-xs);
+        overflow: hidden;
+      }
+      .ref-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: auto;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .ref-table tbody td:last-child {
+        border-bottom: 0;
+      }
+      .ref-table tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-sans);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.055em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+      }
+      .ref-table tbody td.mono {
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+        padding: 11px 14px;
+        font-size: 12.5px;
+        white-space: normal;
+      }
+      .ref-table tbody td.mono::before {
+        margin: 0;
+      }
+
+      /* Mobile Card Transformation: Format Comparison Table (.edu-guide) */
+      .edu-guide {
+        padding: 0;
+        margin: 1.5rem auto 1rem;
+      }
+      .edu-guide .edu-card {
+        padding: 1.1rem 1rem;
+        border-radius: 14px;
+      }
+      .edu-guide .edu-table-wrap {
+        overflow-x: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        margin: 0.85rem 0 0.25rem;
+      }
+      .edu-guide .edu-table-wrap table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+      .edu-guide .edu-table-wrap thead {
+        display: none;
+      }
+      .edu-guide .edu-table-wrap tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .edu-guide .edu-table-wrap tbody tr {
+        display: block;
+        border: 1px solid var(--eg-border, var(--border));
+        border-radius: 12px;
+        background: var(--eg-bg, var(--surface));
+        overflow: hidden;
+      }
+      .edu-guide .edu-table-wrap tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        width: auto;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--eg-border, var(--border));
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .edu-guide .edu-table-wrap tbody td:last-child {
+        border-bottom: 0;
+      }
+      .edu-guide .edu-table-wrap tbody td::before {
+        content: attr(data-label);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.055em;
+        text-transform: uppercase;
+        color: var(--text-subtle, var(--eg-muted));
+      }
+      .edu-guide .edu-table-wrap tbody td:first-child {
+        background: var(--eg-surface, var(--surface-2));
+        padding: 11px 14px;
+        color: var(--eg-text, var(--text));
+        font-size: 14px;
+      }
+
+      /* Docs, Guide, FAQ & Footer spacing */
+      .docs-section { padding: 28px 0 32px; }
+      .docs-section h2 { font-size: 20px; }
+      .docs-lead { font-size: 14px; margin-bottom: 16px; }
+      .guide-col { padding: 18px 16px; }
+      .qbd-alert { padding: 12px 14px; font-size: 13px; }
+      .faq-item summary { min-height: 52px; padding: 13px 15px; font-size: 14px; }
+      .faq-item p { padding: 0 15px 15px; font-size: 13.5px; }
+      .footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 16px;
+        width: 100%;
+      }
+      .footer-links a {
+        display: flex;
+        align-items: center;
+        min-height: 36px;
+      }
+    }
+
+    /* Compact 2x2 KPI grid on phones */
+    @media (max-width: 560px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin: 14px 0;
+      }
+      .kpi-card { padding: 12px 13px; border-radius: 12px; }
+      .kpi-label { font-size: 10.5px; }
+      .kpi-value { font-size: 18px; margin: 4px 0 2px; }
+      .kpi-sub { font-size: 11px; }
+    }
+  </style>
+
+  <style id="tx-mobile-card-styles">
+    @media (max-width: 720px) {
+      /* Remove table scroll frame & edge shadows on mobile */
+      html .table-scroll,
+      html[data-theme="dark"] .table-scroll {
+        overflow-x: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .table-scroll::after {
+        display: none;
+      }
+
+      /* Transform Step 2 .tx-table into stacked banking-style cards */
+      .tx-table {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      .tx-table thead {
+        display: none;
+      }
+
+      .tx-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .tx-table tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px 8px;
+        padding: 12px 13px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: var(--shadow-xs);
+      }
+
+      /* Subtle hairline divider between payee/amount row and metadata row */
+      .tx-table tbody tr::before {
+        content: "";
+        order: 4;
+        flex: 0 0 100%;
+        height: 0;
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      /* Reset desktop table-cell padding & borders */
+      .tx-table tbody td {
+        padding: 0;
+        border: 0;
+        width: auto;
+        background: transparent;
+        text-align: left;
+      }
+
+      /* Row 1: Checkbox | Payee | Amount */
+      .tx-table tbody td:nth-child(1):not([colspan]) {
+        order: 1;
+        flex: 0 0 28px;
+        min-height: 28px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding-top: 2px;
+      }
+
+      .tx-table tbody td.col-check input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        cursor: pointer;
+        accent-color: var(--accent, #0f766e);
+      }
+
+      .tx-table tbody td:nth-child(3):not([colspan]) {
+        order: 2;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+      }
+
+      .tx-table tbody td.payee-cell .payee-main {
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.32;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .tx-table tbody td.payee-cell .payee-orig {
+        font-size: 11.5px;
+        line-height: 1.35;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .tx-table tbody td:nth-child(5):not([colspan]) {
+        order: 3;
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding-left: 6px;
+        text-align: right;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Row 2: Date pill | Type pill | FITID badge */
+      .tx-table tbody td:nth-child(2):not([colspan]) {
+        order: 5;
+        flex: 0 0 auto;
+        align-self: center;
+        font-size: 11.5px;
+        line-height: 1.2;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: var(--surface-2);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+      }
+
+      .tx-table tbody td:nth-child(4):not([colspan]) {
+        order: 6;
+        flex: 0 0 auto;
+        align-self: center;
+        line-height: 1.2;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: var(--surface-2);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .tx-table tbody td:nth-child(6):not([colspan]) {
+        order: 7;
+        flex: 0 0 auto;
+        margin-left: auto;
+        align-self: center;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .tx-table tbody td:nth-child(6):not([colspan])::before {
+        content: "FITID";
+        font-family: var(--font-sans);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+      }
+
+      /* Row 3: Flags (full width, collapses cleanly when empty) */
+      .tx-table tbody td:nth-child(7):not([colspan]) {
+        order: 8;
+        flex: 0 0 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+      }
+
+      .tx-table tbody td:nth-child(7):not([colspan]) > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .tx-table tbody td:nth-child(7):not([colspan]):empty {
+        display: none;
+      }
+
+      /* Keep empty / no-match colspan rows full-width & centered */
+      .tx-table tbody tr:has(td[colspan]) {
+        display: block;
+        padding: 20px 14px;
+        text-align: center;
+      }
+
+      .tx-table tbody tr:has(td[colspan])::before {
+        display: none;
+      }
+
+      .tx-table tbody td[colspan] {
+        order: 1;
+        flex: 1 1 100%;
+        display: block;
+        width: 100%;
+        max-width: none;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- =================================================================
@@ -2831,24 +3402,24 @@
           </thead>
           <tbody>
             <tr>
-              <td class="mono">OL-222</td>
-              <td>Malformed SGML, non-ASCII bytes, unescaped <code>&amp;</code>, or sliced partial entities like <code>&amp;am</code>.</td>
-              <td>Transliterates accents to 7-bit US-ASCII, escapes <code>&amp; &lt; &gt;</code>, and truncates on entity boundaries within 32 / 255 characters.</td>
+              <td class="mono" data-label="QuickBooks Error">OL-222</td>
+              <td data-label="Common Cause">Malformed SGML, non-ASCII bytes, unescaped <code>&amp;</code>, or sliced partial entities like <code>&amp;am</code>.</td>
+              <td data-label="How This Converter Prevents It">Transliterates accents to 7-bit US-ASCII, escapes <code>&amp; &lt; &gt;</code>, and truncates on entity boundaries within 32 / 255 characters.</td>
             </tr>
             <tr>
-              <td class="mono">OL-221-A</td>
-              <td>Zero, blank, outdated, or unsupported <code>INTU.BID</code> or bank directory/connection info.</td>
-              <td>Defaults to universally accepted <code>INTU.BID 3000</code> and allows custom numeric BID entry with live validation.</td>
+              <td class="mono" data-label="QuickBooks Error">OL-221-A</td>
+              <td data-label="Common Cause">Zero, blank, outdated, or unsupported <code>INTU.BID</code> or bank directory/connection info.</td>
+              <td data-label="How This Converter Prevents It">Defaults to universally accepted <code>INTU.BID 3000</code> and allows custom numeric BID entry with live validation.</td>
             </tr>
             <tr>
-              <td class="mono">OL-232</td>
-              <td>Duplicate or missing <code>&lt;FITID&gt;</code> IDs (can skip/reject rows), or outdated bank service/directory info.</td>
-              <td>Uses your bank's unique ID when mapped, or a deterministic hash with same-day ordinals (<code>-01</code>, <code>-02</code>).</td>
+              <td class="mono" data-label="QuickBooks Error">OL-232</td>
+              <td data-label="Common Cause">Duplicate or missing <code>&lt;FITID&gt;</code> IDs (can skip/reject rows), or outdated bank service/directory info.</td>
+              <td data-label="How This Converter Prevents It">Uses your bank's unique ID when mapped, or a deterministic hash with same-day ordinals (<code>-01</code>, <code>-02</code>).</td>
             </tr>
             <tr>
-              <td class="mono">Sign Flipped</td>
-              <td>Amex, BofA, or Chase credit card CSV exports charges as positive numbers.</td>
-              <td>Sets <code>&lt;CREDITCARDMSGSRSV1&gt;</code> envelope and applies optional sign inversion verified by the running balance audit.</td>
+              <td class="mono" data-label="QuickBooks Error">Sign Flipped</td>
+              <td data-label="Common Cause">Amex, BofA, or Chase credit card CSV exports charges as positive numbers.</td>
+              <td data-label="How This Converter Prevents It">Sets <code>&lt;CREDITCARDMSGSRSV1&gt;</code> envelope and applies optional sign inversion verified by the running balance audit.</td>
             </tr>
           </tbody>
         </table>
@@ -2936,34 +3507,34 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>QBO</strong> (Web Connect)</td>
-            <td>QuickBooks Desktop &amp; QuickBooks Online</td>
-            <td>Yes (<code>&lt;FITID&gt;</code>)</td>
-            <td>Safest bank &amp; credit card import; bypasses QBO's ~350 KB CSV cap; lands in Bank Feeds for review.</td>
+            <td data-label="Format"><strong>QBO</strong> (Web Connect)</td>
+            <td data-label="Accepted By">QuickBooks Desktop &amp; QuickBooks Online</td>
+            <td data-label="Duplicate Protection">Yes (<code>&lt;FITID&gt;</code>)</td>
+            <td data-label="Best Use Case">Safest bank &amp; credit card import; bypasses QBO's ~350 KB CSV cap; lands in Bank Feeds for review.</td>
           </tr>
           <tr>
-            <td><strong>CSV</strong> (Comma-Separated)</td>
-            <td>QuickBooks Online, Xero, Wave, Excel</td>
-            <td>Limited (date/amount match)</td>
-            <td>Editing data in spreadsheets or small QuickBooks Online uploads under 350 KB / 1,000 rows.</td>
+            <td data-label="Format"><strong>CSV</strong> (Comma-Separated)</td>
+            <td data-label="Accepted By">QuickBooks Online, Xero, Wave, Excel</td>
+            <td data-label="Duplicate Protection">Limited (date/amount match)</td>
+            <td data-label="Best Use Case">Editing data in spreadsheets or small QuickBooks Online uploads under 350 KB / 1,000 rows.</td>
           </tr>
           <tr>
-            <td><strong>OFX</strong> (Open Financial Exchange)</td>
-            <td>Xero, Sage, MYOB, QuickBooks Online</td>
-            <td>Yes (<code>&lt;FITID&gt;</code>)</td>
-            <td>Standard bank downloads outside the Intuit ecosystem; lacks <code>&lt;INTU.BID&gt;</code> for QB Desktop.</td>
+            <td data-label="Format"><strong>OFX</strong> (Open Financial Exchange)</td>
+            <td data-label="Accepted By">Xero, Sage, MYOB, QuickBooks Online</td>
+            <td data-label="Duplicate Protection">Yes (<code>&lt;FITID&gt;</code>)</td>
+            <td data-label="Best Use Case">Standard bank downloads outside the Intuit ecosystem; lacks <code>&lt;INTU.BID&gt;</code> for QB Desktop.</td>
           </tr>
           <tr>
-            <td><strong>QFX</strong> (Quicken Web Connect)</td>
-            <td>Quicken for Windows &amp; Mac</td>
-            <td>Yes (<code>&lt;FITID&gt;</code>)</td>
-            <td>Quicken Desktop imports only; must be converted with an active <code>&lt;INTU.BID&gt;</code> for QB Desktop.</td>
+            <td data-label="Format"><strong>QFX</strong> (Quicken Web Connect)</td>
+            <td data-label="Accepted By">Quicken for Windows &amp; Mac</td>
+            <td data-label="Duplicate Protection">Yes (<code>&lt;FITID&gt;</code>)</td>
+            <td data-label="Best Use Case">Quicken Desktop imports only; must be converted with an active <code>&lt;INTU.BID&gt;</code> for QB Desktop.</td>
           </tr>
           <tr>
-            <td><strong>IIF</strong> (Intuit Interchange)</td>
-            <td>QuickBooks Desktop only</td>
-            <td>No (direct ledger write)</td>
-            <td>Legacy bulk lists, journal entries, or older Desktop versions; always back up your company file first.</td>
+            <td data-label="Format"><strong>IIF</strong> (Intuit Interchange)</td>
+            <td data-label="Accepted By">QuickBooks Desktop only</td>
+            <td data-label="Duplicate Protection">No (direct ledger write)</td>
+            <td data-label="Best Use Case">Legacy bulk lists, journal entries, or older Desktop versions; always back up your company file first.</td>
           </tr>
         </tbody>
       </table>
