@@ -597,6 +597,41 @@
       featured: true,
       iconSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w-5 h-5\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><line x1=\"2\" y1=\"10\" x2=\"22\" y2=\"10\"/></svg>",
     },
+    {
+      id: "csv-to-qbo-converter",
+      title: "CSV to QBO Converter (QuickBooks Safe)",
+      shortTitle: "CSV to QBO",
+      category: "Finance",
+      description: "Convert bank and credit card CSV statements into Error OL-222 & OL-221-A safe QuickBooks .qbo files locally in your browser with multi-CSV merge and balance audit.",
+      url: "/tools/csv-to-qbo-converter/",
+      keywords: [
+        "csv to qbo converter",
+        "quickbooks qbo file converter",
+        "error ol-222 fix",
+        "bank csv to quickbooks",
+      ],
+      badge: "QuickBooks .QBO",
+      featured: false,
+      iconSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w-5 h-5\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"8\" y1=\"13\" x2=\"16\" y2=\"13\"/><line x1=\"8\" y1=\"17\" x2=\"16\" y2=\"17\"/></svg>",
+    },
+    {
+      id: "bank-statement-pdf-to-csv",
+      title: "Free Bank Statement PDF to CSV & Excel",
+      shortTitle: "Bank PDF to CSV",
+      category: "Finance",
+      description: "Turn digital bank statement PDFs into clean CSV or Excel (.xlsx) locally in your browser—no uploads, no signup, QuickBooks & Xero presets with balance checks.",
+      url: "/tools/bank-statement-pdf-to-csv/",
+      keywords: [
+        "bank statement pdf to csv",
+        "bank statement pdf to excel",
+        "pdf to quickbooks csv",
+        "pdf to xero csv",
+        "convert bank pdf locally",
+      ],
+      badge: "PDF to CSV/XLSX",
+      featured: true,
+      iconSvg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"w-5 h-5\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3-3 3 3\"/></svg>",
+    },
   ];
 
   const TOOL_CATEGORIES = [
