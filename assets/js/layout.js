@@ -320,7 +320,7 @@
       '        <span>Mohit Tools</span>' +
       '      </a>' +
       '      <p class="text-sm leading-relaxed text-slate-600 dark:text-zinc-400 max-w-sm">' +
-      '        Fast, privacy-first browser utilities built for engineers, writers, creators, electronics builders, and gamers. Every calculation runs locally on your device with zero server uploads.' +
+      '        Fast, privacy-first browser utilities built for engineers, students, writers, electronics builders, and gamers. Every calculation runs locally on your device with zero server uploads.' +
       '      </p>' +
       '      <div class="pt-1">' +
       '        <a href="' +
