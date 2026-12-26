@@ -418,7 +418,12 @@
       padding-right: 6px;
     }
 
-    @media (max-width: 720px) {
+    .mobile-scroll-table {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+
+    @media (max-width: 767px) {
       input, select, textarea {
         font-size: 16px !important;
       }
@@ -450,21 +455,48 @@
         box-shadow: 3px 3px 0 var(--shadow-ink);
         border-radius: 1rem;
         margin-bottom: 0.85rem;
-        padding: 0.75rem 0.9rem;
+        padding: 0.8rem 0.9rem;
+      }
+      table.mobile-cards tr:last-child {
+        margin-bottom: 0;
       }
       table.mobile-cards td {
         border: none !important;
-        padding: 0.3rem 0 !important;
-        display: grid;
-        grid-template-columns: 112px minmax(0, 1fr);
-        gap: 0.5rem;
-        align-items: baseline;
+        padding: 0.32rem 0 0.32rem 102px !important;
+        display: block;
+        position: relative;
+        min-height: 1.5rem;
+        overflow-wrap: anywhere;
+        font-size: 0.85rem;
+        line-height: 1.45;
       }
       table.mobile-cards td::before {
         content: attr(data-label);
+        position: absolute;
+        left: 0;
+        top: 0.36rem;
+        width: 92px;
         font-weight: 800;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
+        line-height: 1.3;
         color: var(--ink-muted);
+      }
+      table.mobile-cards td:first-child {
+        padding: 0 0 0.45rem 0 !important;
+        margin-bottom: 0.35rem;
+        border-bottom: 2px dashed var(--border-soft) !important;
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      table.mobile-cards td:first-child::before {
+        position: static;
+        display: block;
+        width: auto;
+        margin-bottom: 0.1rem;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
       }
 
       /* Mobile stacked banking cards for Step 3 transaction table */
@@ -493,6 +525,9 @@
         padding: 0.75rem;
         align-items: start;
       }
+      table.tx-table tr.tx-row:last-child {
+        margin-bottom: 0;
+      }
       table.tx-table tr.tx-row > td {
         border: none !important;
         padding: 0 !important;
@@ -513,6 +548,7 @@
       table.tx-table td.tx-cell-amt {
         grid-area: amt;
         text-align: right;
+        white-space: nowrap;
       }
       table.tx-table td.tx-cell-divider {
         grid-area: div;
@@ -526,6 +562,10 @@
         flex-wrap: wrap;
         gap: 0.4rem;
         align-items: center;
+      }
+      table.tx-table td.tx-cell-meta > * {
+        max-width: 100%;
+        min-width: 0;
       }
       table.tx-table td.tx-cell-flags {
         grid-area: flags;
@@ -541,7 +581,7 @@
       }
     }
 
-    @media (min-width: 721px) {
+    @media (min-width: 768px) {
       table.tx-table td.tx-cell-divider {
         display: none;
       }
@@ -559,6 +599,48 @@
       }
       .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      .footer-grid a {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      /* Turn 4-column stepper into a roomy 2x2 grid on narrow phones */
+      #stepperNav {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      #stepperNav .step-tab {
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        padding: 0.5rem 0.65rem !important;
+        min-height: 48px !important;
+        gap: 0.5rem !important;
+      }
+      #stepperNav .step-tab span:last-child {
+        text-align: left !important;
+      }
+
+      /* Stack labels above values on narrow phones for full-width readability */
+      table.mobile-cards td {
+        padding: 0.3rem 0 !important;
+      }
+      table.mobile-cards td::before {
+        position: static;
+        display: block;
+        width: auto;
+        margin-bottom: 0.1rem;
+      }
+
+      /* Prevent KPI currency figures from breaking mid-number */
+      .kpi-grid > div {
+        padding: 0.65rem 0.7rem !important;
+        min-width: 0;
+      }
+      .kpi-grid .font-money {
+        font-size: clamp(0.95rem, 4.2vw, 1.25rem) !important;
       }
     }
 
@@ -944,7 +1026,8 @@
             <span id="step2PreviewMeta">Showing preview rows with detected columns</span>
             <span>Scroll sideways on small screens →</span>
           </div>
-          <div class="overflow-x-auto rounded-2xl border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-card)]">
+          <p class="md:hidden text-[11px] font-extrabold text-[var(--ink-muted)] mb-1">↔ Swipe table left/right to see all columns</p>
+          <div class="mobile-scroll-table overflow-x-auto rounded-2xl border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-card)]">
             <table id="step2PreviewTable" class="w-full text-left border-collapse min-w-[680px]">
               <thead id="step2PreviewHead"></thead>
               <tbody id="step2PreviewBody"></tbody>
@@ -1172,7 +1255,8 @@
         <!-- Live 8-Row Preview -->
         <div class="space-y-1.5">
           <p class="text-xs font-extrabold text-[var(--ink-muted)]">Live output preview (first 8 included rows)</p>
-          <div class="overflow-x-auto rounded-2xl border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-card)]">
+          <p class="md:hidden text-[11px] font-extrabold text-[var(--ink-muted)] mb-1">↔ Swipe table left/right to see all columns</p>
+          <div class="mobile-scroll-table overflow-x-auto rounded-2xl border-[2.5px] border-[var(--border-ink)] bg-[var(--bg-card)]">
             <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[560px]">
               <thead id="exportPreviewHead" class="bg-[var(--bg-soft)] border-b-2 border-[var(--border-ink)]"></thead>
               <tbody id="exportPreviewBody" class="font-money"></tbody>
@@ -1368,35 +1452,35 @@
           <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-muted)]">
             Accounting platforms are strict about column headers, date formats, and sign conventions. Uploading a generic bank spreadsheet often triggers rejected rows or flipped deposits and expenses. Use this quick comparison when choosing your export preset in Step 4:
           </p>
-          <div class="overflow-x-auto rounded-2xl border-[2.5px] border-[var(--border-ink)]">
-            <table class="w-full text-left text-xs sm:text-sm border-collapse bg-[var(--bg-card)]">
-              <thead class="bg-[#7DD3FC] text-[#1E293B]">
-                <tr>
-                  <th class="px-3.5 py-2.5 font-extrabold border-b-2 border-[#1E293B]">Preset</th>
-                  <th class="px-3.5 py-2.5 font-extrabold border-b-2 border-[#1E293B]">Columns Included</th>
-                  <th class="px-3.5 py-2.5 font-extrabold border-b-2 border-[#1E293B]">Best Use Case</th>
+          <div class="md:overflow-x-auto md:rounded-2xl md:border-[2.5px] md:border-[var(--border-ink)]">
+            <table class="mobile-cards w-full text-left text-sm border-collapse">
+              <thead class="bg-[#7DD3FC] text-[#1E293B] border-b-[2.5px] border-[#1E293B]">
+                <tr class="font-extrabold">
+                  <th class="p-3">Preset</th>
+                  <th class="p-3">Columns Included</th>
+                  <th class="p-3">Best Use Case</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[var(--border-ink)]/25 text-[var(--ink-muted)]">
-                <tr>
-                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">QuickBooks 3-Col CSV</td>
-                  <td class="px-3.5 py-2.5">Date, Description, Amount</td>
-                  <td class="px-3.5 py-2.5">Fastest import when payments are negative and deposits are positive; stays under QuickBooks' 1,000-line / 350 KB limit.</td>
+              <tbody class="divide-y divide-[var(--border-soft)] text-[var(--ink-muted)]">
+                <tr class="bg-[var(--bg-card)]">
+                  <td data-label="Preset" class="p-3 font-extrabold text-[var(--ink)]">QuickBooks 3-Col CSV</td>
+                  <td data-label="Columns" class="p-3 font-money text-xs text-[var(--ink-muted)]">Date, Description, Amount</td>
+                  <td data-label="Best Use Case" class="p-3">Fastest import when payments are negative and deposits are positive; stays under QuickBooks' 1,000-line / 350 KB limit.</td>
                 </tr>
-                <tr>
-                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">QuickBooks 4-Col CSV</td>
-                  <td class="px-3.5 py-2.5">Date, Description, Credit, Debit</td>
-                  <td class="px-3.5 py-2.5">Ideal when your statement separates money in and money out; leaves unused cells blank instead of inserting fake zeros.</td>
+                <tr class="bg-[var(--bg-card)]">
+                  <td data-label="Preset" class="p-3 font-extrabold text-[var(--ink)]">QuickBooks 4-Col CSV</td>
+                  <td data-label="Columns" class="p-3 font-money text-xs text-[var(--ink-muted)]">Date, Description, Credit, Debit</td>
+                  <td data-label="Best Use Case" class="p-3">Ideal when your statement separates money in and money out; leaves unused cells blank instead of inserting fake zeros.</td>
                 </tr>
-                <tr>
-                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">Xero Bank CSV</td>
-                  <td class="px-3.5 py-2.5">Date, Amount, Payee, Description, Reference</td>
-                  <td class="px-3.5 py-2.5">Built for Xero bank reconciliation with a single signed Amount column, no balance column, and no currency symbols.</td>
+                <tr class="bg-[var(--bg-card)]">
+                  <td data-label="Preset" class="p-3 font-extrabold text-[var(--ink)]">Xero Bank CSV</td>
+                  <td data-label="Columns" class="p-3 font-money text-xs text-[var(--ink-muted)]">Date, Amount, Payee, Description, Reference</td>
+                  <td data-label="Best Use Case" class="p-3">Built for Xero bank reconciliation with a single signed Amount column, no balance column, and no currency symbols.</td>
                 </tr>
-                <tr>
-                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">Excel Workbook (.xlsx)</td>
-                  <td class="px-3.5 py-2.5">Transactions + Summary Tabs</td>
-                  <td class="px-3.5 py-2.5">Best for tax prep, budgeting, and sharing with an accountant—keeps amounts as true numeric cells for instant formulas.</td>
+                <tr class="bg-[var(--bg-card)]">
+                  <td data-label="Preset" class="p-3 font-extrabold text-[var(--ink)]">Excel Workbook (.xlsx)</td>
+                  <td data-label="Columns" class="p-3">Transactions + Summary Tabs</td>
+                  <td data-label="Best Use Case" class="p-3">Best for tax prep, budgeting, and sharing with an accountant—keeps amounts as true numeric cells for instant formulas.</td>
                 </tr>
               </tbody>
             </table>
