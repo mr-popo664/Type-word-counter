@@ -1940,6 +1940,132 @@
       }
     }
   </style>
+
+<style id="edu-guide-styles">
+  .edu-guide {
+    --eg-bg: #ffffff;
+    --eg-surface: #f8fafc;
+    --eg-border: #e2e8f0;
+    --eg-text: #0f172a;
+    --eg-muted: #475569;
+    --eg-accent: #0f766e;
+    --eg-code-bg: #f1f5f9;
+    max-width: 960px;
+    margin: 2.5rem auto 2rem;
+    padding: 0 1rem;
+    color: var(--eg-text);
+    font-family: inherit;
+    line-height: 1.72;
+  }
+  [data-theme="dark"] .edu-guide {
+    --eg-bg: #0f172a;
+    --eg-surface: #1e293b;
+    --eg-border: #334155;
+    --eg-text: #f1f5f9;
+    --eg-muted: #cbd5e1;
+    --eg-accent: #2dd4bf;
+    --eg-code-bg: #1e293b;
+  }
+  .edu-guide .edu-card {
+    background: var(--eg-bg);
+    border: 1px solid var(--eg-border);
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .edu-guide h2 {
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 0.85rem;
+    color: var(--eg-text);
+    letter-spacing: -0.015em;
+  }
+  .edu-guide h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.25rem 0 0.45rem;
+    color: var(--eg-text);
+  }
+  .edu-guide p {
+    margin: 0 0 0.95rem;
+    color: var(--eg-muted);
+    font-size: 0.96rem;
+  }
+  .edu-guide p:last-child {
+    margin-bottom: 0;
+  }
+  .edu-guide ul, .edu-guide ol {
+    margin: 0.5rem 0 1rem 1.25rem;
+    padding: 0;
+    color: var(--eg-muted);
+    font-size: 0.95rem;
+  }
+  .edu-guide li {
+    margin-bottom: 0.45rem;
+  }
+  .edu-guide code {
+    background: var(--eg-code-bg);
+    color: var(--eg-text);
+    border: 1px solid var(--eg-border);
+    border-radius: 5px;
+    padding: 0.1rem 0.38rem;
+    font-size: 0.86em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  .edu-guide .edu-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1rem 0 0.5rem;
+    border: 1px solid var(--eg-border);
+    border-radius: 10px;
+  }
+  .edu-guide table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+  .edu-guide th {
+    background: var(--eg-surface);
+    color: var(--eg-text);
+    font-weight: 600;
+    padding: 0.72rem 0.85rem;
+    border-bottom: 1px solid var(--eg-border);
+    white-space: nowrap;
+  }
+  .edu-guide td {
+    padding: 0.68rem 0.85rem;
+    color: var(--eg-muted);
+    border-bottom: 1px solid var(--eg-border);
+    vertical-align: top;
+  }
+  .edu-guide tr:last-child td {
+    border-bottom: none;
+  }
+  .edu-guide .edu-callout {
+    background: var(--eg-surface);
+    border-left: 3px solid var(--eg-accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.85rem 1.05rem;
+    margin: 1rem 0 0.5rem;
+    font-size: 0.92rem;
+    color: var(--eg-muted);
+  }
+  @media (max-width: 640px) {
+    .edu-guide {
+      padding: 0 0.75rem;
+      margin-top: 1.75rem;
+    }
+    .edu-guide .edu-card {
+      padding: 1.15rem 1.1rem;
+    }
+  }
+</style>
+
 </head>
 <body>
   <!-- =================================================================
@@ -2592,7 +2718,121 @@
         </details>
       </div>
     </section>
-  </main>
+  
+<section id="qbo-educational-guide" class="edu-guide" aria-label="Guide to converting CSV files to QuickBooks QBO Web Connect format">
+  <article class="edu-card">
+    <h2>Why Convert Bank CSV Statements to QBO (QuickBooks Web Connect) Format?</h2>
+    <p>
+      Many small business owners, bookkeepers, and accountants discover a frustrating gap when trying to catch up on prior-year books: most banks limit native <code>.qbo</code> Web Connect downloads to the most recent 90 days of transactions, leaving older historical statements available only as spreadsheets or PDFs. Converting bank CSV statements to QBO lets you import older than 90 days of bank history directly into QuickBooks Desktop or QuickBooks Online as structured statement records—complete with deduplication IDs, standardized date stamps, and clean payee names.
+    </p>
+    <p>
+      If you use <strong>QuickBooks Desktop</strong> (Pro Plus, Premier Plus, Mac Plus, or Enterprise), native bank feeds do not accept raw CSV files at all. You must either convert your spreadsheet into a Web Connect <code>.qbo</code> file or use legacy <code>.iif</code> files. Note also that Intuit ended support, payroll, and online bank feed services for <strong>QuickBooks Desktop 2023</strong> after May 31, 2026; if you have upgraded to a supported edition such as QuickBooks Desktop 2024 or Enterprise 24.0, a properly formatted <code>.qbo</code> file remains the safest way to bring in bank and credit card activity from unsupported banks, credit unions, or fintech accounts like Mercury, Wise, Revolut, or Payoneer.
+    </p>
+    <p>
+      Even in <strong>QuickBooks Online</strong>, converting a CSV to QBO beats manual spreadsheet mapping for large cleanups. QuickBooks Online caps manual CSV bank imports at roughly <strong>350 KB</strong> (typically around 1,000 to 1,500 rows), meaning a full-year high-volume checking account often fails to upload unless you split it into smaller monthly files. A Web Connect <code>.qbo</code> file uses QuickBooks' native banking ingestion pipeline instead, eliminating repeated column-mapping screens and providing reliable duplicate protection when importing overlapping date ranges.
+    </p>
+  </article>
+
+  <article class="edu-card">
+    <h2>What Is Inside a QBO File? OFX 1.0.2 SGML Explained</h2>
+    <p>
+      Despite the file extension, a <code>.qbo</code> file does <em>not</em> mean "QuickBooks Online only." It is Intuit's branded variant of the <strong>OFX 1.0.2 SGML</strong> (Open Financial Exchange) specification designed for QuickBooks Web Connect, and it works in both QuickBooks Desktop and QuickBooks Online. Because QuickBooks relies on a strict legacy SGML parser rather than a flexible spreadsheet importer, valid headers and formatting rules matter:
+    </p>
+    <ul>
+      <li><strong>Standardized SGML headers:</strong> A Web Connect file opens with plain-text metadata such as <code>OFXHEADER:100</code>, <code>DATA:OFXSGML</code>, <code>ENCODING:USASCII</code>, and <code>CHARSET:1252</code> so QuickBooks reads character encoding reliably across Windows and Mac.</li>
+      <li><strong>Strict date formatting (<code>&lt;DTPOSTED&gt;</code>):</strong> Bank CSV exports frequently mix <code>MM/DD/YYYY</code>, <code>DD-MM-YYYY</code>, and two-digit years. Inside a QBO file, posted dates must follow <code>YYYYMMDD</code> (optionally with a timestamp like <code>YYYYMMDDHHMMSS</code>) to avoid shifted months or rejected imports.</li>
+      <li><strong>Payee length limits (<code>&lt;NAME&gt;</code> vs. <code>&lt;MEMO&gt;</code>):</strong> QuickBooks Desktop restricts the payee <code>&lt;NAME&gt;</code> field to <strong>32 characters</strong>. Overflowing merchant descriptions or non-ASCII symbols are truncated or trigger tokenizer failures, while additional detail belongs inside <code>&lt;MEMO&gt;</code> (up to 255 characters).</li>
+      <li><strong>Unique transaction IDs (<code>&lt;FITID&gt;</code>):</strong> Every transaction block carries a Financial Institution Transaction ID. When two entries accidentally share the same <code>&lt;FITID&gt;</code>, QuickBooks silently skips the second transaction—which is why deterministic, collision-free IDs are essential when you need to prevent duplicate bank transactions in QuickBooks during multi-month imports.</li>
+      <li><strong>Financial Institution ID (<code>&lt;INTU.BID&gt;</code>):</strong> Intuit checks this code against its <code>fidir.txt</code> directory to confirm an active financial institution. For banks, local credit unions, or fintechs missing from the directory, using an active universal fallback ID like <code>3000</code> (<code>03000</code>, Wells Fargo) lets QuickBooks parse the Web Connect file and map it to any account in your Chart of Accounts.</li>
+    </ul>
+  </article>
+
+  <article class="edu-card">
+    <h2>QBO vs. CSV vs. OFX vs. QFX vs. IIF: Which Accounting Format Should You Use?</h2>
+    <p>
+      Choosing the right bank statement import format avoids hours of cleaning up reversed entries or duplicate ledger rows. Here is how the most common accounting file types compare when working with QuickBooks, Quicken, Xero, and spreadsheet tools:
+    </p>
+    <div class="edu-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Accepted By</th>
+            <th>Duplicate Protection</th>
+            <th>Best Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>QBO</strong> (Web Connect)</td>
+            <td>QuickBooks Desktop &amp; QuickBooks Online</td>
+            <td>Yes (<code>&lt;FITID&gt;</code>)</td>
+            <td>Safest bank &amp; credit card import; bypasses QBO's ~350 KB CSV cap; lands in Bank Feeds for review.</td>
+          </tr>
+          <tr>
+            <td><strong>CSV</strong> (Comma-Separated)</td>
+            <td>QuickBooks Online, Xero, Wave, Excel</td>
+            <td>Limited (date/amount match)</td>
+            <td>Editing data in spreadsheets or small QuickBooks Online uploads under 350 KB / 1,000 rows.</td>
+          </tr>
+          <tr>
+            <td><strong>OFX</strong> (Open Financial Exchange)</td>
+            <td>Xero, Sage, MYOB, QuickBooks Online</td>
+            <td>Yes (<code>&lt;FITID&gt;</code>)</td>
+            <td>Standard bank downloads outside the Intuit ecosystem; lacks <code>&lt;INTU.BID&gt;</code> for QB Desktop.</td>
+          </tr>
+          <tr>
+            <td><strong>QFX</strong> (Quicken Web Connect)</td>
+            <td>Quicken for Windows &amp; Mac</td>
+            <td>Yes (<code>&lt;FITID&gt;</code>)</td>
+            <td>Quicken Desktop imports only; must be converted with an active <code>&lt;INTU.BID&gt;</code> for QB Desktop.</td>
+          </tr>
+          <tr>
+            <td><strong>IIF</strong> (Intuit Interchange)</td>
+            <td>QuickBooks Desktop only</td>
+            <td>No (direct ledger write)</td>
+            <td>Legacy bulk lists, journal entries, or older Desktop versions; always back up your company file first.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="edu-card">
+    <h2>Fixing Common QuickBooks CSV &amp; QBO Import Errors</h2>
+
+    <h3>1. How to Fix QuickBooks Error OL-222 and Error OL-221</h3>
+    <p>
+      <strong>Error OL-222</strong> occurs when QuickBooks Desktop fails to parse an invalid character or malformed SGML tag inside a Web Connect file—most commonly an unescaped ampersand (<code>&amp;</code>), angle bracket, colon, or accented UTF-8 character inside a vendor name like <code>AT&amp;T</code> or <code>CAFÉ</code>. <strong>Error OL-221</strong> (and related errors like <code>OL-232</code> or <em>"QuickBooks is unable to verify the Financial Institution information"</em>) typically point to an unsupported or inactive <code>&lt;INTU.BID&gt;</code>, an outdated <code>FIDIR.txt</code> institution list, inactive accounts still linked to online banking, or running an unsupported QuickBooks Desktop release. Sanitizing special characters to clean ASCII, enforcing 32-character payee names, keeping a balanced header/footer structure, and assigning an active <code>&lt;INTU.BID&gt;</code> such as <code>3000</code> resolves the vast majority of manual conversion rejections.
+    </p>
+
+    <h3>2. Credit Card Charges Showing as Payments or Deposits (Inverted Signs)</h3>
+    <p>
+      One of the most frequent complaints when importing American Express, Chase, or corporate credit card CSVs into QuickBooks is reversed polarity: purchases appear under <strong>Received / Payments</strong> while card payments appear under <strong>Spent / Charges</strong>. Credit card portals frequently export expenses as positive numbers and refunds or bill payments as negative numbers. Before downloading your <code>.qbo</code> file, confirm that <strong>charges and debits are negative (<code>-</code>)</strong> and <strong>payments, refunds, or credits are positive (<code>+</code>)</strong>. If your bank provides separate <strong>Debit</strong> and <strong>Credit</strong> columns, map both columns explicitly so outgoing money gets converted into negative transaction values automatically.
+    </p>
+
+    <h3>3. Handling Split Columns, Semicolon Delimiters, and Missing Rows</h3>
+    <p>
+      Regional and European bank CSV exports often use semicolons (<code>;</code>) instead of commas or format decimals as <code>1.250,00</code>. Verify your decimal separator and preview one known purchase and one known payment before finalizing the export. If a few rows vanish silently after uploading to QuickBooks, check whether identical same-day charges (for instance, two $25.00 parking or toll transactions) generated duplicate <code>&lt;FITID&gt;</code> values, or whether a previous partial import already recorded that ID inside the same register.
+    </p>
+
+    <div class="edu-callout">
+      <strong>QuickBooks Online manual import path:</strong> Go to <strong>Transactions &rarr; Bank transactions &rarr; Upload from file</strong>, pick your converted <code>.qbo</code> file, select the matching bank or credit card account, and review categorized entries before adding them to the register. Always confirm a quick backup or reconcile opening and closing balances afterward.
+    </div>
+  </article>
+
+  <article class="edu-card">
+    <h2>Privacy-First Local Conversion: Why Zero-Upload Matters for Financial Data</h2>
+    <p>
+      Bank and credit card statements contain sensitive commercial and personal details—vendor contracts, payroll figures, routing numbers, and full transaction histories. Most online converters require uploading your CSV or PDF statement to a remote cloud server, creating unnecessary exposure for accounting firms, freelancers, and small business owners bound by client confidentiality rules.
+    </p>
+    <p>
+      This free CSV to QBO converter runs <strong>100% client-side inside your browser using JavaScript</strong>, with zero server uploads, no account creation, and no software subscription or Excel macros required. Your CSV file is parsed locally in memory, sanitized into compliant OFX 1.0.2 SGML markup, and saved directly back to your device as a download—keeping sensitive financial records strictly on your own machine.
+    </p>
+  </article>
+</section>
+
+</main>
 
   <!-- Footer -->
   <footer class="site-footer">
