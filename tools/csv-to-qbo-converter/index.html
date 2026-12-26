@@ -1,0 +1,5211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CSV to QBO Converter for QuickBooks | Mohit Tools</title>
+  <meta name="description" content="Convert single or multiple bank and credit card CSV statements into Error OL-222 and OL-221-A safe QuickBooks .qbo files locally in your browser with zero uploads." />
+  <link rel="canonical" href="https://mohit-tools.com/tools/csv-to-qbo-converter/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- Google AdSense & Analytics -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956638858546916" crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-83D8V0E26W');
+  </script>
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohit Tools" />
+  <meta property="og:title" content="Free CSV to QBO Converter for QuickBooks | Mohit Tools" />
+  <meta property="og:description" content="Convert bank and credit card CSV statements into Error OL-222 & OL-221-A safe QuickBooks Web Connect (.qbo) files locally in your browser. Zero uploads, no limits." />
+  <meta property="og:url" content="https://mohit-tools.com/tools/csv-to-qbo-converter/" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free CSV to QBO Converter for QuickBooks | Mohit Tools" />
+  <meta name="twitter:description" content="Merge multiple bank CSVs, audit running balances, lint OFX 1.0.2 SGML, and export clean .qbo files for QuickBooks Online, Desktop, and Mac." />
+
+  <!-- Apply saved theme before first paint (default: light) -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Free CSV to QBO Converter (QuickBooks Web Connect)",
+        "url": "https://mohit-tools.com/tools/csv-to-qbo-converter/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript in a modern web browser",
+        "description": "100% client-side CSV to QBO converter for QuickBooks Online, Desktop (Windows), and Mac. Supports multi-CSV merge, auto-deduplication, running balance verification, payee prefix cleaning, and live OFX 1.0.2 SGML pre-flight linting.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Multi-CSV merge with overlapping export deduplication",
+          "Error OL-222, OL-221-A, and OL-232 safe OFX 1.0.2 SGML output",
+          "Bank and Credit Card envelope support with sign flip",
+          "Strict integer-cent money parsing and running balance continuity audit",
+          "Deterministic FITID hashing with same-day duplicate protection",
+          "Built-in 7-point .qbo pre-flight linter",
+          "Exports .qbo, .ofx, and Intuit-compliant 3-column .csv"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mohit-tools.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Finance", "item": "https://mohit-tools.com/category/finance/" },
+          { "@type": "ListItem", "position": 3, "name": "CSV to QBO Converter", "item": "https://mohit-tools.com/tools/csv-to-qbo-converter/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this CSV to QBO converter upload my bank statements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every CSV is parsed, audited, linted, and converted to OFX 1.0.2 SGML strictly inside your browser memory with zero file uploads, zero statement API calls, and zero server-side storage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does it prevent QuickBooks Error OL-222 and OL-221-A?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It generates an exact 9-line OFXHEADER:100 SGML preamble with CRLF separators, transliterates non-ASCII characters to 7-bit US-ASCII, escapes &, <, and > without ever slicing partial entities across the 32-character NAME limit, and defaults to universally accepted INTU.BID 3000."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I merge 12 monthly bank CSV files into one yearly .qbo file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drop multiple .csv, .tsv, or .txt files together. Overlapping export rows are deduplicated automatically while legitimate identical same-day charges within the same statement are preserved with distinct FITID values."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — LIGHT (DEFAULT) & NEUTRAL ZINC DARK MODE
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-well: #f8fafc;
+      --surface-hover: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #5c6b7f;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-text: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --focus: #0d9488;
+      --pass-fg: #047857;
+      --pass-bg: #ecfdf5;
+      --pass-bd: #a7f3d0;
+      --warn-fg: #92400e;
+      --warn-bg: #fffbeb;
+      --warn-bd: #fcd34d;
+      --err-fg: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-bd: #fecaca;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+      --radius-sm: 6px;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", "Liberation Mono", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1180px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #09090b;
+      --surface: #18181b;
+      --surface-2: #27272a;
+      --surface-well: #121215;
+      --surface-hover: #202024;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-subtle: #a1a1aa;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-text: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.11);
+      --accent-border: rgba(45, 212, 191, 0.32);
+      --focus: #14b8a6;
+      --pass-fg: #34d399;
+      --pass-bg: rgba(16, 185, 129, 0.12);
+      --pass-bd: rgba(52, 211, 153, 0.32);
+      --warn-fg: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-bd: rgba(251, 191, 36, 0.32);
+      --err-fg: #f87171;
+      --err-bg: rgba(239, 68, 68, 0.12);
+      --err-bd: rgba(248, 113, 113, 0.32);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.36);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =====================================================================
+       BASE & RESET
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* =====================================================================
+       NAVBAR (MATCHES mohit-tools.com, ZERO COLLISIONS AT 360px)
+       ===================================================================== */
+    .site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 8px 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 160ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .theme-btn:hover {
+      background-color: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 8px 0 12px;
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: 0;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       HERO (CLEAN, ZERO PILLS BELOW NAVBAR)
+       ===================================================================== */
+    .hero {
+      padding: 28px 0 22px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-text);
+    }
+
+    .breadcrumb-sep {
+      color: var(--text-subtle);
+      user-select: none;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      text-wrap: balance;
+      max-width: 820px;
+    }
+
+    .hero-sub {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    .trust-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-item svg {
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       3-STEP GUIDED FLOW RAIL
+       ===================================================================== */
+    .step-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 6px;
+      margin-bottom: 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .step-btn:hover {
+      background-color: var(--surface-2);
+      color: var(--text);
+    }
+
+    .step-btn.is-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .step-btn.is-active .step-num {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .step-btn.is-done .step-num {
+      background-color: var(--pass-bg);
+      color: var(--pass-fg);
+      border: 1px solid var(--pass-bd);
+    }
+
+    .step-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       WORKSPACE CARD (SINGLE-ELEVATION DEPTH)
+       ===================================================================== */
+    .workspace {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    @keyframes stepFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-panel {
+      display: none;
+      padding: 24px;
+    }
+
+    .step-panel.is-active {
+      display: block;
+      animation: stepFadeIn 180ms var(--ease) both;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .panel-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 22px 0;
+    }
+
+    .subsection-title {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       BUTTONS, SEGMENTED CONTROLS & CHIPS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-subtle {
+      background-color: var(--surface-well);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 0.83rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--surface-2);
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 6px;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface-well);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .chip-btn:hover {
+      background-color: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .chip-btn.is-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .chip-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .chip-btn.is-active .chip-meta {
+      color: var(--accent-text);
+    }
+
+    /* =====================================================================
+       STATUS LABELS & ALERTS (SEMANTIC, ACCESSIBLE IN BOTH THEMES)
+       ===================================================================== */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .status-pass {
+      background-color: var(--pass-bg);
+      color: var(--pass-fg);
+      border: 1px solid var(--pass-bd);
+    }
+
+    .status-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-fg);
+      border: 1px solid var(--warn-bd);
+    }
+
+    .status-err {
+      background-color: var(--err-bg);
+      color: var(--err-fg);
+      border: 1px solid var(--err-bd);
+    }
+
+    .status-neutral {
+      background-color: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      line-height: 1.48;
+      margin-top: 12px;
+    }
+
+    .callout-warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-fg);
+      border: 1px solid var(--warn-bd);
+    }
+
+    .callout-err {
+      background-color: var(--err-bg);
+      color: var(--err-fg);
+      border: 1px solid var(--err-bd);
+    }
+
+    .callout-pass {
+      background-color: var(--pass-bg);
+      color: var(--pass-fg);
+      border: 1px solid var(--pass-bd);
+    }
+
+    .callout-info {
+      background-color: var(--surface-well);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .callout svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       STEP 1 — DROP ZONE, PASTE & FILE LIST
+       ===================================================================== */
+    .drop-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 190px;
+      padding: 32px 20px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background-color: var(--surface-well);
+      text-align: center;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .drop-zone.is-dragover {
+      border-color: var(--focus);
+      background-color: var(--accent-soft);
+    }
+
+    .drop-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .drop-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .drop-hint {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    .paste-area {
+      width: 100%;
+      min-height: 180px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background-color: var(--surface-well);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .paste-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 4px 6px 4px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-well);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    .file-pill-name {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
+    .file-pill-count {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .file-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 5px;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .file-remove:hover {
+      background-color: var(--err-bg);
+      color: var(--err-fg);
+    }
+
+    .merge-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .preset-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-height: 68px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface-well);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .preset-card:hover {
+      border-color: var(--accent-border);
+      background-color: var(--accent-soft);
+    }
+
+    .preset-card strong {
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .preset-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    /* =====================================================================
+       STEP 2 — FORM GRIDS, TOGGLES & ACCOUNT CONTROLS
+       ===================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .form-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .form-grid-auto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px 16px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label, .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-req {
+      color: var(--err-fg);
+      margin-left: 2px;
+    }
+
+    .field-help {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .select {
+      padding-right: 30px;
+      cursor: pointer;
+    }
+
+    .input:hover, .select:hover {
+      border-color: var(--text-muted);
+    }
+
+    .input-sm, .select-sm {
+      min-height: 40px;
+      font-size: 0.84rem;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-well);
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-row-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .check-row-inline input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .check-copy strong {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .check-copy small {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .well-band {
+      padding: 16px;
+      border-radius: var(--radius);
+      background-color: var(--surface-well);
+      margin-top: 16px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+    }
+
+    .range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       REVIEW TABLE (PAGINATED, 60 FPS ON 10,000+ ROWS)
+       ===================================================================== */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      min-width: 220px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.tx-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .tx-table th {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--surface-well);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .tx-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .tx-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tx-table tbody tr:hover {
+      background-color: var(--surface-hover);
+    }
+
+    .tx-table tr.is-excluded {
+      opacity: 0.52;
+    }
+
+    .tx-table tr.is-flagged {
+      background-color: var(--warn-bg);
+    }
+
+    .tx-table .col-check {
+      width: 44px;
+      text-align: center;
+    }
+
+    .tx-table .col-check input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .tx-table .num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .amt-pos {
+      color: var(--pass-fg);
+      font-weight: 600;
+    }
+
+    .amt-neg {
+      color: var(--err-fg);
+      font-weight: 600;
+    }
+
+    .payee-cell {
+      max-width: 280px;
+    }
+
+    .payee-main {
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .payee-orig {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+
+    .flag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .skipped-details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-well);
+    }
+
+    .skipped-details summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .skipped-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .skipped-body {
+      padding: 0 14px 12px;
+      border-top: 1px solid var(--border);
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    .skipped-item {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .skipped-item:last-child {
+      border-bottom: 0;
+    }
+
+    /* =====================================================================
+       STEP 3 — KPI STRIP, LINTER & EXPORT BAR
+       ===================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      background-color: var(--surface-well);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi-value.amt-pos {
+      color: var(--pass-fg);
+    }
+
+    .kpi-value.amt-neg {
+      color: var(--err-fg);
+    }
+
+    .kpi-sub {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .linter-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .linter-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .linter-row:last-child {
+      border-bottom: 0;
+    }
+
+    .linter-info strong {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .linter-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .preview-details {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface-well);
+      overflow: hidden;
+    }
+
+    .preview-details summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 14px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .preview-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .preview-code {
+      margin: 0;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 380px;
+    }
+
+    .step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .feedback-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--pass-fg);
+      min-height: 20px;
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+    }
+
+    /* =====================================================================
+       REFERENCE GUIDE, ERROR TABLE & FAQ BELOW WORKSPACE
+       ===================================================================== */
+    .docs-section {
+      padding: 40px 0 24px;
+    }
+
+    .docs-section h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .docs-lead {
+      margin: 0 0 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .guide-col h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .guide-col ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .ref-table-wrap {
+      margin-top: 24px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background-color: var(--surface);
+    }
+
+    .ref-table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .ref-table th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--surface-well);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ref-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .faq-list {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 50px;
+      padding: 10px 2px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .site-footer {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 20px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (ZERO OVERFLOW DOWN TO 360px)
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .form-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .nav-bar {
+        gap: 10px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .step-rail {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .step-panel {
+        padding: 16px;
+      }
+
+      .preset-grid,
+      .form-grid,
+      .form-grid-4,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .kpi-card {
+        padding: 12px;
+      }
+
+      .kpi-value {
+        font-size: 1.15rem;
+      }
+
+      .linter-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .export-bar .btn {
+        width: 100%;
+      }
+
+      .search-input {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =================================================================
+       HEADER / NAVBAR
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-bar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mohit Tools</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/#tools-directory">All Tools</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="themeToggle" class="theme-btn" aria-label="Switch to Dark theme">
+            <span id="themeIcon" aria-hidden="true"></span>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobileNav" class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="/">Home</a>
+        <a href="/#tools-directory">All Tools</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       MAIN CONTENT
+       ================================================================= -->
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="/category/finance/">Finance</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span aria-current="page">CSV to QBO Converter</span>
+      </nav>
+
+      <h1>Free CSV to QBO Converter for QuickBooks</h1>
+      <p class="hero-sub">
+        Convert single or multiple bank and credit card CSV statements into Error OL-222 &amp; OL-221-A safe QuickBooks Web Connect (<code>.qbo</code>) files locally in your browser — works on QuickBooks Online, Desktop (Windows), and Mac with no upload, limits, or signup.
+      </p>
+
+      <div class="trust-line" aria-label="Key assurances">
+        <span class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Zero File Uploads (Local Processing)
+        </span>
+        <span class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          No 350 KB / 1,000-Line Cap
+        </span>
+        <span class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Multi-CSV Merge &amp; Balance Audit
+        </span>
+      </div>
+    </section>
+
+    <!-- 3-Step Guided Flow Rail -->
+    <div class="step-rail" role="tablist" aria-label="Conversion workflow steps">
+      <button type="button" role="tab" id="tabStep1" class="step-btn is-active" aria-selected="true" aria-controls="panelStep1" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label">Load &amp; Merge CSVs</span>
+      </button>
+      <button type="button" role="tab" id="tabStep2" class="step-btn" aria-selected="false" aria-controls="panelStep2" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label">Map, Clean &amp; Audit</span>
+      </button>
+      <button type="button" role="tab" id="tabStep3" class="step-btn" aria-selected="false" aria-controls="panelStep3" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label">Lint &amp; Export .QBO</span>
+      </button>
+    </div>
+
+    <!-- Main Workspace Card -->
+    <section class="workspace" aria-label="CSV to QBO conversion workspace">
+      <!-- ==================== STEP 1 ==================== -->
+      <div id="panelStep1" class="step-panel is-active" role="tabpanel" aria-labelledby="tabStep1">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Load &amp; Merge Bank Statements</h2>
+            <p class="panel-desc">Drop one or multiple <code>.csv</code>, <code>.tsv</code>, or <code>.txt</code> exports, or paste raw rows directly from Excel or Google Sheets.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Input mode">
+            <button type="button" class="seg-btn is-active" id="modeUploadBtn" role="tab" aria-selected="true" aria-controls="uploadPane" tabindex="0">Upload Files</button>
+            <button type="button" class="seg-btn" id="modePasteBtn" role="tab" aria-selected="false" aria-controls="pastePane" tabindex="-1">Paste Raw CSV</button>
+          </div>
+        </div>
+
+        <!-- Upload Area -->
+        <div id="uploadPane" role="tabpanel" aria-labelledby="modeUploadBtn">
+          <div id="dropZone" class="drop-zone">
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <p class="drop-title">Drag &amp; drop one or more CSV statements here</p>
+            <p class="drop-hint">Supports UTF-8 BOM, comma / semicolon / tab delimiters, quoted newlines, and automatic skipping of bank summary rows above the header.</p>
+            <input type="file" id="fileInput" class="sr-only" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" multiple tabindex="-1" aria-hidden="true" />
+            <button type="button" id="browseFilesBtn" class="btn btn-primary">Choose CSV Files</button>
+          </div>
+        </div>
+
+        <!-- Paste Area -->
+        <div id="pastePane" role="tabpanel" aria-labelledby="modePasteBtn" hidden>
+          <label for="pasteInput" class="sr-only">Paste raw CSV or TSV statement rows</label>
+          <textarea id="pasteInput" class="paste-area" placeholder="Date,Description,Amount&#10;04/01/2026,SMITH &amp; SONS HARDWARE,-84.25&#10;04/02/2026,CLIENT DEPOSIT,1500.00"></textarea>
+          <div class="paste-actions">
+            <span class="field-help">Tip: Copy cells straight from Excel or Google Sheets (tab-separated) or paste raw CSV text.</span>
+            <div class="inline-group">
+              <button type="button" id="clearPasteBtn" class="btn btn-sm">Clear Text</button>
+              <button type="button" id="parsePasteBtn" class="btn btn-primary btn-sm">Add Pasted Data</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="step1Notice" aria-live="polite"></div>
+
+        <!-- Merged File List -->
+        <div id="mergedFilesSection" hidden>
+          <div class="file-list" id="fileList" aria-label="Loaded files"></div>
+          <div class="merge-toolbar">
+            <label class="check-row-inline" for="autoDedupeCheck">
+              <input type="checkbox" id="autoDedupeCheck" checked />
+              <span>Auto-Deduplicate Overlapping Files <span id="dedupeSummary" class="field-help"></span></span>
+            </label>
+            <div class="inline-group">
+              <button type="button" id="clearAllFilesBtn" class="btn btn-sm">Clear All Files</button>
+              <button type="button" id="goStep2TopBtn" class="btn btn-primary btn-sm">Continue to Map &amp; Audit →</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <h3 class="subsection-title">Or test instantly with a one-click sample statement</h3>
+        <div class="preset-grid">
+          <button type="button" class="preset-card" data-preset="checking">
+            <strong>Checking (3-Col + Edge Cases)</strong>
+            <span>Includes SMITH &amp; SONS HARDWARE, accented Café, two identical $4.50 same-day coffees, and bank card prefix noise.</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="creditcard">
+            <strong>Credit Card (Amex/BofA Flipped Signs)</strong>
+            <span>Positive charges and negative payments; configures Credit Card envelope and sign inversion automatically.</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="splitbalance">
+            <strong>Split Debit / Credit + Running Balance</strong>
+            <span>4-column split amounts, Check #, Bank Reference ID, and Running Balance column to audit row-by-row math.</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="drcr">
+            <strong>Single Amount + DR/CR Indicator</strong>
+            <span>Unsigned amounts paired with a separate Type column (DEBIT / CREDIT / DR / CR) and bank summary rows.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 2 ==================== -->
+      <div id="panelStep2" class="step-panel" role="tabpanel" aria-labelledby="tabStep2">
+        <div id="step2Empty" class="empty-state">
+          <p>Load a CSV statement or pick a sample preset in Step 1 to map columns and audit transactions.</p>
+          <button type="button" class="btn btn-primary" data-goto-step="1">Go to Step 1</button>
+        </div>
+
+        <div id="step2Content" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Map Columns, Clean Payees &amp; Audit Balances</h2>
+              <p class="panel-desc" id="step2Subtitle">Verify column mappings, select your QuickBooks account type, and inspect parsed rows before exporting.</p>
+            </div>
+            <div class="inline-group">
+              <button type="button" id="addMoreCsvBtn" class="btn btn-sm">+ Add More CSVs</button>
+              <button type="button" id="saveProfileBtn" class="btn btn-sm">Save Profile Locally</button>
+              <button type="button" id="loadProfileBtn" class="btn btn-sm">Load Saved Profile</button>
+              <button type="button" id="clearProfileBtn" class="btn btn-sm btn-ghost">Clear Saved</button>
+            </div>
+          </div>
+
+          <div id="profileNotice" aria-live="polite"></div>
+
+          <!-- Bank Layout Hint Chips -->
+          <div class="field">
+            <span class="field-label">Quick bank layout hint (sets defaults — fully editable below)</span>
+            <div class="chip-row" id="bankPresetChips" role="group" aria-label="Bank layout hints">
+              <button type="button" class="chip-btn is-active" data-bank="universal">Universal <span class="chip-meta">BID 3000</span></button>
+              <button type="button" class="chip-btn" data-bank="chase">Chase <span class="chip-meta">BID 10898</span></button>
+              <button type="button" class="chip-btn" data-bank="bofa">Bank of America <span class="chip-meta">BID 6812</span></button>
+              <button type="button" class="chip-btn" data-bank="amex">Amex <span class="chip-meta">BID 3101</span></button>
+              <button type="button" class="chip-btn" data-bank="capone">Capital One <span class="chip-meta">BID 10098</span></button>
+              <button type="button" class="chip-btn" data-bank="wf">Wells Fargo <span class="chip-meta">BID 3000</span></button>
+            </div>
+            <span class="field-help">INTU.BID <strong>3000</strong> (Wells Fargo) is universally accepted by QuickBooks if a bank-specific ID triggers Error <strong>OL-221-A</strong> or fails an outdated <code>FIDIR.txt</code> check. You can enter any custom numeric INTU.BID below (such as 14002, 2430, or your credit union BID).</span>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Header Row, Delimiter, Date Order & Amount Mode -->
+          <div class="form-grid-4">
+            <div class="field">
+              <label for="headerRowSelect">Header Row</label>
+              <select id="headerRowSelect" class="select"></select>
+              <span class="field-help">Auto-skips disclaimer lines above headers.</span>
+            </div>
+            <div class="field">
+              <label for="delimiterSelect">CSV Delimiter</label>
+              <select id="delimiterSelect" class="select">
+                <option value="auto">Auto-detect</option>
+                <option value=",">Comma (,)</option>
+                <option value=";">Semicolon (;)</option>
+                <option value="	">Tab (TSV)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dateOrderSelect">Numeric Date Order</label>
+              <select id="dateOrderSelect" class="select">
+                <option value="auto">Auto-detect from column</option>
+                <option value="MDY">MM/DD/YYYY (US)</option>
+                <option value="DMY">DD/MM/YYYY (UK / EU / IN)</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">Amount Mode</span>
+              <div class="segmented" style="width:100%;" role="group" aria-label="Amount mode">
+                <button type="button" class="seg-btn is-active" data-amount-mode="single" style="flex:1;padding:0 8px;">Single</button>
+                <button type="button" class="seg-btn" data-amount-mode="split" style="flex:1;padding:0 8px;">Split D/C</button>
+                <button type="button" class="seg-btn" data-amount-mode="drcr" style="flex:1;padding:0 8px;">+ DR/CR</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="dateAlertSlot" aria-live="polite"></div>
+
+          <!-- Column Mapping -->
+          <div class="well-band">
+            <h3 class="subsection-title" style="margin-bottom:10px;">Column Mapping</h3>
+            <div class="form-grid-4">
+              <div class="field">
+                <label for="mapDate">Date<span class="field-req">*</span></label>
+                <select id="mapDate" class="select select-sm"></select>
+              </div>
+              <div class="field">
+                <label for="mapDesc">Description / Payee<span class="field-req">*</span></label>
+                <select id="mapDesc" class="select select-sm"></select>
+              </div>
+              <div class="field">
+                <label for="mapMemo">Memo / Extended Details</label>
+                <select id="mapMemo" class="select select-sm"></select>
+              </div>
+
+              <!-- Dynamic Amount Inputs -->
+              <div class="field" id="wrapMapAmount">
+                <label for="mapAmount">Amount<span class="field-req">*</span></label>
+                <select id="mapAmount" class="select select-sm"></select>
+              </div>
+              <div class="field" id="wrapMapDebit" hidden>
+                <label for="mapDebit">Debit / Withdrawal<span class="field-req">*</span></label>
+                <select id="mapDebit" class="select select-sm"></select>
+              </div>
+              <div class="field" id="wrapMapCredit" hidden>
+                <label for="mapCredit">Credit / Deposit<span class="field-req">*</span></label>
+                <select id="mapCredit" class="select select-sm"></select>
+              </div>
+              <div class="field" id="wrapMapDrCr" hidden>
+                <label for="mapDrCr">DR / CR Indicator<span class="field-req">*</span></label>
+                <select id="mapDrCr" class="select select-sm"></select>
+              </div>
+
+              <div class="field">
+                <label for="mapFitid">Bank Transaction ID / Ref</label>
+                <select id="mapFitid" class="select select-sm"></select>
+              </div>
+              <div class="field">
+                <label for="mapCheckNum">Check / Reference #</label>
+                <select id="mapCheckNum" class="select select-sm"></select>
+              </div>
+              <div class="field">
+                <label for="mapBalance">Running Balance</label>
+                <select id="mapBalance" class="select select-sm"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean & Normalize Controls -->
+          <div class="well-band">
+            <h3 class="subsection-title" style="margin-bottom:10px;">Clean &amp; Normalize Options</h3>
+            <div class="form-grid-4">
+              <label class="check-row" for="flipSignsCheck">
+                <input type="checkbox" id="flipSignsCheck" />
+                <span class="check-copy">
+                  <strong>Flip Signs (+/-)</strong>
+                  <small>Use if credit card charges are positive and payments are negative.</small>
+                </span>
+              </label>
+
+              <label class="check-row" for="cleanPayeeCheck">
+                <input type="checkbox" id="cleanPayeeCheck" checked />
+                <span class="check-copy">
+                  <strong>Clean Bank Junk Prefixes</strong>
+                  <small>Strips POS DEBIT, ACH DEBIT, PURCHASE AUTHORIZED ON, and CARD XXXX from &lt;NAME&gt;; keeps full original in &lt;MEMO&gt;.</small>
+                </span>
+              </label>
+
+              <label class="check-row" for="euDecimalCheck">
+                <input type="checkbox" id="euDecimalCheck" />
+                <span class="check-copy">
+                  <strong>EU Decimal Format (1.234,56)</strong>
+                  <small>Period thousands separator and comma decimals. Auto-handles $, (42.50), and 42.50-.</small>
+                </span>
+              </label>
+
+              <div class="field" style="padding:8px 12px;background-color:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border);">
+                <label for="maxNameLen">Payee &lt;NAME&gt; Max Length: <span id="maxNameLenVal" class="mono">32</span></label>
+                <div class="range-wrap" style="min-height:30px;">
+                  <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">20</span>
+                  <input type="range" id="maxNameLen" min="20" max="32" step="1" value="32" />
+                  <span class="mono" style="font-size:0.75rem;color:var(--text-muted);">32</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- QuickBooks Account & Reconciliation Fields -->
+          <h3 class="subsection-title">QuickBooks Account &amp; Reconciliation</h3>
+          <div class="form-grid-auto">
+            <div class="field">
+              <label for="acctTypeSelect">Account Type</label>
+              <select id="acctTypeSelect" class="select">
+                <option value="CHECKING">Checking</option>
+                <option value="SAVINGS">Savings</option>
+                <option value="CREDITCARD">Credit Card</option>
+              </select>
+              <span class="field-help" id="envelopeHint">Outputs &lt;BANKMSGSRSV1&gt; / &lt;BANKACCTFROM&gt;</span>
+            </div>
+
+            <div class="field">
+              <label for="acctIdInput">Account ID (ACCTID)</label>
+              <input type="text" id="acctIdInput" class="input mono" value="1234" maxlength="22" placeholder="1234" />
+              <span class="field-help">Keep constant across monthly exports.</span>
+            </div>
+
+            <div class="field" id="routingWrap">
+              <label for="bankIdInput">Routing / Bank ID (BANKID)</label>
+              <input type="text" id="bankIdInput" class="input mono" value="000000000" maxlength="9" placeholder="000000000" />
+              <span class="field-help">Used for Checking / Savings accounts.</span>
+            </div>
+
+            <div class="field">
+              <label for="intuBidInput">Bank BID (INTU.BID)</label>
+              <input type="text" id="intuBidInput" class="input mono" inputmode="numeric" value="3000" maxlength="10" placeholder="3000" />
+              <span class="field-help">Non-zero numeric Intuit bank ID.</span>
+            </div>
+          </div>
+
+          <div class="form-grid-auto" style="margin-top:14px;">
+            <div class="field">
+              <label for="currencySelect">Currency (CURDEF)</label>
+              <select id="currencySelect" class="select">
+                <option value="USD">USD — US Dollar</option>
+                <option value="CAD">CAD — Canadian Dollar</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="AUD">AUD — Australian Dollar</option>
+                <option value="INR">INR — Indian Rupee</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filterStartInput">Period Start (optional)</label>
+              <input type="date" id="filterStartInput" class="input mono" />
+            </div>
+
+            <div class="field">
+              <label for="filterEndInput">Period End (optional)</label>
+              <input type="date" id="filterEndInput" class="input mono" />
+            </div>
+
+            <div class="field">
+              <label for="openingBalInput">Opening Balance (optional)</label>
+              <input type="text" id="openingBalInput" class="input mono" placeholder="e.g. 1250.00" />
+            </div>
+
+            <div class="field">
+              <label for="closingBalInput">Closing Balance (optional)</label>
+              <input type="text" id="closingBalInput" class="input mono" placeholder="e.g. 2410.75" />
+            </div>
+          </div>
+
+          <div id="balanceAuditBanner" aria-live="polite"></div>
+
+          <hr class="section-divider" />
+
+          <!-- Interactive Paginated Review Table -->
+          <div class="table-toolbar">
+            <div class="inline-group" style="flex:1;min-width:220px;">
+              <label for="txSearchInput" class="sr-only">Search transactions</label>
+              <input type="search" id="txSearchInput" class="input input-sm search-input" placeholder="Search payee, memo, date, amount, or FITID..." />
+              <label class="check-row-inline" for="showFlaggedOnly" style="min-height:40px;">
+                <input type="checkbox" id="showFlaggedOnly" />
+                <span>Show Flagged / Out-of-Range Only</span>
+              </label>
+            </div>
+            <div class="inline-group">
+              <button type="button" id="includeAllBtn" class="btn btn-sm">Include All</button>
+              <button type="button" id="excludeAllBtn" class="btn btn-sm">Exclude All</button>
+            </div>
+          </div>
+
+          <div class="table-scroll" role="region" aria-label="Transaction review table" tabindex="0">
+            <table class="tx-table">
+              <thead>
+                <tr>
+                  <th class="col-check">Inc</th>
+                  <th>Date → YYYYMMDD</th>
+                  <th>Clean Payee (&lt;NAME&gt;)</th>
+                  <th>Type</th>
+                  <th style="text-align:right;">Amount</th>
+                  <th>FITID Source</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <span id="pageInfo" class="tabular">Showing 0–0 of 0</span>
+            <div class="inline-group">
+              <button type="button" id="prevPageBtn" class="btn btn-sm">← Prev</button>
+              <span id="pageNumLabel" class="mono" style="padding:0 6px;">Page 1 / 1</span>
+              <button type="button" id="nextPageBtn" class="btn btn-sm">Next →</button>
+            </div>
+          </div>
+
+          <details id="skippedDetails" class="skipped-details" hidden>
+            <summary>
+              <span id="skippedSummaryTitle">Skipped rows log (0 rows)</span>
+              <span class="field-help">Expand to inspect filename + row #</span>
+            </summary>
+            <div class="skipped-body" id="skippedList"></div>
+          </details>
+
+          <div class="step-footer">
+            <button type="button" class="btn" data-goto-step="1">← Back to Load CSVs</button>
+            <button type="button" class="btn btn-primary" data-goto-step="3">Lint &amp; Export .QBO →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 3 ==================== -->
+      <div id="panelStep3" class="step-panel" role="tabpanel" aria-labelledby="tabStep3">
+        <div id="step3Empty" class="empty-state">
+          <p>Load and map a CSV statement first to run the OFX 1.0.2 pre-flight linter and export your <code>.qbo</code> file.</p>
+          <button type="button" class="btn btn-primary" data-goto-step="1">Go to Step 1</button>
+        </div>
+
+        <div id="step3Content" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Pre-Flight Lint &amp; Export</h2>
+              <p class="panel-desc" id="step3Subtitle">Every check below runs live against the exact final <code>.qbo</code> string generated for download.</p>
+            </div>
+            <div id="overallLintBadge"></div>
+          </div>
+
+          <!-- 4-Card KPI Strip -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Transactions Exported</div>
+              <div class="kpi-value" id="kpiCount">0</div>
+              <div class="kpi-sub" id="kpiCountSub">0 skipped · 0 excluded</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Inflows / Credits</div>
+              <div class="kpi-value amt-pos" id="kpiInflows">$0.00</div>
+              <div class="kpi-sub" id="kpiInflowsSub">0 credits</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Outflows / Debits</div>
+              <div class="kpi-value amt-neg" id="kpiOutflows">$0.00</div>
+              <div class="kpi-sub" id="kpiOutflowsSub">0 debits</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Net Change</div>
+              <div class="kpi-value" id="kpiNet">$0.00</div>
+              <div class="kpi-sub" id="kpiNetSub">Date range pending</div>
+            </div>
+          </div>
+
+          <div id="step3BalanceSlot"></div>
+
+          <!-- 7-Point Built-In Linter -->
+          <h3 class="subsection-title" style="margin-top:18px;">Built-In .QBO Pre-Flight Validator</h3>
+          <div class="linter-list" id="linterList" aria-label="Pre-flight validator results"></div>
+
+          <!-- Export Action Bar -->
+          <div class="export-bar">
+            <button type="button" id="downloadQboBtn" class="btn btn-primary">Download .qbo (QuickBooks Web Connect)</button>
+            <button type="button" id="downloadOfxBtn" class="btn">.ofx (OFX 1.0.2)</button>
+            <button type="button" id="downloadCleanCsvBtn" class="btn">Clean QBO 3-Col .csv</button>
+            <button type="button" id="copyQboBtn" class="btn">Copy Raw .qbo</button>
+            <span id="exportToast" class="feedback-toast" role="status" aria-live="polite"></span>
+          </div>
+
+          <!-- Collapsible Raw .QBO Preview -->
+          <details id="qboPreviewDetails" class="preview-details">
+            <summary>
+              <span>Raw .qbo Preview (first 80 lines)</span>
+              <span id="previewMeta" class="mono" style="font-size:0.78rem;color:var(--text-muted);">0 bytes · 0 lines</span>
+            </summary>
+            <pre id="qboPreviewCode" class="preview-code"></pre>
+          </details>
+
+          <div class="step-footer">
+            <button type="button" class="btn" data-goto-step="2">← Back to Map &amp; Audit</button>
+            <button type="button" id="resetToolBtn" class="btn">Load New Files</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         HELPFUL QUICKBOOKS IMPORT GUIDE, ERROR MATRIX & FAQ
+         ================================================================= -->
+    <section class="docs-section" aria-labelledby="guideHeading">
+      <h2 id="guideHeading">QuickBooks Import Guide &amp; Error Reference</h2>
+      <p class="docs-lead">Follow the steps for your QuickBooks edition after downloading your linted <code>.qbo</code> Web Connect file.</p>
+
+      <div class="guide-grid">
+        <div class="guide-col">
+          <h3>QuickBooks Desktop (Windows)</h3>
+          <ol>
+            <li>Open <strong>File → Utilities → Import → Web Connect Files</strong>.</li>
+            <li>Select your downloaded <code>.qbo</code> file and click <strong>Open</strong>.</li>
+            <li>Choose <strong>Use an existing QuickBooks account</strong> (keep ACCTID constant across months).</li>
+            <li>Review imported transactions inside the <strong>Bank Feeds Center</strong>.</li>
+          </ol>
+        </div>
+        <div class="guide-col">
+          <h3>QuickBooks Desktop for Mac</h3>
+          <ol>
+            <li>Choose <strong>File → Import → From Web Connect</strong>.</li>
+            <li>Pick the <code>.qbo</code> file exported from Step 3.</li>
+            <li>Match it to your existing Checking, Savings, or Credit Card account.</li>
+            <li>Accept or match entries in the <strong>Transactions</strong> window.</li>
+          </ol>
+        </div>
+        <div class="guide-col">
+          <h3>QuickBooks Online</h3>
+          <ol>
+            <li>Go to <strong>All apps → Accounting → Bank transactions</strong> (older menus: <strong>Transactions → Bank transactions</strong>).</li>
+            <li>Open the <strong>Link account</strong> dropdown and choose <strong>Upload from file</strong>.</li>
+            <li>Select either your <code>.qbo</code> file or the <strong>Clean QBO 3-Col .csv</strong> export.</li>
+            <li>Confirm the account mapping and complete the import.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="field-help" style="margin:0 0 18px;font-size:13.5px;"><strong>QuickBooks Desktop 2023 note:</strong> Intuit discontinued online bank feeds and transaction uploads for QuickBooks Desktop 2023 (Pro Plus, Premier Plus, Mac Plus, and Enterprise Solutions 23.0) after May 31, 2026. Supported versions (Desktop 2024+ / Enterprise 24.0+) and QuickBooks Online continue to accept manual uploads.</p>
+
+      <div class="ref-table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>QuickBooks Error</th>
+              <th>Common Cause</th>
+              <th>How This Converter Prevents It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">OL-222</td>
+              <td>Malformed SGML, non-ASCII bytes, unescaped <code>&amp;</code>, or sliced partial entities like <code>&amp;am</code>.</td>
+              <td>Transliterates accents to 7-bit US-ASCII, escapes <code>&amp; &lt; &gt;</code>, and truncates on entity boundaries within 32 / 255 characters.</td>
+            </tr>
+            <tr>
+              <td class="mono">OL-221-A</td>
+              <td>Zero, blank, outdated, or unsupported <code>INTU.BID</code> or bank directory/connection info.</td>
+              <td>Defaults to universally accepted <code>INTU.BID 3000</code> and allows custom numeric BID entry with live validation.</td>
+            </tr>
+            <tr>
+              <td class="mono">OL-232</td>
+              <td>Duplicate or missing <code>&lt;FITID&gt;</code> IDs (can skip/reject rows), or outdated bank service/directory info.</td>
+              <td>Uses your bank's unique ID when mapped, or a deterministic hash with same-day ordinals (<code>-01</code>, <code>-02</code>).</td>
+            </tr>
+            <tr>
+              <td class="mono">Sign Flipped</td>
+              <td>Amex, BofA, or Chase credit card CSV exports charges as positive numbers.</td>
+              <td>Sets <code>&lt;CREDITCARDMSGSRSV1&gt;</code> envelope and applies optional sign inversion verified by the running balance audit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="margin-top:36px;">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are my bank CSV files ever uploaded to a server?</summary>
+          <p>No. This tool runs 100% locally in your browser memory using plain JavaScript. Open your browser DevTools Network tab while loading and converting files to verify zero uploads or API calls take place.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why are there no file-size or row-count limits?</summary>
+          <p>Because processing happens strictly on your device with integer-cent math and a paginated review table (50 rows per page), multi-year exports with thousands of transactions convert smoothly without server caps.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens when two monthly CSVs have overlapping dates?</summary>
+          <p>With Auto-Deduplicate Overlapping Files enabled, the converter removes exact duplicate rows that already appeared in an earlier file while using per-file frequency counting so legitimate identical same-day charges (like two $4.50 coffees in one statement) are both preserved.</p>
+        </details>
+        <details class="faq-item">
+          <summary>When should I use INTU.BID 3000 instead of my bank's ID?</summary>
+          <p>QuickBooks Desktop validates <code>INTU.BID</code> against its local <code>FIDIR.txt</code> directory. If a bank-specific ID triggers Error OL-221-A, switching to <code>3000</code> (Wells Fargo) often resolves the bank-ID check without changing your QuickBooks account association.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 Mohit Tools</span>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/category/finance/">Finance Tools</a>
+          <a href="/about.html">About</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       STANDALONE VANILLA JS ENGINE (PURE IIFE, ZERO DEPENDENCIES)
+       ================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* @ENGINE_START */
+      var OFX_HEADER_LINES = [
+        'OFXHEADER:100',
+        'DATA:OFXSGML',
+        'VERSION:102',
+        'SECURITY:NONE',
+        'ENCODING:USASCII',
+        'CHARSET:1252',
+        'COMPRESSION:NONE',
+        'OLDFILEUID:NONE',
+        'NEWFILEUID:NONE'
+      ];
+
+      var BANK_PRESETS = {
+        universal: { label: 'Universal', bid: '3000', acctType: 'CHECKING', flipSigns: false, dateOrder: 'auto' },
+        chase:     { label: 'Chase', bid: '10898', acctType: 'CHECKING', flipSigns: false, dateOrder: 'MDY' },
+        bofa:      { label: 'Bank of America', bid: '6812', acctType: 'CHECKING', flipSigns: false, dateOrder: 'MDY' },
+        amex:      { label: 'Amex', bid: '3101', acctType: 'CREDITCARD', flipSigns: true, dateOrder: 'MDY' },
+        capone:    { label: 'Capital One', bid: '10098', acctType: 'CHECKING', flipSigns: false, dateOrder: 'auto' },
+        wf:        { label: 'Wells Fargo', bid: '3000', acctType: 'CHECKING', flipSigns: false, dateOrder: 'MDY' }
+      };
+
+      var CURRENCY_SYMBOLS = {
+        USD: '$',
+        CAD: 'CA$',
+        GBP: '£',
+        EUR: '€',
+        AUD: 'A$',
+        INR: '₹'
+      };
+
+      var MONTH_MAP = {
+        jan: 1, january: 1,
+        feb: 2, february: 2,
+        mar: 3, march: 3,
+        apr: 4, april: 4,
+        may: 5,
+        jun: 6, june: 6,
+        jul: 7, july: 7,
+        aug: 8, august: 8,
+        sep: 9, sept: 9, september: 9,
+        oct: 10, october: 10,
+        nov: 11, november: 11,
+        dec: 12, december: 12
+      };
+
+      /* -------------------------------------------------------------------
+         SAMPLE PRESETS (INLINE, ZERO EXTERNAL REQUESTS)
+         ------------------------------------------------------------------- */
+      var SAMPLE_PRESETS = {
+        checking: {
+          name: 'sample-checking-2026-04.csv',
+          bankPreset: 'universal',
+          acctType: 'CHECKING',
+          flipSigns: false,
+          amountMode: 'single',
+          dateOrder: 'MDY',
+          content: [
+            'Account Summary - Business Checking ****1234',
+            'Statement Period: 04/01/2026 - 04/12/2026',
+            '',
+            'Date,Description,Amount',
+            '04/01/2026,Beginning Balance,',
+            '04/02/2026,SMITH & SONS HARDWARE,-84.25',
+            '04/03/2026,Café Lumière Bakery,-14.80',
+            '04/04/2026,CORNER ROASTERS COFFEE,-4.50',
+            '04/04/2026,CORNER ROASTERS COFFEE,-4.50',
+            '04/06/2026,ACH CREDIT ACME CLIENT PAYOUT,3250.00',
+            '04/09/2026,PURCHASE AUTHORIZED ON 04/09 *DUKE ENERGY,-192.40',
+            '04/10/2026,POS DEBIT CLOUDHOST PRO - ANNUAL PLAN (TEAM),-48.00',
+            '04/11/2026,ACH DEBIT OFFICE SUPPLY DEPOT,(63.15)',
+            '04/12/2026,INTEREST PAYMENT,1.85'
+          ].join('\r\n')
+        },
+        creditcard: {
+          name: 'sample-amex-creditcard-2026-04.csv',
+          bankPreset: 'amex',
+          acctType: 'CREDITCARD',
+          flipSigns: true,
+          amountMode: 'single',
+          dateOrder: 'MDY',
+          content: [
+            'Date,Description,Extended Details,Amount,Reference',
+            '04/01/2026,DELTA AIR LINES,Atlanta GA Flight 482,412.60,AT26091001',
+            '04/03/2026,HILTON HOTELS,Downtown Conference Stay,289.00,AT26093002',
+            '04/05/2026,UBER *TRIP,Airport Pickup,34.25,AT26095003',
+            '04/07/2026,ADOBE *CREATIVE CLOUD,Monthly Team License,59.99,AT26097004',
+            '04/10/2026,AUTOPAY PAYMENT - THANK YOU,ACH Bank Payment,-500.00,AT26100005',
+            '04/12/2026,WHOLE FOODS MARKET,Office Pantry Supplies,78.40,AT26102006'
+          ].join('\r\n')
+        },
+        splitbalance: {
+          name: 'sample-split-balance-2026-04.csv',
+          bankPreset: 'chase',
+          acctType: 'CHECKING',
+          flipSigns: false,
+          amountMode: 'split',
+          dateOrder: 'MDY',
+          content: [
+            'Posting Date,Description,Debit,Credit,Check Number,Bank Reference,Balance',
+            '04/01/2026,STRIPE PAYOUT DEPOSIT,,2400.00,,TXN-8801,12400.00',
+            '04/02/2026,CHECK #1042 COMMERCIAL LANDLORD,1850.00,,1042,TXN-8802,10550.00',
+            '04/04/2026,AT&T BUSINESS FIBER,129.99,,,TXN-8803,10420.01',
+            '04/06/2026,CLIENT INVOICE #449 PAYMENT,,975.50,,TXN-8804,11395.51',
+            '04/08/2026,CARD 4421 HOME DEPOT #2318,214.36,,,TXN-8805,11181.15',
+            '04/10/2026,PAYROLL ACH BATCH 0410,3200.00,,,TXN-8806,7981.15'
+          ].join('\r\n')
+        },
+        drcr: {
+          name: 'sample-drcr-statement-2026-04.csv',
+          bankPreset: 'universal',
+          acctType: 'CHECKING',
+          flipSigns: false,
+          amountMode: 'drcr',
+          dateOrder: 'DMY',
+          content: [
+            'Bank Statement Export - Do not edit',
+            'Currency: USD',
+            'Transaction Date,Merchant,Type,Amount,Notes',
+            '14/04/2026 TUE,CLIENT RETAINER WIRE,CREDIT,4200.00,Monthly Consulting',
+            '15/04/2026 WED,AWS CLOUD SERVICES,DEBIT,318.45,Infrastructure Invoice',
+            '16/04/2026 THU,PRESTON & CO ACCOUNTING,DR,650.00,Quarterly Bookkeeping',
+            '18/04/2026 SAT,REFUND SOFTWARE VENDOR,CR,45.00,Duplicate Billing Reversal',
+            '20/04/2026 MON,FEDEX SHIPPING,DEBIT,28.75,Client Package'
+          ].join('\r\n')
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         1. RFC-4180 CSV PARSER & DELIMITER AUTO-DETECTION
+         ------------------------------------------------------------------- */
+      function stripBom(str) {
+        return str && str.charCodeAt(0) === 0xFEFF ? str.slice(1) : (str || '');
+      }
+
+      function countDelimiterOutsideQuotes(line, delim) {
+        var count = 0;
+        var inQuotes = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (!inQuotes && ch === delim) {
+            count++;
+          }
+        }
+        return count;
+      }
+
+      function detectDelimiter(text) {
+        var clean = stripBom(text);
+        var lines = clean.split(/\r\n|\n|\r/);
+        var sample = [];
+        for (var i = 0; i < lines.length && sample.length < 30; i++) {
+          if (lines[i].trim() !== '') sample.push(lines[i]);
+        }
+        if (sample.length === 0) return ',';
+
+        var candidates = [',', ';', '\t'];
+        var best = ',';
+        var bestScore = -1;
+
+        for (var c = 0; c < candidates.length; c++) {
+          var delim = candidates[c];
+          var counts = [];
+          var freq = {};
+          var maxFreq = 0;
+          var modalCount = 0;
+
+          for (var j = 0; j < sample.length; j++) {
+            var n = countDelimiterOutsideQuotes(sample[j], delim);
+            if (n > 0) {
+              counts.push(n);
+              freq[n] = (freq[n] || 0) + 1;
+              if (freq[n] > maxFreq) {
+                maxFreq = freq[n];
+                modalCount = n;
+              }
+            }
+          }
+          if (modalCount === 0) continue;
+          // Prefer delimiters that produce consistent multi-column rows
+          var score = maxFreq * 10 + Math.min(modalCount, 12) + counts.length;
+          if (score > bestScore) {
+            bestScore = score;
+            best = delim;
+          }
+        }
+        return best;
+      }
+
+      function parseCsv(text, delimOverride) {
+        var clean = stripBom(text);
+        var delim = (delimOverride && delimOverride !== 'auto') ? delimOverride : detectDelimiter(clean);
+        var rows = [];
+        var row = [];
+        var field = '';
+        var inQuotes = false;
+        var i = 0;
+        var len = clean.length;
+
+        while (i < len) {
+          var ch = clean[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (i + 1 < len && clean[i + 1] === '"') {
+                field += '"';
+                i += 2;
+              } else {
+                inQuotes = false;
+                i++;
+              }
+            } else {
+              field += ch;
+              i++;
+            }
+          } else {
+            if (ch === '"' && field === '') {
+              inQuotes = true;
+              i++;
+            } else if (ch === delim) {
+              row.push(field);
+              field = '';
+              i++;
+            } else if (ch === '\r') {
+              row.push(field);
+              field = '';
+              if (hasNonEmptyCell(row)) rows.push(row);
+              row = [];
+              i += (i + 1 < len && clean[i + 1] === '\n') ? 2 : 1;
+            } else if (ch === '\n') {
+              row.push(field);
+              field = '';
+              if (hasNonEmptyCell(row)) rows.push(row);
+              row = [];
+              i++;
+            } else {
+              field += ch;
+              i++;
+            }
+          }
+        }
+
+        // Flush final field / row
+        if (field !== '' || row.length > 0) {
+          row.push(field);
+          if (hasNonEmptyCell(row)) rows.push(row);
+        }
+
+        return { delimiter: delim, rows: rows };
+      }
+
+      function hasNonEmptyCell(row) {
+        for (var i = 0; i < row.length; i++) {
+          if (String(row[i] || '').trim() !== '') return true;
+        }
+        return false;
+      }
+
+      /* -------------------------------------------------------------------
+         2. HEADER AUTO-DETECTION & SMART COLUMN MAPPING
+         ------------------------------------------------------------------- */
+      var HEADER_KEYWORDS = [
+        'date', 'post', 'trans', 'description', 'desc', 'payee', 'merchant',
+        'name', 'memo', 'detail', 'note', 'amount', 'amt', 'debit', 'credit',
+        'withdrawal', 'deposit', 'balance', 'bal', 'check', 'cheque', 'ref',
+        'reference', 'id', 'fitid', 'type', 'dr', 'cr', 'indicator'
+      ];
+
+      function detectHeaderRow(rows) {
+        var limit = Math.min(rows.length, 25);
+        var bestIdx = 0;
+        var bestScore = -999;
+
+        for (var r = 0; r < limit; r++) {
+          var row = rows[r];
+          var nonEmpty = 0;
+          var keywordHits = 0;
+          var numericLike = 0;
+          var dateLike = 0;
+
+          for (var c = 0; c < row.length; c++) {
+            var val = String(row[c] || '').trim();
+            if (!val) continue;
+            nonEmpty++;
+            var low = val.toLowerCase();
+            if (/^[\s$€£₹().,+\-\d]+$/.test(val)) {
+              numericLike++;
+            } else if (/^\d{1,4}[\/\-]\d{1,2}[\/\-]\d{1,4}/.test(val)) {
+              dateLike++;
+            }
+            for (var k = 0; k < HEADER_KEYWORDS.length; k++) {
+              if (low.indexOf(HEADER_KEYWORDS[k]) !== -1) {
+                keywordHits++;
+                break;
+              }
+            }
+          }
+
+          if (nonEmpty < 2) continue;
+          var score = nonEmpty * 2 + keywordHits * 8 - numericLike * 6 - dateLike * 5;
+          // Slight tie-breaker: prefer a row whose next row has same or more columns
+          if (r + 1 < rows.length && rows[r + 1].length >= nonEmpty) score += 2;
+          if (score > bestScore) {
+            bestScore = score;
+            bestIdx = r;
+          }
+        }
+        return bestIdx;
+      }
+
+      function normalizeHeaderName(h) {
+        return String(h || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function autoGuessMapping(headers, sampleRows) {
+        var map = {
+          date: -1,
+          desc: -1,
+          memo: -1,
+          amount: -1,
+          debit: -1,
+          credit: -1,
+          drcr: -1,
+          fitid: -1,
+          checkNum: -1,
+          balance: -1,
+          amountMode: 'single'
+        };
+
+        var used = {};
+        function matchFirst(patterns, exactOnly) {
+          for (var p = 0; p < patterns.length; p++) {
+            var re = patterns[p];
+            for (var i = 0; i < headers.length; i++) {
+              if (used[i]) continue;
+              var h = normalizeHeaderName(headers[i]);
+              if (re.test(h)) {
+                used[i] = true;
+                return i;
+              }
+            }
+          }
+          if (exactOnly) return -1;
+          return -1;
+        }
+
+        map.date = matchFirst([/^(posting|posted|trans(action)?|value)?\s*date$/, /\bpost(ed|ing)?\s*date\b/, /\bdate\b/]);
+        map.fitid = matchFirst([/^fitid$/, /\b(bank\s*ref|transaction\s*id|trans\s*id|bank\s*transaction|reference\s*id|ref\s*id|reference)\b/]);
+        map.checkNum = matchFirst([/\bcheck\s*(#|no|num|number)?\b/, /\bcheque\s*(#|no|num|number)?\b/, /^chq\b/]);
+        map.balance = matchFirst([/\b(running\s*)?bal(ance)?\b/]);
+        map.debit = matchFirst([/^(debit|withdrawal|withdrawals|outflow|spent|money\s*out|paid\s*out)\b/, /\bdebit\s*amount\b/, /\bwithdrawal\s*amount\b/]);
+        map.credit = matchFirst([/^(credit|deposit|deposits|inflow|received|money\s*in|paid\s*in)\b/, /\bcredit\s*amount\b/, /\bdeposit\s*amount\b/]);
+        map.drcr = matchFirst([/^(dr\s*\/\s*cr|d\/c|dc|indicator|debit\/credit|cr\/dr)$/, /\b(dr\/cr|indicator)\b/]);
+        map.amount = matchFirst([/^(trans(action)?\s*)?amount$/, /\bamount\b/, /\bamt\b/, /\bvalue\b/]);
+        map.desc = matchFirst([/^(description|payee|merchant|name|narrative|particulars)$/, /\b(description|payee|merchant|narrative|particulars)\b/]);
+        map.memo = matchFirst([/^(memo|extended\s*details|details|notes?|comments?|additional\s*info)$/, /\b(memo|extended|detail|note|comment)\b/]);
+
+        if (map.drcr === -1 && map.amount !== -1 && Array.isArray(sampleRows) && sampleRows.length > 0) {
+          var typeIdx = -1;
+          for (var ti = 0; ti < headers.length; ti++) {
+            if (used[ti]) continue;
+            if (/^(trans(action)?\s*)?type$/.test(normalizeHeaderName(headers[ti]))) {
+              typeIdx = ti;
+              break;
+            }
+          }
+          if (typeIdx !== -1) {
+            var tokenRe = /^(DR|DB|DEBIT|CREDIT|CR|WITHDRAWAL|DEPOSIT|OUT|IN|OUTFLOW|INFLOW|CHARGE|REFUND|D|W)$/;
+            var seenToken = false;
+            var allTokensValid = true;
+            var hasSignedNeg = false;
+            var limit = Math.min(sampleRows.length, 50);
+            for (var sr = 0; sr < limit; sr++) {
+              var rowCells = sampleRows[sr] && sampleRows[sr].cells ? sampleRows[sr].cells : sampleRows[sr];
+              if (!rowCells) continue;
+              var rawType = String(rowCells[typeIdx] || '').trim().toUpperCase();
+              if (rawType) {
+                seenToken = true;
+                if (!tokenRe.test(rawType)) {
+                  allTokensValid = false;
+                  break;
+                }
+              }
+              var rawAmtVal = String(rowCells[map.amount] || '').trim();
+              if (/^-|^[$€£₹]\s*-|\([^)]*\d[^)]*\)|-\s*$/.test(rawAmtVal)) {
+                hasSignedNeg = true;
+                break;
+              }
+            }
+            if (seenToken && allTokensValid && !hasSignedNeg) {
+              used[typeIdx] = true;
+              map.drcr = typeIdx;
+            }
+          }
+        }
+
+        if (map.debit !== -1 && map.credit !== -1) {
+          map.amountMode = 'split';
+        } else if (map.amount !== -1 && map.drcr !== -1) {
+          map.amountMode = 'drcr';
+        } else {
+          map.amountMode = 'single';
+        }
+
+        // Fallbacks if headers are unusual
+        if (map.date === -1 && headers.length > 0) map.date = 0;
+        if (map.desc === -1 && headers.length > 1) {
+          map.desc = map.date === 0 ? 1 : 0;
+        }
+        return map;
+      }
+
+      /* -------------------------------------------------------------------
+         3. MULTI-FILE MERGE WITH PER-FILE MULTISET DEDUPLICATION
+         ------------------------------------------------------------------- */
+      function buildRowCanonicalKey(cells) {
+        var end = cells.length;
+        while (end > 0 && String(cells[end - 1] || '').trim() === '') end--;
+        var parts = [];
+        for (var i = 0; i < end; i++) {
+          parts.push(String(cells[i] || '').trim().toLowerCase().replace(/\s+/g, ' '));
+        }
+        return parts.join('\x1f');
+      }
+
+      function mergeFiles(files, headerOverrides, autoDedupe) {
+        if (!files || files.length === 0) {
+          return { headers: [], rows: [], dedupedCount: 0, fileMeta: [] };
+        }
+
+        // Build unified header list preserving order from first file
+        var headers = [];
+        var headerIndexByNorm = {};
+        var fileParsed = [];
+
+        for (var f = 0; f < files.length; f++) {
+          var file = files[f];
+          var hIdx = typeof headerOverrides[file.id] === 'number'
+            ? headerOverrides[file.id]
+            : file.headerRowIdx;
+          if (hIdx < 0) hIdx = 0;
+          if (hIdx >= file.rows.length) hIdx = Math.max(0, file.rows.length - 1);
+
+          var rawHeader = (file.rows[hIdx] || []).map(function (c, idx) {
+            var s = String(c || '').trim();
+            return s || ('Column ' + (idx + 1));
+          });
+
+          // Deduplicate identical header names within the same file
+          var seenNames = {};
+          var uniqueHeader = rawHeader.map(function (name) {
+            var n = normalizeHeaderName(name);
+            if (seenNames[n]) {
+              seenNames[n]++;
+              return name + ' (' + seenNames[n] + ')';
+            }
+            seenNames[n] = 1;
+            return name;
+          });
+
+          for (var c = 0; c < uniqueHeader.length; c++) {
+            var norm = normalizeHeaderName(uniqueHeader[c]);
+            if (!(norm in headerIndexByNorm)) {
+              headerIndexByNorm[norm] = headers.length;
+              headers.push(uniqueHeader[c]);
+            }
+          }
+
+          fileParsed.push({
+            file: file,
+            headerIdx: hIdx,
+            uniqueHeader: uniqueHeader,
+            dataRows: file.rows.slice(hIdx + 1)
+          });
+        }
+
+        // Merge rows aligned by normalized header name, with per-file multiset deduplication
+        var mergedRows = [];
+        var priorMaxCounts = Object.create(null);
+        var dedupedCount = 0;
+        var fileMeta = [];
+
+        for (var fp = 0; fp < fileParsed.length; fp++) {
+          var entry = fileParsed[fp];
+          var colMap = entry.uniqueHeader.map(function (h) {
+            return headerIndexByNorm[normalizeHeaderName(h)];
+          });
+          var thisFileCounts = Object.create(null);
+          var keptForFile = 0;
+          var removedForFile = 0;
+
+          for (var r = 0; r < entry.dataRows.length; r++) {
+            var rawRow = entry.dataRows[r];
+            if (!hasNonEmptyCell(rawRow)) continue;
+
+            var aligned = new Array(headers.length);
+            for (var k = 0; k < headers.length; k++) aligned[k] = '';
+            for (var col = 0; col < rawRow.length; col++) {
+              if (col < colMap.length) {
+                aligned[colMap[col]] = String(rawRow[col] == null ? '' : rawRow[col]);
+              }
+            }
+
+            if (autoDedupe && fp > 0) {
+              var key = buildRowCanonicalKey(aligned);
+              thisFileCounts[key] = (thisFileCounts[key] || 0) + 1;
+              var priorCount = priorMaxCounts[key] || 0;
+              if (thisFileCounts[key] <= priorCount) {
+                dedupedCount++;
+                removedForFile++;
+                continue;
+              }
+            } else if (autoDedupe) {
+              var k0 = buildRowCanonicalKey(aligned);
+              thisFileCounts[k0] = (thisFileCounts[k0] || 0) + 1;
+            }
+
+            mergedRows.push({
+              fileId: entry.file.id,
+              fileName: entry.file.name,
+              csvRowNum: entry.headerIdx + 2 + r,
+              cells: aligned
+            });
+            keptForFile++;
+          }
+
+          if (autoDedupe) {
+            var keys = Object.keys(thisFileCounts);
+            for (var ki = 0; ki < keys.length; ki++) {
+              var ky = keys[ki];
+              if (!priorMaxCounts[ky] || thisFileCounts[ky] > priorMaxCounts[ky]) {
+                priorMaxCounts[ky] = thisFileCounts[ky];
+              }
+            }
+          }
+
+          fileMeta.push({
+            id: entry.file.id,
+            name: entry.file.name,
+            kept: keptForFile,
+            deduped: removedForFile,
+            headerIdx: entry.headerIdx
+          });
+        }
+
+        return {
+          headers: headers,
+          rows: mergedRows,
+          dedupedCount: dedupedCount,
+          fileMeta: fileMeta
+        };
+      }
+
+      /* -------------------------------------------------------------------
+         4. STRICT INTEGER-CENT MONEY PARSER (ZERO FLOATING-POINT DRIFT)
+         ------------------------------------------------------------------- */
+      function parseAmountToCents(raw, isEuDecimal) {
+        if (raw == null) return null;
+        var s = String(raw).replace(/\u00A0/g, ' ').trim();
+        if (!s) return null;
+
+        var negative = false;
+        var explicitSign = false;
+
+        // Accounting parentheses: (42.50) -> -42.50
+        if (/^\((.*)\)$/.test(s)) {
+          negative = true;
+          explicitSign = true;
+          s = s.replace(/^\((.*)\)$/, '$1').trim();
+        }
+
+        // Trailing DR / DB / CR indicator inside amount cell
+        if (/\b(DR|DB)\s*$/i.test(s)) {
+          negative = true;
+          explicitSign = true;
+          s = s.replace(/\b(DR|DB)\s*$/i, '').trim();
+        } else if (/\bCR\s*$/i.test(s)) {
+          negative = false;
+          explicitSign = true;
+          s = s.replace(/\bCR\s*$/i, '').trim();
+        }
+
+        // Strip common currency codes/symbols
+        s = s.replace(/\b(USD|CAD|GBP|EUR|AUD|INR|NZD|SGD|CHF|JPY|CNY|HKD)\b/gi, '');
+        s = s.replace(/[$€£₹¥₩]/g, '').replace(/\s+/g, '');
+
+        if (!s) return null;
+
+        // Leading or trailing sign
+        if (s[0] === '-') {
+          negative = true;
+          explicitSign = true;
+          s = s.slice(1);
+        } else if (s[0] === '+') {
+          explicitSign = true;
+          s = s.slice(1);
+        } else if (s[s.length - 1] === '-') {
+          negative = true;
+          explicitSign = true;
+          s = s.slice(0, -1);
+        } else if (s[s.length - 1] === '+') {
+          explicitSign = true;
+          s = s.slice(0, -1);
+        }
+
+        if (!s || !/^\d[\d.,]*$/.test(s)) return null;
+
+        var intPart = '';
+        var fracPart = '';
+
+        if (isEuDecimal) {
+          // EU: 1.234,56 or 1234,56 or 1.234
+          if (s.indexOf(',') !== -1) {
+            var lastComma = s.lastIndexOf(',');
+            intPart = s.slice(0, lastComma).replace(/[.,]/g, '');
+            fracPart = s.slice(lastComma + 1).replace(/[.,]/g, '');
+          } else {
+            // Check if dots look like thousands separators (e.g. 1.234 or 12.345.678)
+            if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+              intPart = s.replace(/\./g, '');
+              fracPart = '';
+            } else if (s.indexOf('.') !== -1) {
+              var lastDotEu = s.lastIndexOf('.');
+              intPart = s.slice(0, lastDotEu).replace(/\./g, '');
+              fracPart = s.slice(lastDotEu + 1);
+            } else {
+              intPart = s;
+            }
+          }
+        } else {
+          // US: 1,234.56 or 1234.56 or 1,234
+          var lastDot = s.lastIndexOf('.');
+          var lastCma = s.lastIndexOf(',');
+          if (lastDot !== -1 && lastCma !== -1) {
+            if (lastDot > lastCma) {
+              intPart = s.slice(0, lastDot).replace(/,/g, '');
+              fracPart = s.slice(lastDot + 1).replace(/[.,]/g, '');
+            } else {
+              intPart = s.slice(0, lastCma).replace(/\./g, '');
+              fracPart = s.slice(lastCma + 1).replace(/[.,]/g, '');
+            }
+          } else if (lastDot !== -1) {
+            intPart = s.slice(0, lastDot).replace(/\./g, '');
+            fracPart = s.slice(lastDot + 1);
+          } else if (lastCma !== -1) {
+            // Comma only: treat as decimal if exactly 1-2 trailing digits, else thousands
+            if (/^\d+,\d{1,2}$/.test(s)) {
+              intPart = s.slice(0, lastCma);
+              fracPart = s.slice(lastCma + 1);
+            } else {
+              intPart = s.replace(/,/g, '');
+            }
+          } else {
+            intPart = s;
+          }
+        }
+
+        intPart = intPart.replace(/^0+/, '') || '0';
+        if (!/^\d+$/.test(intPart) || (fracPart && !/^\d+$/.test(fracPart))) return null;
+
+        // Pure integer rounding to 2 decimal places (minor units)
+        var roundedFrac = 0;
+        var carry = 0;
+        if (fracPart.length === 0) {
+          roundedFrac = 0;
+        } else if (fracPart.length === 1) {
+          roundedFrac = parseInt(fracPart, 10) * 10;
+        } else {
+          roundedFrac = parseInt(fracPart.slice(0, 2), 10);
+          if (fracPart.length > 2 && parseInt(fracPart[2], 10) >= 5) {
+            roundedFrac += 1;
+            if (roundedFrac === 100) {
+              roundedFrac = 0;
+              carry = 1;
+            }
+          }
+        }
+
+        var major = parseInt(intPart, 10) + carry;
+        var absCents = major * 100 + roundedFrac;
+        if (!isFinite(absCents)) return null;
+        if (absCents === 0) return 0;
+        return negative ? -absCents : absCents;
+      }
+
+      function formatCentsPlain(cents) {
+        var neg = cents < 0;
+        var abs = Math.abs(cents);
+        var whole = Math.floor(abs / 100);
+        var frac = String(abs % 100);
+        if (frac.length < 2) frac = '0' + frac;
+        return (neg ? '-' : '') + whole + '.' + frac;
+      }
+
+      function formatCentsDisplay(cents, currency) {
+        var sym = CURRENCY_SYMBOLS[currency] || (currency ? currency + ' ' : '$');
+        var neg = cents < 0;
+        var abs = Math.abs(cents);
+        var whole = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        var frac = String(abs % 100);
+        if (frac.length < 2) frac = '0' + frac;
+        return (neg ? '-' : '') + sym + whole + '.' + frac;
+      }
+
+      /* -------------------------------------------------------------------
+         5. DATE PARSER & WHOLE-COLUMN ORDER DETECTION
+         ------------------------------------------------------------------- */
+      function isValidCalendarDate(y, m, d) {
+        if (!isFinite(y) || !isFinite(m) || !isFinite(d)) return false;
+        if (y < 1970 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+        var dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
+      }
+
+      function expandTwoDigitYear(yy) {
+        return yy >= 70 ? 1900 + yy : 2000 + yy;
+      }
+
+      function stripDateNoise(raw) {
+        var s = String(raw || '').replace(/\u00A0/g, ' ').trim();
+        // Strip leading weekday like "Thu, 09 Apr 2026"
+        s = s.replace(/^(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(day)?[.,]?\s+/i, '');
+        // Strip trailing weekday like "20/11/2026 TUE"
+        s = s.replace(/\s+(mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)(day)?\.?$/i, '');
+        // Strip trailing ISO or clock timestamp " 14:23:11" or "T14:23:11Z" or " 12:00 AM"
+        s = s.replace(/[T\s]+\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:\s*[AP]M)?(?:Z|[+-]\d{2}:?\d{2})?$/i, '');
+        return s.trim();
+      }
+
+      function detectDateOrder(rawValues, fallbackOrder) {
+        var mdyVotes = 0;
+        var dmyVotes = 0;
+        var sawSlashDate = false;
+
+        for (var i = 0; i < rawValues.length; i++) {
+          var s = stripDateNoise(rawValues[i]);
+          var m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+          if (!m) continue;
+          sawSlashDate = true;
+          var a = parseInt(m[1], 10);
+          var b = parseInt(m[2], 10);
+          if (a > 12 && b >= 1 && b <= 12) dmyVotes++;
+          else if (b > 12 && a >= 1 && a <= 12) mdyVotes++;
+        }
+
+        if (!sawSlashDate) {
+          return { order: fallbackOrder || 'MDY', ambiguous: false, mixed: false, sawNumeric: false };
+        }
+        if (dmyVotes > 0 && mdyVotes > 0) {
+          return {
+            order: dmyVotes >= mdyVotes ? 'DMY' : 'MDY',
+            ambiguous: false,
+            mixed: true,
+            sawNumeric: true
+          };
+        }
+        if (dmyVotes > 0) return { order: 'DMY', ambiguous: false, mixed: false, sawNumeric: true };
+        if (mdyVotes > 0) return { order: 'MDY', ambiguous: false, mixed: false, sawNumeric: true };
+        return { order: fallbackOrder || 'MDY', ambiguous: true, mixed: false, sawNumeric: true };
+      }
+
+      function parseDateToYmd(raw, order) {
+        var s = stripDateNoise(raw);
+        if (!s) return null;
+
+        var y, m, d, match;
+
+        // YYYYMMDD
+        match = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+        if (match) {
+          y = parseInt(match[1], 10);
+          m = parseInt(match[2], 10);
+          d = parseInt(match[3], 10);
+          return formatYmd(y, m, d);
+        }
+
+        // YYYY-MM-DD / YYYY/MM/DD / YYYY.MM.DD
+        match = s.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/);
+        if (match) {
+          y = parseInt(match[1], 10);
+          m = parseInt(match[2], 10);
+          d = parseInt(match[3], 10);
+          return formatYmd(y, m, d);
+        }
+
+        // DD-MMM-YYYY or DD MMM YYYY or DD-MMM-YY
+        match = s.match(/^(\d{1,2})[\s\/.\-]+([A-Za-z]+)[\s\/.\-,]+(\d{2,4})$/);
+        if (match) {
+          d = parseInt(match[1], 10);
+          m = MONTH_MAP[match[2].toLowerCase()];
+          y = parseInt(match[3], 10);
+          if (match[3].length === 2) y = expandTwoDigitYear(y);
+          return m ? formatYmd(y, m, d) : null;
+        }
+
+        // MMM DD, YYYY
+        match = s.match(/^([A-Za-z]+)[\s\/.\-]+(\d{1,2})[,\s\/.\-]+(\d{2,4})$/);
+        if (match) {
+          m = MONTH_MAP[match[1].toLowerCase()];
+          d = parseInt(match[2], 10);
+          y = parseInt(match[3], 10);
+          if (match[3].length === 2) y = expandTwoDigitYear(y);
+          return m ? formatYmd(y, m, d) : null;
+        }
+
+        // Numeric M/D/Y or D/M/Y
+        match = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+        if (match) {
+          var a = parseInt(match[1], 10);
+          var b = parseInt(match[2], 10);
+          y = parseInt(match[3], 10);
+          if (match[3].length === 2) y = expandTwoDigitYear(y);
+          if (order === 'DMY') {
+            d = a; m = b;
+          } else {
+            m = a; d = b;
+          }
+          return formatYmd(y, m, d);
+        }
+
+        return null;
+      }
+
+      function formatYmd(y, m, d) {
+        if (!isValidCalendarDate(y, m, d)) return null;
+        var mm = m < 10 ? '0' + m : String(m);
+        var dd = d < 10 ? '0' + d : String(d);
+        return String(y) + mm + dd;
+      }
+
+      function ymdToIso(ymd) {
+        if (!ymd || ymd.length !== 8) return '';
+        return ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6, 8);
+      }
+
+      function ymdToUsSlash(ymd) {
+        if (!ymd || ymd.length !== 8) return '';
+        return ymd.slice(4, 6) + '/' + ymd.slice(6, 8) + '/' + ymd.slice(0, 4);
+      }
+
+      /* -------------------------------------------------------------------
+         6. ASCII TRANSLITERATION, PAYEE CLEANER & ENTITY-SAFE SGML ESCAPE
+         ------------------------------------------------------------------- */
+      function toAsciiSafe(str) {
+        if (str == null) return '';
+        var s = String(str);
+        // Common typographic & currency replacements before NFD stripping
+        s = s
+          .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+          .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+          .replace(/[\u2010-\u2015\u2212]/g, '-')
+          .replace(/\u2026/g, '...')
+          .replace(/\u00A0/g, ' ')
+          .replace(/[\u00E6]/g, 'ae').replace(/[\u00C6]/g, 'AE')
+          .replace(/[\u0153]/g, 'oe').replace(/[\u0152]/g, 'OE')
+          .replace(/\u00DF/g, 'ss')
+          .replace(/\u00F8/g, 'o').replace(/\u00D8/g, 'O')
+          .replace(/\u0142/g, 'l').replace(/\u0141/g, 'L')
+          .replace(/\u20AC/g, 'EUR')
+          .replace(/\u00A3/g, 'GBP')
+          .replace(/\u00A5/g, 'JPY')
+          .replace(/\u20B9/g, 'INR');
+
+        if (typeof s.normalize === 'function') {
+          s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        s = s.replace(/[\r\n\t]+/g, ' ');
+        // Retain strictly printable 7-bit US-ASCII 0x20-0x7E
+        s = s.replace(/[^\x20-\x7E]/g, '');
+        s = s.replace(/\s+/g, ' ').trim();
+        return s;
+      }
+
+      function cleanPayeeName(raw) {
+        var orig = toAsciiSafe(raw);
+        if (!orig) return '';
+        var s = orig;
+
+        s = s.replace(/^(?:PURCHASE|RECURRING\s+PAYMENT)\s+AUTHORIZED\s+ON\s+\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s*\*?\s*/i, '');
+        s = s.replace(/^CARD\s+PURCHASE\s+\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s*\*?\s*/i, '');
+        s = s.replace(/^(?:DEBIT\s+CARD|CHECKCARD|CHECK\s+CARD)\s+(?:PURCHASE|DEBIT|WITHDRAWAL|RETURN|REFUND)?\s*(?:\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)?\s*\*?\s*/i, '');
+        s = s.replace(/^(?:POS|SIGNATURE|PIN)\s+(?:(?:PURCHASE|DEBIT|WITHDRAWAL|RETURN|REFUND)\s*(?:\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)?|\d{1,2}\/\d{1,2}(?:\/\d{2,4})?)\s*\*?\s*/i, '');
+        s = s.replace(/^ACH\s+(?:DEBIT|CREDIT|PAYMENT|DEPOSIT|WEB|PPD|CCD|TEL|CTX)\s*[-:*]?\s*/i, '');
+        s = s.replace(/^ELECTRONIC\s+(?:WITHDRAWAL|DEPOSIT|PAYMENT)\s*[-:*]?\s*/i, '');
+        s = s.replace(/^CARD\s*(?:#?\s*[X*]{2,})?\s*\d{4}\s*[-:*]?\s*/i, '');
+        s = s.replace(/\s+CARD\s*(?:#?\s*[X*]{2,})?\s*\d{4}\s*$/i, '');
+        s = s.replace(/^\*+\s*/, '');
+        s = s.replace(/\s*\*+$/, '');
+        s = s.replace(/\s+/g, ' ').trim();
+
+        return s || orig;
+      }
+
+      function escapeAndTruncateSgml(raw, maxLen) {
+        var ascii = toAsciiSafe(raw);
+        var out = '';
+        for (var i = 0; i < ascii.length; i++) {
+          var ch = ascii[i];
+          var token = ch;
+          if (ch === '&') token = '&amp;';
+          else if (ch === '<') token = '&lt;';
+          else if (ch === '>') token = '&gt;';
+
+          if (out.length + token.length > maxLen) {
+            break;
+          }
+          out += token;
+        }
+        return out.replace(/\s+$/, '');
+      }
+
+      function sanitizeFitid(raw) {
+        return toAsciiSafe(raw).replace(/[^A-Za-z0-9._-]/g, '').slice(0, 32);
+      }
+
+      function sanitizeCheckNum(raw) {
+        return toAsciiSafe(raw).replace(/\.0+(?=\s*$)/, '').replace(/[^A-Za-z0-9\-]/g, '').slice(0, 12);
+      }
+
+      /* -------------------------------------------------------------------
+         7. DETERMINISTIC DUAL FNV-1a HASH FOR <FITID>
+         ------------------------------------------------------------------- */
+      function fnv1a32(str, seed) {
+        var h = seed >>> 0;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return h.toString(16).padStart(8, '0').toUpperCase();
+      }
+
+      function deterministicFitid(ymd, cents, desc, memo, ordinal) {
+        var basis = ymd + '|' + cents + '|' + toAsciiSafe(desc).toLowerCase() + '|' + toAsciiSafe(memo).toLowerCase();
+        var h1 = fnv1a32(basis, 0x811c9dc5);
+        var h2 = fnv1a32(basis, 0x9e3779b1).slice(0, 4);
+        var ord = ordinal < 10 ? '0' + ordinal : String(ordinal);
+        return ymd + '-' + h1 + h2 + '-' + ord;
+      }
+
+      /* -------------------------------------------------------------------
+         8. BUILD TRANSACTIONS + RUNNING BALANCE CONTINUITY VERIFIER
+         ------------------------------------------------------------------- */
+      function buildTransactions(mergedRows, cfg) {
+        var dateValues = [];
+        if (cfg.mapDate >= 0) {
+          for (var d = 0; d < mergedRows.length; d++) {
+            dateValues.push(mergedRows[d].cells[cfg.mapDate] || '');
+          }
+        }
+        var dateInfo = detectDateOrder(dateValues, cfg.fallbackDateOrder || 'MDY');
+        var effectiveOrder = cfg.dateOrder === 'auto' ? dateInfo.order : cfg.dateOrder;
+
+        var transactions = [];
+        var skipped = [];
+        var seenFitids = Object.create(null);
+        var seenBaseHashes = Object.create(null);
+
+        var filterStartYmd = cfg.filterStart ? cfg.filterStart.replace(/-/g, '') : '';
+        var filterEndYmd = cfg.filterEnd ? cfg.filterEnd.replace(/-/g, '') : '';
+        var maxNameLen = Math.min(32, Math.max(20, parseInt(cfg.maxNameLen, 10) || 32));
+
+        for (var i = 0; i < mergedRows.length; i++) {
+          var rowObj = mergedRows[i];
+          var cells = rowObj.cells;
+
+          var rawDate = cfg.mapDate >= 0 ? (cells[cfg.mapDate] || '').trim() : '';
+          var rawDesc = cfg.mapDesc >= 0 ? (cells[cfg.mapDesc] || '').trim() : '';
+          var rawMemo = cfg.mapMemo >= 0 ? (cells[cfg.mapMemo] || '').trim() : '';
+          var rawFitid = cfg.mapFitid >= 0 ? (cells[cfg.mapFitid] || '').trim() : '';
+          var rawCheck = cfg.mapCheckNum >= 0 ? (cells[cfg.mapCheckNum] || '').trim() : '';
+          var rawBal = cfg.mapBalance >= 0 ? (cells[cfg.mapBalance] || '').trim() : '';
+
+          var ymd = parseDateToYmd(rawDate, effectiveOrder);
+          if (!ymd) {
+            skipped.push({
+              fileName: rowObj.fileName,
+              csvRowNum: rowObj.csvRowNum,
+              reason: rawDate ? ('Invalid date "' + rawDate + '"') : 'Blank date',
+              preview: rawDesc.slice(0, 40)
+            });
+            continue;
+          }
+
+          var cents = null;
+          if (cfg.amountMode === 'split') {
+            var deb = cfg.mapDebit >= 0 ? parseAmountToCents(cells[cfg.mapDebit], cfg.euDecimal) : null;
+            var cre = cfg.mapCredit >= 0 ? parseAmountToCents(cells[cfg.mapCredit], cfg.euDecimal) : null;
+            if (deb === null && cre === null) {
+              skipped.push({
+                fileName: rowObj.fileName,
+                csvRowNum: rowObj.csvRowNum,
+                reason: 'Blank Debit & Credit amounts',
+                preview: rawDesc.slice(0, 40)
+              });
+              continue;
+            }
+            var debAbs = deb !== null ? Math.abs(deb) : 0;
+            var creAbs = cre !== null ? Math.abs(cre) : 0;
+            cents = creAbs - debAbs;
+          } else if (cfg.amountMode === 'drcr') {
+            var baseAmt = cfg.mapAmount >= 0 ? parseAmountToCents(cells[cfg.mapAmount], cfg.euDecimal) : null;
+            if (baseAmt === null) {
+              skipped.push({
+                fileName: rowObj.fileName,
+                csvRowNum: rowObj.csvRowNum,
+                reason: 'Blank or invalid amount',
+                preview: rawDesc.slice(0, 40)
+              });
+              continue;
+            }
+            var ind = cfg.mapDrCr >= 0 ? String(cells[cfg.mapDrCr] || '').trim().toUpperCase() : '';
+            if (/^(DR|DB|DEBIT|ACH[_\s-]?DEBIT|WITHDRAWAL|OUT|OUTFLOW|CHARGE|W)$/.test(ind)) {
+              cents = -Math.abs(baseAmt);
+            } else if (/^(CR|CREDIT|ACH[_\s-]?CREDIT|DEPOSIT|IN|INFLOW|REFUND|D)$/.test(ind)) {
+              cents = Math.abs(baseAmt);
+            } else {
+              cents = baseAmt;
+            }
+          } else {
+            cents = cfg.mapAmount >= 0 ? parseAmountToCents(cells[cfg.mapAmount], cfg.euDecimal) : null;
+            if (cents === null) {
+              var msg = /beginning\s*balance|opening\s*balance|ending\s*balance/i.test(rawDesc)
+                ? 'Summary balance row (blank amount)'
+                : 'Blank or invalid amount';
+              skipped.push({
+                fileName: rowObj.fileName,
+                csvRowNum: rowObj.csvRowNum,
+                reason: msg,
+                preview: rawDesc.slice(0, 40)
+              });
+              continue;
+            }
+          }
+
+          if (cfg.flipSigns && cents !== 0) {
+            cents = -cents;
+          }
+
+          // Balance parsing (optional)
+          var balCents = rawBal ? parseAmountToCents(rawBal, cfg.euDecimal) : null;
+          if (cfg.flipSigns && balCents !== null && balCents !== 0) {
+            balCents = -balCents;
+          }
+
+          // Payee & Memo
+          var origFull = [rawDesc, rawMemo].filter(Boolean).join(' | ');
+          var basePayee = rawDesc || rawMemo || 'Transaction';
+          var cleanedPayee = cfg.cleanPayee ? cleanPayeeName(basePayee) : toAsciiSafe(basePayee);
+          var sgmlName = escapeAndTruncateSgml(cleanedPayee, maxNameLen);
+          var sgmlMemo = escapeAndTruncateSgml(origFull || basePayee, 255);
+          var displayName = toAsciiSafe(cleanedPayee).slice(0, maxNameLen);
+
+          // Check # and TRNTYPE
+          var checkNum = sanitizeCheckNum(rawCheck);
+          var trnType = (checkNum && cents < 0) ? 'CHECK' : (cents >= 0 ? 'CREDIT' : 'DEBIT');
+
+          // Deterministic FITID (Bank ID when mapped, else pure-JS hash + ordinal)
+          var fitid = '';
+          var fitidSource = 'Hash';
+          var flags = [];
+
+          var bankFitid = sanitizeFitid(rawFitid);
+          if (bankFitid) {
+            fitidSource = 'Bank';
+            if (!seenFitids[bankFitid]) {
+              fitid = bankFitid;
+            } else {
+              var dupN = 2;
+              while (seenFitids[(bankFitid.slice(0, 28) + '-' + dupN)]) dupN++;
+              fitid = bankFitid.slice(0, 28) + '-' + dupN;
+              flags.push('Dup Bank ID');
+            }
+          } else {
+            var baseKey = ymd + '|' + cents + '|' + toAsciiSafe(basePayee).toLowerCase() + '|' + toAsciiSafe(rawMemo).toLowerCase();
+            var ord = (seenBaseHashes[baseKey] || 0) + 1;
+            seenBaseHashes[baseKey] = ord;
+            fitid = deterministicFitid(ymd, cents, basePayee, rawMemo, ord);
+            if (seenFitids[fitid]) {
+              var extra = ord + 1;
+              while (seenFitids[deterministicFitid(ymd, cents, basePayee, rawMemo, extra)]) extra++;
+              fitid = deterministicFitid(ymd, cents, basePayee, rawMemo, extra);
+            }
+            if (ord > 1) {
+              flags.push('Same-day #' + ord);
+            }
+          }
+          seenFitids[fitid] = true;
+
+          // Date range filter flag
+          var outOfRange = false;
+          if (filterStartYmd && ymd < filterStartYmd) outOfRange = true;
+          if (filterEndYmd && ymd > filterEndYmd) outOfRange = true;
+          if (outOfRange) flags.push('Out of range');
+
+          transactions.push({
+            uid: (rowObj.fileId !== undefined && rowObj.fileId !== null ? String(rowObj.fileId) : String(rowObj.fileName || 'f')) + ':' + rowObj.csvRowNum,
+            sourceIndex: i,
+            fileName: rowObj.fileName,
+            csvRowNum: rowObj.csvRowNum,
+            ymd: ymd,
+            rawDate: rawDate,
+            cents: cents,
+            balCents: balCents,
+            rawDesc: basePayee,
+            rawMemo: origFull,
+            cleanedPayee: cleanedPayee,
+            displayName: displayName,
+            sgmlName: sgmlName,
+            sgmlMemo: sgmlMemo,
+            trnType: trnType,
+            checkNum: checkNum,
+            fitid: fitid,
+            fitidSource: fitidSource,
+            flags: flags,
+            outOfRange: outOfRange,
+            included: !outOfRange,
+            balanceBreak: null
+          });
+        }
+
+        // Running balance continuity verifier
+        var balanceAudit = verifyRunningBalance(transactions);
+
+        return {
+          transactions: transactions,
+          skipped: skipped,
+          dateInfo: dateInfo,
+          effectiveDateOrder: effectiveOrder,
+          balanceAudit: balanceAudit
+        };
+      }
+
+      function verifyRunningBalance(transactions) {
+        var withBal = transactions.filter(function (t) { return t.balCents !== null; });
+        if (withBal.length < 2) {
+          return { available: false, breaks: [], direction: null, checked: 0, startBal: null, endBal: null };
+        }
+
+        function checkOrder(list) {
+          var breaks = [];
+          for (var i = 1; i < list.length; i++) {
+            var prev = list[i - 1];
+            var cur = list[i];
+            var expected = prev.balCents + cur.cents;
+            if (expected !== cur.balCents) {
+              breaks.push({
+                tx: cur,
+                expected: expected,
+                actual: cur.balCents,
+                delta: cur.balCents - expected
+              });
+            }
+          }
+          return breaks;
+        }
+
+        var forward = withBal.slice();
+        var reverse = withBal.slice().reverse();
+        var fwdBreaks = checkOrder(forward);
+        var revBreaks = checkOrder(reverse);
+
+        // Pick chronological direction: prefer dates first, break ties by fewer math errors
+        var firstYmd = forward[0].ymd;
+        var lastYmd = forward[forward.length - 1].ymd;
+        var chosenDir = 'asc';
+        var chosenList = forward;
+        var chosenBreaks = fwdBreaks;
+
+        if (firstYmd > lastYmd) {
+          chosenDir = 'desc';
+          chosenList = reverse;
+          chosenBreaks = revBreaks;
+        } else if (firstYmd === lastYmd && revBreaks.length < fwdBreaks.length) {
+          chosenDir = 'desc';
+          chosenList = reverse;
+          chosenBreaks = revBreaks;
+        } else if (fwdBreaks.length > 0 && revBreaks.length === 0) {
+          chosenDir = 'desc';
+          chosenList = reverse;
+          chosenBreaks = revBreaks;
+        }
+
+        for (var b = 0; b < chosenBreaks.length; b++) {
+          var br = chosenBreaks[b];
+          br.tx.balanceBreak = br;
+          if (br.tx.flags.indexOf('Balance mismatch') === -1) {
+            br.tx.flags.push('Balance mismatch');
+          }
+        }
+
+        var firstTx = chosenList[0];
+        var impliedOpening = firstTx.balCents - firstTx.cents;
+        var endingBal = chosenList[chosenList.length - 1].balCents;
+
+        return {
+          available: true,
+          direction: chosenDir,
+          checked: chosenList.length - 1,
+          breaks: chosenBreaks,
+          startBal: impliedOpening,
+          endBal: endingBal
+        };
+      }
+
+      /* -------------------------------------------------------------------
+         9. OFX 1.0.2 SGML GENERATOR (.QBO / .OFX) & CLEAN 3-COL CSV
+         ------------------------------------------------------------------- */
+      function buildQboString(transactions, settings, balanceAudit) {
+        var included = transactions.filter(function (t) { return t.included; });
+        var sorted = included.slice().sort(function (a, b) {
+          if (a.ymd !== b.ymd) return a.ymd < b.ymd ? -1 : 1;
+          return a.sourceIndex - b.sourceIndex;
+        });
+
+        var dtStart = sorted.length > 0 ? sorted[0].ymd + '000000' : '20260101000000';
+        var dtEnd = sorted.length > 0 ? sorted[sorted.length - 1].ymd + '000000' : '20260101000000';
+        var dtServer = dtEnd;
+
+        var bid = String(settings.intuBid || '').replace(/[^0-9]/g, '') || '0';
+        var acctId = escapeAndTruncateSgml(settings.acctId || '1234', 22) || '1234';
+        var bankId = toAsciiSafe(settings.bankId || '000000000').replace(/[^0-9]/g, '').slice(0, 9) || '000000000';
+        var currency = toAsciiSafe(settings.currency || 'USD').toUpperCase().slice(0, 3) || 'USD';
+        var isCC = settings.acctType === 'CREDITCARD';
+
+        // Closing ledger balance
+        var ledgerBalCents = 0;
+        var closingParsed = parseAmountToCents(settings.closingBal, settings.euDecimal);
+        var openingParsed = parseAmountToCents(settings.openingBal, settings.euDecimal);
+        var netCents = 0;
+        for (var s = 0; s < sorted.length; s++) netCents += sorted[s].cents;
+
+        var isSubsetExport = included.length !== transactions.length;
+        if (closingParsed !== null) {
+          ledgerBalCents = closingParsed;
+        } else if (openingParsed !== null) {
+          ledgerBalCents = openingParsed + netCents;
+        } else if (!isSubsetExport && balanceAudit && balanceAudit.available && balanceAudit.endBal !== null) {
+          ledgerBalCents = balanceAudit.endBal;
+        } else {
+          var lastIncludedBal = null;
+          var balDirDesc = Boolean(balanceAudit && balanceAudit.direction === 'desc');
+          var latestBalTx = null;
+          for (var lb = 0; lb < sorted.length; lb++) {
+            var cand = sorted[lb];
+            if (cand.balCents === null || cand.balCents === undefined) continue;
+            if (!latestBalTx || cand.ymd > latestBalTx.ymd) {
+              latestBalTx = cand;
+            } else if (cand.ymd === latestBalTx.ymd) {
+              if (balDirDesc ? cand.sourceIndex < latestBalTx.sourceIndex : cand.sourceIndex > latestBalTx.sourceIndex) {
+                latestBalTx = cand;
+              }
+            }
+          }
+          if (latestBalTx !== null) lastIncludedBal = latestBalTx.balCents;
+          ledgerBalCents = lastIncludedBal !== null ? lastIncludedBal : netCents;
+        }
+
+        var lines = [];
+        lines.push('<OFX>');
+        lines.push('  <SIGNONMSGSRSV1>');
+        lines.push('    <SONRS>');
+        lines.push('      <STATUS>');
+        lines.push('        <CODE>0');
+        lines.push('        <SEVERITY>INFO');
+        lines.push('      </STATUS>');
+        lines.push('      <DTSERVER>' + dtServer);
+        lines.push('      <LANGUAGE>ENG');
+        lines.push('      <INTU.BID>' + bid);
+        lines.push('    </SONRS>');
+        lines.push('  </SIGNONMSGSRSV1>');
+
+        if (isCC) {
+          lines.push('  <CREDITCARDMSGSRSV1>');
+          lines.push('    <CCSTMTTRNRS>');
+          lines.push('      <TRNUID>1');
+          lines.push('      <STATUS>');
+          lines.push('        <CODE>0');
+          lines.push('        <SEVERITY>INFO');
+          lines.push('      </STATUS>');
+          lines.push('      <CCSTMTRS>');
+          lines.push('        <CURDEF>' + currency);
+          lines.push('        <CCACCTFROM>');
+          lines.push('          <ACCTID>' + acctId);
+          lines.push('        </CCACCTFROM>');
+        } else {
+          lines.push('  <BANKMSGSRSV1>');
+          lines.push('    <STMTTRNRS>');
+          lines.push('      <TRNUID>1');
+          lines.push('      <STATUS>');
+          lines.push('        <CODE>0');
+          lines.push('        <SEVERITY>INFO');
+          lines.push('      </STATUS>');
+          lines.push('      <STMTRS>');
+          lines.push('        <CURDEF>' + currency);
+          lines.push('        <BANKACCTFROM>');
+          lines.push('          <BANKID>' + bankId);
+          lines.push('          <ACCTID>' + acctId);
+          lines.push('          <ACCTTYPE>' + (settings.acctType === 'SAVINGS' ? 'SAVINGS' : 'CHECKING'));
+          lines.push('        </BANKACCTFROM>');
+        }
+
+        lines.push('        <BANKTRANLIST>');
+        lines.push('          <DTSTART>' + dtStart);
+        lines.push('          <DTEND>' + dtEnd);
+
+        for (var i = 0; i < sorted.length; i++) {
+          var tx = sorted[i];
+          lines.push('          <STMTTRN>');
+          lines.push('            <TRNTYPE>' + tx.trnType);
+          lines.push('            <DTPOSTED>' + tx.ymd + '000000');
+          lines.push('            <TRNAMT>' + formatCentsPlain(tx.cents));
+          lines.push('            <FITID>' + tx.fitid);
+          if (tx.checkNum) {
+            lines.push('            <CHECKNUM>' + tx.checkNum);
+          }
+          lines.push('            <NAME>' + tx.sgmlName);
+          if (tx.sgmlMemo) {
+            lines.push('            <MEMO>' + tx.sgmlMemo);
+          }
+          lines.push('          </STMTTRN>');
+        }
+
+        lines.push('        </BANKTRANLIST>');
+        lines.push('        <LEDGERBAL>');
+        lines.push('          <BALAMT>' + formatCentsPlain(ledgerBalCents));
+        lines.push('          <DTASOF>' + dtEnd);
+        lines.push('        </LEDGERBAL>');
+
+        if (isCC) {
+          lines.push('      </CCSTMTRS>');
+          lines.push('    </CCSTMTTRNRS>');
+          lines.push('  </CREDITCARDMSGSRSV1>');
+        } else {
+          lines.push('      </STMTRS>');
+          lines.push('    </STMTTRNRS>');
+          lines.push('  </BANKMSGSRSV1>');
+        }
+
+        lines.push('</OFX>');
+
+        return OFX_HEADER_LINES.join('\r\n') + '\r\n\r\n' + lines.join('\r\n') + '\r\n';
+      }
+
+      function csvEscapeField(val) {
+        var s = String(val == null ? '' : val);
+        if (/[",\r\n]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function buildCleanQboCsv(transactions) {
+        var included = transactions.filter(function (t) { return t.included; });
+        var sorted = included.slice().sort(function (a, b) {
+          if (a.ymd !== b.ymd) return a.ymd < b.ymd ? -1 : 1;
+          return a.sourceIndex - b.sourceIndex;
+        });
+        var rows = ['Date,Description,Amount'];
+        for (var i = 0; i < sorted.length; i++) {
+          var tx = sorted[i];
+          var desc = toAsciiSafe(tx.cleanedPayee || tx.rawDesc || 'Transaction');
+          rows.push([
+            ymdToUsSlash(tx.ymd),
+            csvEscapeField(desc),
+            formatCentsPlain(tx.cents)
+          ].join(','));
+        }
+        return rows.join('\r\n') + '\r\n';
+      }
+
+      /* -------------------------------------------------------------------
+         10. BUILT-IN 7-POINT .QBO PRE-FLIGHT VALIDATOR (DIRECT ON STRING)
+         ------------------------------------------------------------------- */
+      function lintQbo(qboStr, settings, balanceAudit) {
+        var checks = [];
+
+        // 1. Exact 9-line OFXHEADER:100 SGML preamble + \r\n\r\n before <OFX>
+        var expectedPreamble = OFX_HEADER_LINES.join('\r\n') + '\r\n\r\n<OFX>';
+        var hasExactHeader = qboStr.indexOf(expectedPreamble) === 0;
+        checks.push({
+          id: 'header',
+          title: 'Exact 9-line OFXHEADER:100 SGML preamble + CRLF separator',
+          status: hasExactHeader ? 'pass' : 'err',
+          detail: hasExactHeader
+            ? 'Verified all 9 header lines ending with \\r\\n\\r\\n immediately before <OFX>.'
+            : 'Preamble does not match exact OFX 1.0.2 SGML specification.'
+        });
+
+        // 2. Pure 7-bit US-ASCII (0x20-0x7E, \r, \n)
+        var nonAsciiBad = [];
+        for (var i = 0; i < qboStr.length; i++) {
+          var code = qboStr.charCodeAt(i);
+          if (code !== 10 && code !== 13 && (code < 0x20 || code > 0x7E)) {
+            nonAsciiBad.push('0x' + code.toString(16).toUpperCase());
+            if (nonAsciiBad.length >= 5) break;
+          }
+        }
+        checks.push({
+          id: 'ascii',
+          title: 'Pure 7-bit US-ASCII (0x20–0x7E, CR, LF)',
+          status: nonAsciiBad.length === 0 ? 'pass' : 'err',
+          detail: nonAsciiBad.length === 0
+            ? 'Scanned ' + qboStr.length.toLocaleString() + ' bytes — zero non-ASCII or control characters.'
+            : 'Found invalid byte(s): ' + nonAsciiBad.join(', ')
+        });
+
+        // 3. Zero unescaped &, <, > or sliced partial entities (Error OL-222 safe)
+        var lines = qboStr.split(/\r\n/);
+        var entityIssues = 0;
+        var entitySample = '';
+        var leafTagRe = /^\s*<([A-Z0-9.]+)>(.+)$/;
+        for (var l = 0; l < lines.length; l++) {
+          var m = lines[l].match(leafTagRe);
+          if (!m) continue;
+          var val = m[2];
+          if (/[<>]/.test(val)) {
+            entityIssues++;
+            if (!entitySample) entitySample = m[1] + ': ' + val;
+            continue;
+          }
+          // Every & must start a complete &amp;, &lt;, or &gt;
+          var badAmp = val.replace(/&(amp|lt|gt);/g, '');
+          if (badAmp.indexOf('&') !== -1) {
+            entityIssues++;
+            if (!entitySample) entitySample = m[1] + ': ' + val;
+          }
+        }
+        checks.push({
+          id: 'entities',
+          title: 'Zero unescaped &, <, > or sliced partial entities (Error OL-222)',
+          status: entityIssues === 0 ? 'pass' : 'err',
+          detail: entityIssues === 0
+            ? 'All SGML text values properly escaped with zero broken entities.'
+            : entityIssues + ' malformed entity value(s) detected (e.g. ' + entitySample + ').'
+        });
+
+        // 4. Field lengths: <NAME> <= 32, <MEMO> <= 255
+        var overName = 0;
+        var overMemo = 0;
+        var maxNameSeen = 0;
+        var maxMemoSeen = 0;
+        for (var l2 = 0; l2 < lines.length; l2++) {
+          var mn = lines[l2].match(/^\s*<NAME>(.*)$/);
+          if (mn) {
+            if (mn[1].length > maxNameSeen) maxNameSeen = mn[1].length;
+            if (mn[1].length > 32) overName++;
+          }
+          var mm = lines[l2].match(/^\s*<MEMO>(.*)$/);
+          if (mm) {
+            if (mm[1].length > maxMemoSeen) maxMemoSeen = mm[1].length;
+            if (mm[1].length > 255) overMemo++;
+          }
+        }
+        checks.push({
+          id: 'lengths',
+          title: 'Strict QuickBooks field lengths (<NAME> ≤ 32, <MEMO> ≤ 255)',
+          status: (overName === 0 && overMemo === 0) ? 'pass' : 'err',
+          detail: (overName === 0 && overMemo === 0)
+            ? 'Longest <NAME>: ' + maxNameSeen + '/32 chars · Longest <MEMO>: ' + maxMemoSeen + '/255 chars.'
+            : overName + ' <NAME> over 32 chars, ' + overMemo + ' <MEMO> over 255 chars.'
+        });
+
+        // 5. Valid non-zero numeric <INTU.BID> (Error OL-221-A safe)
+        var bidMatch = qboStr.match(/<INTU\.BID>([^\r\n]*)/);
+        var bidVal = bidMatch ? bidMatch[1].trim() : '';
+        var bidValid = /^\d+$/.test(bidVal) && parseInt(bidVal, 10) > 0;
+        checks.push({
+          id: 'bid',
+          title: 'Valid non-zero numeric <INTU.BID> (Error OL-221-A)',
+          status: bidValid ? 'pass' : 'err',
+          detail: bidValid
+            ? 'INTU.BID is ' + bidVal + (bidVal === '3000' ? ' (universally accepted Wells Fargo ID).' : ' (custom numeric BID).')
+            : 'Invalid or zero INTU.BID ("' + bidVal + '"). Use 3000 for universal compatibility.'
+        });
+
+        // 6. Zero duplicate <FITID> IDs (Error OL-232 safe)
+        var fitidRe = /<FITID>([^\r\n]*)/g;
+        var fm;
+        var fitidSet = Object.create(null);
+        var fitidCount = 0;
+        var fitidDups = 0;
+        while ((fm = fitidRe.exec(qboStr)) !== null) {
+          var id = fm[1].trim();
+          fitidCount++;
+          if (!id || fitidSet[id]) fitidDups++;
+          fitidSet[id] = true;
+        }
+        checks.push({
+          id: 'fitid',
+          title: 'Zero duplicate or blank <FITID> IDs (Error OL-232)',
+          status: (fitidDups === 0 && fitidCount > 0) ? 'pass' : (fitidCount === 0 ? 'warn' : 'err'),
+          detail: fitidCount === 0
+            ? 'No transactions included in export yet.'
+            : fitidDups === 0
+              ? 'All ' + fitidCount.toLocaleString() + ' <FITID> transaction IDs are unique.'
+              : fitidDups + ' duplicate or empty <FITID> value(s) found.'
+        });
+
+        // 7. Correct envelope + valid YYYYMMDD000000 timestamps + running balance status
+        var isCC = settings.acctType === 'CREDITCARD';
+        var envelopeOk = isCC
+          ? (qboStr.indexOf('<CREDITCARDMSGSRSV1>') !== -1 && qboStr.indexOf('<CCACCTFROM>') !== -1 && qboStr.indexOf('<BANKMSGSRSV1>') === -1)
+          : (qboStr.indexOf('<BANKMSGSRSV1>') !== -1 && qboStr.indexOf('<BANKACCTFROM>') !== -1 && qboStr.indexOf('<CREDITCARDMSGSRSV1>') === -1);
+
+        var dateTagRe = /<(DTSTART|DTEND|DTASOF|DTPOSTED|DTSERVER)>([^\r\n]*)/g;
+        var dm;
+        var badDates = 0;
+        var dateTagCount = 0;
+        while ((dm = dateTagRe.exec(qboStr)) !== null) {
+          dateTagCount++;
+          var dv = dm[2].trim();
+          if (!/^\d{8}000000$/.test(dv)) {
+            badDates++;
+          } else {
+            var yy = parseInt(dv.slice(0, 4), 10);
+            var mo = parseInt(dv.slice(4, 6), 10);
+            var dy = parseInt(dv.slice(6, 8), 10);
+            if (!isValidCalendarDate(yy, mo, dy)) badDates++;
+          }
+        }
+
+        var balNote = '';
+        var balWarn = false;
+        if (balanceAudit && balanceAudit.available) {
+          if (balanceAudit.breaks.length === 0) {
+            balNote = ' · Running balance continuous (' + balanceAudit.checked + ' transitions checked).';
+          } else {
+            balNote = ' · ' + balanceAudit.breaks.length + ' running balance break(s) detected.';
+            balWarn = true;
+          }
+        }
+
+        checks.push({
+          id: 'envelope',
+          title: 'Account envelope, YYYYMMDD000000 timestamps & balance continuity',
+          status: (!envelopeOk || badDates > 0) ? 'err' : (balWarn ? 'warn' : 'pass'),
+          detail: (!envelopeOk
+            ? 'Envelope tags do not match selected account type.'
+            : badDates > 0
+              ? badDates + ' invalid date timestamp(s) detected.'
+              : (isCC ? 'CREDITCARDMSGSRSV1' : 'BANKMSGSRSV1') + ' verified · ' + dateTagCount + ' valid timestamps' + balNote)
+        });
+
+        var hasError = checks.some(function (c) { return c.status === 'err'; });
+        var hasWarn = checks.some(function (c) { return c.status === 'warn'; });
+
+        return { checks: checks, hasError: hasError, hasWarn: hasWarn };
+      }
+
+      /* -------------------------------------------------------------------
+         EXPORT PURE ENGINE HOOK FOR AUTOMATED UNIT TESTING IN NODE
+         ------------------------------------------------------------------- */
+      if (typeof globalThis !== 'undefined' && globalThis.__QBO_ENGINE_TEST__) {
+        globalThis.__QBO_ENGINE__ = {
+          OFX_HEADER_LINES: OFX_HEADER_LINES,
+          SAMPLE_PRESETS: SAMPLE_PRESETS,
+          stripBom: stripBom,
+          detectDelimiter: detectDelimiter,
+          parseCsv: parseCsv,
+          detectHeaderRow: detectHeaderRow,
+          autoGuessMapping: autoGuessMapping,
+          mergeFiles: mergeFiles,
+          parseAmountToCents: parseAmountToCents,
+          formatCentsPlain: formatCentsPlain,
+          formatCentsDisplay: formatCentsDisplay,
+          detectDateOrder: detectDateOrder,
+          parseDateToYmd: parseDateToYmd,
+          toAsciiSafe: toAsciiSafe,
+          cleanPayeeName: cleanPayeeName,
+          escapeAndTruncateSgml: escapeAndTruncateSgml,
+          deterministicFitid: deterministicFitid,
+          buildTransactions: buildTransactions,
+          buildQboString: buildQboString,
+          buildCleanQboCsv: buildCleanQboCsv,
+          lintQbo: lintQbo
+        };
+        return;
+      }
+      /* @ENGINE_END */
+
+      /* ===================================================================
+         UI STATE & DOM BINDINGS
+         =================================================================== */
+      var PROFILE_STORAGE_KEY = 'mohit_csv_qbo_profile_v1';
+      var PAGE_SIZE = 50;
+
+      var state = {
+        step: 1,
+        files: [], // [{ id, name, rawText, delimiter, rows, headerRowIdx }]
+        headerOverrides: {},
+        autoDedupe: true,
+        delimiterOverride: 'auto',
+        bankPreset: 'universal',
+        merged: { headers: [], rows: [], dedupedCount: 0, fileMeta: [] },
+        mapping: {
+          date: -1,
+          desc: -1,
+          memo: -1,
+          amount: -1,
+          debit: -1,
+          credit: -1,
+          drcr: -1,
+          fitid: -1,
+          checkNum: -1,
+          balance: -1,
+          amountMode: 'single'
+        },
+        settings: {
+          dateOrder: 'auto',
+          flipSigns: false,
+          cleanPayee: true,
+          euDecimal: false,
+          maxNameLen: 32,
+          acctType: 'CHECKING',
+          acctId: '1234',
+          bankId: '000000000',
+          intuBid: '3000',
+          currency: 'USD',
+          filterStart: '',
+          filterEnd: '',
+          openingBal: '',
+          closingBal: ''
+        },
+        built: {
+          transactions: [],
+          skipped: [],
+          dateInfo: { order: 'MDY', ambiguous: false, mixed: false, sawNumeric: false },
+          effectiveDateOrder: 'MDY',
+          balanceAudit: { available: false, breaks: [], direction: null, checked: 0, startBal: null, endBal: null }
+        },
+        exclusions: Object.create(null), // manual overrides by uid -> boolean included
+        searchQuery: '',
+        flaggedOnly: false,
+        page: 1,
+        lastQbo: '',
+        lastLint: null,
+        nextFileSeq: 1
+      };
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* -------------------------------------------------------------------
+         THEME TOGGLE (PERSISTED IN localStorage UNDER 'theme')
+         ------------------------------------------------------------------- */
+      function renderThemeButton() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var label = $('themeLabel');
+        var icon = $('themeIcon');
+        var btn = $('themeToggle');
+        if (isDark) {
+          label.textContent = 'Light';
+          btn.setAttribute('aria-label', 'Switch to Light theme');
+          icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>';
+        } else {
+          label.textContent = 'Dark';
+          btn.setAttribute('aria-label', 'Switch to Dark theme');
+          icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+        }
+      }
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute('data-theme');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+        renderThemeButton();
+      }
+
+      /* -------------------------------------------------------------------
+         STEP NAVIGATION
+         ------------------------------------------------------------------- */
+      function goToStep(stepNum) {
+        state.step = stepNum;
+        for (var i = 1; i <= 3; i++) {
+          var tab = $('tabStep' + i);
+          var panel = $('panelStep' + i);
+          var active = (i === stepNum);
+          tab.classList.toggle('is-active', active);
+          tab.classList.toggle('is-done', i < stepNum && state.files.length > 0);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          panel.classList.toggle('is-active', active);
+        }
+        if (stepNum === 2) renderStep2();
+        if (stepNum === 3) renderStep3();
+      }
+
+      /* -------------------------------------------------------------------
+         FILE INGESTION & MERGE
+         ------------------------------------------------------------------- */
+      function addRawFile(name, rawText) {
+        var parsed = parseCsv(rawText, state.delimiterOverride);
+        if (!parsed.rows.length) {
+          showStep1Notice('warn', 'Skipped "' + name + '" because it contained no readable rows.');
+          return false;
+        }
+        var headerRowIdx = detectHeaderRow(parsed.rows);
+        var id = 'f' + (state.nextFileSeq++);
+        state.files.push({
+          id: id,
+          name: name,
+          rawText: rawText,
+          delimiter: parsed.delimiter,
+          rows: parsed.rows,
+          headerRowIdx: headerRowIdx
+        });
+        return true;
+      }
+
+      function showStep1Notice(kind, message) {
+        var el = $('step1Notice');
+        if (!message) {
+          el.innerHTML = '';
+          return;
+        }
+        var cls = kind === 'err' ? 'callout-err' : (kind === 'pass' ? 'callout-pass' : 'callout-warn');
+        el.innerHTML = '<div class="callout ' + cls + '">' + escapeHtml(message) + '</div>';
+      }
+
+      function reparseAllFiles() {
+        for (var i = 0; i < state.files.length; i++) {
+          var f = state.files[i];
+          var parsed = parseCsv(f.rawText, state.delimiterOverride);
+          f.delimiter = parsed.delimiter;
+          f.rows = parsed.rows;
+          if (typeof state.headerOverrides[f.id] !== 'number') {
+            f.headerRowIdx = detectHeaderRow(f.rows);
+          }
+        }
+      }
+
+      function recomputeMerge(guessColumns) {
+        state.merged = mergeFiles(state.files, state.headerOverrides, state.autoDedupe);
+        if (guessColumns && state.merged.headers.length > 0) {
+          state.mapping = autoGuessMapping(state.merged.headers, state.merged.rows);
+        } else if (state.merged.headers.length > 0) {
+          // Clamp any out-of-range mapped indexes
+          var max = state.merged.headers.length - 1;
+          ['date', 'desc', 'memo', 'amount', 'debit', 'credit', 'drcr', 'fitid', 'checkNum', 'balance'].forEach(function (k) {
+            if (state.mapping[k] > max) state.mapping[k] = -1;
+          });
+        }
+        state.page = 1;
+        renderFileList();
+        recomputeTransactions();
+      }
+
+      function renderFileList() {
+        var section = $('mergedFilesSection');
+        if (state.files.length === 0) {
+          section.hidden = true;
+          $('fileList').innerHTML = '';
+          $('dedupeSummary').textContent = '';
+          return;
+        }
+        section.hidden = false;
+        var html = '';
+        for (var i = 0; i < state.merged.fileMeta.length; i++) {
+          var fm = state.merged.fileMeta[i];
+          var metaText = fm.kept.toLocaleString() + ' rows' + (fm.deduped > 0 ? ' (' + fm.deduped + ' dup removed)' : '');
+          html += '<span class="file-pill">'
+            + '<span class="file-pill-name" title="' + escapeHtml(fm.name) + '">' + escapeHtml(fm.name) + '</span>'
+            + '<span class="file-pill-count">— ' + escapeHtml(metaText) + '</span>'
+            + '<button type="button" class="file-remove" data-remove-file="' + escapeHtml(fm.id) + '" aria-label="Remove ' + escapeHtml(fm.name) + '">×</button>'
+            + '</span>';
+        }
+        $('fileList').innerHTML = html;
+
+        var dSum = $('dedupeSummary');
+        if (state.files.length > 1 && state.autoDedupe) {
+          dSum.textContent = state.merged.dedupedCount > 0
+            ? '(' + state.merged.dedupedCount + ' overlapping row(s) removed)'
+            : '(0 overlaps found across ' + state.files.length + ' files)';
+        } else {
+          dSum.textContent = '';
+        }
+      }
+
+      function handleFileListUpload(fileListObj) {
+        if (!fileListObj || fileListObj.length === 0) return;
+        var filesArr = Array.prototype.slice.call(fileListObj);
+        var loaded = 0;
+        var pending = filesArr.length;
+
+        filesArr.forEach(function (file) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var buf = ev.target.result;
+            var text = '';
+            if (typeof TextDecoder === 'function' && buf instanceof ArrayBuffer) {
+              text = new TextDecoder('utf-8').decode(buf);
+              if (text.indexOf('\uFFFD') !== -1) {
+                try { text = new TextDecoder('windows-1252').decode(buf); } catch (_) {}
+              }
+            } else {
+              text = String(buf || '');
+            }
+            var ok = addRawFile(file.name, text);
+            if (ok) loaded++;
+            pending--;
+            if (pending === 0 && loaded > 0) {
+              showStep1Notice('pass', 'Loaded ' + loaded + ' file(s) locally (' + state.files.length + ' total ready).');
+              recomputeMerge(state.files.length === loaded);
+              goToStep(2);
+            }
+          };
+          reader.onerror = function () {
+            pending--;
+            showStep1Notice('err', 'Could not read "' + file.name + '".');
+          };
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      function loadSamplePreset(presetKey) {
+        var preset = SAMPLE_PRESETS[presetKey];
+        if (!preset) return;
+        state.files = [];
+        state.headerOverrides = {};
+        state.exclusions = Object.create(null);
+        state.delimiterOverride = 'auto';
+        $('delimiterSelect').value = 'auto';
+        state.searchQuery = '';
+        $('txSearchInput').value = '';
+        state.flaggedOnly = false;
+        $('showFlaggedOnly').checked = false;
+
+        addRawFile(preset.name, preset.content);
+        applyBankPreset(preset.bankPreset, true);
+        state.settings.acctType = preset.acctType;
+        state.settings.flipSigns = preset.flipSigns;
+        state.settings.dateOrder = preset.dateOrder;
+        state.settings.openingBal = '';
+        state.settings.closingBal = '';
+        state.settings.filterStart = '';
+        state.settings.filterEnd = '';
+
+        recomputeMerge(true);
+        state.mapping.amountMode = preset.amountMode;
+        syncFormControlsFromState();
+        recomputeTransactions();
+        showStep1Notice('pass', 'Loaded sample preset: ' + preset.name);
+        goToStep(2);
+      }
+
+      function applyBankPreset(bankKey, silent) {
+        var bp = BANK_PRESETS[bankKey];
+        if (!bp) return;
+        state.bankPreset = bankKey;
+        state.settings.intuBid = bp.bid;
+        if (!silent) {
+          state.settings.acctType = bp.acctType;
+          state.settings.flipSigns = bp.flipSigns;
+          if (bp.dateOrder) state.settings.dateOrder = bp.dateOrder;
+        }
+        var chips = $('bankPresetChips').querySelectorAll('.chip-btn');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].classList.toggle('is-active', chips[i].getAttribute('data-bank') === bankKey);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         RECOMPUTE TRANSACTIONS & SYNC
+         ------------------------------------------------------------------- */
+      function recomputeTransactions() {
+        if (state.files.length === 0) {
+          state.built = {
+            transactions: [],
+            skipped: [],
+            dateInfo: { order: 'MDY', ambiguous: false, mixed: false, sawNumeric: false },
+            effectiveDateOrder: 'MDY',
+            balanceAudit: { available: false, breaks: [], direction: null, checked: 0, startBal: null, endBal: null }
+          };
+          state.lastQbo = '';
+          state.lastLint = null;
+          return;
+        }
+
+        var bankBp = BANK_PRESETS[state.bankPreset] || BANK_PRESETS.universal;
+        var cfg = {
+          mapDate: state.mapping.date,
+          mapDesc: state.mapping.desc,
+          mapMemo: state.mapping.memo,
+          mapAmount: state.mapping.amount,
+          mapDebit: state.mapping.debit,
+          mapCredit: state.mapping.credit,
+          mapDrCr: state.mapping.drcr,
+          mapFitid: state.mapping.fitid,
+          mapCheckNum: state.mapping.checkNum,
+          mapBalance: state.mapping.balance,
+          amountMode: state.mapping.amountMode,
+          dateOrder: state.settings.dateOrder,
+          fallbackDateOrder: bankBp.dateOrder === 'auto' ? 'MDY' : bankBp.dateOrder,
+          flipSigns: state.settings.flipSigns,
+          cleanPayee: state.settings.cleanPayee,
+          euDecimal: state.settings.euDecimal,
+          maxNameLen: state.settings.maxNameLen,
+          filterStart: state.settings.filterStart,
+          filterEnd: state.settings.filterEnd
+        };
+
+        var result = buildTransactions(state.merged.rows, cfg);
+        // Re-apply manual user inclusion/exclusion overrides
+        for (var i = 0; i < result.transactions.length; i++) {
+          var t = result.transactions[i];
+          if (t.uid in state.exclusions) {
+            t.included = state.exclusions[t.uid];
+          }
+        }
+        state.built = result;
+        state.lastQbo = buildQboString(result.transactions, state.settings, result.balanceAudit);
+        state.lastLint = lintQbo(state.lastQbo, state.settings, result.balanceAudit);
+
+        if (state.step === 2) renderStep2Dynamic();
+        if (state.step === 3) renderStep3();
+      }
+
+      /* -------------------------------------------------------------------
+         SYNC CONTROLS <-> STATE
+         ------------------------------------------------------------------- */
+      function populateSelectOptions(selectEl, headers, selectedIdx, includeNone) {
+        var html = includeNone ? '<option value="-1">— Not mapped —</option>' : '';
+        for (var i = 0; i < headers.length; i++) {
+          var sel = i === selectedIdx ? ' selected' : '';
+          html += '<option value="' + i + '"' + sel + '>' + escapeHtml(headers[i]) + '</option>';
+        }
+        selectEl.innerHTML = html;
+        if (selectedIdx >= -1) selectEl.value = String(selectedIdx);
+      }
+
+      function populateHeaderRowSelect() {
+        var sel = $('headerRowSelect');
+        if (state.files.length === 0) {
+          sel.innerHTML = '';
+          return;
+        }
+        var first = state.files[0];
+        var current = typeof state.headerOverrides[first.id] === 'number'
+          ? state.headerOverrides[first.id]
+          : first.headerRowIdx;
+        var maxScan = Math.min(first.rows.length, 15);
+        var html = '';
+        for (var i = 0; i < maxScan; i++) {
+          var preview = first.rows[i].slice(0, 3).map(function (c) { return String(c || '').trim(); }).filter(Boolean).join(', ');
+          if (preview.length > 36) preview = preview.slice(0, 36) + '…';
+          html += '<option value="' + i + '"' + (i === current ? ' selected' : '') + '>Row ' + (i + 1) + (preview ? ' — ' + escapeHtml(preview) : '') + '</option>';
+        }
+        sel.innerHTML = html;
+      }
+
+      function syncFormControlsFromState() {
+        var s = state.settings;
+        $('delimiterSelect').value = state.delimiterOverride;
+        $('dateOrderSelect').value = s.dateOrder;
+        $('flipSignsCheck').checked = s.flipSigns;
+        $('cleanPayeeCheck').checked = s.cleanPayee;
+        $('euDecimalCheck').checked = s.euDecimal;
+        $('maxNameLen').value = String(s.maxNameLen);
+        $('maxNameLenVal').textContent = String(s.maxNameLen);
+        $('acctTypeSelect').value = s.acctType;
+        $('acctIdInput').value = s.acctId;
+        $('bankIdInput').value = s.bankId;
+        $('intuBidInput').value = s.intuBid;
+        $('currencySelect').value = s.currency;
+        $('filterStartInput').value = s.filterStart;
+        $('filterEndInput').value = s.filterEnd;
+        $('openingBalInput').value = s.openingBal;
+        $('closingBalInput').value = s.closingBal;
+
+        $('routingWrap').hidden = s.acctType === 'CREDITCARD';
+        $('envelopeHint').innerHTML = s.acctType === 'CREDITCARD'
+          ? 'Outputs &lt;CREDITCARDMSGSRSV1&gt; / &lt;CCACCTFROM&gt;'
+          : 'Outputs &lt;BANKMSGSRSV1&gt; / &lt;BANKACCTFROM&gt;';
+
+        // Amount mode segmented buttons
+        var modeBtns = document.querySelectorAll('[data-amount-mode]');
+        for (var i = 0; i < modeBtns.length; i++) {
+          modeBtns[i].classList.toggle('is-active', modeBtns[i].getAttribute('data-amount-mode') === state.mapping.amountMode);
+        }
+        $('wrapMapAmount').hidden = state.mapping.amountMode === 'split';
+        $('wrapMapDebit').hidden = state.mapping.amountMode !== 'split';
+        $('wrapMapCredit').hidden = state.mapping.amountMode !== 'split';
+        $('wrapMapDrCr').hidden = state.mapping.amountMode !== 'drcr';
+
+        var chips = $('bankPresetChips').querySelectorAll('.chip-btn');
+        for (var c = 0; c < chips.length; c++) {
+          chips[c].classList.toggle('is-active', chips[c].getAttribute('data-bank') === state.bankPreset);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         RENDER STEP 2
+         ------------------------------------------------------------------- */
+      function renderStep2() {
+        var hasData = state.files.length > 0 && state.merged.headers.length > 0;
+        $('step2Empty').hidden = hasData;
+        $('step2Content').hidden = !hasData;
+        if (!hasData) return;
+
+        populateHeaderRowSelect();
+        var headers = state.merged.headers;
+        populateSelectOptions($('mapDate'), headers, state.mapping.date, false);
+        populateSelectOptions($('mapDesc'), headers, state.mapping.desc, false);
+        populateSelectOptions($('mapMemo'), headers, state.mapping.memo, true);
+        populateSelectOptions($('mapAmount'), headers, state.mapping.amount, false);
+        populateSelectOptions($('mapDebit'), headers, state.mapping.debit, true);
+        populateSelectOptions($('mapCredit'), headers, state.mapping.credit, true);
+        populateSelectOptions($('mapDrCr'), headers, state.mapping.drcr, true);
+        populateSelectOptions($('mapFitid'), headers, state.mapping.fitid, true);
+        populateSelectOptions($('mapCheckNum'), headers, state.mapping.checkNum, true);
+        populateSelectOptions($('mapBalance'), headers, state.mapping.balance, true);
+
+        syncFormControlsFromState();
+
+        var delimName = state.files[0].delimiter === '\t' ? 'Tab (TSV)' : (state.files[0].delimiter === ';' ? 'Semicolon' : 'Comma');
+        $('step2Subtitle').textContent = state.files.length + ' file(s) merged · ' + state.merged.rows.length.toLocaleString() + ' raw rows · Delimiter: ' + delimName;
+
+        renderStep2Dynamic();
+      }
+
+      function renderBalanceAuditHtml() {
+        var s = state.settings;
+        var ba = state.built.balanceAudit;
+        var included = state.built.transactions.filter(function (t) { return t.included; });
+        var netCents = 0;
+        for (var i = 0; i < included.length; i++) netCents += included[i].cents;
+
+        var openCents = parseAmountToCents(s.openingBal, s.euDecimal);
+        var closeCents = parseAmountToCents(s.closingBal, s.euDecimal);
+        var banners = [];
+
+        // Opening + Closing reconciliation proof
+        if (openCents !== null && closeCents !== null) {
+          var expectedClose = openCents + netCents;
+          var delta = closeCents - expectedClose;
+          if (delta === 0) {
+            banners.push('<div class="callout callout-pass"><span class="status-pill status-pass">Balanced Δ ' + escapeHtml(formatCentsDisplay(0, s.currency)) + '</span><span>Opening (' + escapeHtml(formatCentsDisplay(openCents, s.currency)) + ') + Net Change (' + escapeHtml(formatCentsDisplay(netCents, s.currency)) + ') matches Closing Balance (' + escapeHtml(formatCentsDisplay(closeCents, s.currency)) + ').</span></div>');
+          } else {
+            banners.push('<div class="callout callout-warn"><span class="status-pill status-warn">Mismatch Δ ' + escapeHtml(formatCentsDisplay(delta, s.currency)) + '</span><span>Expected Closing Balance ' + escapeHtml(formatCentsDisplay(expectedClose, s.currency)) + ' but you entered ' + escapeHtml(formatCentsDisplay(closeCents, s.currency)) + '. Check Sign Flip or missing rows.</span></div>');
+          }
+        }
+
+        // Running balance continuity verifier
+        if (ba && ba.available) {
+          if (ba.breaks.length === 0) {
+            banners.push('<div class="callout callout-pass"><span class="status-pill status-pass">Continuity Pass</span><span>All ' + ba.checked + ' running balance transitions reconcile (' + (ba.direction === 'desc' ? 'newest-first' : 'oldest-first') + ' detected). Implied opening: ' + escapeHtml(formatCentsDisplay(ba.startBal, s.currency)) + ' · Closing: ' + escapeHtml(formatCentsDisplay(ba.endBal, s.currency)) + '.</span></div>');
+          } else {
+            var firstBreak = ba.breaks[0];
+            banners.push('<div class="callout callout-err"><span class="status-pill status-err">' + ba.breaks.length + ' Balance Break(s)</span><span>First mismatch at ' + escapeHtml(ymdToIso(firstBreak.tx.ymd)) + ' (' + escapeHtml(firstBreak.tx.displayName) + '): expected ' + escapeHtml(formatCentsDisplay(firstBreak.expected, s.currency)) + ', CSV shows ' + escapeHtml(formatCentsDisplay(firstBreak.actual, s.currency)) + ' (Δ ' + escapeHtml(formatCentsDisplay(firstBreak.delta, s.currency)) + ').</span></div>');
+          }
+        }
+
+        return banners.join('');
+      }
+
+      function getFilteredTransactions() {
+        var q = state.searchQuery.trim().toLowerCase();
+        var flaggedOnly = state.flaggedOnly;
+        return state.built.transactions.filter(function (t) {
+          if (flaggedOnly && t.flags.length === 0 && !t.outOfRange) return false;
+          if (!q) return true;
+          return (
+            t.displayName.toLowerCase().indexOf(q) !== -1 ||
+            t.rawDesc.toLowerCase().indexOf(q) !== -1 ||
+            t.rawMemo.toLowerCase().indexOf(q) !== -1 ||
+            t.ymd.indexOf(q) !== -1 ||
+            t.fitid.toLowerCase().indexOf(q) !== -1 ||
+            formatCentsPlain(t.cents).indexOf(q) !== -1
+          );
+        });
+      }
+
+      function renderStep2Dynamic() {
+        // Date ambiguity alert
+        var di = state.built.dateInfo;
+        var alertHtml = '';
+        if (di.mixed) {
+          alertHtml = '<div class="callout callout-err">Mixed MM/DD and DD/MM numeric dates detected in the Date column. Verify the order manually and inspect flagged rows below.</div>';
+        } else if (di.ambiguous && state.settings.dateOrder === 'auto') {
+          alertHtml = '<div class="callout callout-warn">All numeric dates in this file are ≤ 12 (ambiguous between MM/DD and DD/MM). Currently defaulting to <strong>' + state.built.effectiveDateOrder + '</strong> — switch <strong>Numeric Date Order</strong> above if needed.</div>';
+        }
+        $('dateAlertSlot').innerHTML = alertHtml;
+
+        // Balance audit banners
+        $('balanceAuditBanner').innerHTML = renderBalanceAuditHtml();
+
+        // Paginated table
+        var filtered = getFilteredTransactions();
+        var total = filtered.length;
+        var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+        if (state.page < 1) state.page = 1;
+
+        var start = (state.page - 1) * PAGE_SIZE;
+        var end = Math.min(total, start + PAGE_SIZE);
+        var slice = filtered.slice(start, end);
+
+        var tbody = $('txTableBody');
+        if (slice.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted);">No matching transactions. Adjust your search, filter, or column mapping.</td></tr>';
+        } else {
+          var rowsHtml = '';
+          for (var i = 0; i < slice.length; i++) {
+            var tx = slice[i];
+            var trClass = (!tx.included ? 'is-excluded' : '') + (tx.flags.length > 0 ? ' is-flagged' : '');
+            var amtClass = tx.cents >= 0 ? 'amt-pos' : 'amt-neg';
+            var flagsHtml = '';
+            if (tx.flags.length === 0) {
+              flagsHtml = '<span style="color:var(--text-subtle);font-size:0.78rem;">—</span>';
+            } else {
+              flagsHtml = '<div class="flag-list">' + tx.flags.map(function (fl) {
+                var cls = (fl === 'Balance mismatch' || fl === 'Dup Bank ID') ? 'status-err' : 'status-warn';
+                return '<span class="status-pill ' + cls + '">' + escapeHtml(fl) + '</span>';
+              }).join('') + '</div>';
+            }
+
+            rowsHtml += '<tr class="' + trClass.trim() + '">'
+              + '<td class="col-check"><input type="checkbox" data-tx-uid="' + escapeHtml(tx.uid) + '"' + (tx.included ? ' checked' : '') + ' aria-label="Include transaction ' + escapeHtml(tx.displayName) + ' on ' + escapeHtml(tx.ymd) + '" /></td>'
+              + '<td class="mono" style="white-space:nowrap;">' + escapeHtml(tx.ymd) + '</td>'
+              + '<td class="payee-cell"><div class="payee-main">' + escapeHtml(tx.displayName) + '</div>'
+              + (tx.rawDesc !== tx.cleanedPayee ? '<div class="payee-orig" title="' + escapeHtml(tx.rawMemo) + '">' + escapeHtml(tx.rawDesc) + '</div>' : '')
+              + '</td>'
+              + '<td class="mono" style="font-size:0.78rem;color:var(--text-muted);">' + escapeHtml(tx.trnType) + '</td>'
+              + '<td class="num ' + amtClass + '">' + escapeHtml(formatCentsDisplay(tx.cents, state.settings.currency)) + '</td>'
+              + '<td><span class="status-pill ' + (tx.fitidSource === 'Bank' ? 'status-pass' : 'status-neutral') + '">' + escapeHtml(tx.fitidSource) + '</span></td>'
+              + '<td>' + flagsHtml + '</td>'
+              + '</tr>';
+          }
+          tbody.innerHTML = rowsHtml;
+        }
+
+        $('pageInfo').textContent = total === 0
+          ? 'Showing 0 of 0'
+          : 'Showing ' + (start + 1).toLocaleString() + '–' + end.toLocaleString() + ' of ' + total.toLocaleString() + ' transactions';
+        $('pageNumLabel').textContent = 'Page ' + state.page + ' / ' + totalPages;
+        $('prevPageBtn').disabled = state.page <= 1;
+        $('nextPageBtn').disabled = state.page >= totalPages;
+
+        // Skipped rows log
+        var skipped = state.built.skipped;
+        var skDet = $('skippedDetails');
+        if (skipped.length === 0) {
+          skDet.hidden = true;
+        } else {
+          skDet.hidden = false;
+          $('skippedSummaryTitle').textContent = 'Skipped rows log (' + skipped.length + ' row' + (skipped.length === 1 ? '' : 's') + ')';
+          var skHtml = '';
+          for (var s = 0; s < skipped.length; s++) {
+            var sk = skipped[s];
+            skHtml += '<div class="skipped-item">'
+              + '<span class="mono" style="color:var(--text);font-weight:600;">' + escapeHtml(sk.fileName) + ' · Row ' + sk.csvRowNum + '</span>'
+              + '<span style="color:var(--warn-fg);">' + escapeHtml(sk.reason) + '</span>'
+              + (sk.preview ? '<span>' + escapeHtml(sk.preview) + '</span>' : '')
+              + '</div>';
+          }
+          $('skippedList').innerHTML = skHtml;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         RENDER STEP 3
+         ------------------------------------------------------------------- */
+      function renderStep3() {
+        var hasData = state.files.length > 0 && state.merged.headers.length > 0;
+        $('step3Empty').hidden = hasData;
+        $('step3Content').hidden = !hasData;
+        if (!hasData) return;
+
+        var txs = state.built.transactions;
+        var included = txs.filter(function (t) { return t.included; });
+        var excludedCount = txs.length - included.length;
+        var inflows = 0;
+        var inflowCount = 0;
+        var outflows = 0;
+        var outflowCount = 0;
+        var minYmd = '';
+        var maxYmd = '';
+
+        for (var i = 0; i < included.length; i++) {
+          var t = included[i];
+          if (t.cents >= 0) {
+            inflows += t.cents;
+            inflowCount++;
+          } else {
+            outflows += t.cents;
+            outflowCount++;
+          }
+          if (!minYmd || t.ymd < minYmd) minYmd = t.ymd;
+          if (!maxYmd || t.ymd > maxYmd) maxYmd = t.ymd;
+        }
+        var net = inflows + outflows;
+        var cur = state.settings.currency;
+
+        $('kpiCount').textContent = included.length.toLocaleString();
+        $('kpiCountSub').textContent = state.built.skipped.length + ' skipped · ' + excludedCount + ' excluded';
+        $('kpiInflows').textContent = formatCentsDisplay(inflows, cur);
+        $('kpiInflowsSub').textContent = inflowCount.toLocaleString() + ' credit' + (inflowCount === 1 ? '' : 's');
+        $('kpiOutflows').textContent = formatCentsDisplay(outflows, cur);
+        $('kpiOutflowsSub').textContent = outflowCount.toLocaleString() + ' debit' + (outflowCount === 1 ? '' : 's');
+        $('kpiNet').textContent = formatCentsDisplay(net, cur);
+        $('kpiNetSub').textContent = minYmd ? (ymdToIso(minYmd) + ' to ' + ymdToIso(maxYmd)) : 'No included rows';
+
+        $('step3BalanceSlot').innerHTML = renderBalanceAuditHtml();
+
+        // Linter
+        var lint = state.lastLint || lintQbo(state.lastQbo, state.settings, state.built.balanceAudit);
+        var overall = $('overallLintBadge');
+        if (lint.hasError) {
+          overall.innerHTML = '<span class="status-pill status-err">Fix Required Before Import</span>';
+        } else if (lint.hasWarn) {
+          overall.innerHTML = '<span class="status-pill status-warn">Passed with Notice</span>';
+        } else {
+          overall.innerHTML = '<span class="status-pill status-pass">All 7 Checks Passed</span>';
+        }
+
+        var lHtml = '';
+        for (var c = 0; c < lint.checks.length; c++) {
+          var ck = lint.checks[c];
+          var pillCls = ck.status === 'pass' ? 'status-pass' : (ck.status === 'warn' ? 'status-warn' : 'status-err');
+          var pillTxt = ck.status === 'pass' ? 'Pass' : (ck.status === 'warn' ? 'Warning' : 'Error');
+          lHtml += '<div class="linter-row">'
+            + '<div class="linter-info"><strong>' + (c + 1) + '. ' + escapeHtml(ck.title) + '</strong><span>' + escapeHtml(ck.detail) + '</span></div>'
+            + '<span class="status-pill ' + pillCls + '">' + pillTxt + '</span>'
+            + '</div>';
+        }
+        $('linterList').innerHTML = lHtml;
+
+        // Raw preview (first 80 lines)
+        var qbo = state.lastQbo;
+        var allLines = qbo.split(/\r\n/);
+        var previewLines = allLines.slice(0, 80).join('\n');
+        var truncatedNote = allLines.length > 80 ? '\n... (' + (allLines.length - 80).toLocaleString() + ' more lines in full download) ...' : '';
+        $('qboPreviewCode').textContent = previewLines + truncatedNote;
+        var bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(qbo).length : qbo.length;
+        $('previewMeta').textContent = bytes.toLocaleString() + ' bytes · ' + allLines.length.toLocaleString() + ' lines';
+
+        var disableExport = included.length === 0 || lint.hasError;
+        $('downloadQboBtn').disabled = disableExport;
+        $('downloadOfxBtn').disabled = disableExport;
+        $('downloadCleanCsvBtn').disabled = included.length === 0;
+        $('copyQboBtn').disabled = included.length === 0;
+      }
+
+      /* -------------------------------------------------------------------
+         DOWNLOADS, CLIPBOARD & SAVED PROFILES
+         ------------------------------------------------------------------- */
+      function buildExportFilename(ext) {
+        var included = state.built.transactions.filter(function (t) { return t.included; });
+        var acctSlug = state.settings.acctType === 'CREDITCARD' ? 'credit-card' : state.settings.acctType.toLowerCase();
+        var range = '';
+        if (included.length > 0) {
+          var sorted = included.slice().sort(function (a, b) { return a.ymd < b.ymd ? -1 : 1; });
+          var s = sorted[0].ymd;
+          var e = sorted[sorted.length - 1].ymd;
+          range = '-' + s.slice(0, 4) + '-' + s.slice(4, 6) + '_to_' + e.slice(0, 4) + '-' + e.slice(4, 6);
+        }
+        return 'quickbooks-' + acctSlug + range + '.' + ext;
+      }
+
+      function triggerDownload(content, filename, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 120);
+      }
+
+      function flashToast(elId, msg) {
+        var el = $(elId);
+        el.textContent = msg;
+        setTimeout(function () {
+          if (el.textContent === msg) el.textContent = '';
+        }, 2800);
+      }
+
+      function showProfileNotice(kind, msg) {
+        var cls = kind === 'err' ? 'callout-err' : (kind === 'pass' ? 'callout-pass' : 'callout-info');
+        var el = $('profileNotice');
+        el.innerHTML = '<div class="callout ' + cls + '" style="margin-top:0;margin-bottom:14px;">' + escapeHtml(msg) + '</div>';
+        setTimeout(function () {
+          if (el.textContent.indexOf(msg) !== -1) el.innerHTML = '';
+        }, 3500);
+      }
+
+      function saveProfile() {
+        try {
+          var headerNames = {};
+          ['date', 'desc', 'memo', 'amount', 'debit', 'credit', 'drcr', 'fitid', 'checkNum', 'balance'].forEach(function (k) {
+            var idx = state.mapping[k];
+            headerNames[k] = (idx >= 0 && state.merged.headers[idx]) ? state.merged.headers[idx] : null;
+          });
+          var payload = {
+            bankPreset: state.bankPreset,
+            amountMode: state.mapping.amountMode,
+            headerNames: headerNames,
+            settings: state.settings
+          };
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(payload));
+          showProfileNotice('pass', 'Saved mapping profile locally in your browser.');
+        } catch (e) {
+          showProfileNotice('err', 'Unable to save profile to localStorage.');
+        }
+      }
+
+      function loadProfile() {
+        try {
+          var raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (!raw) {
+            showProfileNotice('info', 'No saved mapping profile found yet.');
+            return;
+          }
+          var payload = JSON.parse(raw);
+          if (payload.bankPreset && BANK_PRESETS[payload.bankPreset]) {
+            state.bankPreset = payload.bankPreset;
+          }
+          if (payload.settings) {
+            Object.keys(state.settings).forEach(function (k) {
+              if (k in payload.settings) state.settings[k] = payload.settings[k];
+            });
+          }
+          if (payload.amountMode) {
+            state.mapping.amountMode = payload.amountMode;
+          }
+          if (payload.headerNames) {
+            ['date', 'desc', 'memo', 'amount', 'debit', 'credit', 'drcr', 'fitid', 'checkNum', 'balance'].forEach(function (k) {
+              var want = payload.headerNames[k];
+              if (!want) { state.mapping[k] = -1; return; }
+              var normWant = normalizeHeaderName(want);
+              var foundIdx = -1;
+              for (var i = 0; i < state.merged.headers.length; i++) {
+                if (normalizeHeaderName(state.merged.headers[i]) === normWant) {
+                  foundIdx = i;
+                  break;
+                }
+              }
+              if (foundIdx !== -1) state.mapping[k] = foundIdx;
+            });
+          }
+          syncFormControlsFromState();
+          renderStep2();
+          recomputeTransactions();
+          showProfileNotice('pass', 'Loaded saved mapping profile.');
+        } catch (e) {
+          showProfileNotice('err', 'Saved profile could not be parsed.');
+        }
+      }
+
+      function clearProfile() {
+        try {
+          localStorage.removeItem(PROFILE_STORAGE_KEY);
+          showProfileNotice('info', 'Cleared saved local mapping profile.');
+        } catch (e) {}
+      }
+
+      function resetAll() {
+        state.files = [];
+        state.headerOverrides = {};
+        state.exclusions = Object.create(null);
+        state.merged = { headers: [], rows: [], dedupedCount: 0, fileMeta: [] };
+        state.searchQuery = '';
+        state.flaggedOnly = false;
+        state.page = 1;
+        state.lastQbo = '';
+        state.lastLint = null;
+        $('fileInput').value = '';
+        $('pasteInput').value = '';
+        $('txSearchInput').value = '';
+        $('showFlaggedOnly').checked = false;
+        showStep1Notice('', '');
+        renderFileList();
+        goToStep(1);
+      }
+
+      /* -------------------------------------------------------------------
+         EVENT LISTENERS
+         ------------------------------------------------------------------- */
+      function initEvents() {
+        // Theme & mobile menu
+        $('themeToggle').addEventListener('click', toggleTheme);
+        $('menuToggle').addEventListener('click', function () {
+          var nav = $('mobileNav');
+          var open = nav.classList.toggle('is-open');
+          $('menuToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        // Step rail tabs
+        document.querySelectorAll('.step-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goToStep(parseInt(btn.getAttribute('data-step'), 10));
+          });
+        });
+
+        document.querySelectorAll('[data-goto-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            goToStep(parseInt(btn.getAttribute('data-goto-step'), 10));
+          });
+        });
+
+        // Upload / Paste tab switch
+        function setInputMode(mode, focusBtn) {
+          var isUpload = mode === 'upload';
+          $('modeUploadBtn').classList.toggle('is-active', isUpload);
+          $('modeUploadBtn').setAttribute('aria-selected', isUpload ? 'true' : 'false');
+          $('modeUploadBtn').setAttribute('tabindex', isUpload ? '0' : '-1');
+          $('modePasteBtn').classList.toggle('is-active', !isUpload);
+          $('modePasteBtn').setAttribute('aria-selected', !isUpload ? 'true' : 'false');
+          $('modePasteBtn').setAttribute('tabindex', !isUpload ? '0' : '-1');
+          $('uploadPane').hidden = !isUpload;
+          $('pastePane').hidden = isUpload;
+          if (focusBtn) $(isUpload ? 'modeUploadBtn' : 'modePasteBtn').focus();
+        }
+        $('modeUploadBtn').addEventListener('click', function () { setInputMode('upload', false); });
+        $('modePasteBtn').addEventListener('click', function () { setInputMode('paste', false); });
+        [$('modeUploadBtn'), $('modePasteBtn')].forEach(function (btn) {
+          btn.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              setInputMode(btn.id === 'modeUploadBtn' ? 'paste' : 'upload', true);
+            }
+          });
+        });
+
+        // Drag & drop + file picker
+        var dz = $('dropZone');
+        $('browseFilesBtn').addEventListener('click', function () {
+          $('fileInput').click();
+        });
+        $('addMoreCsvBtn').addEventListener('click', function () {
+          $('fileInput').click();
+        });
+        $('fileInput').addEventListener('change', function (e) {
+          handleFileListUpload(e.target.files);
+          e.target.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach(function (evt) {
+          dz.addEventListener(evt, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dz.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach(function (evt) {
+          dz.addEventListener(evt, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dz.classList.remove('is-dragover');
+          });
+        });
+        dz.addEventListener('drop', function (e) {
+          if (e.dataTransfer && e.dataTransfer.files) {
+            handleFileListUpload(e.dataTransfer.files);
+          }
+        });
+
+        // Paste CSV
+        $('parsePasteBtn').addEventListener('click', function () {
+          var raw = $('pasteInput').value;
+          if (!raw.trim()) {
+            showStep1Notice('warn', 'Paste CSV or tab-separated rows first.');
+            return;
+          }
+          var isFirst = state.files.length === 0;
+          var label = 'pasted-statement-' + (state.files.length + 1) + '.csv';
+          if (addRawFile(label, raw)) {
+            showStep1Notice('pass', 'Added pasted data as "' + label + '".');
+            recomputeMerge(isFirst);
+            goToStep(2);
+          }
+        });
+        $('clearPasteBtn').addEventListener('click', function () {
+          $('pasteInput').value = '';
+        });
+
+        // File list remove / clear / auto-dedupe
+        $('fileList').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-remove-file]');
+          if (!btn) return;
+          var id = btn.getAttribute('data-remove-file');
+          state.files = state.files.filter(function (f) { return f.id !== id; });
+          delete state.headerOverrides[id];
+          if (state.files.length === 0) {
+            resetAll();
+          } else {
+            recomputeMerge(false);
+          }
+        });
+
+        $('autoDedupeCheck').addEventListener('change', function (e) {
+          state.autoDedupe = e.target.checked;
+          recomputeMerge(false);
+        });
+        $('clearAllFilesBtn').addEventListener('click', resetAll);
+        $('goStep2TopBtn').addEventListener('click', function () { goToStep(2); });
+
+        // Sample presets
+        document.querySelectorAll('[data-preset]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            loadSamplePreset(card.getAttribute('data-preset'));
+          });
+        });
+
+        // Bank layout hint chips
+        $('bankPresetChips').addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-bank]');
+          if (!chip) return;
+          applyBankPreset(chip.getAttribute('data-bank'), false);
+          syncFormControlsFromState();
+          recomputeTransactions();
+        });
+
+        // Header row & delimiter
+        $('headerRowSelect').addEventListener('change', function (e) {
+          var idx = parseInt(e.target.value, 10);
+          if (state.files.length > 0) {
+            state.headerOverrides[state.files[0].id] = idx;
+          }
+          recomputeMerge(true);
+          renderStep2();
+        });
+
+        $('delimiterSelect').addEventListener('change', function (e) {
+          state.delimiterOverride = e.target.value;
+          reparseAllFiles();
+          recomputeMerge(true);
+          renderStep2();
+        });
+
+        $('dateOrderSelect').addEventListener('change', function (e) {
+          state.settings.dateOrder = e.target.value;
+          recomputeTransactions();
+        });
+
+        // Amount mode segmented control
+        document.querySelectorAll('[data-amount-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.mapping.amountMode = btn.getAttribute('data-amount-mode');
+            syncFormControlsFromState();
+            recomputeTransactions();
+          });
+        });
+
+        // Column mapping selects
+        var mapFields = [
+          ['mapDate', 'date'], ['mapDesc', 'desc'], ['mapMemo', 'memo'],
+          ['mapAmount', 'amount'], ['mapDebit', 'debit'], ['mapCredit', 'credit'],
+          ['mapDrCr', 'drcr'], ['mapFitid', 'fitid'], ['mapCheckNum', 'checkNum'],
+          ['mapBalance', 'balance']
+        ];
+        mapFields.forEach(function (pair) {
+          $(pair[0]).addEventListener('change', function (e) {
+            state.mapping[pair[1]] = parseInt(e.target.value, 10);
+            recomputeTransactions();
+          });
+        });
+
+        // Clean & normalize toggles
+        $('flipSignsCheck').addEventListener('change', function (e) {
+          state.settings.flipSigns = e.target.checked;
+          recomputeTransactions();
+        });
+        $('cleanPayeeCheck').addEventListener('change', function (e) {
+          state.settings.cleanPayee = e.target.checked;
+          recomputeTransactions();
+        });
+        $('euDecimalCheck').addEventListener('change', function (e) {
+          state.settings.euDecimal = e.target.checked;
+          recomputeTransactions();
+        });
+        $('maxNameLen').addEventListener('input', function (e) {
+          var v = parseInt(e.target.value, 10);
+          state.settings.maxNameLen = v;
+          $('maxNameLenVal').textContent = String(v);
+          recomputeTransactions();
+        });
+
+        // Account & reconciliation fields
+        $('acctTypeSelect').addEventListener('change', function (e) {
+          state.settings.acctType = e.target.value;
+          syncFormControlsFromState();
+          recomputeTransactions();
+        });
+        $('acctIdInput').addEventListener('input', function (e) {
+          state.settings.acctId = e.target.value;
+          recomputeTransactions();
+        });
+        $('bankIdInput').addEventListener('input', function (e) {
+          state.settings.bankId = e.target.value;
+          recomputeTransactions();
+        });
+        $('intuBidInput').addEventListener('input', function (e) {
+          state.settings.intuBid = e.target.value;
+          recomputeTransactions();
+        });
+        $('currencySelect').addEventListener('change', function (e) {
+          state.settings.currency = e.target.value;
+          recomputeTransactions();
+        });
+        $('filterStartInput').addEventListener('change', function (e) {
+          state.settings.filterStart = e.target.value;
+          recomputeTransactions();
+        });
+        $('filterEndInput').addEventListener('change', function (e) {
+          state.settings.filterEnd = e.target.value;
+          recomputeTransactions();
+        });
+        $('openingBalInput').addEventListener('input', function (e) {
+          state.settings.openingBal = e.target.value;
+          recomputeTransactions();
+        });
+        $('closingBalInput').addEventListener('input', function (e) {
+          state.settings.closingBal = e.target.value;
+          recomputeTransactions();
+        });
+
+        // Profile buttons
+        $('saveProfileBtn').addEventListener('click', saveProfile);
+        $('loadProfileBtn').addEventListener('click', loadProfile);
+        $('clearProfileBtn').addEventListener('click', clearProfile);
+
+        // Table search (debounced), filter, bulk include/exclude, pagination
+        var searchTimer = null;
+        $('txSearchInput').addEventListener('input', function (e) {
+          clearTimeout(searchTimer);
+          var val = e.target.value;
+          searchTimer = setTimeout(function () {
+            state.searchQuery = val;
+            state.page = 1;
+            renderStep2Dynamic();
+          }, 120);
+        });
+        $('showFlaggedOnly').addEventListener('change', function (e) {
+          state.flaggedOnly = e.target.checked;
+          state.page = 1;
+          renderStep2Dynamic();
+        });
+        $('includeAllBtn').addEventListener('click', function () {
+          getFilteredTransactions().forEach(function (t) {
+            state.exclusions[t.uid] = true;
+            t.included = true;
+          });
+          recomputeTransactions();
+        });
+        $('excludeAllBtn').addEventListener('click', function () {
+          getFilteredTransactions().forEach(function (t) {
+            state.exclusions[t.uid] = false;
+            t.included = false;
+          });
+          recomputeTransactions();
+        });
+
+        $('txTableBody').addEventListener('change', function (e) {
+          var cb = e.target.closest('input[data-tx-uid]');
+          if (!cb) return;
+          var uid = cb.getAttribute('data-tx-uid');
+          state.exclusions[uid] = cb.checked;
+          for (var i = 0; i < state.built.transactions.length; i++) {
+            if (state.built.transactions[i].uid === uid) {
+              state.built.transactions[i].included = cb.checked;
+              break;
+            }
+          }
+          recomputeTransactions();
+        });
+
+        $('prevPageBtn').addEventListener('click', function () {
+          if (state.page > 1) {
+            state.page--;
+            renderStep2Dynamic();
+          }
+        });
+        $('nextPageBtn').addEventListener('click', function () {
+          var maxPage = Math.max(1, Math.ceil(getFilteredTransactions().length / PAGE_SIZE));
+          if (state.page < maxPage) {
+            state.page++;
+            renderStep2Dynamic();
+          }
+        });
+
+        // Exports & Reset
+        $('downloadQboBtn').addEventListener('click', function () {
+          if (!state.lastQbo) return;
+          var name = buildExportFilename('qbo');
+          triggerDownload(state.lastQbo, name, 'application/vnd.intu.qbo');
+          flashToast('exportToast', 'Downloaded ' + name);
+        });
+        $('downloadOfxBtn').addEventListener('click', function () {
+          if (!state.lastQbo) return;
+          var name = buildExportFilename('ofx');
+          triggerDownload(state.lastQbo, name, 'application/x-ofx');
+          flashToast('exportToast', 'Downloaded ' + name);
+        });
+        $('downloadCleanCsvBtn').addEventListener('click', function () {
+          var csv = buildCleanQboCsv(state.built.transactions);
+          var name = buildExportFilename('csv');
+          triggerDownload(csv, name, 'text/csv;charset=utf-8');
+          flashToast('exportToast', 'Downloaded ' + name);
+        });
+        $('copyQboBtn').addEventListener('click', function () {
+          if (!state.lastQbo) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(state.lastQbo).then(function () {
+              flashToast('exportToast', 'Copied raw .qbo to clipboard');
+            }).catch(function () {
+              fallbackCopy(state.lastQbo);
+            });
+          } else {
+            fallbackCopy(state.lastQbo);
+          }
+        });
+        $('resetToolBtn').addEventListener('click', resetAll);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          flashToast('exportToast', 'Copied raw .qbo to clipboard');
+        } catch (e) {
+          flashToast('exportToast', 'Select preview text to copy');
+        }
+        document.body.removeChild(ta);
+      }
+
+      renderThemeButton();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
+
