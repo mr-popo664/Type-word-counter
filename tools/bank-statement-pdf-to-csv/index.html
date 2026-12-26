@@ -1335,6 +1335,90 @@
       </section>
 
       <!-- Section 4: 7 Friendly FAQs (EXACT 1:1 sync with JSON-LD FAQPage) -->
+      <!-- Educational Guide (SEO + AdSense High-Value Content) -->
+      <section class="comic-card p-5 sm:p-6 space-y-5" aria-labelledby="guideHeading">
+        <div class="space-y-2">
+          <span class="sticker-pill bg-[#FFD84D] text-[#1E293B]">Practical Bookkeeping Guide</span>
+          <h2 id="guideHeading" class="text-xl sm:text-2xl font-extrabold text-[var(--ink)]">
+            How to Convert a Bank Statement PDF to CSV or Excel Without Formatting Errors
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-muted)]">
+            Exporting transactions from a monthly bank statement sounds simple, yet standard copy-paste from a PDF viewer almost always breaks multi-line descriptions, merges debit and credit columns, or turns reference numbers into scientific notation. Converting a digital bank statement PDF to CSV locally solves these layout issues by reading each text fragment's exact horizontal and vertical coordinates on the page—so every date, payee, reference number, and dollar amount lands in its own structured spreadsheet column without uploading sensitive financial records to a remote server.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="comic-subcard p-4 space-y-2">
+            <h3 class="text-base font-extrabold text-[var(--ink)]">Digital Text PDFs vs. Scanned Bank Statements</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">
+              There are two completely different kinds of bank statement PDFs. <strong>Digital text PDFs</strong> downloaded directly from online banking portals contain selectable text and vector coordinates, which this browser-based converter parses instantly with exact decimal precision. <strong>Scanned PDFs</strong> (camera photos or paper statements run through an office scanner) are just flat images of text—they require OCR (Optical Character Recognition) before columns can be extracted. Always download the original electronic statement PDF from your bank whenever possible for zero-typo bookkeeping.
+            </p>
+          </article>
+
+          <article class="comic-subcard p-4 space-y-2">
+            <h3 class="text-base font-extrabold text-[var(--ink)]">Why Zero-Upload Conversion Matters for Financial Privacy</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">
+              Bank and credit card statements contain account numbers, merchant histories, payroll deposits, and recurring billing patterns. Many free online PDF-to-CSV converters upload your file to a cloud server for processing—and some retain temporary copies in server logs. Here, PDF parsing runs entirely inside your own browser tab using client-side JavaScript, and the Excel export builds the <code>.xlsx</code> workbook directly in device memory. Even password-protected bank statement PDFs are unlocked locally without transmitting your password over the network.
+            </p>
+          </article>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <h3 class="text-lg font-extrabold text-[var(--ink)]">QuickBooks Online 3-Column vs. 4-Column CSV vs. Xero Bank CSV</h3>
+          <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-muted)]">
+            Accounting platforms are strict about column headers, date formats, and sign conventions. Uploading a generic bank spreadsheet often triggers rejected rows or flipped deposits and expenses. Use this quick comparison when choosing your export preset in Step 4:
+          </p>
+          <div class="overflow-x-auto rounded-2xl border-[2.5px] border-[var(--border-ink)]">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse bg-[var(--bg-card)]">
+              <thead class="bg-[#7DD3FC] text-[#1E293B]">
+                <tr>
+                  <th class="px-3.5 py-2.5 font-extrabold border-b-2 border-[#1E293B]">Preset</th>
+                  <th class="px-3.5 py-2.5 font-extrabold border-b-2 border-[#1E293B]">Columns Included</th>
+                  <th class="px-3.5 py-2.5 font-extrabold border-b-2 border-[#1E293B]">Best Use Case</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-ink)]/25 text-[var(--ink-muted)]">
+                <tr>
+                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">QuickBooks 3-Col CSV</td>
+                  <td class="px-3.5 py-2.5">Date, Description, Amount</td>
+                  <td class="px-3.5 py-2.5">Fastest import when payments are negative and deposits are positive; stays under QuickBooks' 1,000-line / 350 KB limit.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">QuickBooks 4-Col CSV</td>
+                  <td class="px-3.5 py-2.5">Date, Description, Credit, Debit</td>
+                  <td class="px-3.5 py-2.5">Ideal when your statement separates money in and money out; leaves unused cells blank instead of inserting fake zeros.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">Xero Bank CSV</td>
+                  <td class="px-3.5 py-2.5">Date, Amount, Payee, Description, Reference</td>
+                  <td class="px-3.5 py-2.5">Built for Xero bank reconciliation with a single signed Amount column, no balance column, and no currency symbols.</td>
+                </tr>
+                <tr>
+                  <td class="px-3.5 py-2.5 font-extrabold text-[var(--ink)]">Excel Workbook (.xlsx)</td>
+                  <td class="px-3.5 py-2.5">Transactions + Summary Tabs</td>
+                  <td class="px-3.5 py-2.5">Best for tax prep, budgeting, and sharing with an accountant—keeps amounts as true numeric cells for instant formulas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <div class="space-y-2">
+            <h3 class="text-base font-extrabold text-[var(--ink)]">Handling DR/CR Signs, Parentheses &amp; Credit Card Statements</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">
+              Different banks denote outgoing payments in different ways: a leading minus sign (<code>-45.00</code>), accounting parentheses (<code>(45.00)</code>), or a trailing <strong>DR</strong> marker (<code>45.00DR</code>). Meanwhile, credit card PDFs often show purchases as positive numbers and repayments as negative—the opposite of a checking account. Always check the <strong>Step 3 Balance Audit</strong> banner before exporting. If your ending balance matches to the penny, your debit and credit signs are aligned properly; if every sign is backwards, use the one-click <strong>Flip All Signs</strong> button.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-base font-extrabold text-[var(--ink)]">Avoiding Common Excel Date &amp; Encoding Traps</h3>
+            <p class="text-sm leading-relaxed text-[var(--ink-muted)]">
+              When you double-click a CSV in Microsoft Excel, regional settings can swap day and month values (turning <code>03/07/2026</code> from March 7 into July 3) or strip leading zeros from check and reference numbers. Keeping <strong>Include UTF-8 BOM</strong> checked ensures special currency symbols and accented merchant names open cleanly in Excel, while matching your <strong>Export Date Format</strong> (<code>DD/MM/YYYY</code>, <code>MM/DD/YYYY</code>, or <code>YYYY-MM-DD</code>) to your accounting software's import settings prevents date rejections on large multi-month statement batches.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section class="comic-card p-5 sm:p-6">
         <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--ink)] mb-4">7 Friendly FAQs</h2>
         <div class="space-y-3">
