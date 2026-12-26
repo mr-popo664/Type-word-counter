@@ -2113,6 +2113,115 @@
   }
 </style>
 
+<style id="footer-compliance-styles">
+  .site-footer {
+    margin-top: 24px;
+    border-top: 1px solid var(--border, #e2e8f0);
+    background: var(--surface, #ffffff);
+  }
+  .footer-wrap {
+    padding: 32px 0 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+  .footer-brand-col {
+    max-width: 360px;
+  }
+  .footer-brand-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text, #0f172a);
+    text-decoration: none;
+  }
+  .footer-tagline {
+    margin: 7px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-subtle, #64748b);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    font-size: 13.5px;
+  }
+  .footer-links a {
+    color: var(--text-muted, #475569);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 140ms ease;
+  }
+  .footer-links a:hover {
+    color: var(--accent-text, #0f766e);
+  }
+  .footer-disclaimers {
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--surface-2, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .footer-disclaimers p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-subtle, #64748b);
+  }
+  .footer-disclaimers strong {
+    color: var(--text-muted, #475569);
+    font-weight: 600;
+  }
+  .footer-disclaimers a {
+    color: var(--accent-text, #0f766e);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle, #edf2f7);
+    font-size: 12.5px;
+    color: var(--text-subtle, #64748b);
+  }
+  .footer-bottom-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+  @media (max-width: 720px) {
+    .footer-wrap {
+      padding: 26px 0 22px;
+      gap: 16px;
+    }
+    .footer-disclaimers {
+      padding: 14px;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
 </head>
 <body>
   <!-- =================================================================
@@ -2898,17 +3007,47 @@
 </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
-      <div class="footer-inner">
-        <span>© 2026 Mohit Tools</span>
-        <div class="footer-links">
-          <a href="/">Home</a>
-          <a href="/category/finance/">Finance Tools</a>
-          <a href="/about.html">About</a>
-          <a href="/contact.html">Contact</a>
-          <a href="/privacy-policy.html">Privacy Policy</a>
-          <a href="/terms.html">Terms</a>
+      <div class="footer-wrap">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a class="footer-brand-name" href="/">
+              <span class="brand-mark" aria-hidden="true">M</span>
+              <span>Mohit Tools</span>
+            </a>
+            <p class="footer-tagline">Free, privacy-first browser utilities built to run locally on your device with no account required.</p>
+          </div>
+
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="/">Home</a>
+            <a href="/category/finance/">Finance Tools</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+            <a href="/privacy-policy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms</a>
+          </nav>
+        </div>
+
+        <div class="footer-disclaimers" aria-label="Disclaimers and attribution">
+          <p>
+            <strong>Not Financial, Tax, or Accounting Advice:</strong> This converter and its educational guides are provided for general informational and file-formatting purposes only. They do not constitute financial, tax, legal, bookkeeping, or accounting advice, and outputs are provided &ldquo;as is&rdquo; without warranty of accuracy. Always review transactions, keep a backup of your company file, verify opening and closing balances, and consult a qualified accountant or CPA before reconciling or filing financial records.
+          </p>
+          <p>
+            <strong>Independent Tool &amp; Trademark Notice:</strong> Mohit Tools is an independent site and is not affiliated with, sponsored by, endorsed by, or certified by Intuit Inc. Intuit&reg; and QuickBooks&reg; are registered trademarks of Intuit Inc. Bank and card issuer names referenced for layout presets or examples (such as Chase, Bank of America, American Express, Capital One, and Wells Fargo) are trademarks of their respective owners and are used solely to describe compatible statement formats.
+          </p>
+          <p>
+            <strong>Privacy &amp; Advertising Disclosure:</strong> CSV parsing and <code>.qbo</code> generation happen locally inside your browser with zero file uploads. To keep this tool free, Mohit Tools displays ads served by third-party vendors, including Google, which may use cookies to serve ads based on your visits. Read our <a href="/privacy-policy.html">Privacy Policy</a> for cookie and opt-out details, or reach us via the <a href="/contact.html">Contact page</a>.
+          </p>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Mohit Tools. All rights reserved.</span>
+          <span class="footer-bottom-meta">
+            <span>Last updated: December 2026</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Client-side processing</span>
+          </span>
         </div>
       </div>
     </div>
