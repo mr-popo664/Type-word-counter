@@ -189,47 +189,6 @@
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
     },
     {
-      id: 'safe-zone-checker',
-      title: 'TikTok, Reels & Shorts Safe-Zone Overlay Checker',
-      shortTitle: 'Safe-Zone Checker',
-      category: 'Creators',
-      description:
-        'Preview vertical 9:16 images and videos under accurate TikTok, Instagram Reels, and YouTube Shorts UI overlays to ensure captions, logos, and subjects avoid dead zones.',
-      url: '/tools/safe-zone-checker/',
-      keywords: [
-        'tiktok safe zone',
-        'instagram reels overlay',
-        'youtube shorts ui',
-        '9:16 preview',
-        'creator tool',
-        'video framing',
-      ],
-      badge: '9:16 Overlay',
-      featured: false,
-      iconSvg:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4"/><path d="M9 10h6v5H9z" stroke-dasharray="2 1.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
-    },
-    {
-      id: 'carousel-splitter',
-      title: 'Instagram Carousel Slide Splitter & Grid Previewer',
-      shortTitle: 'Carousel Splitter',
-      category: 'Creators',
-      description:
-        'Slice wide panoramic images into seamless multi-slide Instagram carousel panels (4:5 portrait, 1:1 square, or 16:9) and preview your 3x3 profile grid before posting.',
-      url: '/tools/carousel-splitter/',
-      keywords: [
-        'instagram carousel splitter',
-        'panorama slicer',
-        'seamless swipe',
-        '3x3 grid preview',
-        'social media design',
-      ],
-      badge: 'Client-Side Canvas',
-      featured: false,
-      iconSvg:
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>',
-    },
-    {
       id: 'resistor-decoder',
       title: 'Resistor Color Code Decoder',
       shortTitle: 'Resistor Decoder',
@@ -645,7 +604,6 @@
     'Electronics',
     'Networking',
     'Gaming',
-    'Creators',
     'Writing & SEO',
     'Exam & Student Kit',
     'Finance',
