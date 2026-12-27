@@ -298,7 +298,7 @@
     },
     {
       id: 'sensitivity-converter',
-      title: 'Cross-Game Mouse Sensitivity, eDPI & FOV Converter',
+      title: 'Mouse Sensitivity Converter — eDPI & FOV',
       shortTitle: 'Sensitivity Converter',
       category: 'Gaming',
       description:
