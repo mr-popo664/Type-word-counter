@@ -25,7 +25,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Gamepad & Controller Drift Tester – Circularity & Polling Rate Lab",
+    "name": "Gamepad Tester — Stick Drift, Polling Rate & Circularity",
     "url": "https://mohit-tools.com/tools/gamepad-tester/",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "All",
@@ -211,7 +211,7 @@
           id="theme-toggle"
           type="button"
           aria-label="Switch to Light Mode"
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 whitespace-nowrap shrink-0 min-h-[40px]"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 whitespace-nowrap shrink-0" style="min-height:40px;"
         >
           <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -243,7 +243,7 @@
         Gamepad &amp; Controller Drift Tester
       </h1>
       <p class="text-base sm:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-        Test analog stick drift, get exact in-game deadzone settings, measure 360° Hall Effect &amp; TMR circularity error, check polling Hz, and export a PNG proof.
+        Test analog stick drift with a live stick trace, check real polling rate (Hz) stability and jitter, measure 360° Hall Effect &amp; TMR circularity error, calculate deadzones, and export a PNG proof.
       </p>
     </section>
 
@@ -523,28 +523,39 @@
           </div>
 
           <!-- KPI Row -->
-          <div class="grid grid-cols-3 gap-3 mb-5">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:0.625rem;margin-bottom:0.75rem;">
             <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
-              <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Polling Rate</div>
+              <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Live Hz</div>
               <div class="flex items-baseline gap-1">
-                <span id="polling-hz" class="text-xl sm:text-2xl font-mono font-bold tabular-nums text-cyan-600 dark:text-cyan-400">0</span>
+                <span id="polling-hz" class="text-lg sm:text-xl font-mono font-bold tabular-nums text-cyan-600 dark:text-cyan-400">0</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Hz</span>
+              </div>
+            </div>
+            <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
+              <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Avg Hz</div>
+              <div class="flex items-baseline gap-1">
+                <span id="polling-avg" class="text-lg sm:text-xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0</span>
                 <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Hz</span>
               </div>
             </div>
             <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
               <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Peak Hz</div>
               <div class="flex items-baseline gap-1">
-                <span id="polling-peak" class="text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0</span>
+                <span id="polling-peak" class="text-lg sm:text-xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0</span>
                 <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">Hz</span>
               </div>
             </div>
             <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3">
               <div class="text-xs text-slate-500 dark:text-zinc-400 mb-1">Interval</div>
               <div class="flex items-baseline gap-1">
-                <span id="polling-interval" class="text-xl sm:text-2xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0.0</span>
+                <span id="polling-interval" class="text-lg sm:text-xl font-mono font-bold tabular-nums text-slate-900 dark:text-zinc-100">0.0</span>
                 <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">ms</span>
               </div>
             </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-zinc-400 mb-4 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 px-3 py-1.5">
+            <span>Jitter (&sigma;): <strong id="polling-jitter" class="text-slate-900 dark:text-zinc-100 tabular-nums">0.0 ms</strong></span>
+            <span>Min&ndash;Max &Delta;: <strong id="polling-range" class="text-slate-900 dark:text-zinc-100 tabular-nums">&mdash;</strong></span>
           </div>
         </div>
 
@@ -581,7 +592,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3.5">
             <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-medium text-slate-700 dark:text-zinc-300">Left Trigger (L2 / LT)</span>
+              <span id="l2-label" class="font-medium text-slate-700 dark:text-zinc-300">Left Trigger (L2 / LT)</span>
               <span id="l2-value-text" class="font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">0% (0.00)</span>
             </div>
             <div class="h-3 w-full rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
@@ -591,12 +602,23 @@
 
           <div class="rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 p-3.5">
             <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-medium text-slate-700 dark:text-zinc-300">Right Trigger (R2 / RT)</span>
+              <span id="r2-label" class="font-medium text-slate-700 dark:text-zinc-300">Right Trigger (R2 / RT)</span>
               <span id="r2-value-text" class="font-mono font-semibold tabular-nums text-slate-900 dark:text-zinc-100">0% (0.00)</span>
             </div>
             <div class="h-3 w-full rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
               <div id="r2-bar" class="h-full bg-indigo-500 transition-[width] duration-75" style="width: 0%;"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- Button Label Layout Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-medium text-slate-500 dark:text-zinc-400">Button Labels</span>
+          <div id="btn-layout-toggle" role="group" aria-label="Controller button label layout" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-layout="dual" aria-pressed="true" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-300 dark:border-zinc-700 bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 transition-colors">Dual</button>
+            <button type="button" data-layout="xbox" aria-pressed="false" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Xbox</button>
+            <button type="button" data-layout="ps" aria-pressed="false" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">PlayStation</button>
+            <button type="button" data-layout="switch" aria-pressed="false" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Switch</button>
           </div>
         </div>
 
@@ -606,16 +628,32 @@
         </div>
 
         <!-- Dual-Rumble Haptics Test -->
-        <div class="pt-4 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <button
-            id="vibration-test-btn"
-            type="button"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 dark:border-zinc-700 bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
-          >
-            Test Vibration Motors
-          </button>
+        <div class="pt-4 border-t border-slate-200 dark:border-zinc-800 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="vibration-test-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 dark:border-zinc-700 bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0" style="min-height:40px;"
+            >
+              Dual Rumble
+            </button>
+            <button
+              id="vibration-left-btn"
+              type="button"
+              class="inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap shrink-0" style="min-height:40px;"
+            >
+              Left Motor (Heavy)
+            </button>
+            <button
+              id="vibration-right-btn"
+              type="button"
+              class="inline-flex items-center justify-center px-3 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors whitespace-nowrap shrink-0" style="min-height:40px;"
+            >
+              Right Motor (Light)
+            </button>
+          </div>
           <p id="vibration-status" data-testid="vibration-status" class="text-xs font-mono text-slate-500 dark:text-zinc-400 leading-relaxed" role="status" aria-live="polite">
-            Connect a supported controller and press a button to test dual-rumble motors.
+            Connect a supported controller and press a button to test Left, Right, or Dual rumble motors.
           </p>
         </div>
       </article>
@@ -1082,8 +1120,13 @@
         lastInputSig: '',
         lastChangeTime: 0,
         currentHz: 0,
+        avgHz: 0,
         peakHz: 0,
         currentIntervalMs: 0,
+        jitterMs: 0,
+        minDt: 0,
+        maxDt: 0,
+        dtHistory: [],
         hzHistory: new Array(60).fill(0),
         connectedName: 'Connect via USB or Bluetooth and press any button',
         mapping: 'none',
@@ -1121,8 +1164,11 @@
         exportFeedback: document.getElementById('export-feedback'),
         pollingResetBtn: document.getElementById('polling-reset-btn'),
         pollingHz: document.getElementById('polling-hz'),
+        pollingAvg: document.getElementById('polling-avg'),
         pollingPeak: document.getElementById('polling-peak'),
         pollingInterval: document.getElementById('polling-interval'),
+        pollingJitter: document.getElementById('polling-jitter'),
+        pollingRange: document.getElementById('polling-range'),
         pollingCanvas: document.getElementById('polling-sparkline-canvas'),
         l2Bar: document.getElementById('l2-bar'),
         l2Text: document.getElementById('l2-value-text'),
@@ -1131,6 +1177,8 @@
         buttonMatrix: document.getElementById('button-matrix'),
         totalPressCount: document.getElementById('total-press-count'),
         vibrationBtn: document.getElementById('vibration-test-btn'),
+        vibrationLeftBtn: document.getElementById('vibration-left-btn'),
+        vibrationRightBtn: document.getElementById('vibration-right-btn'),
         vibrationStatus: document.getElementById('vibration-status'),
         left: {
           canvas: document.getElementById('left-stick-canvas'),
@@ -1175,11 +1223,65 @@
         el.dataset.btnIndex = String(item.idx);
         el.className = 'rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/70 px-2.5 py-2 text-center transition-colors';
         el.innerHTML =
-          '<div class="text-[11px] font-medium text-slate-600 dark:text-zinc-400 truncate">' + item.label + '</div>' +
+          '<div class="mt-btn-label text-[11px] font-medium text-slate-600 dark:text-zinc-400 truncate">' + item.label + '</div>' +
           '<div class="text-[10px] font-mono tabular-nums text-slate-400 dark:text-zinc-500 mt-0.5">B' + item.idx + '</div>';
         dom.buttonMatrix.appendChild(el);
         buttonCells[item.idx] = el;
       });
+
+      // Controller Button Label Layout Toggle (W3C Standard Gamepad Mapping)
+      var LAYOUT_LABELS = {
+        dual: null,
+        xbox: { 0: 'A', 1: 'B', 2: 'X', 3: 'Y', 4: 'LB', 5: 'RB', 8: 'View', 9: 'Menu', 10: 'LS', 11: 'RS', 12: 'D-Pad Up', 13: 'D-Pad Down', 14: 'D-Pad Left', 15: 'D-Pad Right', 16: 'Xbox / Guide' },
+        ps: { 0: 'Cross (✕)', 1: 'Circle (○)', 2: 'Square (□)', 3: 'Triangle (△)', 4: 'L1', 5: 'R1', 8: 'Create', 9: 'Options', 10: 'L3', 11: 'R3', 12: 'D-Pad Up', 13: 'D-Pad Down', 14: 'D-Pad Left', 15: 'D-Pad Right', 16: 'PS Button' },
+        switch: { 0: 'B', 1: 'A', 2: 'Y', 3: 'X', 4: 'L', 5: 'R', 8: 'Minus (-)', 9: 'Plus (+)', 10: 'LS', 11: 'RS', 12: 'D-Pad Up', 13: 'D-Pad Down', 14: 'D-Pad Left', 15: 'D-Pad Right', 16: 'Home' }
+      };
+      var TRIGGER_LABELS = {
+        dual: ['Left Trigger (L2 / LT)', 'Right Trigger (R2 / RT)'],
+        xbox: ['Left Trigger (LT)', 'Right Trigger (RT)'],
+        ps: ['Left Trigger (L2)', 'Right Trigger (R2)'],
+        switch: ['Left Trigger (ZL)', 'Right Trigger (ZR)']
+      };
+      var LAYOUT_KEY = 'mt_gamepad_layout_v1';
+      var layoutToggle = document.getElementById('btn-layout-toggle');
+      var l2LabelEl = document.getElementById('l2-label');
+      var r2LabelEl = document.getElementById('r2-label');
+      var LAYOUT_ACTIVE_CLS = 'px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-300 dark:border-zinc-700 bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 transition-colors';
+      var LAYOUT_IDLE_CLS = 'px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors';
+
+      function applyButtonLayout(layout) {
+        if (!Object.prototype.hasOwnProperty.call(LAYOUT_LABELS, layout)) layout = 'dual';
+        var map = LAYOUT_LABELS[layout];
+        BUTTON_MAP.forEach(function (item) {
+          var c = buttonCells[item.idx];
+          if (c) {
+            var lbl = c.querySelector('.mt-btn-label');
+            if (lbl) lbl.textContent = (map && map[item.idx]) ? map[item.idx] : item.label;
+          }
+        });
+        if (l2LabelEl) l2LabelEl.textContent = TRIGGER_LABELS[layout][0];
+        if (r2LabelEl) r2LabelEl.textContent = TRIGGER_LABELS[layout][1];
+        if (layoutToggle) {
+          var btns = layoutToggle.querySelectorAll('button[data-layout]');
+          for (var bi = 0; bi < btns.length; bi++) {
+            var isAct = btns[bi].dataset.layout === layout;
+            btns[bi].setAttribute('aria-pressed', isAct ? 'true' : 'false');
+            btns[bi].className = isAct ? LAYOUT_ACTIVE_CLS : LAYOUT_IDLE_CLS;
+          }
+        }
+        try { localStorage.setItem(LAYOUT_KEY, layout); } catch (e) {}
+      }
+
+      if (layoutToggle) {
+        layoutToggle.addEventListener('click', function (ev) {
+          var target = ev.target && ev.target.closest ? ev.target.closest('button[data-layout]') : null;
+          if (target) applyButtonLayout(target.dataset.layout);
+        });
+      }
+      try {
+        var savedLayout = localStorage.getItem(LAYOUT_KEY);
+        if (savedLayout && Object.prototype.hasOwnProperty.call(LAYOUT_LABELS, savedLayout)) applyButtonLayout(savedLayout);
+      } catch (e) {}
 
       // Theme Sync
       function syncThemeUI() {
@@ -1242,10 +1344,18 @@
 
       function resetPolling() {
         state.currentHz = 0;
+        state.avgHz = 0;
         state.peakHz = 0;
         state.currentIntervalMs = 0;
+        state.jitterMs = 0;
+        state.minDt = 0;
+        state.maxDt = 0;
+        state.dtHistory = [];
         state.hzHistory.fill(0);
         state.lastChangeTime = 0;
+        if (dom.pollingAvg) dom.pollingAvg.textContent = '0';
+        if (dom.pollingJitter) dom.pollingJitter.textContent = '0.0 ms';
+        if (dom.pollingRange) dom.pollingRange.textContent = '—';
       }
 
       dom.left.resetBtn.addEventListener('click', function () { resetStick('left'); });
@@ -1297,8 +1407,8 @@
         }
       });
 
-      // Vibration Test Button
-      dom.vibrationBtn.addEventListener('click', function () {
+      // Vibration Test Buttons (Dual, Left Heavy, Right Light)
+      function triggerRumble(strong, weak, label) {
         if (state.demoMode) {
           dom.vibrationStatus.textContent = 'Demo Mode active: physical rumble requires a real connected USB/Bluetooth controller in a supported browser.';
           dom.vibrationStatus.className = 'text-xs font-mono text-amber-600 dark:text-amber-400 leading-relaxed';
@@ -1315,24 +1425,27 @@
           gp.vibrationActuator.playEffect('dual-rumble', {
             startDelay: 0,
             duration: 600,
-            strongMagnitude: 0.8,
-            weakMagnitude: 0.5
+            strongMagnitude: strong,
+            weakMagnitude: weak
           }).then(function () {
-            dom.vibrationStatus.textContent = 'Dual-rumble motor pulse triggered (600ms, 80% strong / 50% weak).';
+            dom.vibrationStatus.textContent = label + ' pulse triggered (600ms, ' + Math.round(strong * 100) + '% strong / ' + Math.round(weak * 100) + '% weak).';
             dom.vibrationStatus.className = 'text-xs font-mono text-emerald-600 dark:text-emerald-400 leading-relaxed';
           }).catch(function (err) {
             dom.vibrationStatus.textContent = 'Browser or driver rejected haptic playback: ' + (err && err.message ? err.message : 'unsupported effect');
             dom.vibrationStatus.className = 'text-xs font-mono text-rose-600 dark:text-rose-400 leading-relaxed';
           });
         } else if (gp.hapticActuators && gp.hapticActuators.length > 0 && typeof gp.hapticActuators[0].pulse === 'function') {
-          gp.hapticActuators[0].pulse(0.8, 600);
-          dom.vibrationStatus.textContent = 'Legacy haptic actuator pulse triggered (600ms).';
+          gp.hapticActuators[0].pulse(Math.max(strong, weak), 600);
+          dom.vibrationStatus.textContent = 'Legacy single-channel haptic pulse triggered (600ms).';
           dom.vibrationStatus.className = 'text-xs font-mono text-emerald-600 dark:text-emerald-400 leading-relaxed';
         } else {
           dom.vibrationStatus.textContent = 'Haptics unsupported: this browser or controller driver does not expose Web Gamepad vibrationActuator.';
           dom.vibrationStatus.className = 'text-xs font-mono text-amber-600 dark:text-amber-400 leading-relaxed';
         }
-      });
+      }
+      dom.vibrationBtn.addEventListener('click', function () { triggerRumble(0.8, 0.5, 'Dual-rumble'); });
+      if (dom.vibrationLeftBtn) dom.vibrationLeftBtn.addEventListener('click', function () { triggerRumble(1.0, 0.0, 'Left (heavy) motor'); });
+      if (dom.vibrationRightBtn) dom.vibrationRightBtn.addEventListener('click', function () { triggerRumble(0.0, 1.0, 'Right (light) motor'); });
 
       // Deterministic Realistic Demo Frame Generator
       function getDemoSample(now) {
@@ -1747,6 +1860,29 @@
                 state.currentIntervalMs = dt;
                 state.hzHistory.push(state.currentHz);
                 if (state.hzHistory.length > 60) state.hzHistory.shift();
+                if (dt >= 0.2 && dt <= 250) {
+                  state.dtHistory.push(dt);
+                  if (state.dtHistory.length > 60) state.dtHistory.shift();
+                  var sumDt = 0;
+                  var mnDt = state.dtHistory[0];
+                  var mxDt = state.dtHistory[0];
+                  for (var dIdx = 0; dIdx < state.dtHistory.length; dIdx++) {
+                    var dv = state.dtHistory[dIdx];
+                    sumDt += dv;
+                    if (dv < mnDt) mnDt = dv;
+                    if (dv > mxDt) mxDt = dv;
+                  }
+                  var meanDt = sumDt / state.dtHistory.length;
+                  var varSum = 0;
+                  for (var vIdx = 0; vIdx < state.dtHistory.length; vIdx++) {
+                    var df = state.dtHistory[vIdx] - meanDt;
+                    varSum += df * df;
+                  }
+                  state.avgHz = meanDt > 0 ? Math.round(1000 / meanDt) : 0;
+                  state.jitterMs = Math.sqrt(varSum / state.dtHistory.length);
+                  state.minDt = mnDt;
+                  state.maxDt = mxDt;
+                }
               }
             }
             state.lastChangeTime = now;
@@ -1768,8 +1904,11 @@
         }
 
         dom.pollingHz.textContent = String(state.currentHz);
+        if (dom.pollingAvg) dom.pollingAvg.textContent = String(state.avgHz);
         dom.pollingPeak.textContent = String(state.peakHz);
         dom.pollingInterval.textContent = state.currentIntervalMs.toFixed(1);
+        if (dom.pollingJitter) dom.pollingJitter.textContent = state.jitterMs.toFixed(1) + ' ms';
+        if (dom.pollingRange) dom.pollingRange.textContent = state.dtHistory.length ? (state.minDt.toFixed(1) + '–' + state.maxDt.toFixed(1) + ' ms') : '—';
 
         drawStickCanvas('left');
         drawStickCanvas('right');
