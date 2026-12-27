@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mouse Sensitivity &amp; eDPI Converter (Valorant, CS2, Apex)</title>
+    <title>Mouse Sensitivity Converter: Valorant, CS2, Fortnite &amp; eDPI</title>
     <meta
       name="description"
-      content="Convert mouse sensitivity, eDPI, and cm/360° across Valorant, CS2, Apex, CoD, Fortnite &amp; R6 Siege. Includes live mousepad ruler &amp; FOV match—100% free."
+      content="Convert mouse sensitivity, eDPI &amp; cm/360° between Valorant, CS2, Fortnite, Apex, CoD &amp; R6 Siege. Includes live mousepad ruler &amp; FOV match—100% free."
     />
     <link rel="canonical" href="https://mohit-tools.com/tools/sensitivity-converter/" />
 
@@ -14,16 +14,16 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mohit Tools" />
     <meta property="og:url" content="https://mohit-tools.com/tools/sensitivity-converter/" />
-    <meta property="og:title" content="Cross-Game Mouse Sensitivity, eDPI &amp; FOV Converter" />
+    <meta property="og:title" content="Mouse Sensitivity Converter: Valorant, CS2, Fortnite &amp; eDPI" />
     <meta
       property="og:description"
-      content="Precision cm/360° muscle-memory and focal-length FOV sensitivity converter with virtual mousepad ruler and vision radar for FPS gamers."
+      content="Convert mouse sensitivity, eDPI &amp; cm/360° between Valorant, CS2, Fortnite, Apex, CoD &amp; R6 Siege. Includes live mousepad ruler &amp; FOV match—100% free."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cross-Game Mouse Sensitivity, eDPI &amp; FOV Converter" />
+    <meta name="twitter:title" content="Mouse Sensitivity Converter: Valorant, CS2, Fortnite &amp; eDPI" />
     <meta
       name="twitter:description"
-      content="Precision cm/360° muscle-memory and focal-length FOV sensitivity converter with virtual mousepad ruler and vision radar for FPS gamers."
+      content="Convert mouse sensitivity, eDPI &amp; cm/360° between Valorant, CS2, Fortnite, Apex, CoD &amp; R6 Siege. Includes live mousepad ruler &amp; FOV match—100% free."
     />
 
     <!-- Favicons -->
@@ -1443,6 +1443,8 @@
         <button type="button" class="sc-pair-chip" data-quick-pair="cs2:valorant">CS2 &rarr; Valorant</button>
         <button type="button" class="sc-pair-chip" data-quick-pair="apex:cod">Apex &rarr; Call of Duty</button>
         <button type="button" class="sc-pair-chip" data-quick-pair="valorant:marvel_rivals">Valorant &rarr; Marvel Rivals</button>
+            <button type="button" class="sc-pair-chip" data-quick-pair="valorant:fortnite">Valorant &rarr; Fortnite</button>
+            <button type="button" class="sc-pair-chip" data-quick-pair="cs2:rob_run">CS2 &rarr; ROB RUN</button>
         <button type="button" class="sc-pair-chip" data-quick-pair="ow2:valorant">Overwatch 2 &rarr; Valorant</button>
         <button type="button" class="sc-pair-chip" data-quick-pair="cs2:r6">CS2 &rarr; R6 Siege</button>
       </div>
@@ -1897,6 +1899,41 @@
             </div>
           </div>
         </section>
+        <section class="sc-article-section" id="common-edpi-table">
+          <h2>Common Valorant eDPI Equivalents &amp; Cross-Game Sensitivity Chart</h2>
+          <p>
+            Every sensitivity in a single row produces the exact same physical <code>cm/360&deg;</code> turn distance.
+            For example, <code>400 &times; 0.70</code>, <code>800 &times; 0.35</code>, and <code>1600 &times; 0.175</code> all equal <strong>280 eDPI</strong> in Valorant (46.7 cm per 360&deg; turn).
+          </p>
+          <div class="sc-table-wrap">
+            <table class="sc-table">
+              <thead>
+                <tr>
+                  <th>Valorant eDPI</th>
+                  <th>400 DPI</th>
+                  <th>800 DPI</th>
+                  <th>1600 DPI</th>
+                  <th>3200 DPI</th>
+                  <th>cm/360&deg;</th>
+                  <th>CS2 @ 800</th>
+                  <th>Fortnite @ 800</th>
+                  <th>ROB RUN @ 800*</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>200</strong></td><td>0.500</td><td>0.250</td><td>0.125</td><td>0.0625</td><td>65.3 cm</td><td>0.80</td><td>3.2%</td><td>0.17</td></tr>
+                <tr><td><strong>240</strong></td><td>0.600</td><td>0.300</td><td>0.150</td><td>0.0750</td><td>54.4 cm</td><td>0.95</td><td>3.8%</td><td>0.20</td></tr>
+                <tr><td><strong>280</strong></td><td>0.700</td><td>0.350</td><td>0.175</td><td>0.0875</td><td>46.7 cm</td><td>1.11</td><td>4.4%</td><td>0.24</td></tr>
+                <tr><td><strong>320</strong></td><td>0.800</td><td>0.400</td><td>0.200</td><td>0.1000</td><td>40.8 cm</td><td>1.27</td><td>5.0%</td><td>0.27</td></tr>
+                <tr><td><strong>400</strong></td><td>1.000</td><td>0.500</td><td>0.250</td><td>0.1250</td><td>32.7 cm</td><td>1.59</td><td>6.3%</td><td>0.34</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.85rem;opacity:0.82;margin-top:0.65rem;">
+            *ROB RUN uses a community-measured approximation (<code>&times; 0.2133</code> from CS2 at equal DPI; fixed ~60&deg; vertical / ~91.5&deg; horizontal FOV on 16:9). Always verify with a quick 360&deg; swipe in-game after updates.
+          </p>
+        </section>
+
 
         <section class="sc-article-section">
           <h2>Frequently Asked Questions</h2>
@@ -1963,6 +2000,16 @@
           </div>
         </section>
       </article>
+      <section id="mt-related-links" aria-label="Related Gaming &amp; Controller Utilities" style="max-width:64rem;margin:2.5rem auto 1.5rem auto;padding:1.25rem;border-radius:0.75rem;border:1px solid rgba(148,163,184,0.3);">
+        <h2 style="font-size:1rem;font-weight:700;margin:0 0 0.75rem 0;">Related Gaming &amp; Controller Utilities</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a href="/tools/gamepad-tester/" style="display:inline-block;padding:0.45rem 0.75rem;border-radius:0.5rem;border:1px solid rgba(148,163,184,0.35);font-size:0.8rem;font-weight:600;text-decoration:none;color:inherit;">Gamepad &amp; Controller Drift Tester &rarr;</a>
+          <a href="/tools/valorant-crosshair-builder/" style="display:inline-block;padding:0.45rem 0.75rem;border-radius:0.5rem;border:1px solid rgba(148,163,184,0.35);font-size:0.8rem;font-weight:600;text-decoration:none;color:inherit;">Valorant Crosshair Builder &amp; Stretched Preview &rarr;</a>
+          <a href="/tools/ps5-storage-calculator/" style="display:inline-block;padding:0.45rem 0.75rem;border-radius:0.5rem;border:1px solid rgba(148,163,184,0.35);font-size:0.8rem;font-weight:600;text-decoration:none;color:inherit;">PS5 Storage Calculator &amp; Visualizer &rarr;</a>
+          <a href="/category/gaming/" style="display:inline-block;padding:0.45rem 0.75rem;border-radius:0.5rem;border:1px solid rgba(148,163,184,0.35);font-size:0.8rem;font-weight:600;text-decoration:none;color:inherit;">All Gaming Labs &rarr;</a>
+        </div>
+      </section>
+
     </main>
 
     <footer id="site-footer"></footer>
@@ -2075,6 +2122,18 @@
             fovLocked: false,
             decimals: 2,
             menuPath: 'Keyboard > Mouse Sensitivity'
+          },
+          {
+            id: 'rob_run',
+            name: 'ROB RUN (Approx.)',
+            shortName: 'ROB RUN',
+            yaw: 0.10313,
+            defaultHFOV: 91.5,
+            minFOV: 91.5,
+            maxFOV: 91.5,
+            fovLocked: true,
+            decimals: 2,
+            menuPath: 'Settings > Controls > General Sensitivity'
           }
         ];
 
