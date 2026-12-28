@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ohm's Law &amp; Watts Calculator (V, I, R, P) | Mohit Tools</title>
-  <meta name="description" content="Free Ohm's Law &amp; Power calculator: enter any 2 values (Volts, Amps, Ohms, Watts) for instant DC/AC results, interactive Formula Wheel &amp; resistor match." />
+  <title>Ohm's Law, Ohms to Watts &amp; Current Calculator | Mohit Tools</title>
+  <meta name="description" content="Convert ohms to watts, watts to ohms &amp; solve electric current (V, I, R, P). Enter any 2 values for DC/AC formulas, 4Ω/6Ω/8Ω/30Ω tables &amp; resistor match." />
   <link rel="canonical" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="theme-color" content="#fbbf24" />
@@ -17,14 +17,14 @@
   <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/ohms-law-calculator/" />
 
   <!-- Open Graph & Twitter Card -->
-  <meta property="og:title" content="Ohm's Law &amp; Watts Calculator (V, I, R, P) | Mohit Tools" />
-  <meta property="og:description" content="Free Ohm's Law &amp; Power calculator: enter any 2 values (Volts, Amps, Ohms, Watts) for instant DC/AC results, interactive Formula Wheel &amp; resistor match." />
+  <meta property="og:title" content="Ohm's Law, Ohms to Watts &amp; Current Calculator | Mohit Tools" />
+  <meta property="og:description" content="Convert ohms to watts, watts to ohms &amp; solve electric current (V, I, R, P). Enter any 2 values for DC/AC formulas, 4Ω/6Ω/8Ω/30Ω tables &amp; resistor match." />
   <meta property="og:url" content="https://mohit-tools.com/tools/ohms-law-calculator/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mohit Tools" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Ohm's Law &amp; Watts Calculator (V, I, R, P) | Mohit Tools" />
-  <meta name="twitter:description" content="Free Ohm's Law &amp; Power calculator: enter any 2 values (Volts, Amps, Ohms, Watts) for instant DC/AC results, interactive Formula Wheel &amp; resistor match." />
+  <meta name="twitter:title" content="Ohm's Law, Ohms to Watts &amp; Current Calculator | Mohit Tools" />
+  <meta name="twitter:description" content="Convert ohms to watts, watts to ohms &amp; solve electric current (V, I, R, P). Enter any 2 values for DC/AC formulas, 4Ω/6Ω/8Ω/30Ω tables &amp; resistor match." />
 
   <!-- Prevent theme flash before paint -->
   <script>
@@ -40,23 +40,18 @@
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" />
+  </noscript>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Precompiled Static Tailwind CSS (v3.4.17) -->
+  <link rel="stylesheet" href="/assets/css/ohms-law.min.css" />
 
   <style>
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -103,124 +98,156 @@
 
   <!-- Schema.org FAQPage (matches all 10 visible FAQs) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do I calculate amps from watts and volts?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For DC or purely resistive single-phase AC circuits (PF = 1.0), divide watts by volts: I = P / V. For single-phase AC with a power factor, use I = P / (V × PF). For balanced three-phase AC loads, use I = P / (√3 × V × PF), where √3 ≈ 1.73205."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I calculate resistance from voltage and current?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "By Ohm's Law, resistance in ohms equals voltage in volts divided by current in amperes: R = V / I. Make sure milliamps (mA) are converted to amps (divide by 1,000) before dividing, or enter mA directly into this calculator's multi-unit selector."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How many amps does a 1500W space heater draw on 120V?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A 1500W resistive space heater on a standard 120V US circuit draws 12.5 amps (1500 ÷ 120 = 12.5 A), with an equivalent heating element resistance of 9.6 Ω. Under the NEC 80% continuous load rule, 12.5 A × 1.25 = 15.63 A, which is why running a 1500W heater continuously on a shared 15A breaker often trips it and a dedicated 20A circuit is preferred."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How many amps does a 1000W inverter draw from a 12V battery?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "At 12V DC, 1000W ideally draws 83.33 amps (1000 ÷ 12). Accounting for typical 85% to 90% inverter conversion efficiency and battery voltage sag under load (down to ~11.5V), real-world DC input draw is roughly 95 A to 105 A, requiring heavy 2 AWG or 1/0 AWG copper cabling and an appropriately rated fuse."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between DC and AC power factor (PF)?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "In DC circuits, voltage and current are constant polarity so Power Factor is always 1.0 and real power equals V × I. In AC circuits with inductive or capacitive loads (motors, compressors, switching power supplies), current shifts out of phase with voltage or becomes non-sinusoidal, so Real Power (W) = Apparent Power (VA) × PF, where PF ranges from 0.10 to 1.00."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I convert horsepower (HP) to watts and amps?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "One mechanical horsepower equals 745.7 watts. Multiply HP by 745.7 to get watts, then divide by V (and by √3 × PF for 3-phase AC motors). Note that motor nameplate HP is shaft output power; electrical input watts are slightly higher due to motor efficiency (typically 80% to 95%)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why do 1/4W resistors overheat and fail in circuits?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A 1/4W (0.25 W) resistor reaches its maximum rated temperature right at 0.25 W in free air. Engineering practice applies a 2× thermal derating factor: never run a resistor above 50% of its rated wattage continuously (0.125 W max for a 1/4W part). Otherwise, PCB enclosures and poor airflow cause overheating, resistance drift, or charring."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Ohm's Law apply directly to LEDs and diodes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. LEDs, silicon diodes, Zener diodes, and transistors are non-ohmic semiconductors with exponential I-V curves and a relatively fixed forward voltage drop (e.g., ~2.0V for red LEDs, ~3.2V for white/blue LEDs). You cannot plug an LED directly into V = I × R; instead, use Ohm's Law on the series current-limiting resistor: R = (V_supply − V_f) / I_led."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do series vs. parallel resistors affect total resistance?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Resistors in series add directly (R_total = R1 + R2 + ...), increasing total resistance and sharing the same current. Resistors in parallel divide resistance (1 / R_total = 1 / R1 + 1 / R2 + ...), creating multiple current paths so total resistance is always smaller than the lowest individual branch resistor."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I use the Ohm's Law formula wheel?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Find the quantity you want to solve (V, I, R, or P) in one of the four inner quadrants of the wheel. Look at the three outer wedges attached to that quadrant and pick the formula that uses the two values you already know. This calculator highlights the exact two active outer wedges automatically as you type."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do you calculate voltage drop over a long wire using Ohm's Law?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Multiply round-trip wire resistance by load current: V_drop = 2 × I × R_wire for DC and single-phase AC circuits (accounting for both supply and return conductors), or V_drop = √3 × I × R_wire for balanced three-phase AC. Keep voltage drop under 3% for branch circuits to prevent dim lights or motor overheating."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How many amps is 2000 watts at 120V vs 240V?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "At 120V AC (PF = 1.0), a 2000W resistive load draws 16.67 amps (2000 ÷ 120), which exceeds a standard 15A household circuit and requires a 20A circuit (25A breaker for continuous duty). At 240V AC, the same 2000W load draws half the current at 8.33 amps (2000 ÷ 240)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between kW (kilowatts) and kVA (kilovolt-amperes)?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Kilowatts (kW) measure Real Power—the actual energy converted into heat, light, or mechanical work. Kilovolt-amperes (kVA) measure Apparent Power (V × I ÷ 1,000), which is the total current capacity wires and transformers must carry. They are related by Power Factor: kW = kVA × PF."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why does a multimeter blow its fuse when measuring current?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "In ammeter mode, a digital multimeter has near-zero internal shunt resistance (under 0.1 Ω). If you touch the probes in parallel across a voltage source like a battery or wall outlet instead of wiring the meter in series with a load, Ohm's Law (I = V / R_shunt) causes a massive short-circuit current spike that blows the internal fuse."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate amps from watts and volts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For DC or purely resistive single-phase AC circuits (PF = 1.0), divide watts by volts: I = P / V. For single-phase AC with a power factor, use I = P / (V × PF). For balanced three-phase AC loads, use I = P / (√3 × V × PF), where √3 ≈ 1.73205."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate resistance from voltage and current?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By Ohm's Law, resistance in ohms equals voltage in volts divided by current in amperes: R = V / I. Make sure milliamps (mA) are converted to amps (divide by 1,000) before dividing, or enter mA directly into this calculator's multi-unit selector."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many amps does a 1500W space heater draw on 120V?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 1500W resistive space heater on a standard 120V US circuit draws 12.5 amps (1500 ÷ 120 = 12.5 A), with an equivalent heating element resistance of 9.6 Ω. Under the NEC 80% continuous load rule, 12.5 A × 1.25 = 15.63 A, which is why running a 1500W heater continuously on a shared 15A breaker often trips it and a dedicated 20A circuit is preferred."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many amps does a 1000W inverter draw from a 12V battery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 12V DC, 1000W ideally draws 83.33 amps (1000 ÷ 12). Accounting for typical 85% to 90% inverter conversion efficiency and battery voltage sag under load (down to ~11.5V), real-world DC input draw is roughly 95 A to 105 A, requiring heavy 2 AWG or 1/0 AWG copper cabling and an appropriately rated fuse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between DC and AC power factor (PF)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In DC circuits, voltage and current are constant polarity so Power Factor is always 1.0 and real power equals V × I. In AC circuits with inductive or capacitive loads (motors, compressors, switching power supplies), current shifts out of phase with voltage or becomes non-sinusoidal, so Real Power (W) = Apparent Power (VA) × PF, where PF ranges from 0.10 to 1.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert horsepower (HP) to watts and amps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One mechanical horsepower equals 745.7 watts. Multiply HP by 745.7 to get watts, then divide by V (and by √3 × PF for 3-phase AC motors). Note that motor nameplate HP is shaft output power; electrical input watts are slightly higher due to motor efficiency (typically 80% to 95%)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do 1/4W resistors overheat and fail in circuits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 1/4W (0.25 W) resistor reaches its maximum rated temperature right at 0.25 W in free air. Engineering practice applies a 2× thermal derating factor: never run a resistor above 50% of its rated wattage continuously (0.125 W max for a 1/4W part). Otherwise, PCB enclosures and poor airflow cause overheating, resistance drift, or charring."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Ohm's Law apply directly to LEDs and diodes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. LEDs, silicon diodes, Zener diodes, and transistors are non-ohmic semiconductors with exponential I-V curves and a relatively fixed forward voltage drop (e.g., ~2.0V for red LEDs, ~3.2V for white/blue LEDs). You cannot plug an LED directly into V = I × R; instead, use Ohm's Law on the series current-limiting resistor: R = (V_supply − V_f) / I_led."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do series vs. parallel resistors affect total resistance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Resistors in series add directly (R_total = R1 + R2 + ...), increasing total resistance and sharing the same current. Resistors in parallel divide resistance (1 / R_total = 1 / R1 + 1 / R2 + ...), creating multiple current paths so total resistance is always smaller than the lowest individual branch resistor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the Ohm's Law formula wheel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Find the quantity you want to solve (V, I, R, or P) in one of the four inner quadrants of the wheel. Look at the three outer wedges attached to that quadrant and pick the formula that uses the two values you already know. This calculator highlights the exact two active outer wedges automatically as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you calculate voltage drop over a long wire using Ohm's Law?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply round-trip wire resistance by load current: V_drop = 2 × I × R_wire for DC and single-phase AC circuits (accounting for both supply and return conductors), or V_drop = √3 × I × R_wire for balanced three-phase AC. Keep voltage drop under 3% for branch circuits to prevent dim lights or motor overheating."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many amps is 2000 watts at 120V vs 240V?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 120V AC (PF = 1.0), a 2000W resistive load draws 16.67 amps (2000 ÷ 120), which exceeds a standard 15A household circuit and requires a 20A circuit (25A breaker for continuous duty). At 240V AC, the same 2000W load draws half the current at 8.33 amps (2000 ÷ 240)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between kW (kilowatts) and kVA (kilovolt-amperes)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kilowatts (kW) measure Real Power—the actual energy converted into heat, light, or mechanical work. Kilovolt-amperes (kVA) measure Apparent Power (V × I ÷ 1,000), which is the total current capacity wires and transformers must carry. They are related by Power Factor: kW = kVA × PF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a multimeter blow its fuse when measuring current?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In ammeter mode, a digital multimeter has near-zero internal shunt resistance (under 0.1 Ω). If you touch the probes in parallel across a voltage source like a battery or wall outlet instead of wiring the meter in series with a load, Ohm's Law (I = V / R_shunt) causes a massive short-circuit current spike that blows the internal fuse."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you convert ohms to watts directly (how to convert ohms to watts)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No—resistance (ohms) alone cannot be converted directly into power (watts) because you must also know either voltage or current. With voltage, use P = V² / R; with current, use P = I² × R. Enter resistance plus either V or I in the calculator above for instant ohm to watt conversion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many watts is 4 ohms, 6 ohms, or 30 ohms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the voltage or current applied (resistive load / RMS voltage): at 12 V, 4 ohms is 36 W (3.0 A), 6 ohms is 24 W (2.0 A), and 30 ohms is 4.8 W (0.40 A). At 24 V, 4 ohms is 144 W, 6 ohms is 96 W, and 30 ohms is 19.2 W. At 120 V AC, a 30-ohm load draws 480 W (1,763 W at 230 V)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert watts to ohms (watts to resistance)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use R = V² / P when you know voltage, or R = P / I² when you know current. For example, a 1500 W heater on 120 V measures 14,400 / 1500 = 9.6 ohms (35.3 ohms at 230 V), and a 100 W speaker rated at 20 V RMS equals 400 / 100 = 4 ohms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the electric current calculator formula?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solve electric current (amps) from any two other values: I = V / R (volts and ohms), I = P / V (watts and volts), or I = √(P / R) (watts and ohms). For instance, a 100 W load at 4 ohms pulls √(100 / 4) = 5.0 A; divide DC power by AC voltage × power factor for inductive motors."
+      }
+    }
+  ]
+}
   </script>
   <!-- Schema.org BreadcrumbList -->
   <script type="application/ld+json">
@@ -296,7 +323,7 @@
     <section aria-labelledby="page-title" class="space-y-3">
       <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 sm:pl-5 py-0.5">
         <h1 id="page-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span>Ohm's Law &amp; Power Calculator</span>
+          <span>Ohm's Law, Ohms to Watts &amp; Current Calculator</span>
           <span class="inline-flex items-center px-2.5 py-0.5 text-sm sm:text-base font-extrabold font-mono bg-amber-300 text-slate-950 border-2 border-black rounded-md dark:bg-transparent dark:border-transparent dark:text-amber-400 dark:px-0 dark:py-0">
             (V, I, R, P · DC &amp; AC)
           </span>
@@ -1090,6 +1117,130 @@
         </div>
       </section>
 
+      <!-- Ohms to Watts, Watts to Ohms & Electric Current Quick Reference -->
+      <section id="ohms-to-watts-guide" class="scroll-mt-20 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center px-2 h-8 rounded-md bg-amber-400 border-2 border-black text-slate-950 font-mono font-extrabold text-xs shrink-0 dark:border-amber-300">&Omega;&harr;W</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">Ohms to Watts &amp; Watts to Ohms Conversion Guide (Plus Electric Current)</h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+          You <strong>cannot convert ohms to watts directly</strong> from resistance alone&mdash;ohms (&Omega;) measure opposition to current, while watts (W) measure power rate. You need one second value (voltage <strong>V</strong> or current <strong>I</strong>) to complete the ohm to watt conversion. For AC speakers (4 &Omega;, 6 &Omega;, 8 &Omega;), ohms denote nominal impedance, so use RMS output voltage (<span class="font-mono">V<sub>RMS</sub></span>) to find real audio power.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm">
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
+            <h3 class="font-extrabold text-slate-950 dark:text-white">Ohms to Watts</h3>
+            <p class="font-mono text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300">P = V&sup2; / R &nbsp;|&nbsp; P = I&sup2; &times; R</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Example: A <strong>4 &Omega;</strong> speaker driven at 12 V<sub>RMS</sub> dissipates <span class="font-mono">144 / 4 = 36 W</span>; a <strong>30 &Omega;</strong> coil at 120 V draws <span class="font-mono">480 W</span>.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
+            <h3 class="font-extrabold text-slate-950 dark:text-white">Watts to Ohms (Resistance)</h3>
+            <p class="font-mono text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300">R = V&sup2; / P &nbsp;|&nbsp; R = P / I&sup2;</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Example: A 1500 W heater on 120 V has <span class="font-mono">9.6 &Omega;</span> resistance (at 230 V: <span class="font-mono">35.3 &Omega;</span>). A 100 W load at 20 V<sub>RMS</sub> is <span class="font-mono">4 &Omega;</span>.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-1.5">
+            <h3 class="font-extrabold text-slate-950 dark:text-white">Electric Current Calculator</h3>
+            <p class="font-mono text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300">I = V / R &nbsp;|&nbsp; P / V &nbsp;|&nbsp; &radic;(P / R)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Example: A <strong>6 &Omega;</strong> speaker at 24 V<sub>RMS</sub> pulls <span class="font-mono">24 / 6 = 4.0 A</span>; at 100 W into 4 &Omega;, current is <span class="font-mono">&radic;25 = 5.0 A</span>.</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto">
+          <table class="w-full min-w-[680px] text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700">
+                <th class="px-3.5 py-2.5 font-bold">Resistance (&Omega;)</th>
+                <th class="px-3.5 py-2.5 font-bold">Typical Load</th>
+                <th class="px-3.5 py-2.5 font-bold">5V DC</th>
+                <th class="px-3.5 py-2.5 font-bold">12V DC / RMS</th>
+                <th class="px-3.5 py-2.5 font-bold">24V DC / RMS</th>
+                <th class="px-3.5 py-2.5 font-bold">120V AC</th>
+                <th class="px-3.5 py-2.5 font-bold">230V AC</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-slate-800 dark:text-slate-200">
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">4 &Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">Car / subwoofer speaker</td>
+                <td class="px-3.5 py-2.5">6.25 W <span class="text-slate-500 dark:text-slate-400">(1.25 A)</span></td>
+                <td class="px-3.5 py-2.5">36 W <span class="text-slate-500 dark:text-slate-400">(3.0 A)</span></td>
+                <td class="px-3.5 py-2.5">144 W <span class="text-slate-500 dark:text-slate-400">(6.0 A)</span></td>
+                <td class="px-3.5 py-2.5 font-sans text-slate-500 dark:text-slate-400">&mdash; (trips breaker)</td>
+                <td class="px-3.5 py-2.5 font-sans text-slate-500 dark:text-slate-400">&mdash; (trips breaker)</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">6 &Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">Bookshelf / home speaker</td>
+                <td class="px-3.5 py-2.5">4.17 W <span class="text-slate-500 dark:text-slate-400">(0.83 A)</span></td>
+                <td class="px-3.5 py-2.5">24 W <span class="text-slate-500 dark:text-slate-400">(2.0 A)</span></td>
+                <td class="px-3.5 py-2.5">96 W <span class="text-slate-500 dark:text-slate-400">(4.0 A)</span></td>
+                <td class="px-3.5 py-2.5 font-sans text-slate-500 dark:text-slate-400">&mdash; (trips breaker)</td>
+                <td class="px-3.5 py-2.5 font-sans text-slate-500 dark:text-slate-400">&mdash; (trips breaker)</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">8 &Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">Hi-fi / PA speaker</td>
+                <td class="px-3.5 py-2.5">3.13 W <span class="text-slate-500 dark:text-slate-400">(0.63 A)</span></td>
+                <td class="px-3.5 py-2.5">18 W <span class="text-slate-500 dark:text-slate-400">(1.5 A)</span></td>
+                <td class="px-3.5 py-2.5">72 W <span class="text-slate-500 dark:text-slate-400">(3.0 A)</span></td>
+                <td class="px-3.5 py-2.5 font-sans text-slate-500 dark:text-slate-400">&mdash; (trips breaker)</td>
+                <td class="px-3.5 py-2.5 font-sans text-slate-500 dark:text-slate-400">&mdash; (trips breaker)</td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">30 &Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">Coil / dummy load / heater</td>
+                <td class="px-3.5 py-2.5">0.83 W <span class="text-slate-500 dark:text-slate-400">(0.17 A)</span></td>
+                <td class="px-3.5 py-2.5">4.8 W <span class="text-slate-500 dark:text-slate-400">(0.40 A)</span></td>
+                <td class="px-3.5 py-2.5">19.2 W <span class="text-slate-500 dark:text-slate-400">(0.80 A)</span></td>
+                <td class="px-3.5 py-2.5">480 W <span class="text-slate-500 dark:text-slate-400">(4.0 A)</span></td>
+                <td class="px-3.5 py-2.5">1,763 W <span class="text-slate-500 dark:text-slate-400">(7.67 A)</span></td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">50 &Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">RF load / low-V heater</td>
+                <td class="px-3.5 py-2.5">0.50 W <span class="text-slate-500 dark:text-slate-400">(0.10 A)</span></td>
+                <td class="px-3.5 py-2.5">2.88 W <span class="text-slate-500 dark:text-slate-400">(0.24 A)</span></td>
+                <td class="px-3.5 py-2.5">11.52 W <span class="text-slate-500 dark:text-slate-400">(0.48 A)</span></td>
+                <td class="px-3.5 py-2.5">288 W <span class="text-slate-500 dark:text-slate-400">(2.4 A)</span></td>
+                <td class="px-3.5 py-2.5">1,058 W <span class="text-slate-500 dark:text-slate-400">(4.6 A)</span></td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">100 &Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">Power electronics load</td>
+                <td class="px-3.5 py-2.5">0.25 W <span class="text-slate-500 dark:text-slate-400">(50 mA)</span></td>
+                <td class="px-3.5 py-2.5">1.44 W <span class="text-slate-500 dark:text-slate-400">(0.12 A)</span></td>
+                <td class="px-3.5 py-2.5">5.76 W <span class="text-slate-500 dark:text-slate-400">(0.24 A)</span></td>
+                <td class="px-3.5 py-2.5">144 W <span class="text-slate-500 dark:text-slate-400">(1.2 A)</span></td>
+                <td class="px-3.5 py-2.5">529 W <span class="text-slate-500 dark:text-slate-400">(2.3 A)</span></td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">220 &Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">5V/12V LED resistor</td>
+                <td class="px-3.5 py-2.5">0.11 W <span class="text-slate-500 dark:text-slate-400">(22.7 mA)</span></td>
+                <td class="px-3.5 py-2.5">0.65 W <span class="text-slate-500 dark:text-slate-400">(54.5 mA)</span></td>
+                <td class="px-3.5 py-2.5">2.62 W <span class="text-slate-500 dark:text-slate-400">(0.11 A)</span></td>
+                <td class="px-3.5 py-2.5">65.5 W <span class="text-slate-500 dark:text-slate-400">(0.55 A)</span></td>
+                <td class="px-3.5 py-2.5">240 W <span class="text-slate-500 dark:text-slate-400">(1.05 A)</span></td>
+              </tr>
+              <tr>
+                <td class="px-3.5 py-2.5 font-bold text-slate-950 dark:text-white">1 k&Omega;</td>
+                <td class="px-3.5 py-2.5 font-sans">Signal / sensor load</td>
+                <td class="px-3.5 py-2.5">0.025 W <span class="text-slate-500 dark:text-slate-400">(5 mA)</span></td>
+                <td class="px-3.5 py-2.5">0.144 W <span class="text-slate-500 dark:text-slate-400">(12 mA)</span></td>
+                <td class="px-3.5 py-2.5">0.576 W <span class="text-slate-500 dark:text-slate-400">(24 mA)</span></td>
+                <td class="px-3.5 py-2.5">14.4 W <span class="text-slate-500 dark:text-slate-400">(0.12 A)</span></td>
+                <td class="px-3.5 py-2.5">52.9 W <span class="text-slate-500 dark:text-slate-400">(0.23 A)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <strong>Known current instead of voltage?</strong> Use <span class="font-mono">P = I&sup2; &times; R</span>: <strong>4 &Omega;</strong> dissipates <strong>16 W at 2 A</strong> (100 W at 5 A), <strong>6 &Omega;</strong> dissipates <strong>24 W at 2 A</strong> (150 W at 5 A), and <strong>30 &Omega;</strong> dissipates <strong>30 W at 1 A</strong> (120 W at 2 A). Working on reverse LED builds? Pair this with our <a href="/tools/led-resistor-calculator/" class="font-semibold underline decoration-amber-500 underline-offset-2 hover:text-slate-950 dark:hover:text-white">LED Series &amp; Parallel Resistor Calculator</a>.
+        </p>
+      </section>
+
     </article>
 
     <!-- 10-Item FAQ Accordion Section -->
@@ -1237,6 +1388,42 @@
           </summary>
           <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
             In ammeter mode, a digital multimeter has near-zero internal shunt resistance (under 0.1 &Omega;). If you touch the probes in parallel across a voltage source like a battery or wall outlet instead of wiring the meter in series with a load, Ohm's Law (<span class="font-mono">I = V / R<sub>shunt</sub></span>) causes a massive short-circuit current spike that blows the internal fuse.
+          </p>
+        </details>
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>Can you convert ohms to watts directly (how to convert ohms to watts)?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            No—resistance (ohms) alone cannot be converted directly into power (watts) because you must also know either voltage or current. With voltage, use P = V² / R; with current, use P = I² × R. Enter resistance plus either V or I in the calculator above for instant ohm to watt conversion.
+          </p>
+        </details>
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How many watts is 4 ohms, 6 ohms, or 30 ohms?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            It depends on the voltage or current applied (resistive load / RMS voltage): at 12 V, 4 ohms is 36 W (3.0 A), 6 ohms is 24 W (2.0 A), and 30 ohms is 4.8 W (0.40 A). At 24 V, 4 ohms is 144 W, 6 ohms is 96 W, and 30 ohms is 19.2 W. At 120 V AC, a 30-ohm load draws 480 W (1,763 W at 230 V).
+          </p>
+        </details>
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do I convert watts to ohms (watts to resistance)?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Use R = V² / P when you know voltage, or R = P / I² when you know current. For example, a 1500 W heater on 120 V measures 14,400 / 1500 = 9.6 ohms (35.3 ohms at 230 V), and a 100 W speaker rated at 20 V RMS equals 400 / 100 = 4 ohms.
+          </p>
+        </details>
+        <details class="group py-3.5">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+            <span>How do I use the electric current calculator formula?</span>
+            <span class="font-mono text-amber-600 dark:text-amber-400 group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Solve electric current (amps) from any two other values: I = V / R (volts and ohms), I = P / V (watts and volts), or I = √(P / R) (watts and ohms). For instance, a 100 W load at 4 ohms pulls √(100 / 4) = 5.0 A; divide DC power by AC voltage × power factor for inductive motors.
           </p>
         </details>
       </div>
