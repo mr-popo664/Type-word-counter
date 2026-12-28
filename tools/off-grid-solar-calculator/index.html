@@ -3,19 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Off-Grid Solar System Size Calculator | Mohit Tools</title>
+    <title>Off-Grid Solar System Sizing Calculator - Panels &amp; MPPT</title>
     <meta
       name="description"
-      content="Free off-grid solar, LiFePO4 battery &amp; inverter sizing calculator for RVs, vans, cabins &amp; home backup. Size solar panels, Ah, MPPT amps &amp; cold Voc."
+      content="Off-grid solar system sizing calculator for panels, LiFePO4/AGM batteries, MPPT amps &amp; inverters. Includes 12V/24V/48V builds, cold Voc &amp; PSH table."
     />
     <link rel="canonical" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
-
-    <!-- Multi-Region English Hreflang Targeting -->
-    <link rel="alternate" hreflang="en-US" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
-    <link rel="alternate" hreflang="en-CA" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
-    <link rel="alternate" hreflang="en-AU" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
-    <link rel="alternate" hreflang="en-GB" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
-    <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -23,22 +16,22 @@
     <meta property="og:url" content="https://mohit-tools.com/tools/off-grid-solar-calculator/" />
     <meta
       property="og:title"
-      content="Off-Grid Solar System Size Calculator | Mohit Tools"
+      content="Off-Grid Solar System Sizing Calculator - Panels &amp; MPPT"
     />
     <meta
       property="og:description"
-      content="Free off-grid solar, LiFePO4 battery &amp; inverter sizing calculator for RVs, vans, cabins &amp; home backup. Size solar panels, Ah, MPPT amps &amp; cold Voc."
+      content="Off-grid solar system sizing calculator for panels, LiFePO4/AGM batteries, MPPT amps &amp; inverters. Includes 12V/24V/48V builds, cold Voc &amp; PSH table."
     />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
-      content="Off-Grid Solar System Size Calculator | Mohit Tools"
+      content="Off-Grid Solar System Sizing Calculator - Panels &amp; MPPT"
     />
     <meta
       name="twitter:description"
-      content="Free off-grid solar, LiFePO4 battery &amp; inverter sizing calculator for RVs, vans, cabins &amp; home backup. Size solar panels, Ah, MPPT amps &amp; cold Voc."
+      content="Off-grid solar system sizing calculator for panels, LiFePO4/AGM batteries, MPPT amps &amp; inverters. Includes 12V/24V/48V builds, cold Voc &amp; PSH table."
     />
 
     <!-- Structured Data: WebApplication -->
@@ -46,12 +39,13 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Off-Grid Solar System Size Calculator (Panels, LiFePO4 & Inverter)",
+        "name": "Off-Grid Solar System Sizing Calculator (Panels, LiFePO4 & Inverter)",
         "url": "https://mohit-tools.com/tools/off-grid-solar-calculator/",
         "applicationCategory": "UtilitiesApplication",
+        "isAccessibleForFree": true,
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript",
-        "description": "Free off-grid solar, LiFePO4 battery & inverter sizing calculator for RVs, camper vans, cabins & home backup. Calculate solar panels, Ah, MPPT amps & cold Voc.",
+        "description": "Off-grid solar system sizing calculator for panels, LiFePO4/AGM batteries, MPPT amps & inverters. Includes 12V/24V/48V builds, cold Voc & PSH table.",
         "publisher": {
           "@type": "Organization",
           "name": "Mohit Tools",
@@ -62,6 +56,34 @@
           "price": "0",
           "priceCurrency": "USD"
         }
+      }
+    </script>
+
+    <!-- Structured Data: BreadcrumbList -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mohit-tools.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Electronics",
+            "item": "https://mohit-tools.com/category/electronics/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Off-Grid Solar System Sizing Calculator",
+            "item": "https://mohit-tools.com/tools/off-grid-solar-calculator/"
+          }
+        ]
       }
     </script>
 
@@ -100,7 +122,7 @@
             "name": "How do you size an MPPT solar charge controller (125% rule & cold-weather Voc limit)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MPPT sizing has two strict limits: current (Amps) and cold-weather open-circuit voltage (Voc). Per NEC 690.8 continuous-duty guidance, divide total solar array watts by battery bank voltage and multiply by 1.25 to select the controller's Amp rating. For voltage, solar panel Voc rises as ambient temperature drops (typically -0.28% per °C below 25°C). Multiply string Voc by the cold-temperature factor for your lowest morning temperature and confirm the cold Voc stays below your MPPT's maximum input limit (such as 100V, 150V, or 250V)."
+              "text": "MPPT sizing has two strict limits: current (Amps) and cold-weather open-circuit voltage (Voc). As a practical controller-output rule, divide total solar array watts by battery bank voltage and multiply by 1.25 for continuous headroom (on the PV input side, NEC 690.8 separately governs source-circuit current using Isc × 1.25 for maximum current and a second 1.25 factor—156.25% of Isc—for unadjusted conductor ampacity). For voltage, solar panel Voc rises as ambient temperature drops (typically -0.28% per °C below 25°C). Multiply string Voc by the cold-temperature factor for your lowest morning temperature and confirm the cold Voc stays below your MPPT's maximum input limit (such as 100V, 150V, or 250V)."
             }
           },
           {
@@ -316,12 +338,21 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 sm:space-y-14">
       <!-- Page Hero Header -->
       <section class="space-y-3">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+          <ol class="flex flex-wrap items-center gap-1.5">
+            <li><a href="https://mohit-tools.com/" class="hover:text-slate-950 dark:hover:text-white underline-offset-2 hover:underline">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="https://mohit-tools.com/category/electronics/" class="hover:text-slate-950 dark:hover:text-white underline-offset-2 hover:underline">Electronics</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-slate-900 dark:text-slate-100 font-semibold">Off-Grid Solar System Sizing Calculator</li>
+          </ol>
+        </nav>
 
         <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 sm:pl-5 space-y-2.5 max-w-4xl">
           <h1
             class="font-display text-3xl sm:text-[40px] font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.15]"
           >
-            <span class="block">Off-Grid Solar System Size Calculator</span>
+            <span class="block">Off-Grid Solar System Sizing Calculator</span>
             <span class="inline-block mt-2 px-3 py-1 rounded-lg border-2 border-black bg-amber-300 text-slate-950 text-lg sm:text-2xl font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:mt-1 dark:p-0 dark:rounded-none dark:border-0 dark:bg-transparent dark:shadow-none dark:text-amber-400">
               (Panels, LiFePO4 &amp; Inverter)
             </span>
@@ -645,7 +676,7 @@
                     id="chemistry-select"
                     class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
                   >
-                    <option value="lifepo4">LiFePO4 (80% DoD · 95% Eff)</option>
+                    <option value="lifepo4">LiFePO4 (80% Design DoD · 95% Eff)</option>
                     <option value="agm">AGM / Lead-Acid (50% DoD · 80% Eff)</option>
                   </select>
                 </div>
@@ -760,6 +791,36 @@
                     <span>10%</span>
                     <span>15% default</span>
                     <span>30%</span>
+                  </div>
+                  <div
+                    class="flex flex-wrap gap-1.5 mt-2"
+                    role="group"
+                    aria-label="System loss presets"
+                  >
+                    <button
+                      type="button"
+                      data-derate-preset="15"
+                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      onclick="var r=document.getElementById('derating-range');r.value='15';r.dispatchEvent(new Event('input',{bubbles:true}));"
+                    >15% Ideal</button>
+                    <button
+                      type="button"
+                      data-derate-preset="20"
+                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      onclick="var r=document.getElementById('derating-range');r.value='20';r.dispatchEvent(new Event('input',{bubbles:true}));"
+                    >20% Roof</button>
+                    <button
+                      type="button"
+                      data-derate-preset="25"
+                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      onclick="var r=document.getElementById('derating-range');r.value='25';r.dispatchEvent(new Event('input',{bubbles:true}));"
+                    >25% RV Flat</button>
+                    <button
+                      type="button"
+                      data-derate-preset="30"
+                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      onclick="var r=document.getElementById('derating-range');r.value='30';r.dispatchEvent(new Event('input',{bubbles:true}));"
+                    >30% Shaded</button>
                   </div>
                 </div>
               </div>
@@ -940,7 +1001,7 @@
                     id="res-mppt-min"
                     class="font-mono tabular-nums text-xs text-slate-600 dark:text-slate-400"
                   >
-                    NEC 125% min: 0.0 A
+                    125% headroom min: 0.0 A
                   </div>
                   <div
                     id="res-mppt-voc"
@@ -973,7 +1034,7 @@
                     id="res-inverter-surge"
                     class="font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400"
                   >
-                    Peak Surge: 0 W
+                    Load Peak: 0 W
                   </div>
                 </div>
               </div>
@@ -1419,7 +1480,7 @@
               text-anchor="middle"
               class="fill-slate-600 dark:fill-slate-300 font-mono text-[11.5px]"
             >
-              Peak Surge: 65 W
+              Load Peak: 65 W
             </text>
             <text
               id="svg-d-inv-dc"
@@ -1604,7 +1665,7 @@
               </div>
               <p class="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-md px-3 py-2">Voc_cold = Series Voc &times; [1 + (&minus;0.0028 &times; (T_min&deg;C &minus; 25))]</p>
               <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                NEC 690.8 requires a 125% continuous current multiplier for MPPT Amps. Cold morning temperatures raise Voc sharply—exceeding 100V, 150V, or 250V permanently damages MPPT MOSFETs.
+                Use a 125% output headroom rule (<span class="font-mono">Array W &divide; Bank V &times; 1.25</span>) when choosing an MPPT Amp rating. On the PV input side, NEC 690.8 separately governs source-circuit current using <span class="font-mono">Isc &times; 1.25</span> (plus a second 1.25&times; factor—156.25% of <span class="font-mono">Isc</span>—for unadjusted conductor ampacity). Cold morning temperatures raise Voc sharply—exceeding 100V, 150V, or 250V permanently damages MPPT MOSFETs.
               </p>
             </div>
           </div>
@@ -1895,6 +1956,114 @@
      </section>
       </article>
 
+      <!-- Quick-Reference Pre-Sized Off-Grid Builds -->
+      <section
+        id="reference-builds"
+        aria-label="Pre-sized off-grid solar build reference"
+        class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-5 sm:p-8 space-y-5"
+      >
+        <div class="space-y-1">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+            Quick-Reference Off-Grid Solar Builds
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Baseline sizing for common van, cabin, tiny home, and homestead loads (LiFePO4, 2 days autonomy, 15% system losses, nominal 12V/24V/48V).
+          </p>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-3 font-semibold">Build Type</th>
+                <th class="py-3 px-3 font-semibold">Daily Load</th>
+                <th class="py-3 px-3 font-semibold">System V</th>
+                <th class="py-3 px-3 font-semibold">PSH Assumed</th>
+                <th class="py-3 px-3 font-semibold">Solar Array</th>
+                <th class="py-3 px-3 font-semibold">LiFePO4 Bank</th>
+                <th class="py-3 px-3 font-semibold">MPPT</th>
+                <th class="py-3 px-3 font-semibold">Inverter</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-800 dark:text-slate-200 font-mono tabular-nums text-xs">
+              <tr>
+                <td class="py-3 px-3 font-sans font-semibold text-slate-900 dark:text-white">Camper Van</td>
+                <td class="py-3 px-3">1.5 kWh</td>
+                <td class="py-3 px-3">12V</td>
+                <td class="py-3 px-3">4.5 hrs</td>
+                <td class="py-3 px-3">400W (2&times;200W)</td>
+                <td class="py-3 px-3">400Ah (4.8 kWh)</td>
+                <td class="py-3 px-3">50A</td>
+                <td class="py-3 px-3">1,000–1,500W</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-sans font-semibold text-slate-900 dark:text-white">Remote Cabin</td>
+                <td class="py-3 px-3">4.0 kWh</td>
+                <td class="py-3 px-3">24V</td>
+                <td class="py-3 px-3">3.5 hrs</td>
+                <td class="py-3 px-3">1,600W (4&times;400W)</td>
+                <td class="py-3 px-3">500Ah (12.0 kWh)</td>
+                <td class="py-3 px-3">100A</td>
+                <td class="py-3 px-3">3,000W</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-sans font-semibold text-slate-900 dark:text-white">Tiny Home</td>
+                <td class="py-3 px-3">6.0 kWh</td>
+                <td class="py-3 px-3">48V</td>
+                <td class="py-3 px-3">4.0 hrs</td>
+                <td class="py-3 px-3">2,000W (5&times;400W)</td>
+                <td class="py-3 px-3">400Ah (19.2 kWh)</td>
+                <td class="py-3 px-3">60A</td>
+                <td class="py-3 px-3">4,000–5,000W</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-sans font-semibold text-slate-900 dark:text-white">Homestead</td>
+                <td class="py-3 px-3">10.0 kWh</td>
+                <td class="py-3 px-3">48V</td>
+                <td class="py-3 px-3">4.0 hrs</td>
+                <td class="py-3 px-3">3,200W (8&times;400W)</td>
+                <td class="py-3 px-3">600Ah (28.8 kWh)</td>
+                <td class="py-3 px-3">100A (or 2&times;60A)</td>
+                <td class="py-3 px-3">6,000–8,000W</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Stacked Cards -->
+        <div class="grid grid-cols-1 gap-3 md:hidden text-xs">
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5">
+            <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+              <span>Camper Van</span><span class="font-mono tabular-nums">1.5 kWh/day &middot; 12V</span>
+            </div>
+            <p class="font-mono tabular-nums text-slate-700 dark:text-slate-300">400W Solar (4.5 PSH) &middot; 400Ah (4.8 kWh) &middot; 50A MPPT &middot; 1,000–1,500W Inv.</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5">
+            <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+              <span>Remote Cabin</span><span class="font-mono tabular-nums">4.0 kWh/day &middot; 24V</span>
+            </div>
+            <p class="font-mono tabular-nums text-slate-700 dark:text-slate-300">1,600W Solar (3.5 PSH) &middot; 500Ah (12.0 kWh) &middot; 100A MPPT &middot; 3,000W Inv.</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5">
+            <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+              <span>Tiny Home</span><span class="font-mono tabular-nums">6.0 kWh/day &middot; 48V</span>
+            </div>
+            <p class="font-mono tabular-nums text-slate-700 dark:text-slate-300">2,000W Solar (4.0 PSH) &middot; 400Ah (19.2 kWh) &middot; 60A MPPT &middot; 4,000–5,000W Inv.</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-1.5">
+            <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+              <span>Homestead</span><span class="font-mono tabular-nums">10.0 kWh/day &middot; 48V</span>
+            </div>
+            <p class="font-mono tabular-nums text-slate-700 dark:text-slate-300">3,200W Solar (4.0 PSH) &middot; 600Ah (28.8 kWh) &middot; 100A MPPT &middot; 6,000–8,000W Inv.</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Note: Values use 80% design DoD &amp; 95% LiFePO4 efficiency (0.76 combined factor) at nominal voltage. For year-round off-grid living, plug your region&rsquo;s <strong>Winter Worst-Month PSH</strong> into the calculator above and step up to a 24V or 48V bank before crossing ~2,000W of inverter load. Need to check how long an existing battery lasts on a single charge? Open our <a href="https://mohit-tools.com/tools/battery-runtime-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">Battery Runtime Calculator</a> (note: defaults to 90% usable LiFePO4 reserve).
+        </p>
+      </section>
+
       <!-- 6-Question Interactive FAQ Accordion -->
       <section
         id="faq-section"
@@ -1979,7 +2148,7 @@
               </svg>
             </button>
             <div id="faq-panel-4" class="hidden pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              MPPT sizing has two strict limits: current (Amps) and cold-weather open-circuit voltage (Voc). Per NEC 690.8 continuous-duty guidance, divide total solar array watts by battery bank voltage and multiply by 1.25 to select the controller's Amp rating. For voltage, solar panel Voc rises as ambient temperature drops (typically &minus;0.28% per &deg;C below 25&deg;C). Multiply string Voc by the cold-temperature factor for your lowest morning temperature and confirm the cold Voc stays below your MPPT's maximum input limit (such as 100V, 150V, or 250V).
+              MPPT sizing has two strict limits: current (Amps) and cold-weather open-circuit voltage (Voc). As a practical controller-output rule, divide total solar array watts by battery bank voltage and multiply by 1.25 for continuous headroom (on the PV input side, NEC 690.8 separately governs source-circuit current using Isc × 1.25 for maximum current and a second 1.25 factor—156.25% of Isc—for unadjusted conductor ampacity). For voltage, solar panel Voc rises as ambient temperature drops (typically &minus;0.28% per &deg;C below 25&deg;C). Multiply string Voc by the cold-temperature factor for your lowest morning temperature and confirm the cold Voc stays below your MPPT's maximum input limit (such as 100V, 150V, or 250V).
             </div>
           </div>
 
@@ -2050,6 +2219,18 @@
               class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
             >
               NEC Conduit Fill
+            </a>
+            <a
+              href="https://mohit-tools.com/tools/battery-runtime-calculator/"
+              class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              Battery Runtime
+            </a>
+            <a
+              href="https://mohit-tools.com/tools/ohms-law-calculator/"
+              class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+            >
+              Ohm&rsquo;s Law Calculator
             </a>
             <a href="#guide-section" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
               Sizing Guide
@@ -3152,7 +3333,7 @@
               ? res.recommendedMpptAmps + 'A' + res.dualMpptNote
               : '0A';
           document.getElementById('res-mppt-min').textContent =
-            'NEC 125% min: ' + res.minMpptAmps.toFixed(1) + ' A';
+            '125% headroom min: ' + res.minMpptAmps.toFixed(1) + ' A';
 
           var vocEl = document.getElementById('res-mppt-voc');
           if (res.panelCount === 0) {
@@ -3185,7 +3366,7 @@
           document.getElementById('res-inverter-cont').textContent =
             'Cont. (1.25x): ' + fmtNum(Math.round(res.continuousAcLoad)) + ' W';
           document.getElementById('res-inverter-surge').textContent =
-            'Peak Surge: ' + fmtNum(Math.round(res.peakAcSurgeLoad)) + ' W';
+            'Load Peak: ' + fmtNum(Math.round(res.peakAcSurgeLoad)) + ' W';
 
           // Cold Voc Tier Verification Strip
           var tempObj = E.TEMPS[String(state.minTempC)] || { label: state.minTempC + '°C' };
@@ -3320,7 +3501,7 @@
           document.getElementById('svg-d-mppt-volts').textContent =
             s.recommendedMaxVocTier + 'V Max Input';
           document.getElementById('svg-d-mppt-nec').textContent =
-            'Min 125%: ' + res.minMpptAmps.toFixed(1) + 'A';
+            '125% min: ' + res.minMpptAmps.toFixed(1) + 'A';
 
           document.getElementById('svg-d-bat-ah').textContent =
             res.systemVoltage + 'V · ' + fmtNum(res.requiredAh) + ' Ah';
@@ -3336,7 +3517,7 @@
               ? '0W (DC-Only)'
               : fmtNum(res.recommendedInverter) + ' W';
           document.getElementById('svg-d-inv-surge').textContent =
-            'Surge: ' + fmtNum(Math.round(res.peakAcSurgeLoad)) + ' W';
+            'Load Peak: ' + fmtNum(Math.round(res.peakAcSurgeLoad)) + ' W';
           document.getElementById('svg-d-inv-dc').textContent =
             'Peak DC: ' + res.peakDcAmps.toFixed(1) + 'A';
           document.getElementById('svg-d-inv-eff').textContent =
@@ -3370,7 +3551,7 @@
             {
               title: '2. MPPT Charge Controller',
               main: (res.recommendedMpptAmps > 0 ? res.recommendedMpptAmps + 'A' : '0A') + ' · ' + s.recommendedMaxVocTier + 'V Max',
-              sub: 'NEC 125%: ' + res.minMpptAmps.toFixed(1) + 'A · Breaker: ' + res.mpptBreakerAmps + 'A',
+              sub: '125% headroom: ' + res.minMpptAmps.toFixed(1) + 'A · Breaker: ' + res.mpptBreakerAmps + 'A',
               accent: 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950',
             },
             {
@@ -3593,10 +3774,10 @@
             '1. Solar Array: ' + res.panelCount + ' x ' + res.panelWatts + 'W panels (' + res.totalArrayWatts + 'W total)',
             '   - Array Stringing: ' + res.stringing.topologyLabel,
             '   - Cold-Weather String Voc @ ' + tempObj.label + ': ' + res.stringing.stringColdVoc.toFixed(1) + 'V (Recommended MPPT Tier: ' + res.stringing.recommendedMaxVocTier + 'V+)',
-            '2. MPPT Charge Controller: ' + res.recommendedMpptAmps + 'A' + res.dualMpptNote + ' (NEC 125% min: ' + res.minMpptAmps.toFixed(1) + 'A)',
+            '2. MPPT Charge Controller: ' + res.recommendedMpptAmps + 'A' + res.dualMpptNote + ' (125% headroom min: ' + res.minMpptAmps.toFixed(1) + 'A)',
             '3. Battery Bank: ' + res.systemVoltage + 'V ' + res.requiredAh + 'Ah ' + res.chemistry.name + ' (' + (res.requiredNameplateWh / 1000).toFixed(2) + ' kWh nameplate, ' + res.autonomyDays + ' days autonomy)',
             '   - Suggested Modules: ' + res.batterySuggestion,
-            '4. Pure Sine Wave Inverter: ' + (res.recommendedInverter === 0 ? '0W (DC-Only)' : res.recommendedInverter + 'W (Cont. 1.25x: ' + Math.round(res.continuousAcLoad) + 'W, Peak Surge: ' + Math.round(res.peakAcSurgeLoad) + 'W)'),
+            '4. Pure Sine Wave Inverter: ' + (res.recommendedInverter === 0 ? '0W (DC-Only)' : res.recommendedInverter + 'W (Cont. 1.25x: ' + Math.round(res.continuousAcLoad) + 'W, Load Peak: ' + Math.round(res.peakAcSurgeLoad) + 'W)'),
             '5. DC Protection: Main Battery Fuse ' + res.mainBatteryFuse + 'A | MPPT Breaker ' + res.mpptBreakerAmps + 'A | Peak DC Current ' + res.peakDcAmps.toFixed(1) + 'A',
             '',
             'Wire Sizing Tool: https://mohit-tools.com/tools/awg-wire-gauge-calculator/',

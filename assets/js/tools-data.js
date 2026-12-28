@@ -530,10 +530,10 @@
     },
     {
       id: "off-grid-solar-calculator",
-      title: "Off-Grid Solar System Size Calculator",
+      title: "Off-Grid Solar System Sizing Calculator",
       shortTitle: "Off-Grid Solar Calc",
       category: "Electronics",
-      description: "Free off-grid solar, LiFePO4 battery & inverter sizing calculator for RVs, vans, cabins & home backup. Size solar panels, Ah, MPPT amps & cold Voc.",
+      description: "Off-grid solar system sizing calculator for panels, LiFePO4/AGM batteries, MPPT amps & inverters. Includes 12V/24V/48V builds, cold Voc & PSH table.",
       url: "/tools/off-grid-solar-calculator/",
       keywords: [
         "off grid solar calculator",
