@@ -183,26 +183,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      />
+    </noscript>
 
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-            },
-          },
-        },
-      };
-    </script>
+    <!-- Precompiled Static Tailwind CSS (v3.4.17) -->
+    <link rel="stylesheet" href="/assets/css/off-grid-solar.min.css" />
 
     <style>
       .text-balance {
@@ -2281,14 +2275,14 @@
     <!-- Sticky Mobile Live Verdict Bar (<lg) -->
     <div
       id="mobile-verdict-bar"
-      class="lg:hidden no-print fixed bottom-0 inset-x-0 z-40 border-t-2 border-black dark:border-amber-400/60 bg-white/95 dark:bg-slate-950/95 backdrop-blur px-3 py-2 shadow-[0_-4px_14px_rgba(15,23,42,0.12)]"
+      class="lg:hidden no-print fixed bottom-0 inset-x-0 z-40 border-t-2 border-black dark:border-amber-400/60 bg-white/95 dark:bg-slate-950/95 backdrop-blur px-2.5 py-2 shadow-[0_-4px_14px_rgba(15,23,42,0.12)]"
       aria-live="polite"
     >
       <div class="flex items-center justify-between gap-2 max-w-xl mx-auto">
-        <div class="grid grid-cols-3 gap-2 flex-1 min-w-0 font-mono tabular-nums text-[11px] leading-tight">
+        <div class="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-2 flex-1 min-w-0 font-mono tabular-nums text-[10px] sm:text-[11px] leading-tight">
           <div class="min-w-0">
             <span class="block text-[9px] uppercase tracking-wider font-sans font-semibold text-slate-500 dark:text-slate-400">Solar</span>
-            <strong id="mvb-solar" class="text-slate-950 dark:text-amber-400 truncate block">—</strong>
+            <strong id="mvb-solar" class="text-slate-950 dark:text-amber-400 whitespace-nowrap block">—</strong>
           </div>
           <div class="min-w-0 border-l border-slate-200 dark:border-slate-800 pl-2">
             <span class="block text-[9px] uppercase tracking-wider font-sans font-semibold text-slate-500 dark:text-slate-400">Battery</span>
@@ -2296,12 +2290,12 @@
           </div>
           <div class="min-w-0 border-l border-slate-200 dark:border-slate-800 pl-2">
             <span class="block text-[9px] uppercase tracking-wider font-sans font-semibold text-slate-500 dark:text-slate-400">MPPT</span>
-            <strong id="mvb-mppt" class="text-slate-950 dark:text-slate-100 truncate block">—</strong>
+            <strong id="mvb-mppt" class="text-slate-950 dark:text-slate-100 whitespace-nowrap block">—</strong>
           </div>
         </div>
         <a
           href="#results-dashboard"
-          class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border-2 border-black bg-amber-400 hover:bg-amber-500 text-black font-sans font-bold text-xs shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none whitespace-nowrap"
+          class="shrink-0 inline-flex items-center gap-1 px-2 py-2 rounded-lg border-2 border-black bg-amber-400 hover:bg-amber-500 text-black font-sans font-bold text-xs shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none whitespace-nowrap"
         >
           Results <span aria-hidden="true">&darr;</span>
         </a>
