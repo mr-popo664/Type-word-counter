@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LED Series &amp; Parallel Resistor Calculator | Mohit Tools</title>
-  <meta name="description" content="LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
+  <meta name="description" content="LED series &amp; parallel resistor calculator: size individual or shared resistors with live wiring SVG, 4-band color codes, SMD marks &amp; E12/E24 wattage." />
   <link rel="canonical" href="https://mohit-tools.com/tools/led-resistor-calculator/" />
 
   <!-- Multi-region hreflang tags -->
@@ -16,13 +16,13 @@
 
   <!-- Open Graph & Twitter Card -->
   <meta property="og:title" content="LED Series &amp; Parallel Resistor Calculator | Mohit Tools" />
-  <meta property="og:description" content="LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values for 3.3V, 5V, 12V, 14.4V &amp; 24V." />
+  <meta property="og:description" content="LED series &amp; parallel resistor calculator: size individual or shared resistors with live wiring SVG, 4-band color codes, SMD marks &amp; E12/E24 wattage." />
   <meta property="og:url" content="https://mohit-tools.com/tools/led-resistor-calculator/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mohit Tools" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="LED Series &amp; Parallel Resistor Calculator | Mohit Tools" />
-  <meta name="twitter:description" content="Free LED series &amp; parallel resistor calculator with live wiring SVG, 4-band color code, SMD marking, wattage check &amp; E12/E24 values." />
+  <meta name="twitter:description" content="LED series &amp; parallel resistor calculator: size individual or shared resistors with live wiring SVG, 4-band color codes, SMD marks &amp; E12/E24 wattage." />
 
   <!-- Prevent theme flash before paint -->
   <script>
@@ -38,23 +38,18 @@
   <!-- Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" />
+  </noscript>
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Precompiled Static Tailwind CSS (v3.4.17) -->
+  <link rel="stylesheet" href="/assets/css/led-resistor.min.css" />
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-83D8V0E26W"></script>
@@ -94,92 +89,134 @@
 
   <!-- JSON-LD: FAQPage -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Why shouldn't I use one shared resistor for parallel LEDs?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Individual LEDs have slight manufacturing variations in forward voltage (Vf). When wired in parallel behind a single shared resistor, the LED with the lowest Vf hogs disproportionately more current, heats up, drops its Vf further (negative temperature coefficient), and enters thermal runaway until it burns out—cascading excess current into the remaining LEDs."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What voltage should I enter for a 12V car or motorcycle LED circuit?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Always calculate automotive and motorcycle LEDs using 14.4V rather than 12.0V. While a resting car battery reads roughly 12.6V, a running alternator charges between 14.2V and 14.8V. Sizing resistors for 12.0V can overdrive LEDs by 20% to 60% once the engine starts, dramatically shortening LED lifespan."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I choose between 1/4W, 1/2W, and 1W resistors?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Calculate resistor power dissipation using P = I^2 x R, then apply a 2x thermal safety derating factor. If your resistor dissipates up to 0.125W (125 mW), a standard 1/4W (0.25W) resistor is safe. Between 125 mW and 250 mW, upgrade to a 1/2W (0.5W) resistor; above 250 mW, step up to 1W, 2W, or 5W power resistors."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Should I round up to the next higher standard E12/E24 resistor value?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Rounding up to the Safe Next-Higher standard E12 or E24 resistor limits LED current slightly below your target mA, keeping the diode cooler and extending its operating life without noticeable brightness loss. Only choose Nearest Standard if you have verified thermal headroom and voltage tolerance."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I power multiple LEDs directly from an ESP32 or Arduino GPIO pin?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Only if the total current draw stays safely below the microcontroller pin limit—typically 12 mA max per pin on an ESP32 or Raspberry Pi Pico, and 20 mA recommended (40 mA absolute max) on an Arduino Uno or Mega. For multi-LED strips or parallel strings exceeding those limits, drive the array through an NPN transistor or logic-level N-channel MOSFET."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What happens if my supply voltage is lower than the LED forward voltage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If Vs is less than or equal to Vf (for example, driving a 3.2V blue or white LED from a 3.0V coin cell), a passive resistor cannot force current through the diode junction. You must either use a higher supply voltage or switch to an active boost LED driver IC."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What resistor do I need for a single white or blue LED on a 12V battery?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For a single 3.2V white or blue LED at 20 mA on a regulated 12.0V supply, R = (12.0 - 3.2) / 0.020 = 440 ohms, which rounds up to a 470 ohm E12/E24 resistor. Because the resistor dissipates ~165 mW (exceeding half of a 1/4W rating), use a 1/2W (0.5W) resistor—or 560 ohm 1/2W on a 14.4V vehicle alternator."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use a 220 ohm or 330 ohm resistor for any LED on 5V Arduino or USB?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, for standard 5mm indicator LEDs on 5V, both 220 ohm and 330 ohm are safe conservative choices. A 220 ohm resistor delivers ~13.6 mA to a 2.0V red LED and ~8.2 mA to a 3.2V blue or white LED, providing clear indoor visibility while keeping current well below 20 mA."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I tell the positive (anode) and negative (cathode) legs on an LED?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "On a standard through-hole 3mm or 5mm LED, the longer wire lead is the positive Anode (+), while the shorter lead next to the flat edge on the plastic rim is the negative Cathode (-). Looking inside the clear epoxy lens, the larger triangular flag (anvil) connects to the negative Cathode."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I wire different colored LEDs together in the same series string?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, provided every LED in that series string has the same target forward current rating (for example, all 20 mA). Add their individual forward voltages together (such as 2.0V Red + 3.2V Blue = 5.2V total drop) and subtract that sum from Vs. Never mix LEDs with different current ratings in one series string."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why shouldn't I use one shared resistor for parallel LEDs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Individual LEDs have slight manufacturing variations in forward voltage (Vf). When wired in parallel behind a single shared resistor, the LED with the lowest Vf hogs disproportionately more current, heats up, drops its Vf further (negative temperature coefficient), and enters thermal runaway until it burns out—cascading excess current into the remaining LEDs."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "What voltage should I enter for a 12V car or motorcycle LED circuit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Always calculate automotive and motorcycle LEDs using 14.4V rather than 12.0V. While a resting car battery reads roughly 12.6V, a running alternator charges between 14.2V and 14.8V. Sizing resistors for 12.0V can overdrive LEDs by 20% to 60% once the engine starts, dramatically shortening LED lifespan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I choose between 1/4W, 1/2W, and 1W resistors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calculate resistor power dissipation using P = I^2 x R, then apply a 2x thermal safety derating factor. If your resistor dissipates up to 0.125W (125 mW), a standard 1/4W (0.25W) resistor is safe. Between 125 mW and 250 mW, upgrade to a 1/2W (0.5W) resistor; above 250 mW, step up to 1W, 2W, or 5W power resistors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I round up to the next higher standard E12/E24 resistor value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Rounding up to the Safe Next-Higher standard E12 or E24 resistor limits LED current slightly below your target mA, keeping the diode cooler and extending its operating life without noticeable brightness loss. Only choose Nearest Standard if you have verified thermal headroom and voltage tolerance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I power multiple LEDs directly from an ESP32 or Arduino GPIO pin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the total current draw stays safely below the microcontroller pin limit—typically 12 mA max per pin on an ESP32 or Raspberry Pi Pico, and 20 mA recommended (40 mA absolute max) on an Arduino Uno or Mega. For multi-LED strips or parallel strings exceeding those limits, drive the array through an NPN transistor or logic-level N-channel MOSFET."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my supply voltage is lower than the LED forward voltage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If Vs is less than or equal to Vf (for example, driving a 3.2V blue or white LED from a 3.0V coin cell), a passive resistor cannot force current through the diode junction. You must either use a higher supply voltage or switch to an active boost LED driver IC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What resistor do I need for a single white or blue LED on a 12V battery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a single 3.2V white or blue LED at 20 mA on a regulated 12.0V supply, R = (12.0 - 3.2) / 0.020 = 440 ohms, which rounds up to a 470 ohm E12/E24 resistor. Because the resistor dissipates ~165 mW (exceeding half of a 1/4W rating), use a 1/2W (0.5W) resistor—or 560 ohm 1/2W on a 14.4V vehicle alternator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use a 220 ohm or 330 ohm resistor for any LED on 5V Arduino or USB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for standard 5mm indicator LEDs on 5V, both 220 ohm and 330 ohm are safe conservative choices. A 220 ohm resistor delivers ~13.6 mA to a 2.0V red LED and ~8.2 mA to a 3.2V blue or white LED, providing clear indoor visibility while keeping current well below 20 mA."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I tell the positive (anode) and negative (cathode) legs on an LED?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a standard through-hole 3mm or 5mm LED, the longer wire lead is the positive Anode (+), while the shorter lead next to the flat edge on the plastic rim is the negative Cathode (-). Looking inside the clear epoxy lens, the larger triangular flag (anvil) connects to the negative Cathode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I wire different colored LEDs together in the same series string?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided every LED in that series string has the same target forward current rating (for example, all 20 mA). Add their individual forward voltages together (such as 2.0V Red + 3.2V Blue = 5.2V total drop) and subtract that sum from Vs. Never mix LEDs with different current ratings in one series string."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate a resistor for parallel LEDs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For the reliable per-branch method (recommended), calculate one resistor for each LED using R = (Vs − Vf) / If. For a single shared resistor across N identical matched LEDs (not recommended), divide the current across all branches: R = (Vs − Vf) / (N × If) and check resistor heat using P = (Vs − Vf) × (N × If)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What resistor wattage do I need for a parallel LED array?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Always apply 2× thermal derating (resistor rating ≥ 2 × dissipated watts). Individual branch resistors usually dissipate 13–225 mW, so 1/4W (0.25W) works on 3.3V–5V and 1/2W (0.5W) suits 12V–14.4V. A single shared resistor carries N times the current—often 0.8–1.1W on 12V arrays—requiring a hot 2W or 3W power resistor."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://mohit-tools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Electronics",
+      "item": "https://mohit-tools.com/category/electronics/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LED Series & Parallel Resistor Calculator",
+      "item": "https://mohit-tools.com/tools/led-resistor-calculator/"
+    }
+  ]
+}
   </script>
 
   <style>
@@ -1010,6 +1047,103 @@
       </article>
     </section>
 
+    <!-- Parallel LED Resistor Sizing Quick Reference -->
+    <section id="parallel-led-guide" class="scroll-mt-20 space-y-5">
+      <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 space-y-1">
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+          Parallel LED Resistor Calculator Guide: Per-Branch vs. Single Shared Resistor
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+          Compare exact resistor values, E12/E24 standard picks, and 2× thermal wattage ratings for common 3.3V, 5V, 12V, and 14.4V parallel LED builds.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 sm:p-5 rounded-xl border-2 border-emerald-600/80 dark:border-emerald-500/50 bg-emerald-50/70 dark:bg-emerald-950/20 space-y-2">
+          <span class="inline-block px-2 py-0.5 rounded border border-emerald-700/40 bg-emerald-200/70 dark:bg-emerald-900/60 text-emerald-950 dark:text-emerald-200 text-xs font-bold uppercase tracking-wide">Recommended</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">One Resistor per Parallel Branch</h3>
+          <p class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-amber-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2">
+            R<sub>branch</sub> = (V<sub>s</sub> &minus; V<sub>f</sub>) / I<sub>f</sub> &nbsp;|&nbsp; P<sub>branch</sub> = (V<sub>s</sub> &minus; V<sub>f</sub>) &times; I<sub>f</sub>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Every LED regulates its own current independently—safe for mixing LED colors, preventing brightness drift, and isolating single-LED failures without overloading the remaining branches.
+          </p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl border-2 border-amber-500/80 dark:border-amber-500/50 bg-amber-50/70 dark:bg-amber-950/20 space-y-2">
+          <span class="inline-block px-2 py-0.5 rounded border border-amber-700/40 bg-amber-200/80 dark:bg-amber-900/60 text-amber-950 dark:text-amber-200 text-xs font-bold uppercase tracking-wide">Matched LEDs Only</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">One Shared Resistor (N Parallel LEDs)</h3>
+          <p class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-amber-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2">
+            R<sub>shared</sub> = (V<sub>s</sub> &minus; V<sub>f</sub>) / (N &times; I<sub>f</sub>) &nbsp;|&nbsp; P = (V<sub>s</sub> &minus; V<sub>f</sub>) &times; N &times; I<sub>f</sub>
+          </p>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            Only acceptable for identical-bin LEDs from the same reel. If one LED has a slightly lower V<sub>f</sub> or dies open, extra current shifts into the surviving LEDs and accelerates thermal runaway.
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto">
+        <table class="w-full min-w-[680px] text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700">
+              <th class="px-3.5 py-2.5 font-bold">Supply &amp; LEDs</th>
+              <th class="px-3.5 py-2.5 font-bold">Branch R (E24 / E12)</th>
+              <th class="px-3.5 py-2.5 font-bold">Branch Wattage</th>
+              <th class="px-3.5 py-2.5 font-bold">Shared R (E24 / E12)</th>
+              <th class="px-3.5 py-2.5 font-bold">Shared Wattage</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-slate-800 dark:text-slate-200">
+            <tr>
+              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">3.3V ESP32 &middot; 2&times; Red (2.0V, 10mA)</td>
+              <td class="px-3.5 py-2.5">130 &Omega; / 150 &Omega;</td>
+              <td class="px-3.5 py-2.5 font-sans">13 mW &rarr; <strong>1/4W</strong> each</td>
+              <td class="px-3.5 py-2.5">68 &Omega; (E12/E24)</td>
+              <td class="px-3.5 py-2.5 font-sans">25 mW &rarr; <strong>1/4W</strong></td>
+            </tr>
+            <tr>
+              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">5V USB &middot; 3&times; Red (2.0V, 20mA)</td>
+              <td class="px-3.5 py-2.5">150 &Omega; (exact)</td>
+              <td class="px-3.5 py-2.5 font-sans">60 mW &rarr; <strong>1/4W</strong> each</td>
+              <td class="px-3.5 py-2.5">51 &Omega; / 56 &Omega;</td>
+              <td class="px-3.5 py-2.5 font-sans">176 mW &rarr; <strong>1/2W</strong></td>
+            </tr>
+            <tr>
+              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">5V USB &middot; 4&times; White/Blue (3.2V, 20mA)</td>
+              <td class="px-3.5 py-2.5">91 &Omega; / 100 &Omega;</td>
+              <td class="px-3.5 py-2.5 font-sans">36 mW &rarr; <strong>1/4W</strong> each</td>
+              <td class="px-3.5 py-2.5">24 &Omega; / 27 &Omega;</td>
+              <td class="px-3.5 py-2.5 font-sans">135 mW &rarr; <strong>1/2W</strong></td>
+            </tr>
+            <tr>
+              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">12V DC &middot; 4&times; Red (2.0V, 20mA)</td>
+              <td class="px-3.5 py-2.5">510 &Omega; / 560 &Omega;</td>
+              <td class="px-3.5 py-2.5 font-sans">196 mW &rarr; <strong>1/2W</strong> each</td>
+              <td class="px-3.5 py-2.5">130 &Omega; / 150 &Omega;</td>
+              <td class="px-3.5 py-2.5 font-sans">769 mW &rarr; <strong>2W</strong></td>
+            </tr>
+            <tr>
+              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">12V DC &middot; 6&times; White/Blue (3.2V, 20mA)</td>
+              <td class="px-3.5 py-2.5">470 &Omega; (E12/E24)</td>
+              <td class="px-3.5 py-2.5 font-sans">165 mW &rarr; <strong>1/2W</strong> each</td>
+              <td class="px-3.5 py-2.5">75 &Omega; / 82 &Omega;</td>
+              <td class="px-3.5 py-2.5 font-sans">1.03 W &rarr; <strong>3W</strong></td>
+            </tr>
+            <tr>
+              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">14.4V Auto &middot; 4&times; White/Blue (3.2V, 20mA)</td>
+              <td class="px-3.5 py-2.5">560 &Omega; (exact)</td>
+              <td class="px-3.5 py-2.5 font-sans">224 mW &rarr; <strong>1/2W</strong> each</td>
+              <td class="px-3.5 py-2.5">150 &Omega; (E12/E24)</td>
+              <td class="px-3.5 py-2.5 font-sans">836 mW &rarr; <strong>2W</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        <strong>Efficiency tip for 12V builds:</strong> Instead of wiring 6 white LEDs purely in parallel (wasting ~1.03 W as heat in one shared 75 &Omega; resistor), wire <strong>2 series-parallel strings of 3 LEDs</strong> (9.6 V drop per string). Each string needs just one <strong>120 &Omega;, 1/4W resistor</strong> (48 mW each, 96 mW total)&mdash;cutting wasted heat by roughly <strong>91%</strong>.
+      </p>
+    </section>
+
     <!-- 6-Question FAQ Accordion -->
     <section id="faq-section" class="mt-10 max-w-4xl mx-auto">
       <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-6 sm:p-8">
@@ -1112,6 +1246,24 @@
             </summary>
             <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               Yes, provided every LED in that series string shares the <strong>exact same target forward current rating</strong> (for example, all 20 mA). Add their individual forward voltages together (such as <span class="font-mono">2.0V Red + 3.2V Blue = 5.2V</span> total drop) and subtract that sum from <span class="font-mono">V<sub>s</sub></span>. Never mix LEDs with different current ratings in one series string.
+            </div>
+          </details>
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>How do I calculate a resistor for parallel LEDs?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p>For the reliable per-branch method (recommended), calculate one resistor for each LED using R = (Vs − Vf) / If. For a single shared resistor across N identical matched LEDs (not recommended), divide the current across all branches: R = (Vs − Vf) / (N × If) and check resistor heat using P = (Vs − Vf) × (N × If).</p>
+            </div>
+          </details>
+          <details class="group rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+            <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-bold text-sm sm:text-base text-slate-950 dark:text-white">
+              <span>What resistor wattage do I need for a parallel LED array?</span>
+            <svg class="faq-chevron w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="px-4 pb-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p>Always apply 2× thermal derating (resistor rating ≥ 2 × dissipated watts). Individual branch resistors usually dissipate 13–225 mW, so 1/4W (0.25W) works on 3.3V–5V and 1/2W (0.5W) suits 12V–14.4V. A single shared resistor carries N times the current—often 0.8–1.1W on 12V arrays—requiring a hot 2W or 3W power resistor.</p>
             </div>
           </details>
         </div>
