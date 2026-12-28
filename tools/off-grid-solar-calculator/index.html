@@ -228,11 +228,21 @@
           break-inside: avoid;
         }
       }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      #mobile-verdict-bar {
+        transition: opacity 180ms ease, transform 180ms ease, bottom 180ms ease;
+      }
     </style>
   </head>
 
   <body
-    class="min-h-screen overflow-x-hidden bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-amber-200 selection:text-slate-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-100"
+    class="min-h-screen overflow-x-hidden bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-amber-200 selection:text-slate-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-100 pb-16 lg:pb-0"
   >
     <!-- Minimal Sticky Navigation Bar (56px / 3 Zones) -->
     <header
@@ -335,41 +345,41 @@
       </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 sm:space-y-14">
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-10 space-y-6 sm:space-y-14">
       <!-- Page Hero Header -->
-      <section class="space-y-3">
-        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
-          <ol class="flex flex-wrap items-center gap-1.5">
-            <li><a href="https://mohit-tools.com/" class="hover:text-slate-950 dark:hover:text-white underline-offset-2 hover:underline">Home</a></li>
-            <li aria-hidden="true">/</li>
-            <li><a href="https://mohit-tools.com/category/electronics/" class="hover:text-slate-950 dark:hover:text-white underline-offset-2 hover:underline">Electronics</a></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" class="text-slate-900 dark:text-slate-100 font-semibold">Off-Grid Solar System Sizing Calculator</li>
+      <section class="space-y-2 sm:space-y-3">
+        <nav aria-label="Breadcrumb" class="text-[11px] sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+          <ol class="flex items-center gap-1.5 min-w-0">
+            <li class="shrink-0"><a href="https://mohit-tools.com/" class="hover:text-slate-950 dark:hover:text-white underline-offset-2 hover:underline">Home</a></li>
+            <li aria-hidden="true" class="shrink-0">/</li>
+            <li class="shrink-0"><a href="https://mohit-tools.com/category/electronics/" class="hover:text-slate-950 dark:hover:text-white underline-offset-2 hover:underline">Electronics</a></li>
+            <li aria-hidden="true" class="shrink-0">/</li>
+            <li aria-current="page" class="text-slate-900 dark:text-slate-100 font-semibold truncate min-w-0">Off-Grid Solar System Sizing Calculator</li>
           </ol>
         </nav>
 
-        <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 sm:pl-5 space-y-2.5 max-w-4xl">
+        <div class="border-l-[4px] sm:border-l-[6px] border-black dark:border-amber-400 pl-3 sm:pl-5 space-y-1.5 sm:space-y-2.5 max-w-4xl">
           <h1
-            class="font-display text-3xl sm:text-[40px] font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.15]"
+            class="font-display text-2xl sm:text-[40px] font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.12] sm:leading-[1.15]"
           >
             <span class="block">Off-Grid Solar System Sizing Calculator</span>
-            <span class="inline-block mt-2 px-3 py-1 rounded-lg border-2 border-black bg-amber-300 text-slate-950 text-lg sm:text-2xl font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:mt-1 dark:p-0 dark:rounded-none dark:border-0 dark:bg-transparent dark:shadow-none dark:text-amber-400">
+            <span class="inline-block mt-1.5 sm:mt-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-lg border-2 border-black bg-amber-300 text-slate-950 text-xs sm:text-2xl font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:mt-1 dark:p-0 dark:rounded-none dark:border-0 dark:bg-transparent dark:shadow-none dark:text-amber-400">
               (Panels, LiFePO4 &amp; Inverter)
             </span>
           </h1>
         </div>
 
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+        <p class="text-xs sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-snug sm:leading-relaxed">
           Size your solar array, LiFePO4 or AGM battery bank, cold-weather MPPT charge controller, and pure sine wave inverter using verified off-grid electrical formulas—with automatic 12V high-current advisories and cable fuse calculations.
         </p>
       </section>
 
       <!-- Calculator Workspace -->
-      <section id="calculator" aria-label="Off-grid solar sizing calculator" class="space-y-6">
+      <section id="calculator" aria-label="Off-grid solar sizing calculator" class="space-y-4 sm:space-y-6">
         <!-- 6 Quick-Fill Western Jobsite & Build Presets -->
         <div
           id="preset-bar"
-          class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none border-t-[4px] border-t-amber-400 dark:border-t-slate-800 p-4 sm:p-5 space-y-3"
+          class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none border-t-[4px] border-t-amber-400 dark:border-t-slate-800 p-3.5 sm:p-5 space-y-2.5 sm:space-y-3"
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -382,15 +392,19 @@
             </div>
             <span
               id="active-preset-name"
-              class="inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none shrink-0"
+              class="inline-flex items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md border-2 border-black bg-amber-400 text-black font-mono text-[11px] sm:text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none shrink-0 max-w-full truncate"
             >
               Active: Camper Van / RV Weekend
             </span>
           </div>
 
+          <div class="flex items-center justify-between sm:hidden text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            <span>Swipe to browse profiles</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
           <div
             id="presets-container"
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"
+            class="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 pb-1 sm:pb-0 no-scrollbar"
             role="group"
             aria-label="Off-grid solar build presets"
           ></div>
@@ -402,7 +416,7 @@
           <div class="lg:col-span-7 min-w-0 space-y-6">
             <!-- Card 1: Dynamic Appliance Load Builder -->
             <div
-              class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-4 sm:p-6 space-y-5"
+              class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-3.5 sm:p-6 space-y-3.5 sm:space-y-5"
             >
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="min-w-0">
@@ -416,7 +430,7 @@
                 <button
                   id="add-appliance-btn"
                   type="button"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border-2 border-black bg-amber-400 hover:bg-amber-500 text-black shadow-[2px_2px_0px_0px_#000000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-amber-400 dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 dark:shadow-none dark:hover:translate-x-0 dark:hover:translate-y-0 dark:active:translate-x-0 dark:active:translate-y-0 text-xs sm:text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-amber-500 shrink-0"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg border-2 border-black bg-amber-400 hover:bg-amber-500 text-black shadow-[2px_2px_0px_0px_#000000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_#000000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none dark:border-amber-400 dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 dark:shadow-none dark:hover:translate-x-0 dark:hover:translate-y-0 dark:active:translate-x-0 dark:active:translate-y-0 text-xs sm:text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-amber-500 shrink-0"
                 >
                   <svg
                     class="w-4 h-4 shrink-0"
@@ -437,7 +451,7 @@
                 <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">
                   Quick-add common loads:
                 </span>
-                <div id="quick-add-chips" class="flex flex-wrap gap-2"></div>
+                <div id="quick-add-chips" class="flex overflow-x-auto sm:flex-wrap sm:overflow-visible gap-1.5 sm:gap-2 -mx-3.5 px-3.5 sm:mx-0 sm:px-0 pb-1 sm:pb-0 no-scrollbar"></div>
               </div>
 
               <!-- Optional Direct Daily Wh Override -->
@@ -454,7 +468,7 @@
                       type="checkbox"
                       class="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-amber-600 focus:ring-amber-500"
                     />
-                    <span>Direct Daily Wh Override (bypass appliance rows)</span>
+                    <span>Direct Daily Wh Override <span class="hidden sm:inline">(bypass appliance rows)</span></span>
                   </label>
                   <span
                     id="override-status-text"
@@ -508,7 +522,7 @@
                   <div class="col-span-2 text-right">Wh/day</div>
                 </div>
 
-                <div id="appliance-rows" class="space-y-2.5"></div>
+                <div id="appliance-rows" class="space-y-2 sm:space-y-2.5"></div>
               </div>
 
               <!-- Subtotal Bar -->
@@ -537,7 +551,7 @@
 
             <!-- Card 2: Solar Site, Battery Bank & MPPT Parameters -->
             <div
-              class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-4 sm:p-6 space-y-6"
+              class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-3.5 sm:p-6 space-y-4 sm:space-y-6"
             >
               <div>
                 <h2 class="font-display text-lg font-bold text-slate-900 dark:text-slate-100">
@@ -631,8 +645,8 @@
               </div>
 
               <!-- Battery Voltage, Chemistry, Autonomy -->
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                <div class="sm:col-span-4 min-w-0">
+              <div class="grid grid-cols-2 sm:grid-cols-12 gap-3 sm:gap-4">
+                <div class="col-span-1 sm:col-span-4 min-w-0">
                   <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                     Battery Voltage
                   </span>
@@ -665,7 +679,7 @@
                   </div>
                 </div>
 
-                <div class="sm:col-span-5 min-w-0">
+                <div class="col-span-2 sm:col-span-5 order-3 sm:order-2 min-w-0">
                   <label
                     for="chemistry-select"
                     class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
@@ -681,7 +695,7 @@
                   </select>
                 </div>
 
-                <div class="sm:col-span-3 min-w-0">
+                <div class="col-span-1 sm:col-span-3 order-2 sm:order-3 min-w-0">
                   <label
                     for="autonomy-select"
                     class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
@@ -702,17 +716,17 @@
               </div>
 
               <!-- Panel Spec, Min Cold Temp, Topology, Losses -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
                 <div class="min-w-0">
                   <label
                     for="panel-select"
                     class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
                   >
-                    Solar Panel Wattage &amp; Voc
+                    Panel <span class="hidden sm:inline">Wattage </span>&amp; Voc
                   </label>
                   <select
                     id="panel-select"
-                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
                   >
                     <option value="100">100W (Voc 22.5V)</option>
                     <option value="200">200W (Voc 24.3V)</option>
@@ -728,11 +742,11 @@
                     for="temp-select"
                     class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
                   >
-                    Lowest Expected Morning Temp (Cold Voc)
+                    Cold Voc Temp <span class="hidden sm:inline">(Lowest Morning)</span>
                   </label>
                   <select
                     id="temp-select"
-                    class="w-full px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
                   >
                     <option value="0">32°F (0°C)</option>
                     <option value="-7">20°F (-7°C)</option>
@@ -744,7 +758,7 @@
                   </select>
                 </div>
 
-                <div class="min-w-0">
+                <div class="col-span-2 sm:col-span-1 min-w-0">
                   <label
                     for="topology-select"
                     class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
@@ -762,7 +776,7 @@
                   </select>
                 </div>
 
-                <div class="min-w-0">
+                <div class="col-span-2 sm:col-span-1 min-w-0">
                   <div class="flex items-center justify-between mb-1.5">
                     <label
                       for="derating-range"
@@ -793,32 +807,32 @@
                     <span>30%</span>
                   </div>
                   <div
-                    class="flex flex-wrap gap-1.5 mt-2"
+                    class="grid grid-cols-4 sm:flex sm:flex-wrap gap-1 sm:gap-1.5 mt-2"
                     role="group"
                     aria-label="System loss presets"
                   >
                     <button
                       type="button"
                       data-derate-preset="15"
-                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      class="derate-preset-btn px-1 sm:px-2 py-1 sm:py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[10px] sm:text-[11px] font-sans sm:font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap tracking-tight sm:tracking-normal text-center"
                       onclick="var r=document.getElementById('derating-range');r.value='15';r.dispatchEvent(new Event('input',{bubbles:true}));"
                     >15% Ideal</button>
                     <button
                       type="button"
                       data-derate-preset="20"
-                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      class="derate-preset-btn px-1 sm:px-2 py-1 sm:py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[10px] sm:text-[11px] font-sans sm:font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap tracking-tight sm:tracking-normal text-center"
                       onclick="var r=document.getElementById('derating-range');r.value='20';r.dispatchEvent(new Event('input',{bubbles:true}));"
                     >20% Roof</button>
                     <button
                       type="button"
                       data-derate-preset="25"
-                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      class="derate-preset-btn px-1 sm:px-2 py-1 sm:py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[10px] sm:text-[11px] font-sans sm:font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap tracking-tight sm:tracking-normal text-center"
                       onclick="var r=document.getElementById('derating-range');r.value='25';r.dispatchEvent(new Event('input',{bubbles:true}));"
                     >25% RV Flat</button>
                     <button
                       type="button"
                       data-derate-preset="30"
-                      class="derate-preset-btn px-2 py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[11px] font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors"
+                      class="derate-preset-btn px-1 sm:px-2 py-1 sm:py-0.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-amber-500 text-[10px] sm:text-[11px] font-sans sm:font-mono font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap tracking-tight sm:tracking-normal text-center"
                       onclick="var r=document.getElementById('derating-range');r.value='30';r.dispatchEvent(new Event('input',{bubbles:true}));"
                     >30% Shaded</button>
                   </div>
@@ -832,33 +846,36 @@
             <!-- Toolbar Actions -->
             <div
               id="toolbar-actions"
-              class="flex flex-wrap items-center gap-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-2.5"
+              class="grid grid-cols-4 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-2 sm:p-2.5"
             >
               <button
                 id="copy-link-btn"
                 type="button"
-                class="flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-amber-50 dark:hover:border-amber-500/60 shadow-2xs dark:shadow-none text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                aria-label="Copy shareable link"
+                class="sm:flex-1 flex items-center justify-center px-1.5 sm:px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-amber-50 dark:hover:border-amber-500/60 shadow-2xs dark:shadow-none text-[11px] sm:text-xs font-semibold sm:font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
-                Copy Shareable Link
+                <span class="sm:hidden">Share</span><span class="hidden sm:inline">Copy Shareable Link</span>
               </button>
               <button
                 id="copy-bom-btn"
                 type="button"
-                class="flex-1 min-w-[120px] px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-emerald-50 dark:hover:border-emerald-500/60 shadow-2xs dark:shadow-none text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                aria-label="Copy equipment bill of materials"
+                class="sm:flex-1 flex items-center justify-center px-1.5 sm:px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-emerald-50 dark:hover:border-emerald-500/60 shadow-2xs dark:shadow-none text-[11px] sm:text-xs font-semibold sm:font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
-                Copy Equipment BOM
+                <span class="sm:hidden">Copy BOM</span><span class="hidden sm:inline">Copy Equipment BOM</span>
               </button>
               <button
                 id="print-btn"
                 type="button"
-                class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-slate-100 dark:hover:border-slate-400 shadow-2xs dark:shadow-none text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                aria-label="Print or save PDF"
+                class="flex items-center justify-center px-1.5 sm:px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-slate-100 dark:hover:border-slate-400 shadow-2xs dark:shadow-none text-[11px] sm:text-xs font-semibold sm:font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
-                Print / PDF
+                <span class="sm:hidden">PDF</span><span class="hidden sm:inline">Print / PDF</span>
               </button>
               <button
                 id="reset-btn"
                 type="button"
-                class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-rose-600 hover:bg-rose-50 dark:hover:border-rose-500/60 shadow-2xs dark:shadow-none text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                class="flex items-center justify-center px-1.5 sm:px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-rose-600 hover:bg-rose-50 dark:hover:border-rose-500/60 shadow-2xs dark:shadow-none text-[11px] sm:text-xs font-semibold sm:font-medium text-slate-700 dark:text-slate-200 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
                 Reset
               </button>
@@ -872,8 +889,9 @@
 
             <!-- Results Dashboard Card -->
             <div
+              id="results-dashboard"
               data-testid="results-dashboard"
-              class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-4 sm:p-6 space-y-5 print-break-inside-avoid"
+              class="scroll-mt-16 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm dark:shadow-none p-3.5 sm:p-6 space-y-4 sm:space-y-5 print-break-inside-avoid"
             >
               <!-- Daily Energy Split -->
               <div class="rounded-xl border-2 border-black bg-amber-50/85 p-4 shadow-[2px_2px_0px_0px_#000000] dark:border dark:border-slate-800 dark:bg-slate-950 dark:shadow-none space-y-3">
@@ -890,7 +908,7 @@
                 </div>
                 <div
                   id="res-daily-wh"
-                  class="font-display font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-amber-400"
+                  class="font-display font-mono tabular-nums text-[26px] sm:text-4xl leading-tight font-extrabold text-slate-950 dark:text-amber-400 whitespace-nowrap"
                 >
                   0 Wh/day
                 </div>
@@ -2260,6 +2278,36 @@
     </footer>
 
     <!-- Minimal Fixed Cookie Consent Banner -->
+    <!-- Sticky Mobile Live Verdict Bar (<lg) -->
+    <div
+      id="mobile-verdict-bar"
+      class="lg:hidden no-print fixed bottom-0 inset-x-0 z-40 border-t-2 border-black dark:border-amber-400/60 bg-white/95 dark:bg-slate-950/95 backdrop-blur px-3 py-2 shadow-[0_-4px_14px_rgba(15,23,42,0.12)]"
+      aria-live="polite"
+    >
+      <div class="flex items-center justify-between gap-2 max-w-xl mx-auto">
+        <div class="grid grid-cols-3 gap-2 flex-1 min-w-0 font-mono tabular-nums text-[11px] leading-tight">
+          <div class="min-w-0">
+            <span class="block text-[9px] uppercase tracking-wider font-sans font-semibold text-slate-500 dark:text-slate-400">Solar</span>
+            <strong id="mvb-solar" class="text-slate-950 dark:text-amber-400 truncate block">—</strong>
+          </div>
+          <div class="min-w-0 border-l border-slate-200 dark:border-slate-800 pl-2">
+            <span class="block text-[9px] uppercase tracking-wider font-sans font-semibold text-slate-500 dark:text-slate-400">Battery</span>
+            <strong id="mvb-battery" class="text-slate-950 dark:text-slate-100 truncate block">—</strong>
+          </div>
+          <div class="min-w-0 border-l border-slate-200 dark:border-slate-800 pl-2">
+            <span class="block text-[9px] uppercase tracking-wider font-sans font-semibold text-slate-500 dark:text-slate-400">MPPT</span>
+            <strong id="mvb-mppt" class="text-slate-950 dark:text-slate-100 truncate block">—</strong>
+          </div>
+        </div>
+        <a
+          href="#results-dashboard"
+          class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border-2 border-black bg-amber-400 hover:bg-amber-500 text-black font-sans font-bold text-xs shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none whitespace-nowrap"
+        >
+          Results <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </div>
+
     <div
       id="cookie-banner"
       role="dialog"
@@ -3089,7 +3137,7 @@
             return (
               '<button type="button" data-preset-id="' +
               p.id +
-              '" class="preset-btn text-left rounded-lg border px-3.5 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
+              '" class="preset-btn shrink-0 w-[72%] max-w-[235px] sm:w-auto sm:max-w-none snap-start text-left rounded-lg border px-3 py-2 sm:px-3.5 sm:py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ' +
               cls +
               '">' +
               '<div class="text-xs sm:text-sm font-semibold leading-snug">' +
@@ -3116,7 +3164,7 @@
             return (
               '<button type="button" data-quick-idx="' +
               idx +
-              '" class="quick-add-btn px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-amber-50 dark:hover:border-amber-400/70 dark:hover:bg-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200 shadow-2xs dark:shadow-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">+ ' +
+              '" class="quick-add-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-black hover:bg-amber-50 dark:hover:border-amber-400/70 dark:hover:bg-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200 shadow-2xs dark:shadow-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">+ ' +
               escapeHtml(item.label) +
               '</button>'
             );
@@ -3124,10 +3172,11 @@
         }
 
         function renderApplianceRows() {
+          window.__mtExpandedRows = window.__mtExpandedRows || {};
           var container = document.getElementById('appliance-rows');
           if (state.appliances.length === 0) {
             container.innerHTML =
-              '<div class="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center space-y-2">' +
+              '<div class="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 p-5 text-center space-y-1.5">' +
               '<p class="text-sm text-slate-600 dark:text-slate-300">No appliances in your load list yet.</p>' +
               '<p class="text-xs text-slate-500 dark:text-slate-400">Use "+ Add Appliance" or quick-add chips above to add DC or AC loads.</p>' +
               '</div>';
@@ -3138,84 +3187,130 @@
             .map(function (row) {
               var dailyWh = Math.round(row.qty * row.runningWatts * row.hours);
               var safeName = escapeHtml(row.name);
+              var isOpen = !!window.__mtExpandedRows[row.id];
+              var typeBadgeCls =
+                row.type === 'DC'
+                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                  : 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800';
+              var numCls =
+                'app-input w-full px-1.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-center focus:outline-none focus:ring-2 focus:ring-amber-500 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none';
               return (
                 '<div data-row-id="' +
                 row.id +
-                '" class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 p-3 md:p-2">' +
-                '  <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-2 items-center">' +
-                // Name
-                '    <div class="md:col-span-3 flex items-center justify-between gap-2">' +
-                '      <div class="flex-1 min-w-0">' +
-                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Appliance</label>' +
+                '" class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/70 px-2.5 py-2 md:p-2">' +
+                '  <div class="flex md:hidden items-center gap-1.5">' +
+                '    <button type="button" data-action="toggle-row" aria-expanded="' +
+                (isOpen ? 'true' : 'false') +
+                '" class="flex-1 min-w-0 flex items-center justify-between gap-2 text-left py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded">' +
+                '      <div class="min-w-0 flex-1">' +
+                '        <div class="flex items-center gap-1.5 min-w-0">' +
+                '          <span class="row-summary-name text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">' +
+                safeName +
+                '</span>' +
+                '          <span class="row-summary-type shrink-0 px-1 py-0.5 rounded border text-[9px] leading-none font-mono font-bold ' +
+                typeBadgeCls +
+                '">' +
+                row.type +
+                '</span>' +
+                '        </div>' +
+                '        <div class="row-summary-meta text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400 truncate mt-0.5">' +
+                row.qty +
+                ' &times; ' +
+                row.runningWatts +
+                'W &times; ' +
+                row.hours +
+                'h' +
+                '        </div>' +
+                '      </div>' +
+                '      <div class="flex items-center gap-1 shrink-0">' +
+                '        <span class="row-summary-wh font-mono tabular-nums text-xs font-bold text-slate-900 dark:text-amber-400">' +
+                fmtNum(dailyWh) +
+                ' Wh</span>' +
+                '        <svg class="row-chevron w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ' +
+                (isOpen ? 'rotate-180' : '') +
+                '" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>' +
+                '      </div>' +
+                '    </button>' +
+                '    <button type="button" data-action="remove" aria-label="Remove ' +
+                safeName +
+                '" class="shrink-0 p-1.5 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">' +
+                '      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>' +
+                '    </button>' +
+                '  </div>' +
+                '  <div class="row-body ' +
+                (isOpen ? 'grid' : 'hidden') +
+                ' md:grid grid-cols-1 md:grid-cols-12 gap-2 items-center pt-2.5 mt-2 border-t border-slate-200 dark:border-slate-800 md:pt-0 md:mt-0 md:border-t-0">' +
+                '    <div class="grid grid-cols-12 md:contents gap-2">' +
+                '      <div class="col-span-7 md:col-span-3 min-w-0">' +
+                '        <label class="md:hidden block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Appliance</label>' +
                 '        <input type="text" data-field="name" aria-label="Appliance name" value="' +
                 safeName +
-                '" class="app-input w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
                 '      </div>' +
-                '      <button type="button" data-action="remove" aria-label="Remove ' +
+                '      <div class="col-span-5 md:col-span-2 min-w-0">' +
+                '        <label class="md:hidden block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Type</label>' +
+                '        <select data-field="type" aria-label="Power type for ' +
                 safeName +
-                '" class="md:hidden p-1.5 mt-4 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0">' +
-                '        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
-                '      </button>' +
-                '    </div>' +
-                // Type
-                '    <div class="md:col-span-2">' +
-                '      <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Power Type</label>' +
-                '      <select data-field="type" aria-label="Power type for ' +
-                safeName +
-                '" class="app-input w-full px-2 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">' +
-                '        <option value="DC"' +
+                '" class="app-input w-full px-1.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">' +
+                '          <option value="DC"' +
                 (row.type === 'DC' ? ' selected' : '') +
                 '>DC Direct</option>' +
-                '        <option value="AC"' +
+                '          <option value="AC"' +
                 (row.type === 'AC' ? ' selected' : '') +
                 '>AC Inverter</option>' +
-                '      </select>' +
+                '        </select>' +
+                '      </div>' +
                 '    </div>' +
-                // Numeric grid on mobile, inline columns on md+
-                '    <div class="grid grid-cols-2 sm:grid-cols-4 md:contents gap-2">' +
+                '    <div class="grid grid-cols-4 md:contents gap-1.5">' +
                 '      <div class="md:col-span-1">' +
-                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Qty</label>' +
+                '        <label class="md:hidden block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-0.5 text-center">Qty</label>' +
                 '        <input type="number" min="0" max="99" step="1" data-field="qty" aria-label="Quantity for ' +
                 safeName +
                 '" value="' +
                 row.qty +
-                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="' +
+                numCls +
+                '" />' +
                 '      </div>' +
-                '      <div class="md:col-span-2">' +
-                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Running W</label>' +
+                '      <div class="md:col-span-1">' +
+                '        <label class="md:hidden block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-0.5 text-center">Run W</label>' +
                 '        <input type="number" min="0" max="20000" step="5" data-field="runningWatts" aria-label="Running watts for ' +
                 safeName +
                 '" value="' +
                 row.runningWatts +
-                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="' +
+                numCls +
+                '" />' +
                 '      </div>' +
                 '      <div class="md:col-span-1">' +
-                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Surge W</label>' +
+                '        <label class="md:hidden block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-0.5 text-center">Surge W</label>' +
                 '        <input type="number" min="0" max="40000" step="10" data-field="surgeWatts" aria-label="Surge watts for ' +
                 safeName +
                 '" value="' +
                 row.surgeWatts +
-                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="' +
+                numCls +
+                '" />' +
                 '      </div>' +
                 '      <div class="md:col-span-1">' +
-                '        <label class="md:hidden block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-0.5">Hrs / Day</label>' +
+                '        <label class="md:hidden block text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-0.5 text-center">Hrs/d</label>' +
                 '        <input type="number" min="0" max="24" step="0.1" data-field="hours" aria-label="Hours per day for ' +
                 safeName +
                 '" value="' +
                 row.hours +
-                '" class="app-input w-full px-1.5 py-1.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-mono tabular-nums text-xs text-right focus:outline-none focus:ring-2 focus:ring-amber-500" />' +
+                '" class="' +
+                numCls +
+                '" />' +
                 '      </div>' +
                 '    </div>' +
-                // Daily Wh + Desktop Remove
-                '    <div class="md:col-span-2 flex items-center justify-between md:justify-end gap-2 pt-1 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-800">' +
-                '      <span class="md:hidden text-xs text-slate-500 dark:text-slate-400">Daily Energy:</span>' +
+                '    <div class="hidden md:flex md:col-span-2 items-center justify-end gap-2">' +
                 '      <span class="row-wh font-mono tabular-nums text-xs font-semibold text-slate-900 dark:text-slate-100">' +
                 fmtNum(dailyWh) +
                 ' Wh</span>' +
                 '      <button type="button" data-action="remove" aria-label="Remove ' +
                 safeName +
-                '" class="hidden md:inline-flex p-1 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0">' +
-                '        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
+                '" class="inline-flex p-1 rounded-md text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">' +
+                '        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>' +
                 '      </button>' +
                 '    </div>' +
                 '  </div>' +
@@ -3810,6 +3905,7 @@
               return p.id === pid;
             });
             if (!found) return;
+            window.__mtExpandedRows = {};
             state = clonePresetState(found);
             fullRender();
           });
@@ -3817,8 +3913,11 @@
           // Add Appliance
           document.getElementById('add-appliance-btn').addEventListener('click', function () {
             state.presetId = null;
+            var newRowId = 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            window.__mtExpandedRows = window.__mtExpandedRows || {};
+            window.__mtExpandedRows[newRowId] = true;
             state.appliances.push({
-              id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              id: newRowId,
               name: 'Custom Load',
               type: 'AC',
               qty: 1,
@@ -3839,8 +3938,11 @@
             var item = E.QUICK_ADD_APPLIANCES[idx];
             if (!item) return;
             state.presetId = null;
+            var newRowId = 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            window.__mtExpandedRows = window.__mtExpandedRows || {};
+            window.__mtExpandedRows[newRowId] = true;
             state.appliances.push({
-              id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              id: newRowId,
               name: item.name,
               type: item.type,
               qty: item.qty,
@@ -4107,6 +4209,126 @@
         renderQuickAddChips();
         fullRender();
         bindEvents();
+      })();
+    </script>
+    <script id="mobile-ux-script">
+      (function () {
+        window.__mtExpandedRows = window.__mtExpandedRows || {};
+
+        // 1. Mobile appliance accordion toggle + live summary sync (zero re-render)
+        var rowsEl = document.getElementById('appliance-rows');
+        if (rowsEl) {
+          rowsEl.addEventListener('click', function (e) {
+            var toggle = e.target.closest('[data-action="toggle-row"]');
+            if (!toggle) return;
+            var card = toggle.closest('[data-row-id]');
+            if (!card) return;
+            var id = card.getAttribute('data-row-id');
+            var body = card.querySelector('.row-body');
+            var chev = card.querySelector('.row-chevron');
+            var willOpen = !window.__mtExpandedRows[id];
+            window.__mtExpandedRows[id] = willOpen;
+            toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            if (body) {
+              body.classList.toggle('hidden', !willOpen);
+              body.classList.toggle('grid', willOpen);
+            }
+            if (chev) chev.classList.toggle('rotate-180', willOpen);
+          });
+
+          function syncSummary(card) {
+            if (!card) return;
+            var nameIn = card.querySelector('[data-field="name"]');
+            var typeIn = card.querySelector('[data-field="type"]');
+            var qtyIn = card.querySelector('[data-field="qty"]');
+            var wIn = card.querySelector('[data-field="runningWatts"]');
+            var hIn = card.querySelector('[data-field="hours"]');
+            var qty = Math.max(0, Number(qtyIn && qtyIn.value) || 0);
+            var watts = Math.max(0, Number(wIn && wIn.value) || 0);
+            var hrs = Math.max(0, Number(hIn && hIn.value) || 0);
+            var wh = Math.round(qty * watts * hrs);
+
+            var sName = card.querySelector('.row-summary-name');
+            var sType = card.querySelector('.row-summary-type');
+            var sMeta = card.querySelector('.row-summary-meta');
+            var sWh = card.querySelector('.row-summary-wh');
+            if (sName && nameIn) sName.textContent = nameIn.value || 'Unnamed load';
+            if (sType && typeIn) {
+              var t = typeIn.value;
+              sType.textContent = t;
+              sType.className =
+                'row-summary-type shrink-0 px-1 py-0.5 rounded border text-[9px] leading-none font-mono font-bold ' +
+                (t === 'DC'
+                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                  : 'bg-sky-100 text-sky-800 border-sky-300 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800');
+            }
+            if (sMeta) sMeta.textContent = qty + ' \u00d7 ' + watts + 'W \u00d7 ' + hrs + 'h';
+            if (sWh) sWh.textContent = wh.toLocaleString('en-US') + ' Wh';
+          }
+
+          rowsEl.addEventListener('input', function (e) {
+            syncSummary(e.target.closest('[data-row-id]'));
+          });
+          rowsEl.addEventListener('change', function (e) {
+            syncSummary(e.target.closest('[data-row-id]'));
+          });
+        }
+
+        // 2. Sync sticky mobile verdict bar from live dashboard nodes
+        var bar = document.getElementById('mobile-verdict-bar');
+        var srcSolar = document.getElementById('res-array-main');
+        var srcBatt = document.getElementById('res-battery-main');
+        var srcMppt = document.getElementById('res-mppt-main');
+        var dstSolar = document.getElementById('mvb-solar');
+        var dstBatt = document.getElementById('mvb-battery');
+        var dstMppt = document.getElementById('mvb-mppt');
+
+        function syncBarValues() {
+          if (srcSolar && dstSolar) dstSolar.textContent = srcSolar.textContent.replace(/\s+/g, '');
+          if (srcBatt && dstBatt) dstBatt.textContent = srcBatt.textContent.replace(' · ', ' ').replace(' Ah', 'Ah');
+          if (srcMppt && dstMppt) dstMppt.textContent = srcMppt.textContent.trim();
+        }
+        syncBarValues();
+
+        if (window.MutationObserver && srcSolar && srcBatt && srcMppt) {
+          var mo = new MutationObserver(syncBarValues);
+          [srcSolar, srcBatt, srcMppt].forEach(function (el) {
+            mo.observe(el, { childList: true, characterData: true, subtree: true });
+          });
+        }
+
+        // 3. Lift verdict bar above cookie banner whenever cookie banner is visible
+        var cookieEl = document.getElementById('cookie-banner');
+        function syncCookieOffset() {
+          if (!bar) return;
+          if (cookieEl && !cookieEl.classList.contains('hidden')) {
+            bar.style.bottom = cookieEl.offsetHeight + 'px';
+          } else {
+            bar.style.bottom = '0px';
+          }
+        }
+        syncCookieOffset();
+        window.addEventListener('resize', syncCookieOffset);
+        if (window.MutationObserver && cookieEl) {
+          new MutationObserver(syncCookieOffset).observe(cookieEl, {
+            attributes: true,
+            attributeFilter: ['class', 'style'],
+          });
+        }
+
+        // 4. Hide verdict bar while the actual Results Dashboard is visible on screen
+        var resultsEl = document.getElementById('results-dashboard');
+        if (window.IntersectionObserver && bar && resultsEl) {
+          new IntersectionObserver(
+            function (entries) {
+              var vis = entries[0] && entries[0].isIntersecting;
+              bar.classList.toggle('opacity-0', !!vis);
+              bar.classList.toggle('pointer-events-none', !!vis);
+              bar.classList.toggle('translate-y-full', !!vis);
+            },
+            { threshold: 0.15 }
+          ).observe(resultsEl);
+        }
       })();
     </script>
   </body>
