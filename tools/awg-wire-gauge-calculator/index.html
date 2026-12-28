@@ -3,36 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AWG Wire Gauge &amp; NEC Voltage Drop Calculator | Mohit Tools</title>
-  <meta name="description" content="Free US AWG wire size &amp; NEC voltage drop calculator for copper and aluminum (60°C–90°C). Size 12V–480V circuits for EV chargers, solar, and subpanels." />
+  <title>AWG Wire Gauge Calculator - Ampacity, DC &amp; Voltage Drop</title>
+  <meta name="description" content="AWG wire gauge &amp; ampacity calculator for DC/AC voltage drop (12V–480V), copper &amp; aluminum (60°C–90°C). Includes NEC 310.16 &amp; 16–30 AWG charts." />
   <link rel="canonical" href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" />
-  <link rel="alternate" hreflang="en-US" href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" />
-  <link rel="alternate" hreflang="x-default" href="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Open Graph / Social Cards -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mohit Tools" />
   <meta property="og:url" content="https://mohit-tools.com/tools/awg-wire-gauge-calculator/" />
-  <meta property="og:title" content="AWG Wire Gauge &amp; NEC Voltage Drop Calculator | Mohit Tools" />
-  <meta property="og:description" content="Free US AWG wire size &amp; NEC voltage drop calculator for copper and aluminum (60°C–90°C). Size 12V–480V circuits for EV chargers, solar, and subpanels." />
+  <meta property="og:title" content="AWG Wire Gauge Calculator - Ampacity, DC &amp; Voltage Drop" />
+  <meta property="og:description" content="AWG wire gauge &amp; ampacity calculator for DC/AC voltage drop (12V–480V), copper &amp; aluminum (60°C–90°C). Includes NEC 310.16 &amp; 16–30 AWG charts." />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AWG Wire Gauge &amp; NEC Voltage Drop Calculator | Mohit Tools" />
-  <meta name="twitter:description" content="Free US AWG wire size &amp; NEC voltage drop calculator for copper and aluminum (60°C–90°C). Size 12V–480V circuits for EV chargers, solar, and subpanels." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AWG Wire Gauge Calculator - Ampacity, DC &amp; Voltage Drop" />
+  <meta name="twitter:description" content="AWG wire gauge &amp; ampacity calculator for DC/AC voltage drop (12V–480V), copper &amp; aluminum (60°C–90°C). Includes NEC 310.16 &amp; 16–30 AWG charts." />
 
   <!-- Structured Data: WebApplication -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "AWG Wire Gauge & NEC Voltage Drop Calculator",
+    "name": "AWG Wire Gauge Calculator (Ampacity, DC & Voltage Drop)",
     "url": "https://mohit-tools.com/tools/awg-wire-gauge-calculator/",
     "applicationCategory": "UtilitiesApplication",
+    "isAccessibleForFree": true,
     "operatingSystem": "Any",
     "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
-    "description": "Calculate the right US AWG wire size for NEC ampacity (60°C, 75°C, 90°C) and voltage drop across 12V, 24V, 120V, 240V, and 480V circuits. Includes EV charger, solar, and subpanel presets.",
+    "description": "AWG wire gauge & ampacity calculator for DC/AC voltage drop (12V–480V), copper & aluminum (60°C–90°C). Includes NEC 310.16 & 16–30 AWG charts.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -46,9 +45,37 @@
   }
   </script>
 
-  <!-- Structured Data: FAQPage -->
+  <!-- Structured Data: BreadcrumbList -->
   <script type="application/ld+json">
   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://mohit-tools.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Electronics",
+        "item": "https://mohit-tools.com/category/electronics/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AWG Wire Gauge Calculator",
+        "item": "https://mohit-tools.com/tools/awg-wire-gauge-calculator/"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+    {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
@@ -98,6 +125,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "American Wire Gauge (AWG) uses a logarithmic diameter scale where each 3-step decrease roughly doubles cross-sectional area, while metric IEC conductors use cross-sectional area in mm². Common NEC Chapter 9 Table 8 equivalents include 14 AWG (2.08 mm²), 12 AWG (3.31 mm²), 10 AWG (5.26 mm²), 8 AWG (8.37 mm²), 6 AWG (13.30 mm²), 4 AWG (21.15 mm²), 2 AWG (33.62 mm²), and 1/0 AWG (53.49 mm²)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the voltage rating of 16 AWG wire?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Copper gauge (16 AWG) sets resistance and current capacity—not voltage rating. Voltage rating is determined by the wire insulation type and thickness: for example, UL 1007 hookup wire is typically rated 300V, UL 1015 and THHN/NM-B building wire are rated 600V, and thin-wall automotive wire (TXL/GXL) is typically rated around 50V–60V DC nominal. Standard NEC Table 310.16 sizing applies to low-voltage circuits up to 1,000V; medium-voltage shielded cables above 1 kV require separate insulation and shielding specifications."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the maximum current rating of 26 AWG wire (DC and low-voltage)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For conservative bundled or enclosed low-voltage wiring (~700 circular mils per amp), 26 AWG copper is typically kept around 0.36 A. In short, single-wire free-air runs (common hobby/electronics reference), 26 AWG is often rated up to roughly 2.2 A depending on insulation temperature rating (e.g., 80°C vs. 105°C vs. PTFE), ambient heat, and acceptable DC voltage drop. On longer 5V or 12V runs, voltage drop—not melting temperature—usually limits current first."
         }
       }
     ]
@@ -335,6 +378,15 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
 
     <!-- Page Title & Action Toolbar -->
+    <nav aria-label="Breadcrumb" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="https://mohit-tools.com/" class="hover:text-slate-900 dark:hover:text-slate-100 underline-offset-2 hover:underline">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="https://mohit-tools.com/category/electronics/" class="hover:text-slate-900 dark:hover:text-slate-100 underline-offset-2 hover:underline">Electronics</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-slate-900 dark:text-slate-100 font-semibold">AWG Wire Gauge Calculator</li>
+      </ol>
+    </nav>
     <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
       <div class="space-y-2 max-w-3xl">
         <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -345,7 +397,10 @@
           <span>100% Browser-Local</span>
         </div>
         <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50 text-balance">
-          AWG Wire Gauge &amp; NEC Voltage Drop Calculator
+          AWG Wire Gauge Calculator
+          <span class="block mt-1 text-lg sm:text-xl font-semibold text-amber-700 dark:text-amber-400">
+            Ampacity, DC/AC Voltage Drop &amp; Small-Gauge Reference
+          </span>
         </h1>
         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
           Size US electrical conductors simultaneously for NEC ampacity (60°C, 75°C, 90°C), 125% continuous load rules, ambient/conduit derating, and two-way voltage drop.
@@ -995,6 +1050,186 @@
       </details>
     </section>
 
+    <!-- Small-Gauge Electronics & Low-Voltage DC Reference (16–30 AWG) -->
+    <section id="small-awg-reference" aria-label="Small-gauge 16 to 30 AWG wire current and resistance chart" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="space-y-1.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50">
+          Small-Gauge Wire Reference (16 AWG – 30 AWG) &amp; DC Current Limits
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          NEC Table 310.16 covers power wiring from <strong>14 AWG to 500 kcmil</strong>. For electronics, LED strips, and low-voltage DC hookup wire, use this ASTM B258 copper resistance and typical current reference.
+        </p>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+              <th class="py-2.5 px-3 font-semibold">Gauge</th>
+              <th class="py-2.5 px-3 font-semibold">Diameter</th>
+              <th class="py-2.5 px-3 font-semibold">Area</th>
+              <th class="py-2.5 px-3 font-semibold">Cu DC Resistance (20&deg;C)</th>
+              <th class="py-2.5 px-3 font-semibold">Bundled / Power (~700 cmil/A)</th>
+              <th class="py-2.5 px-3 font-semibold">Single-Wire Free Air (Typ.)</th>
+              <th class="py-2.5 px-3 font-semibold">Common Use</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-slate-800 dark:text-slate-200">
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">16 AWG</td>
+                <td class="py-2.5 px-3">1.291 mm (0.0508 in)</td>
+                <td class="py-2.5 px-3">1.309 mm&sup2;</td>
+                <td class="py-2.5 px-3">4.02 &Omega;/1,000 ft (0.013 &Omega;/m)</td>
+                <td class="py-2.5 px-3">3.7 A</td>
+                <td class="py-2.5 px-3">22 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">DC power leads, 12V accessories, speakers</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">18 AWG</td>
+                <td class="py-2.5 px-3">1.024 mm (0.0403 in)</td>
+                <td class="py-2.5 px-3">0.823 mm&sup2;</td>
+                <td class="py-2.5 px-3">6.38 &Omega;/1,000 ft (0.021 &Omega;/m)</td>
+                <td class="py-2.5 px-3">2.3 A</td>
+                <td class="py-2.5 px-3">16 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">LED strips, thermostat, low-voltage runs</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">20 AWG</td>
+                <td class="py-2.5 px-3">0.812 mm (0.0320 in)</td>
+                <td class="py-2.5 px-3">0.518 mm&sup2;</td>
+                <td class="py-2.5 px-3">10.15 &Omega;/1,000 ft (0.033 &Omega;/m)</td>
+                <td class="py-2.5 px-3">1.5 A</td>
+                <td class="py-2.5 px-3">11 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">Breadboard power, sensors, harness wiring</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">22 AWG</td>
+                <td class="py-2.5 px-3">0.644 mm (0.0253 in)</td>
+                <td class="py-2.5 px-3">0.326 mm&sup2;</td>
+                <td class="py-2.5 px-3">16.14 &Omega;/1,000 ft (0.053 &Omega;/m)</td>
+                <td class="py-2.5 px-3">0.92 A</td>
+                <td class="py-2.5 px-3">7 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">Hookup wire, Arduino/ESP32 headers, signals</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">24 AWG</td>
+                <td class="py-2.5 px-3">0.511 mm (0.0201 in)</td>
+                <td class="py-2.5 px-3">0.205 mm&sup2;</td>
+                <td class="py-2.5 px-3">25.67 &Omega;/1,000 ft (0.084 &Omega;/m)</td>
+                <td class="py-2.5 px-3">0.58 A</td>
+                <td class="py-2.5 px-3">3.5 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">Ethernet pairs, USB data, JST/Dupont leads</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">26 AWG</td>
+                <td class="py-2.5 px-3">0.405 mm (0.0159 in)</td>
+                <td class="py-2.5 px-3">0.129 mm&sup2;</td>
+                <td class="py-2.5 px-3">40.81 &Omega;/1,000 ft (0.134 &Omega;/m)</td>
+                <td class="py-2.5 px-3">0.36 A</td>
+                <td class="py-2.5 px-3">2.2 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">USB/servo leads, compact PCB-to-board jumpers</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">28 AWG</td>
+                <td class="py-2.5 px-3">0.321 mm (0.0126 in)</td>
+                <td class="py-2.5 px-3">0.081 mm&sup2;</td>
+                <td class="py-2.5 px-3">64.90 &Omega;/1,000 ft (0.213 &Omega;/m)</td>
+                <td class="py-2.5 px-3">0.23 A</td>
+                <td class="py-2.5 px-3">1.4 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">Micro connectors, thin signal & USB data lines</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">30 AWG</td>
+                <td class="py-2.5 px-3">0.255 mm (0.0100 in)</td>
+                <td class="py-2.5 px-3">0.051 mm&sup2;</td>
+                <td class="py-2.5 px-3">103.19 &Omega;/1,000 ft (0.339 &Omega;/m)</td>
+                <td class="py-2.5 px-3">0.14 A</td>
+                <td class="py-2.5 px-3">0.86 A</td>
+                <td class="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-300">Wire-wrap, fine SMD rework jumpers</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Stacked Cards -->
+      <div class="grid grid-cols-1 gap-2.5 md:hidden">
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">16 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 3.7 A &middot; Free Air 22 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">1.291 mm &middot; 1.309 mm&sup2; &middot; 4.02 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">DC power leads, 12V accessories, speakers</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">18 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 2.3 A &middot; Free Air 16 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">1.024 mm &middot; 0.823 mm&sup2; &middot; 6.38 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">LED strips, thermostat, low-voltage runs</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">20 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 1.5 A &middot; Free Air 11 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">0.812 mm &middot; 0.518 mm&sup2; &middot; 10.15 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Breadboard power, sensors, harness wiring</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">22 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 0.92 A &middot; Free Air 7 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">0.644 mm &middot; 0.326 mm&sup2; &middot; 16.14 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Hookup wire, Arduino/ESP32 headers, signals</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">24 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 0.58 A &middot; Free Air 3.5 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">0.511 mm &middot; 0.205 mm&sup2; &middot; 25.67 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Ethernet pairs, USB data, JST/Dupont leads</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">26 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 0.36 A &middot; Free Air 2.2 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">0.405 mm &middot; 0.129 mm&sup2; &middot; 40.81 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">USB/servo leads, compact PCB-to-board jumpers</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">28 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 0.23 A &middot; Free Air 1.4 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">0.321 mm &middot; 0.081 mm&sup2; &middot; 64.90 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Micro connectors, thin signal & USB data lines</p>
+        </div>
+        <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-1">
+          <div class="flex justify-between font-semibold text-sm text-slate-900 dark:text-white">
+            <span class="font-mono">30 AWG</span>
+            <span class="font-mono tabular-nums text-xs text-amber-700 dark:text-amber-400">Bundle 0.14 A &middot; Free Air 0.86 A</span>
+          </div>
+          <p class="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300">0.255 mm &middot; 0.051 mm&sup2; &middot; 103.19 &Omega;/1,000 ft</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Wire-wrap, fine SMD rework jumpers</p>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed rounded-lg border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 p-3.5">
+        <p>
+          <strong>Voltage Rating Comes from Insulation, Not Gauge:</strong> 16 AWG copper wire has no single voltage rating on its own. Typical ratings include <strong>300V</strong> (UL 1007 hookup wire), <strong>600V</strong> (UL 1015, THHN/THWN-2, NM-B building wire), and roughly <strong>50V–60V DC nominal</strong> (thin-wall automotive TXL/GXL wire). Always confirm the jacket stamp and insulation temperature rating.
+        </p>
+        <p>
+          <strong>Scope Note (Low-Voltage vs. Medium-Voltage):</strong> This calculator and NEC Table 310.16 cover low-voltage power circuits (&le;1,000V AC/DC). Medium-voltage shielded cables (&gt;1 kV, e.g., 5 kV–35 kV) require separate dielectric, shielding, and installation calculations outside this tool. Working on PCB copper instead of round wire? Try our <a href="https://mohit-tools.com/tools/pcb-trace-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">PCB Trace Width Calculator</a> or check power loss with the <a href="https://mohit-tools.com/tools/ohms-law-calculator/" class="text-amber-700 dark:text-amber-400 underline hover:no-underline font-medium">Ohm&rsquo;s Law Calculator</a>.
+        </p>
+      </div>
+    </section>
+
     <!-- Editorial Beginner's Guide -->
     <section id="guide-section" class="border-t border-slate-200 dark:border-slate-800 pt-10 space-y-8">
       <div class="max-w-3xl space-y-2">
@@ -1128,6 +1363,26 @@
             AWG uses an inverse logarithmic diameter scale, while IEC metric sizing uses exact cross-sectional area in mm². Key NEC Chapter 9 Table 8 equivalents: <strong>14 AWG = 2.08 mm²</strong>, <strong>12 AWG = 3.31 mm²</strong>, <strong>10 AWG = 5.26 mm²</strong>, <strong>8 AWG = 8.37 mm²</strong>, <strong>6 AWG = 13.30 mm²</strong>, <strong>4 AWG = 21.15 mm²</strong>, <strong>2 AWG = 33.62 mm²</strong>, and <strong>1/0 AWG = 53.49 mm²</strong>.
           </div>
         </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>What is the voltage rating of 16 AWG wire?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            Copper gauge (16 AWG) sets resistance and current capacity—not voltage rating. Voltage rating is determined by the wire insulation type and thickness: for example, UL 1007 hookup wire is typically rated 300V, UL 1015 and THHN/NM-B building wire are rated 600V, and thin-wall automotive wire (TXL/GXL) is typically rated around 50V–60V DC nominal. Standard NEC Table 310.16 sizing applies to low-voltage circuits up to 1,000V; medium-voltage shielded cables above 1 kV require separate insulation and shielding specifications.
+          </div>
+        </details>
+
+        <details class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl group">
+          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-display font-bold text-sm sm:text-base text-slate-900 dark:text-slate-50 list-none select-none">
+            <span>What is the maximum current rating of 26 AWG wire (DC and low-voltage)?</span>
+            <svg class="chevron-icon w-4 h-4 shrink-0 text-slate-500 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </summary>
+          <div class="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+            For conservative bundled or enclosed low-voltage wiring (~700 circular mils per amp), 26 AWG copper is typically kept around 0.36 A. In short, single-wire free-air runs (common hobby/electronics reference), 26 AWG is often rated up to roughly 2.2 A depending on insulation temperature rating (e.g., 80°C vs. 105°C vs. PTFE), ambient heat, and acceptable DC voltage drop. On longer 5V or 12V runs, voltage drop—not melting temperature—usually limits current first.
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1142,7 +1397,10 @@
             Home
           </a>
           <a href="https://mohit-tools.com/tools/nec-conduit-fill-calculator/" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">NEC Conduit Fill</a>
-          <a href="https://mohit-tools.com/tools/off-grid-solar-calculator/" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Off-Grid Solar Calculator</a>
+          <a href="https://mohit-tools.com/tools/off-grid-solar-calculator/" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Off-Grid Solar Sizing</a>
+          <a href="https://mohit-tools.com/tools/battery-runtime-calculator/" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Battery Runtime</a>
+          <a href="https://mohit-tools.com/tools/pcb-trace-calculator/" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">PCB Trace Width</a>
+          <a href="https://mohit-tools.com/tools/ohms-law-calculator/" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Ohm&rsquo;s Law Calculator</a>
           <a href="https://mohit-tools.com/privacy-policy.html" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">Privacy Policy</a>
           <a href="#guide-section" class="hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
             NEC Guide

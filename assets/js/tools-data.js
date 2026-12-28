@@ -463,10 +463,10 @@
     },
     {
       id: "awg-wire-gauge-calculator",
-      title: "AWG Wire Gauge & NEC Voltage Drop Calculator",
+      title: "AWG Wire Gauge Calculator - Ampacity, DC & Voltage Drop",
       shortTitle: "AWG Wire Gauge Calc",
       category: "Electronics",
-      description: "Free US AWG wire size & NEC voltage drop calculator for copper and aluminum (60°C–90°C). Size 12V–480V circuits for EV chargers, solar, and subpanels.",
+      description: "AWG wire gauge & ampacity calculator for DC/AC voltage drop (12V–480V), copper & aluminum (60°C–90°C). Includes NEC 310.16 & 16–30 AWG charts.",
       url: "/tools/awg-wire-gauge-calculator/",
       keywords: [
         "awg wire gauge calculator",
