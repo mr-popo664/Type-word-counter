@@ -240,13 +240,15 @@
     details[open] .faq-chevron {
       transform: rotate(180deg);
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 font-sans antialiased selection:bg-amber-300 selection:text-slate-950 transition-colors duration-150">
 
   <!-- Sticky Minimalist Navbar (h-14) -->
   <header class="sticky top-0 z-40 h-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-300 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
       <a href="https://mohit-tools.com/" class="font-extrabold tracking-tight text-slate-950 dark:text-white text-base sm:text-lg whitespace-nowrap shrink-0 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded">
         <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-amber-400 text-slate-950 border-2 border-black dark:border-amber-300 font-mono text-xs font-bold shadow-[2px_2px_0px_0px_#000000] dark:shadow-none">M</span>
         <span>mohit-tools.com</span>
@@ -274,24 +276,34 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 overflow-x-clip">
     <!-- Hero Header -->
-    <section class="mb-6 sm:mb-8">
-      <div class="border-l-[6px] border-black dark:border-amber-400 pl-4 sm:pl-5 py-0.5">
+    <section class="mb-4 sm:mb-8">
+      <div class="border-l-[5px] sm:border-l-[6px] border-black dark:border-amber-400 pl-3 sm:pl-5 py-0.5">
         <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white leading-tight flex flex-wrap items-center gap-x-3 gap-y-2">
           <span>LED Series &amp; Parallel Resistor Calculator</span>
           <span class="inline-block text-sm sm:text-lg font-extrabold px-2.5 py-0.5 bg-amber-300 text-slate-950 border-2 border-black rounded-md shadow-[2px_2px_0px_0px_#000000] dark:bg-transparent dark:text-amber-400 dark:border-transparent dark:shadow-none dark:p-0">(with Live Wiring SVG)</span>
         </h1>
-        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+        <p class="mt-1.5 sm:mt-2 text-xs sm:text-base leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl">
           Size series, parallel, and balanced multi-string LED arrays instantly with E12/E24 standard resistor rounding, 4-band IEC color codes, SMD EIA markings, thermal wattage derating, and alternator/GPIO safety checks.
         </p>
       </div>
     </section>
 
     <!-- Calculator Workspace -->
-    <section id="calculator" class="space-y-5">
+    <!-- Mobile Quick-Jump Bar (wrapped, hidden on md+ desktop) -->
+    <nav aria-label="Quick section jump" class="md:hidden mb-4 flex flex-wrap items-center gap-1.5 text-[11px] leading-tight font-bold">
+      <a href="#calculator" class="whitespace-nowrap px-2.5 py-1.5 rounded-full border border-black bg-amber-400 text-slate-950 dark:border-amber-300">Calculator</a>
+      <a href="#wiring-diagram" class="whitespace-nowrap px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">Wiring SVG</a>
+      <a href="#lookup-tables" class="whitespace-nowrap px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">Lookup Tables</a>
+      <a href="#parallel-led-guide" class="whitespace-nowrap px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">Parallel Guide</a>
+      <a href="#guide-section" class="whitespace-nowrap px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">Guide</a>
+      <a href="#faq-section" class="whitespace-nowrap px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">FAQs</a>
+    </nav>
+
+    <section id="calculator" class="scroll-mt-20 space-y-4 sm:space-y-5">
       <!-- 6 Quick-Fill Project Presets -->
-      <div class="bg-white dark:bg-slate-900 border-2 border-black border-t-[5px] border-t-amber-400 dark:border dark:border-slate-800 dark:border-t-[3px] dark:border-t-amber-400 rounded-xl shadow-[3px_3px_0px_0px_#000000] dark:shadow-none p-4 sm:p-5">
+      <div class="bg-white dark:bg-slate-900 border-2 border-black border-t-[5px] border-t-amber-400 dark:border dark:border-slate-800 dark:border-t-[3px] dark:border-t-amber-400 rounded-xl shadow-[3px_3px_0px_0px_#000000] dark:shadow-none p-3.5 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 pb-2.5 border-b border-slate-200 dark:border-slate-800">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center justify-center w-6 h-6 rounded-md border-2 border-black bg-amber-400 text-slate-950 shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none">
@@ -299,17 +311,18 @@
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-950 dark:text-slate-200">Quick-Fill Project Presets</h2>
           </div>
-          <span id="active-preset-badge" class="inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-100 text-slate-950 font-mono text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none">6 Engineering Baselines</span>
+          <span id="active-preset-badge" class="inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-100 text-slate-950 font-mono text-[11px] sm:text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none max-w-full break-words sm:whitespace-nowrap">6 Engineering Baselines</span>
         </div>
-        <div id="presets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <p class="sm:hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-2">Swipe presets left/right &rarr;</p>
+        <div id="presets-grid" class="flex overflow-x-auto snap-x snap-mandatory gap-2 pb-1 -mx-1 px-1 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-3">
           <!-- Populated & wired by JS -->
         </div>
       </div>
 
       <!-- Two-Column Main Console -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         <!-- LEFT COLUMN: Interactive Inputs (5 cols) -->
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-4 sm:p-5 space-y-5">
+        <div class="lg:col-span-5 min-w-0 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-3.5 sm:p-5 space-y-4 sm:space-y-5">
 
           <!-- 1. Supply Voltage (Vs) -->
           <div>
@@ -404,7 +417,7 @@
             </div>
             <div class="flex items-center gap-2">
               <button id="btn-n-dec" type="button" aria-label="Decrease total LEDs" class="w-11 h-11 flex items-center justify-center rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 font-mono text-lg font-extrabold hover:border-black dark:hover:border-amber-400 transition-colors">-</button>
-              <input id="input-n" type="number" min="1" max="100" step="1" value="6" class="flex-1 px-3.5 py-2.5 text-center text-base font-mono font-bold tabular-nums rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white focus:border-black dark:focus:border-amber-400 focus:outline-none" />
+              <input id="input-n" type="number" min="1" max="100" step="1" value="6" class="flex-1 min-w-0 px-3.5 py-2.5 text-center text-base font-mono font-bold tabular-nums rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-950 dark:text-white focus:border-black dark:focus:border-amber-400 focus:outline-none" />
               <button id="btn-n-inc" type="button" aria-label="Increase total LEDs" class="w-11 h-11 flex items-center justify-center rounded-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 font-mono text-lg font-extrabold hover:border-black dark:hover:border-amber-400 transition-colors">+</button>
             </div>
             <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="LED quantity presets">
@@ -421,20 +434,20 @@
           <div>
             <span class="block text-sm font-bold text-slate-900 dark:text-slate-100 mb-1.5">Wiring Topology Mode</span>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5" role="group" aria-label="Wiring topology mode">
-              <button type="button" data-mode="auto" class="mode-btn px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">Auto-Optimal (Series-Parallel)</button>
-              <button type="button" data-mode="parallel" class="mode-btn px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">All Parallel (1 Resistor/LED)</button>
-              <button type="button" data-mode="custom" class="mode-btn px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">Custom LEDs / String</button>
+              <button type="button" data-mode="auto" class="mode-btn min-w-0 px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">Auto-Optimal (Series-Parallel)</button>
+              <button type="button" data-mode="parallel" class="mode-btn min-w-0 px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">All Parallel (1 Resistor/LED)</button>
+              <button type="button" data-mode="custom" class="mode-btn min-w-0 px-2.5 py-2 text-xs font-bold rounded-lg border transition-all text-center">Custom LEDs / String</button>
             </div>
 
             <!-- Custom LEDs per String Stepper -->
             <div id="custom-string-wrapper" class="hidden mt-3 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <label for="input-custom-k" class="text-xs font-bold text-slate-800 dark:text-slate-200">LEDs per Series String</label>
                 <span id="custom-max-hint" class="text-xs font-mono text-slate-500 dark:text-slate-400">Max passive: 3</span>
               </div>
               <div class="flex items-center gap-2">
                 <button id="btn-k-dec" type="button" aria-label="Decrease LEDs per string" class="w-9 h-9 flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold">-</button>
-                <input id="input-custom-k" type="number" min="1" max="100" step="1" value="3" class="flex-1 px-3 py-1.5 text-center text-sm font-mono font-bold tabular-nums rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-slate-950 dark:text-white" />
+                <input id="input-custom-k" type="number" min="1" max="100" step="1" value="3" class="flex-1 min-w-0 px-3 py-1.5 text-center text-sm font-mono font-bold tabular-nums rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-slate-950 dark:text-white" />
                 <button id="btn-k-inc" type="button" aria-label="Increase LEDs per string" class="w-9 h-9 flex items-center justify-center rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono font-bold">+</button>
               </div>
             </div>
@@ -445,39 +458,39 @@
             <div>
               <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Resistor Series</span>
               <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Resistor series">
-                <button type="button" data-series="E12" class="series-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">E12 (10%)</button>
-                <button type="button" data-series="E24" class="series-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">E24 (5%)</button>
+                <button type="button" data-series="E12" class="series-btn min-w-0 px-2 py-2 text-xs font-bold rounded-lg border transition-all">E12 (10%)</button>
+                <button type="button" data-series="E24" class="series-btn min-w-0 px-2 py-2 text-xs font-bold rounded-lg border transition-all">E24 (5%)</button>
               </div>
             </div>
             <div>
               <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Rounding Rule</span>
               <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Resistor rounding mode">
-                <button type="button" data-round="higher" class="round-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">Safe Higher Ω</button>
-                <button type="button" data-round="nearest" class="round-btn px-2 py-2 text-xs font-bold rounded-lg border transition-all">Nearest Std Ω</button>
+                <button type="button" data-round="higher" class="round-btn min-w-0 px-2 py-2 text-xs font-bold rounded-lg border transition-all">Safe Higher Ω</button>
+                <button type="button" data-round="nearest" class="round-btn min-w-0 px-2 py-2 text-xs font-bold rounded-lg border transition-all">Nearest Std Ω</button>
               </div>
             </div>
           </div>
         </div>
 
         <!-- RIGHT COLUMN: Engineering Dashboard (7 cols) -->
-        <div class="lg:col-span-7 space-y-5">
+        <div class="lg:col-span-7 min-w-0 space-y-4 sm:space-y-5">
           <!-- Action Toolbar -->
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="btn-copy-url" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-extrabold rounded-lg border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-amber-300 active:translate-x-[1px] active:translate-y-[1px] dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:shadow-none transition-all whitespace-nowrap">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-2.5 sm:p-3">
+            <div class="contents sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+              <button id="btn-copy-url" type="button" class="w-full sm:w-auto inline-flex items-center justify-center text-center gap-1.5 px-2 sm:px-3 py-2.5 sm:py-2 text-xs leading-tight font-extrabold rounded-lg border-2 border-black bg-amber-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-amber-300 active:translate-x-[1px] active:translate-y-[1px] dark:border-amber-400 dark:bg-amber-400 dark:text-slate-950 dark:shadow-none transition-all sm:whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 <span id="copy-url-text">Copy Shareable URL</span>
               </button>
-              <button id="btn-copy-bom" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-all whitespace-nowrap">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              <button id="btn-copy-bom" type="button" class="w-full sm:w-auto inline-flex items-center justify-center text-center gap-1.5 px-2 sm:px-3 py-2.5 sm:py-2 text-xs leading-tight font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-all sm:whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
                 <span id="copy-bom-text">Copy Parts BOM</span>
               </button>
-              <button id="btn-download-svg" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-all whitespace-nowrap">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <button id="btn-download-svg" type="button" class="w-full sm:w-auto inline-flex items-center justify-center text-center gap-1.5 px-2 sm:px-3 py-2.5 sm:py-2 text-xs leading-tight font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 hover:border-black dark:hover:border-amber-400 transition-all sm:whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                 <span>Download SVG</span>
               </button>
             </div>
-            <button id="btn-reset" type="button" class="inline-flex items-center gap-1 px-3 py-2 text-xs font-bold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap">
+            <button id="btn-reset" type="button" class="w-full sm:w-auto inline-flex items-center justify-center text-center gap-1 px-2 sm:px-3 py-2.5 sm:py-2 text-xs leading-tight font-bold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors sm:whitespace-nowrap">
               Reset
             </button>
           </div>
@@ -486,24 +499,24 @@
           <div id="alerts-container" class="space-y-2.5" aria-live="polite"></div>
 
           <!-- Primary Hero Result Card -->
-          <div id="primary-result-card" class="rounded-xl border-2 border-black bg-amber-50/85 shadow-[2px_2px_0px_0px_#000000] dark:bg-slate-900 dark:border-slate-700 dark:shadow-sm p-5">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-              <div>
+          <div id="primary-result-card" class="rounded-xl border-2 border-black bg-amber-50/85 shadow-[2px_2px_0px_0px_#000000] dark:bg-slate-900 dark:border-slate-700 dark:shadow-sm p-3.5 sm:p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2.5 sm:gap-4">
+              <div class="min-w-0">
                 <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-amber-400">Recommended Standard Resistor</p>
-                <div class="mt-1 flex flex-wrap items-baseline gap-3">
-                  <span id="hero-resistor-val" class="text-3xl sm:text-4xl font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">120 Ω</span>
-                  <span id="hero-resistor-qty" class="text-sm font-mono font-bold px-2.5 py-0.5 rounded-md bg-amber-300 text-slate-950 border-2 border-black dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/40">× 2 pcs</span>
-                  <span id="hero-resistor-watt" class="text-sm font-mono font-bold px-2.5 py-0.5 rounded-md bg-white text-slate-950 border border-slate-400 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700">1/4W (0.25W)</span>
+                <div class="mt-1 flex flex-wrap items-baseline gap-2 sm:gap-3">
+                  <span id="hero-resistor-val" class="break-words text-3xl sm:text-4xl font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">120 Ω</span>
+                  <span id="hero-resistor-qty" class="text-xs sm:text-sm font-mono font-bold px-2 sm:px-2.5 py-0.5 rounded-md bg-amber-300 text-slate-950 border-2 border-black dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/40">× 2 pcs</span>
+                  <span id="hero-resistor-watt" class="text-xs sm:text-sm font-mono font-bold px-2 sm:px-2.5 py-0.5 rounded-md bg-white text-slate-950 border border-slate-400 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700">1/4W (0.25W)</span>
                 </div>
-                <p id="hero-exact-sub" class="mt-1.5 text-xs font-mono text-slate-700 dark:text-slate-400 tabular-nums">Exact calculated: 120.0 Ω · E12 (10%) · Safe next-higher</p>
+                <p id="hero-exact-sub" class="mt-1.5 text-xs font-mono text-slate-700 dark:text-slate-400 tabular-nums break-words">Exact calculated: 120.0 Ω · E12 (10%) · Safe next-higher</p>
               </div>
-              <div class="text-right">
+              <div class="sm:text-right shrink-0">
                 <span id="hero-efficiency-badge" class="inline-block text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-700 tabular-nums">80.0% Efficiency</span>
               </div>
             </div>
 
             <!-- Remainder String Breakdown (Shown only when N % k !== 0) -->
-            <div id="remainder-box" class="hidden mt-4 p-3.5 rounded-lg bg-white dark:bg-slate-950 border-2 border-black dark:border-amber-400/50">
+            <div id="remainder-box" class="hidden mt-4 p-3 sm:p-3.5 rounded-lg bg-white dark:bg-slate-950 border-2 border-black dark:border-amber-400/50">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div class="flex-1 min-w-0">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-400">Remainder String Resistor Required</span>
@@ -524,7 +537,7 @@
             <div id="physical-preview-grid" class="mt-4 pt-4 border-t border-amber-300/70 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <!-- 4-Band Through-Hole Resistor SVG -->
               <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800">
-                <div class="flex items-center justify-between mb-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                   <span class="text-xs font-bold text-slate-700 dark:text-slate-300">4-Band Through-Hole (IEC 60062)</span>
                   <span id="band-series-label" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">±10%</span>
                 </div>
@@ -544,11 +557,11 @@
 
               <!-- SMD Chip Marking Badge -->
               <div class="p-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
                   <span class="text-xs font-bold text-slate-700 dark:text-slate-300">SMD Chip Marking (EIA)</span>
                   <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0603 / 0805 / 1206</span>
                 </div>
-                <div class="flex items-center justify-center gap-4 my-1">
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 my-1">
                   <!-- Realistic SMD 3-Digit Chip -->
                   <div class="flex items-center rounded border border-slate-400 dark:border-slate-600 overflow-hidden shadow-sm">
                     <span class="w-3 h-9 bg-slate-300 dark:bg-slate-400 border-r border-slate-400"></span>
@@ -568,39 +581,40 @@
           </div>
 
           <!-- 4 Equipment Summary Sub-Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-500 rounded-xl shadow-sm p-3.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-amber-500 rounded-xl shadow-sm p-3 sm:p-3.5 min-w-0">
               <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Array Topology</p>
-              <p id="kpi-topology" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">3S × 2P</p>
+              <p id="kpi-topology" class="mt-1 text-base sm:text-lg font-mono font-extrabold tabular-nums break-words text-slate-950 dark:text-white">3S × 2P</p>
               <p id="kpi-topology-sub" class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">2 strings · 6 LEDs</p>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-emerald-500 rounded-xl shadow-sm p-3.5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-emerald-500 rounded-xl shadow-sm p-3 sm:p-3.5 min-w-0">
               <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Actual LED Current</p>
-              <p id="kpi-current" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">20.0 mA</p>
+              <p id="kpi-current" class="mt-1 text-base sm:text-lg font-mono font-extrabold tabular-nums break-words text-slate-950 dark:text-white">20.0 mA</p>
               <p id="kpi-current-sub" class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Target: 20 mA</p>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-rose-500 rounded-xl shadow-sm p-3.5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-rose-500 rounded-xl shadow-sm p-3 sm:p-3.5 min-w-0">
               <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Resistor Heat</p>
-              <p id="kpi-heat" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">48.0 mW</p>
+              <p id="kpi-heat" class="mt-1 text-base sm:text-lg font-mono font-extrabold tabular-nums break-words text-slate-950 dark:text-white">48.0 mW</p>
               <p id="kpi-heat-sub" class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Per resistor (1/4W)</p>
             </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-blue-500 rounded-xl shadow-sm p-3.5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 border-t-[3px] border-t-blue-500 rounded-xl shadow-sm p-3 sm:p-3.5 min-w-0">
               <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Supply Draw</p>
-              <p id="kpi-draw" class="mt-1 text-lg font-mono font-extrabold tabular-nums text-slate-950 dark:text-white">40.0 mA</p>
+              <p id="kpi-draw" class="mt-1 text-base sm:text-lg font-mono font-extrabold tabular-nums break-words text-slate-950 dark:text-white">40.0 mA</p>
               <p id="kpi-draw-sub" class="mt-0.5 text-xs font-mono text-slate-600 dark:text-slate-400 tabular-nums">0.48 W total</p>
             </div>
           </div>
 
           <!-- Live Dynamic SVG Wiring Schematic -->
-          <div id="wiring-diagram" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
-            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div id="wiring-diagram" class="scroll-mt-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+            <div class="px-3.5 sm:px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-extrabold text-slate-950 dark:text-white">Live Wiring Schematic</h2>
                 <p id="schematic-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Anode (+) connects toward +Vs via current-limiting resistor; Cathode (-) connects toward GND</p>
               </div>
               <span id="schematic-badge" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">2 Parallel Branches</span>
             </div>
-            <div class="p-3 sm:p-4 schematic-grid overflow-x-auto">
+            <p class="sm:hidden px-3.5 py-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800">Swipe schematic left/right to inspect full circuit &rarr;</p>
+            <div class="p-2.5 sm:p-4 schematic-grid overflow-x-auto">
               <svg id="wiring-svg" viewBox="0 0 740 220" class="w-full min-w-[540px] h-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dynamic LED Series and Parallel Wiring Diagram">
                 <!-- Populated dynamically by JS -->
               </svg>
@@ -608,17 +622,20 @@
           </div>
 
           <!-- Internal Cross-Tool Funnel Card (Emerald Tactile CTA) -->
-          <div class="rounded-xl border-2 border-black dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 shadow-[2px_2px_0px_0px_#000000] dark:shadow-sm p-4 sm:p-5 space-y-3.5">
+          <div class="rounded-xl border-2 border-black dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 shadow-[2px_2px_0px_0px_#000000] dark:shadow-sm p-3.5 sm:p-5 space-y-3 sm:space-y-3.5">
             <div>
               <h2 class="text-base font-extrabold text-slate-950 dark:text-emerald-300">Verify Resistors in Your Parts Bin</h2>
               <p class="mt-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300">Check physical color stripes or tiny surface-mount markings before soldering your array.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <a href="https://mohit-tools.com/tools/ohms-law-calculator/" class="hover:text-slate-950 dark:hover:text-amber-400">Ohm's Law Calculator</a> <a href="https://mohit-tools.com/tools/resistor-decoder/" class="inline-flex items-center justify-center text-center px-3.5 py-2.5 text-xs font-extrabold rounded-lg border-2 border-black bg-emerald-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-emerald-300 dark:border-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:shadow-none transition-all">
+              <a href="https://mohit-tools.com/tools/resistor-decoder/" class="inline-flex items-center justify-center text-center px-3.5 py-2.5 text-xs font-extrabold rounded-lg border-2 border-black bg-emerald-400 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-emerald-300 dark:border-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:shadow-none transition-all">
                 Read Physical Color Bands &rarr; Resistor Color Code Decoder
               </a>
               <a href="https://mohit-tools.com/tools/smd-decoder/" class="inline-flex items-center justify-center text-center px-3.5 py-2.5 text-xs font-extrabold rounded-lg border-2 border-black bg-white text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-emerald-100 dark:border-emerald-600 dark:bg-slate-900 dark:text-emerald-300 dark:shadow-none transition-all">
                 Decode Chip Markings &rarr; SMD Resistor Code Decoder
+              </a>
+              <a href="https://mohit-tools.com/tools/ohms-law-calculator/" class="sm:col-span-2 inline-flex items-center justify-center text-center px-3.5 py-2 text-xs font-extrabold rounded-lg border-2 border-black bg-amber-300 text-slate-950 shadow-[2px_2px_0px_0px_#000000] hover:bg-amber-200 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none transition-all">
+                Need General V / I / R / P? &rarr; Ohm's Law Calculator
               </a>
             </div>
           </div>
@@ -627,8 +644,8 @@
     </section>
 
     <!-- Comprehensive Educational Guide & Quick-Reference Tables -->
-    <section id="guide-section" class="mt-12 sm:mt-16 max-w-4xl mx-auto">
-      <article class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-6 sm:p-10 space-y-12">
+    <section id="guide-section" class="scroll-mt-20 mt-10 sm:mt-16 max-w-4xl mx-auto">
+      <article class="min-w-0 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-3.5 sm:p-10 space-y-8 sm:space-y-12">
         <header class="border-b border-slate-200 dark:border-slate-800 pb-6">
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">Engineering Guide: How to Size LED Series &amp; Parallel Resistors Safely</h2>
           <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">
@@ -766,17 +783,17 @@
           </div>
           <!-- Mobile Stacked Cards -->
           <div class="sm:hidden grid grid-cols-1 gap-2.5 text-xs">
-            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Infrared (IR)</span><span class="text-slate-500">850–940 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">1.2–1.6V</span><span>20–50 mA</span></div></div>
-            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Standard Red</span><span class="text-slate-500">620–635 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">1.8–2.2V</span><span>15–20 mA</span></div></div>
-            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Amber / Yellow</span><span class="text-slate-500">585–595 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">2.0–2.2V</span><span>15–20 mA</span></div></div>
-            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Emerald Green / Blue / White</span><span class="text-slate-500">InGaN / Phosphor</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.0–3.4V</span><span>10–20 mA</span></div></div>
-            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">Ultraviolet (UV)</span><span class="text-slate-500">365–405 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.2–3.8V</span><span>20 mA</span></div></div>
-            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between"><div><span class="font-bold block">1W High-Power Star</span><span class="text-slate-500">Heatsink Req.</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.2–3.6V</span><span>350 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between items-start gap-2"><div><span class="font-bold block">Infrared (IR)</span><span class="text-slate-500">850–940 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">1.2–1.6V</span><span>20–50 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between items-start gap-2"><div><span class="font-bold block">Standard Red</span><span class="text-slate-500">620–635 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">1.8–2.2V</span><span>15–20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between items-start gap-2"><div><span class="font-bold block">Amber / Yellow</span><span class="text-slate-500">585–595 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">2.0–2.2V</span><span>15–20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between items-start gap-2"><div><span class="font-bold block">Emerald Green / Blue / White</span><span class="text-slate-500">InGaN / Phosphor</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.0–3.4V</span><span>10–20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between items-start gap-2"><div><span class="font-bold block">Ultraviolet (UV)</span><span class="text-slate-500">365–405 nm</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.2–3.8V</span><span>20 mA</span></div></div>
+            <div class="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex justify-between items-start gap-2"><div><span class="font-bold block">1W High-Power Star</span><span class="text-slate-500">Heatsink Req.</span></div><div class="text-right font-mono tabular-nums"><span class="font-bold block">3.2–3.6V</span><span>350 mA</span></div></div>
           </div>
         </section>
 
         <!-- Section 04: Ready-to-Use Lookup Table -->
-        <section id="lookup-tables" class="space-y-4">
+        <section id="lookup-tables" class="scroll-mt-20 space-y-4">
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-amber-400 text-slate-950 border-2 border-black font-mono text-sm font-extrabold shadow-[2px_2px_0px_0px_#000000] dark:border-amber-400 dark:shadow-none shrink-0">04</span>
             <h3 class="text-xl font-extrabold text-slate-950 dark:text-white">Ready-to-Use Resistor Lookup Table (3.3V ESP32, 5V Arduino, 12V/14.4V Auto &amp; 24V)</h3>
@@ -784,21 +801,22 @@
           <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
             Values below assume safe next-higher E12/E24 rounding with 2x thermal wattage derating for typical <span class="font-mono">20 mA</span> (or <span class="font-mono">10 mA</span> on 3.3V GPIO) standard indicator LEDs.
           </p>
+          <p class="sm:hidden text-[11px] font-medium text-slate-500 dark:text-slate-400">Swipe table left/right to see all rails &amp; wattages &rarr;</p>
           <div class="overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[600px] sm:min-w-0">
               <thead>
                 <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b-2 border-black dark:border-slate-700">
-                  <th class="py-2.5 px-3 font-extrabold">Supply Rail</th>
-                  <th class="py-2.5 px-3 font-extrabold">LED Color (V<sub>f</sub>)</th>
-                  <th class="py-2.5 px-3 font-extrabold">LEDs / String</th>
-                  <th class="py-2.5 px-3 font-extrabold">E12 Value</th>
-                  <th class="py-2.5 px-3 font-extrabold">E24 Value</th>
-                  <th class="py-2.5 px-3 font-extrabold">Min Wattage</th>
+                  <th class="sticky left-0 z-10 bg-amber-300 dark:bg-slate-800 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.45)] py-2.5 px-3 font-extrabold">Supply Rail</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">LED Color (V<sub>f</sub>)</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">LEDs / String</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">E12 Value</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">E24 Value</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">Min Wattage</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-xs">
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-sans font-bold">3.3V ESP32 (10 mA)</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">3.3V ESP32 (10 mA)</td>
                   <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
                   <td class="py-2.5 px-3">1</td>
                   <td class="py-2.5 px-3 font-bold">150 &Omega;</td>
@@ -806,7 +824,7 @@
                   <td class="py-2.5 px-3">1/4W (0.25W)</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-sans font-bold">3.3V ESP32 (10 mA)</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">3.3V ESP32 (10 mA)</td>
                   <td class="py-2.5 px-3 font-sans">Blue/White (3.2V)</td>
                   <td class="py-2.5 px-3">1</td>
                   <td class="py-2.5 px-3 font-bold">10 &Omega;</td>
@@ -814,7 +832,7 @@
                   <td class="py-2.5 px-3">1/4W (0.25W)</td>
                 </tr>
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-sans font-bold">5V Arduino / USB (20 mA)</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">5V Arduino / USB (20 mA)</td>
                   <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
                   <td class="py-2.5 px-3">1</td>
                   <td class="py-2.5 px-3 font-bold">150 &Omega;</td>
@@ -822,7 +840,7 @@
                   <td class="py-2.5 px-3">1/4W (0.25W)</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-sans font-bold">5V Arduino / USB (20 mA)</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">5V Arduino / USB (20 mA)</td>
                   <td class="py-2.5 px-3 font-sans">Blue/White (3.2V)</td>
                   <td class="py-2.5 px-3">1</td>
                   <td class="py-2.5 px-3 font-bold">100 &Omega;</td>
@@ -830,7 +848,7 @@
                   <td class="py-2.5 px-3">1/4W (0.25W)</td>
                 </tr>
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-sans font-bold">12V Regulated (20 mA)</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">12V Regulated (20 mA)</td>
                   <td class="py-2.5 px-3 font-sans">White/Blue (3.2V)</td>
                   <td class="py-2.5 px-3">3 in series</td>
                   <td class="py-2.5 px-3 font-bold">120 &Omega;</td>
@@ -838,7 +856,7 @@
                   <td class="py-2.5 px-3">1/4W (0.25W)</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-sans font-bold">12V Regulated (20 mA)</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">12V Regulated (20 mA)</td>
                   <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
                   <td class="py-2.5 px-3">1 (Single)</td>
                   <td class="py-2.5 px-3 font-bold">560 &Omega;</td>
@@ -846,7 +864,7 @@
                   <td class="py-2.5 px-3 text-amber-700 dark:text-amber-400 font-bold">1/2W (0.5W)</td>
                 </tr>
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-sans font-bold">14.4V Automotive (20 mA)</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">14.4V Automotive (20 mA)</td>
                   <td class="py-2.5 px-3 font-sans">Red (2.0V)</td>
                   <td class="py-2.5 px-3">6 in series</td>
                   <td class="py-2.5 px-3 font-bold">120 &Omega;</td>
@@ -854,7 +872,7 @@
                   <td class="py-2.5 px-3">1/4W (0.25W)</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-sans font-bold">14.4V Automotive (20 mA)</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">14.4V Automotive (20 mA)</td>
                   <td class="py-2.5 px-3 font-sans">White/Blue (3.2V)</td>
                   <td class="py-2.5 px-3">3 in series</td>
                   <td class="py-2.5 px-3 font-bold">270 &Omega;</td>
@@ -862,7 +880,7 @@
                   <td class="py-2.5 px-3">1/4W (0.25W)</td>
                 </tr>
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-sans font-bold">24V Truck / Marine (20 mA)</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[140px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-sans font-bold">24V Truck / Marine (20 mA)</td>
                   <td class="py-2.5 px-3 font-sans">White/Blue (3.2V)</td>
                   <td class="py-2.5 px-3">6 in series</td>
                   <td class="py-2.5 px-3 font-bold">270 &Omega;</td>
@@ -937,61 +955,62 @@
           <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             Grabbing the wrong resistor out of a parts drawer (such as confusing a <span class="font-mono">150 &Omega;</span> brown-green-brown resistor with a <span class="font-mono">15 k&Omega;</span> brown-green-orange resistor) is the #1 reason prototype LEDs appear ultra-dim or burn out. Use the quick lookup below or verify any band combination in our <a href="https://mohit-tools.com/tools/resistor-decoder/" class="font-bold underline decoration-amber-500 underline-offset-2 hover:text-amber-700 dark:text-amber-400">Resistor Color Code Decoder</a> and <a href="https://mohit-tools.com/tools/smd-decoder/" class="font-bold underline decoration-amber-500 underline-offset-2 hover:text-amber-700 dark:text-amber-400">SMD Resistor Decoder</a>.
           </p>
+          <p class="sm:hidden text-[11px] font-medium text-slate-500 dark:text-slate-400">Swipe table left/right to see color bands &amp; SMD codes &rarr;</p>
           <div class="overflow-x-auto rounded-lg border-2 border-black dark:border-slate-700">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[560px] sm:min-w-0">
               <thead>
                 <tr class="bg-amber-300 dark:bg-slate-800 text-slate-950 dark:text-amber-300 border-b-2 border-black dark:border-slate-700">
-                  <th class="py-2.5 px-3 font-extrabold">Resistor Value</th>
-                  <th class="py-2.5 px-3 font-extrabold">4-Band Color Code (5% Gold)</th>
-                  <th class="py-2.5 px-3 font-extrabold">SMD 3-Digit / 4-Digit</th>
-                  <th class="py-2.5 px-3 font-extrabold">Typical LED Application</th>
+                  <th class="sticky left-0 z-10 bg-amber-300 dark:bg-slate-800 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.45)] py-2.5 px-3 font-extrabold">Resistor Value</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">4-Band Color Code (5% Gold)</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">SMD 3-Digit / 4-Digit</th>
+                  <th class="whitespace-nowrap py-2.5 px-3 font-extrabold">Typical LED Application</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-xs">
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-bold">100 &Omega;</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">100 &Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Brown &middot; Black &middot; Brown &middot; Gold</td>
                   <td class="py-2.5 px-3">101 / 1000</td>
                   <td class="py-2.5 px-3 font-sans">1 &times; White/Blue LED (3.2V) on 5V USB/Arduino</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-bold">120 &Omega;</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">120 &Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Brown &middot; Red &middot; Brown &middot; Gold</td>
                   <td class="py-2.5 px-3">121 / 1200</td>
                   <td class="py-2.5 px-3 font-sans">3 &times; White LEDs on 12V, or 6 &times; Red on 14.4V</td>
                 </tr>
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-bold">150 &Omega;</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">150 &Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Brown &middot; Green &middot; Brown &middot; Gold</td>
                   <td class="py-2.5 px-3">151 / 1500</td>
                   <td class="py-2.5 px-3 font-sans">1 &times; Red LED (2.0V) at 20 mA on 5V Arduino</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-bold">220 &Omega;</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">220 &Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Red &middot; Red &middot; Brown &middot; Gold</td>
                   <td class="py-2.5 px-3">221 / 2200</td>
                   <td class="py-2.5 px-3 font-sans">Universal safe starter kit resistor for 5V indicators</td>
                 </tr>
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-bold">330 &Omega;</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">330 &Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Orange &middot; Orange &middot; Brown &middot; Gold</td>
                   <td class="py-2.5 px-3">331 / 3300</td>
                   <td class="py-2.5 px-3 font-sans">1 &times; White/Blue LED on 9V battery, or soft 5V glow</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-bold">470 &Omega;</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">470 &Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Yellow &middot; Violet &middot; Brown &middot; Gold</td>
                   <td class="py-2.5 px-3">471 / 4700</td>
                   <td class="py-2.5 px-3 font-sans">1 &times; White/Blue LED on 12V (use 1/2W rating)</td>
                 </tr>
                 <tr class="bg-white dark:bg-slate-900">
-                  <td class="py-2.5 px-3 font-bold">560 &Omega;</td>
+                  <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">560 &Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Green &middot; Blue &middot; Brown &middot; Gold</td>
                   <td class="py-2.5 px-3">561 / 5600</td>
                   <td class="py-2.5 px-3 font-sans">1 &times; Red/White LED on 14.4V car rail (1/2W rating)</td>
                 </tr>
                 <tr class="bg-slate-50 dark:bg-slate-950">
-                  <td class="py-2.5 px-3 font-bold">1 k&Omega;</td>
+                  <td class="sticky left-0 z-10 bg-slate-50 dark:bg-slate-950 whitespace-nowrap shadow-[1px_0_0_0_rgba(148,163,184,0.35)] py-2.5 px-3 font-bold">1 k&Omega;</td>
                   <td class="py-2.5 px-3 font-sans">Brown &middot; Black &middot; Red &middot; Gold</td>
                   <td class="py-2.5 px-3">102 / 1001</td>
                   <td class="py-2.5 px-3 font-sans">Low-power 10 mA indicator on 12V, or 24V single LED (1W)</td>
@@ -1082,11 +1101,12 @@
         </div>
       </div>
 
-      <div class="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto">
+      <p class="sm:hidden text-[11px] font-medium text-slate-500 dark:text-slate-400">Swipe table left/right to compare Branch vs Shared R &rarr;</p>
+          <div class="rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-x-auto">
         <table class="w-full min-w-[680px] text-left text-xs sm:text-sm border-collapse">
           <thead>
             <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-700">
-              <th class="px-3.5 py-2.5 font-bold">Supply &amp; LEDs</th>
+              <th class="sticky left-0 z-10 bg-slate-100 dark:bg-slate-800 max-w-[155px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.45)] px-3.5 py-2.5 font-bold">Supply &amp; LEDs</th>
               <th class="px-3.5 py-2.5 font-bold">Branch R (E24 / E12)</th>
               <th class="px-3.5 py-2.5 font-bold">Branch Wattage</th>
               <th class="px-3.5 py-2.5 font-bold">Shared R (E24 / E12)</th>
@@ -1095,42 +1115,42 @@
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono tabular-nums text-slate-800 dark:text-slate-200">
             <tr>
-              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">3.3V ESP32 &middot; 2&times; Red (2.0V, 10mA)</td>
+              <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[155px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">3.3V ESP32 &middot; 2&times; Red (2.0V, 10mA)</td>
               <td class="px-3.5 py-2.5">130 &Omega; / 150 &Omega;</td>
               <td class="px-3.5 py-2.5 font-sans">13 mW &rarr; <strong>1/4W</strong> each</td>
               <td class="px-3.5 py-2.5">68 &Omega; (E12/E24)</td>
               <td class="px-3.5 py-2.5 font-sans">25 mW &rarr; <strong>1/4W</strong></td>
             </tr>
             <tr>
-              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">5V USB &middot; 3&times; Red (2.0V, 20mA)</td>
+              <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[155px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">5V USB &middot; 3&times; Red (2.0V, 20mA)</td>
               <td class="px-3.5 py-2.5">150 &Omega; (exact)</td>
               <td class="px-3.5 py-2.5 font-sans">60 mW &rarr; <strong>1/4W</strong> each</td>
               <td class="px-3.5 py-2.5">51 &Omega; / 56 &Omega;</td>
               <td class="px-3.5 py-2.5 font-sans">176 mW &rarr; <strong>1/2W</strong></td>
             </tr>
             <tr>
-              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">5V USB &middot; 4&times; White/Blue (3.2V, 20mA)</td>
+              <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[155px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">5V USB &middot; 4&times; White/Blue (3.2V, 20mA)</td>
               <td class="px-3.5 py-2.5">91 &Omega; / 100 &Omega;</td>
               <td class="px-3.5 py-2.5 font-sans">36 mW &rarr; <strong>1/4W</strong> each</td>
               <td class="px-3.5 py-2.5">24 &Omega; / 27 &Omega;</td>
               <td class="px-3.5 py-2.5 font-sans">135 mW &rarr; <strong>1/2W</strong></td>
             </tr>
             <tr>
-              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">12V DC &middot; 4&times; Red (2.0V, 20mA)</td>
+              <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[155px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">12V DC &middot; 4&times; Red (2.0V, 20mA)</td>
               <td class="px-3.5 py-2.5">510 &Omega; / 560 &Omega;</td>
               <td class="px-3.5 py-2.5 font-sans">196 mW &rarr; <strong>1/2W</strong> each</td>
               <td class="px-3.5 py-2.5">130 &Omega; / 150 &Omega;</td>
               <td class="px-3.5 py-2.5 font-sans">769 mW &rarr; <strong>2W</strong></td>
             </tr>
             <tr>
-              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">12V DC &middot; 6&times; White/Blue (3.2V, 20mA)</td>
+              <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[155px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">12V DC &middot; 6&times; White/Blue (3.2V, 20mA)</td>
               <td class="px-3.5 py-2.5">470 &Omega; (E12/E24)</td>
               <td class="px-3.5 py-2.5 font-sans">165 mW &rarr; <strong>1/2W</strong> each</td>
               <td class="px-3.5 py-2.5">75 &Omega; / 82 &Omega;</td>
               <td class="px-3.5 py-2.5 font-sans">1.03 W &rarr; <strong>3W</strong></td>
             </tr>
             <tr>
-              <td class="px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">14.4V Auto &middot; 4&times; White/Blue (3.2V, 20mA)</td>
+              <td class="sticky left-0 z-10 bg-white dark:bg-slate-900 max-w-[155px] sm:max-w-none shadow-[1px_0_0_0_rgba(148,163,184,0.35)] px-3.5 py-2.5 font-sans font-semibold text-slate-950 dark:text-white">14.4V Auto &middot; 4&times; White/Blue (3.2V, 20mA)</td>
               <td class="px-3.5 py-2.5">560 &Omega; (exact)</td>
               <td class="px-3.5 py-2.5 font-sans">224 mW &rarr; <strong>1/2W</strong> each</td>
               <td class="px-3.5 py-2.5">150 &Omega; (E12/E24)</td>
@@ -1145,7 +1165,7 @@
     </section>
 
     <!-- 6-Question FAQ Accordion -->
-    <section id="faq-section" class="mt-10 max-w-4xl mx-auto">
+    <section id="faq-section" class="scroll-mt-20 mt-10 max-w-4xl mx-auto">
       <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl shadow-sm p-6 sm:p-8">
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white mb-5">Frequently Asked Questions</h2>
         <div class="space-y-3">
@@ -1777,10 +1797,10 @@
         if (badgeEl) {
           if (activeObj) {
             badgeEl.textContent = 'Active: ' + activeObj.title.split(' (')[0];
-            badgeEl.className = 'inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-400 text-slate-950 font-mono text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none';
+            badgeEl.className = 'inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-400 text-slate-950 font-mono text-[11px] sm:text-xs font-extrabold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/20 dark:text-amber-300 dark:shadow-none max-w-full break-words sm:whitespace-nowrap';
           } else {
             badgeEl.textContent = '6 Engineering Baselines';
-            badgeEl.className = 'inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-100 text-slate-950 font-mono text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none';
+            badgeEl.className = 'inline-flex items-center px-2.5 py-1 rounded-md border-2 border-black bg-amber-100 text-slate-950 font-mono text-[11px] sm:text-xs font-bold shadow-[1px_1px_0px_0px_#000000] dark:border-amber-400/50 dark:bg-amber-500/15 dark:text-amber-300 dark:shadow-none max-w-full break-words sm:whitespace-nowrap';
           }
         }
         PRESETS.forEach(function (preset) {
@@ -1790,8 +1810,8 @@
           btn.type = 'button';
           btn.dataset.presetId = preset.id;
           btn.className = isActive
-            ? 'text-left p-3 rounded-lg border-2 border-black bg-amber-300 text-slate-950 shadow-[3px_3px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all'
-            : 'text-left p-3 rounded-lg border-[1.5px] border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-950 hover:border-black hover:bg-amber-50/80 hover:shadow-[2px_2px_0px_0px_#000000] dark:hover:border-amber-400 dark:hover:bg-slate-900 dark:hover:shadow-none text-slate-950 dark:text-slate-100 transition-all';
+            ? 'shrink-0 w-[235px] snap-start sm:w-auto sm:shrink text-left p-2.5 sm:p-3 rounded-lg border-2 border-black bg-amber-300 text-slate-950 shadow-[3px_3px_0px_0px_#000000] dark:border-amber-400 dark:bg-amber-400/20 dark:text-amber-300 dark:shadow-none transition-all'
+            : 'shrink-0 w-[235px] snap-start sm:w-auto sm:shrink text-left p-2.5 sm:p-3 rounded-lg border-[1.5px] border-slate-400 dark:border-slate-700 bg-white dark:bg-slate-950 hover:border-black hover:bg-amber-50/80 hover:shadow-[2px_2px_0px_0px_#000000] dark:hover:border-amber-400 dark:hover:bg-slate-900 dark:hover:shadow-none text-slate-950 dark:text-slate-100 transition-all';
           btn.innerHTML =
             '<span class="flex items-center gap-2 text-xs font-extrabold leading-snug">' +
               '<span class="w-2.5 h-2.5 rounded-full shrink-0 border border-black/40" style="background-color:' + dotStyle.fill + '"></span>' +
@@ -1844,19 +1864,19 @@
 
         document.querySelectorAll('.mode-btn').forEach(function (btn) {
           const match = btn.dataset.mode === state.mode;
-          btn.className = 'mode-btn px-2.5 py-2 text-xs font-bold rounded-lg transition-all text-center ' + (match ? activeCls : idleCls);
+          btn.className = 'mode-btn min-w-0 px-2.5 py-2 text-xs font-bold rounded-lg transition-all text-center ' + (match ? activeCls : idleCls);
           btn.setAttribute('aria-pressed', match ? 'true' : 'false');
         });
 
         document.querySelectorAll('.series-btn').forEach(function (btn) {
           const match = btn.dataset.series === state.series;
-          btn.className = 'series-btn px-2 py-2 text-xs font-bold rounded-lg transition-all ' + (match ? activeCls : idleCls);
+          btn.className = 'series-btn min-w-0 px-2 py-2 text-xs font-bold rounded-lg transition-all ' + (match ? activeCls : idleCls);
           btn.setAttribute('aria-pressed', match ? 'true' : 'false');
         });
 
         document.querySelectorAll('.round-btn').forEach(function (btn) {
           const match = btn.dataset.round === state.rounding;
-          btn.className = 'round-btn px-2 py-2 text-xs font-bold rounded-lg transition-all ' + (match ? activeCls : idleCls);
+          btn.className = 'round-btn min-w-0 px-2 py-2 text-xs font-bold rounded-lg transition-all ' + (match ? activeCls : idleCls);
           btn.setAttribute('aria-pressed', match ? 'true' : 'false');
         });
       }
@@ -1865,7 +1885,7 @@
         elAlerts.innerHTML = '';
         if (!res.valid) {
           const box = document.createElement('div');
-          box.className = 'p-4 rounded-xl border-2 border-black bg-rose-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-rose-950/60 dark:border-rose-600 dark:text-rose-100 dark:shadow-none';
+          box.className = 'p-3 sm:p-4 rounded-xl border-2 border-black bg-rose-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-rose-950/60 dark:border-rose-600 dark:text-rose-100 dark:shadow-none';
           const title = res.errorType === 'boost_required'
             ? 'Boost Driver Required (Vs ≤ Vf)'
             : (res.errorType === 'custom_overvoltage' ? 'String Forward Voltage Exceeds Supply' : 'Invalid Input');
@@ -1899,7 +1919,7 @@
             : (w.severity === 'amber'
               ? 'border-2 border-black bg-amber-100 text-slate-950 shadow-[2px_2px_0px_0px_#000000] dark:bg-amber-950/40 dark:border-amber-600 dark:text-amber-100 dark:shadow-none'
               : 'border border-slate-300 bg-slate-100 text-slate-900 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200');
-          box.className = 'p-3.5 rounded-xl ' + styleCls;
+          box.className = 'p-3 sm:p-3.5 rounded-xl ' + styleCls;
           box.innerHTML =
             '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
               '<div class="flex-1 min-w-0">' +
