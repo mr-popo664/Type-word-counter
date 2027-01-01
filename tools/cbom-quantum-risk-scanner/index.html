@@ -152,7 +152,7 @@
             "name": "When does NIST IR 8547 deprecate RSA-2048, ECDSA, and Ed25519?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Under NIST IR 8547 (Transition to Post-Quantum Cryptography Standards, October 2026), quantum-vulnerable public-key algorithms such as RSA, ECDSA, Ed25519, X25519, and Diffie-Hellman are scheduled to be deprecated after 2030 and completely disallowed after 2035. For U.S. national security systems, NSA CNSA 2.0 mandates PQC support in new software and networking acquisitions starting January 1, 2027."
+              "text": "Under NIST IR 8547 (Transition to Post-Quantum Cryptography Standards, October 2026), quantum-vulnerable public-key algorithms such as RSA, ECDSA, Ed25519, X25519, and Diffie-Hellman are scheduled to be deprecated after 2030 and completely disallowed after 2035. For U.S. national security systems, NSA CNSA 2.0 mandates PQC support in new software and networking acquisitions effective January 1, 2027."
             }
           },
           {
@@ -872,7 +872,7 @@
               When does NIST IR 8547 deprecate RSA-2048, ECDSA, and Ed25519?
             </h3>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Under NIST IR 8547 (October 2026), quantum-vulnerable public-key algorithms including RSA, ECDSA, Ed25519, X25519, and DH are deprecated after <strong>2030</strong> and disallowed after <strong>2035</strong>. NSA CNSA 2.0 additionally mandates PQC readiness in new acquisitions starting January 1, 2027.
+              Under NIST IR 8547 (October 2026), quantum-vulnerable public-key algorithms including RSA, ECDSA, Ed25519, X25519, and DH are deprecated after <strong>2030</strong> and disallowed after <strong>2035</strong>. NSA CNSA 2.0 additionally mandates PQC readiness in new acquisitions effective January 1, 2027.
             </p>
           </div>
 
@@ -2447,7 +2447,7 @@
       // 8. MOSCA'S THEOREM HNDL CALCULATOR
       // =========================================================================
       function calculateHNDL(xYears, yYears, zYear, baseYear) {
-        var nowYear = typeof baseYear === 'number' ? baseYear : 2026;
+        var nowYear = typeof baseYear === 'number' ? baseYear : new Date().getFullYear();
         var x = parseFloat(xYears) || 10;
         var y = parseFloat(yYears) || 2;
         var z = parseInt(zYear, 10) || 2031;
@@ -2782,7 +2782,7 @@
         var x = qs('slider-x').value;
         var y = qs('slider-y').value;
         var z = qs('slider-z').value;
-        var hndl = calculateHNDL(x, y, z, 2026);
+        var hndl = calculateHNDL(x, y, z, new Date().getFullYear());
 
         qs('slider-x-val').textContent = hndl.x + (hndl.x === 1 ? ' yr' : ' yrs');
         qs('slider-y-val').textContent = hndl.y.toFixed(1) + ' yrs';
