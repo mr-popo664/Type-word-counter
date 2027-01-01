@@ -1292,6 +1292,8 @@
       html.dark body.ps5-page main .mt-surface a {
         color: #38bdf8;
       }
+      /* Force .hidden utility on flex legend items */
+      body.ps5-page .ps5-legend-item.hidden { display: none !important; }
       @media print {
         #ps5-sticky-bar { display: none !important; }
       }
@@ -1374,7 +1376,7 @@
 
               <div class="space-y-1.5">
                 <label for="ps5-net-speed" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                  3. Internet Speed (Download Est.)
+                  3. Internet Speed
                 </label>
                 <select
                   id="ps5-net-speed"
@@ -1488,7 +1490,7 @@
               <!-- Legend Row (Pure CSS swatches) -->
               <div class="ps5-legend-grid">
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-games"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
-                <span id="legend-target-wrap" class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-gta6"></span><span id="legend-target-name">GTA 6 Target</span>: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
+                <span id="legend-target-wrap" class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-gta6"></span><span><span id="legend-target-name">GTA 6 Target</span>:</span> <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-buffer"></span>Patch Buffer: <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-free"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
                 <span id="legend-usb-wrap" class="ps5-legend-item hidden"><span class="ps5-swatch ps5-swatch-usb"></span>USB Cold Storage: <strong id="legend-usb" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
