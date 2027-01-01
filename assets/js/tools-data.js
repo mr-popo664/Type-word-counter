@@ -516,7 +516,7 @@
       title: "NEC Conduit Fill & Sizing Calculator (EMT, PVC & Rigid)",
       shortTitle: "NEC Conduit Fill",
       category: "Electronics",
-      description: "Free NEC conduit fill & sizing calculator with EMT, PVC Sch 40/80 & RMC pipe fill charts. Size THHN/THWN-2 & XHHW wires, 40% fill, jam ratio & 60% nipples.",
+      description: "Free NEC conduit sizing calculator with EMT, PVC Sch 40/80, and RMC fill charts. Check mixed THHN/THWN-2 wires, 40% fill, jam ratio, and 60% nipple rules.",
       url: "/tools/nec-conduit-fill-calculator/",
       keywords: [
         "nec conduit fill calculator",
