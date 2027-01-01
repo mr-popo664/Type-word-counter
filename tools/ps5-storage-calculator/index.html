@@ -1348,10 +1348,10 @@
                   id="ps5-model"
                   class="ps5-control w-full h-11 px-3 rounded-lg text-xs sm:text-sm font-medium"
                 >
-                  <option value="848.0" selected>PS5 Slim 1 TB (848.0 GB usable)</option>
-                  <option value="667.2">PS5 Standard 825 GB (667.2 GB usable)</option>
-                  <option value="667.2_slim825">PS5 Slim Digital 825 GB CFI-2100/2116 (667.2 GB)</option>
-                  <option value="1890.0">PS5 Pro 2 TB (1.89 TB / ~1,890 GB usable)</option>
+                  <option value="848.0" selected>PS5 Slim 1 TB (848 GB)</option>
+                  <option value="667.2">PS5 Standard 825 GB (667 GB)</option>
+                  <option value="667.2_slim825">PS5 Slim 825 GB CFI-2100 (667 GB)</option>
+                  <option value="1890.0">PS5 Pro 2 TB (1.89 TB)</option>
                 </select>
               </div>
 
@@ -1389,25 +1389,39 @@
               </div>
 
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <label for="gta6-size-slider" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    4. GTA 6 Footprint
+                <div class="flex items-center justify-between gap-2">
+                  <label for="ps5-target-game" class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    4. Target Download
                   </label>
-                  <span id="gta6-size-label" class="font-mono text-sm font-bold text-sky-600 dark:text-sky-400">212 GB</span>
+                  <span id="gta6-size-label" class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400">212 GB</span>
                 </div>
-                <input
-                  id="gta6-size-slider"
-                  type="range"
-                  min="140"
-                  max="320"
-                  step="2"
-                  value="212"
-                  class="w-full h-2 mt-3 bg-slate-200 dark:bg-slate-800 rounded-lg accent-sky-500 cursor-pointer"
-                />
-                <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  <span>140 GB</span>
-                  <span>212 GB Base</span>
-                  <span>320 GB + DLC</span>
+                <select
+                  id="ps5-target-game"
+                  class="ps5-control w-full h-11 px-3 rounded-lg text-xs sm:text-sm font-medium"
+                >
+                  <option value="gta6" selected>GTA 6 (212 GB Base)</option>
+                  <option value="none">None (Library Only)</option>
+                  <option value="fh6">Forza Horizon 6 (135 GB)</option>
+                  <option value="fable">Fable (135 GB Est.)</option>
+                  <option value="ff7rev">FFVII Revelation (250 GB)</option>
+                  <option value="custom">Custom Size (10–320 GB)</option>
+                </select>
+                <div id="ps5-target-slider-wrap" class="pt-1 space-y-1">
+                  <input
+                    id="gta6-size-slider"
+                    type="range"
+                    min="10"
+                    max="320"
+                    step="1"
+                    value="212"
+                    aria-label="Target download size in GB"
+                    class="w-full h-2 mt-1 bg-slate-200 dark:bg-slate-800 rounded-lg accent-sky-500 cursor-pointer"
+                  />
+                  <div class="flex justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <span>10 GB</span>
+                    <span id="ps5-slider-mid-lbl">212 GB Base</span>
+                    <span>320 GB</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1474,7 +1488,7 @@
               <!-- Legend Row (Pure CSS swatches) -->
               <div class="ps5-legend-grid">
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-games"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
-                <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-gta6"></span>GTA 6 Target: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
+                <span id="legend-target-wrap" class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-gta6"></span><span id="legend-target-name">GTA 6 Target</span>: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-buffer"></span>Patch Buffer: <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-free"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
                 <span id="legend-usb-wrap" class="ps5-legend-item hidden"><span class="ps5-swatch ps5-swatch-usb"></span>USB Cold Storage: <strong id="legend-usb" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
@@ -1483,7 +1497,7 @@
               <!-- 4 Exclusive Mini HUD Telemetry Cards -->
               <div class="ps5-kpi-grid pt-1">
                 <div class="ps5-mini-stat">
-                  <span class="ps5-kpi-label">GTA 6 DL</span>
+                  <span id="hud-target-dl-label" class="ps5-kpi-label">GTA 6 DL</span>
                   <span id="hud-gta-dl" class="font-mono text-sm sm:text-base font-extrabold text-sky-600 dark:text-sky-400">~1h 34m</span>
                   <span id="hud-dl-note" class="ps5-kpi-sub">at 300 Mbps</span>
                 </div>
@@ -1884,6 +1898,23 @@
         var netSel = document.getElementById('ps5-net-speed');
         var gtaSlider = document.getElementById('gta6-size-slider');
         var gtaLabel = document.getElementById('gta6-size-label');
+        var targetSel = document.getElementById('ps5-target-game');
+        var targetSliderWrap = document.getElementById('ps5-target-slider-wrap');
+        var sliderMidLbl = document.getElementById('ps5-slider-mid-lbl');
+        var legendTargetWrap = document.getElementById('legend-target-wrap');
+        var legendTargetName = document.getElementById('legend-target-name');
+        var hudTargetDlLabel = document.getElementById('hud-target-dl-label');
+        var TARGET_PRESETS = {
+          gta6: { label: 'GTA 6', shortLabel: 'GTA 6', defaultGb: 212, midHint: '212 GB Base' },
+          none: { label: 'None', shortLabel: 'Library', defaultGb: 0, midHint: '' },
+          fh6: { label: 'Forza Horizon 6', shortLabel: 'FH6', defaultGb: 135, midHint: '135 GB Xbox Est.' },
+          fable: { label: 'Fable', shortLabel: 'Fable', defaultGb: 135, midHint: '135 GB PC Est.' },
+          ff7rev: { label: 'FFVII Revelation', shortLabel: 'FFVII Rev', defaultGb: 250, midHint: '250 GB PC Est.' },
+          custom: { label: 'Custom Target', shortLabel: 'Target', defaultGb: 100, midHint: 'Drag to adjust' }
+        };
+        function getTargetKey() {
+          return (targetSel && TARGET_PRESETS[targetSel.value]) ? targetSel.value : 'gta6';
+        }
         var modeLoadoutBtn = document.getElementById('ps5-mode-loadout');
         var modeQuickBtn = document.getElementById('ps5-mode-quick');
         var quickPanel = document.getElementById('ps5-quick-panel');
@@ -1959,6 +1990,13 @@
               var fgb = parseFloat(saved.freeGb);
               if (!isNaN(fgb) && fgb >= 0 && fgb <= 10000) freeGbInput.value = String(fgb);
             }
+            if (saved.target && TARGET_PRESETS[saved.target] && targetSel) {
+              targetSel.value = saved.target;
+            }
+            if (saved.targetGb !== undefined && gtaSlider) {
+              var sgb = parseFloat(saved.targetGb);
+              if (!isNaN(sgb) && sgb >= 10 && sgb <= 320) gtaSlider.value = String(sgb);
+            }
           }
         } catch (e) {}
 
@@ -1970,9 +2008,21 @@
             if (sp.has('m')) setSelectIfValid(modelSel, sp.get('m'));
             if (sp.has('n')) setSelectIfValid(nvmeSel, sp.get('n'));
             if (sp.has('s')) setSelectIfValid(netSel, sp.get('s'));
+            if (sp.has('target') && TARGET_PRESETS[sp.get('target')] && targetSel) {
+              targetSel.value = sp.get('target');
+              if (targetSel.value !== 'none' && !sp.has('g') && gtaSlider) {
+                gtaSlider.value = String(TARGET_PRESETS[targetSel.value].defaultGb);
+              }
+            }
             if (sp.has('g')) {
-              var gv = Math.max(140, Math.min(320, parseFloat(sp.get('g')) || 212));
-              if (gtaSlider) gtaSlider.value = String(gv);
+              var rawG = parseFloat(sp.get('g'));
+              if (rawG === 0 && !sp.has('target') && targetSel) {
+                targetSel.value = 'none';
+              } else if (!isNaN(rawG) && gtaSlider) {
+                var tk = getTargetKey();
+                var gv = Math.max(10, Math.min(320, rawG || TARGET_PRESETS[tk].defaultGb || 212));
+                gtaSlider.value = String(gv);
+              }
             }
             if (sp.get('mode') === 'quick' || sp.get('mode') === 'loadout') {
               calcMode = sp.get('mode');
@@ -2014,7 +2064,9 @@
               codPacks: codPacks,
               customGames: customGames,
               mode: calcMode,
-              freeGb: parseFloat(freeGbInput ? freeGbInput.value : 240) || 0
+              freeGb: parseFloat(freeGbInput ? freeGbInput.value : 240) || 0,
+              target: getTargetKey(),
+              targetGb: parseFloat(gtaSlider ? gtaSlider.value : 212) || 212
             }));
           } catch (e) {}
         }
@@ -2027,7 +2079,9 @@
           sp.set('m', modelSel.value);
           sp.set('n', nvmeSel.value);
           sp.set('s', netSel.value);
-          sp.set('g', gtaSlider.value);
+          var shareTarget = getTargetKey();
+          sp.set('target', shareTarget);
+          sp.set('g', shareTarget === 'none' ? '0' : gtaSlider.value);
           sp.set('mode', calcMode);
           if (calcMode === 'quick') {
             sp.set('fg', String(Math.max(0, parseFloat(freeGbInput.value) || 0)));
@@ -2233,7 +2287,10 @@
           syncModeUi();
           var internalUsable = parseFloat(modelSel.value) || 848.0;
           var nvmeUsable = parseFloat(nvmeSel.value) || 0;
-          var gtaSize = parseFloat(gtaSlider.value) || 212;
+          var targetKey = getTargetKey();
+          var targetMeta = TARGET_PRESETS[targetKey];
+          var hasTarget = targetKey !== 'none';
+          var targetSize = hasTarget ? (parseFloat(gtaSlider.value) || targetMeta.defaultGb) : 0;
           var netMbps = parseFloat(netSel.value) || 300;
           var isQuick = calcMode === 'quick';
 
@@ -2247,13 +2304,20 @@
             ? Math.max(0, (parseFloat(freeGbInput.value) || 0) + nvmeUsable)
             : (internalUsable + nvmeUsable);
 
-          var allocatedTotal = installedGb + gtaSize;
-          var remainingAfterGta = totalUsable - allocatedTotal;
-          var freeAfterBuffer = remainingAfterGta - PATCH_BUFFER_GB;
+          var allocatedTotal = installedGb + targetSize;
+          var remainingAfterTarget = totalUsable - allocatedTotal;
+          var freeAfterBuffer = remainingAfterTarget - PATCH_BUFFER_GB;
           var pctUsed = totalUsable > 0 ? Math.min(100, (allocatedTotal / totalUsable) * 100) : 100;
 
           document.getElementById('selected-game-count').textContent = String(checkedGames.length);
-          gtaLabel.textContent = gtaSize + ' GB';
+          gtaLabel.textContent = hasTarget ? (targetSize + ' GB') : 'Off (0 GB)';
+          if (targetSliderWrap) targetSliderWrap.classList.toggle('hidden', !hasTarget);
+          if (sliderMidLbl && hasTarget) sliderMidLbl.textContent = targetMeta.midHint;
+
+          var dupNote = (hasTarget && targetKey !== 'gta6' && targetKey !== 'custom' && !isQuick &&
+            checkedGames.some(function (g) { return g.id === targetKey; }))
+            ? ' · Also checked in library'
+            : '';
 
           if (isQuick) {
             document.getElementById('ps5-math-breakdown').textContent = nvmeUsable > 0
@@ -2265,17 +2329,23 @@
               : '';
             document.getElementById('ps5-math-breakdown').textContent = (nvmeUsable > 0
               ? internalUsable.toFixed(1) + ' GB Internal + ' + nvmeUsable.toFixed(1) + ' GB M.2 = ' + totalUsable.toFixed(1) + ' GB Usable'
-              : internalUsable.toFixed(1) + ' GB Internal Usable + 0 GB M.2') + usbPart;
+              : internalUsable.toFixed(1) + ' GB Internal Usable + 0 GB M.2') + usbPart + dupNote;
           }
 
           document.getElementById('ps5-capacity-summary').textContent =
             allocatedTotal.toFixed(1) + ' / ' + totalUsable.toFixed(1) + ' GB';
           document.getElementById('ps5-percent-used').textContent = isQuick
-            ? (pctUsed.toFixed(1) + '% of entered free space needed by GTA 6')
+            ? (hasTarget
+                ? (pctUsed.toFixed(1) + '% of entered free space needed by ' + targetMeta.label)
+                : ('30 GB patch buffer reserved · ' + Math.max(0, freeAfterBuffer).toFixed(1) + ' GB open for games'))
             : (pctUsed.toFixed(1) + '% of usable SSD capacity allocated');
 
           document.getElementById('legend-games').textContent = installedGb.toFixed(1) + ' GB';
-          document.getElementById('legend-gta6').textContent = gtaSize + ' GB';
+          if (legendTargetWrap) legendTargetWrap.classList.toggle('hidden', !hasTarget);
+          if (legendTargetName && hasTarget) {
+            legendTargetName.textContent = targetKey === 'custom' ? 'Custom Target' : (targetMeta.label + ' Target');
+          }
+          document.getElementById('legend-gta6').textContent = targetSize + ' GB';
           document.getElementById('legend-free').textContent = Math.max(0, freeAfterBuffer).toFixed(1) + ' GB';
           var usbWrap = document.getElementById('legend-usb-wrap');
           if (usbWrap) {
@@ -2283,25 +2353,43 @@
             document.getElementById('legend-usb').textContent = usbGb.toFixed(1) + ' GB';
           }
 
-          var gtaDlStr = formatDownloadTime(gtaSize, netMbps);
+          var targetDlStr = hasTarget ? formatDownloadTime(targetSize, netMbps) : '0m';
           var totalDlStr = formatDownloadTime(allocatedTotal, netMbps);
           var extraGames = freeAfterBuffer > 0 ? Math.floor(freeAfterBuffer / 95) : 0;
           var captureHrs = freeAfterBuffer > 0 ? (freeAfterBuffer / 36).toFixed(1) : '0.0';
+          var speedText = 'at ' + (netMbps >= 1000 ? '1 Gbps' : netMbps + ' Mbps');
 
-          document.getElementById('hud-gta-dl').textContent = gtaDlStr;
-          document.getElementById('hud-dl-note').textContent = 'at ' + (netMbps >= 1000 ? '1 Gbps' : netMbps + ' Mbps');
-          document.getElementById('hud-total-dl').textContent = totalDlStr;
+          if (hasTarget) {
+            if (hudTargetDlLabel) hudTargetDlLabel.textContent = targetMeta.shortLabel + ' DL';
+            document.getElementById('hud-gta-dl').textContent = targetDlStr;
+            document.getElementById('hud-dl-note').textContent = speedText;
+          } else {
+            if (hudTargetDlLabel) hudTargetDlLabel.textContent = 'Library Space';
+            document.getElementById('hud-gta-dl').textContent = isQuick
+              ? (Math.max(0, totalUsable).toFixed(0) + ' GB')
+              : (installedGb.toFixed(1) + ' GB');
+            document.getElementById('hud-dl-note').textContent = isQuick
+              ? 'free space entered'
+              : (ssdGames.length + (ssdGames.length === 1 ? ' SSD game' : ' SSD games'));
+          }
+
+          document.getElementById('hud-total-dl').textContent = (isQuick && !hasTarget) ? '—' : totalDlStr;
           var totalDlNote = document.getElementById('hud-total-dl-note');
-          if (totalDlNote) totalDlNote.textContent = isQuick ? 'GTA 6 only' : 'GTA 6 + SSD games';
+          if (totalDlNote) {
+            if (isQuick) totalDlNote.textContent = hasTarget ? (targetMeta.shortLabel + ' only') : 'no target selected';
+            else totalDlNote.textContent = hasTarget ? (targetMeta.shortLabel + ' + SSD games') : 'SSD games only';
+          }
           document.getElementById('hud-extra-games').textContent = '+' + extraGames + (extraGames === 1 ? ' game' : ' games');
           document.getElementById('hud-capture-hrs').textContent = captureHrs + ' hrs';
 
           var denom = Math.max(totalUsable, 1);
           var gamesPct = Math.min(100, (installedGb / denom) * 100);
-          var gtaPct = Math.min(100 - gamesPct, (gtaSize / denom) * 100);
-          var bufPct = Math.min(100 - gamesPct - gtaPct, (PATCH_BUFFER_GB / denom) * 100);
+          var targetPct = hasTarget ? Math.min(100 - gamesPct, (targetSize / denom) * 100) : 0;
+          var bufPct = Math.min(100 - gamesPct - targetPct, (PATCH_BUFFER_GB / denom) * 100);
           document.getElementById('bar-games').style.width = gamesPct.toFixed(1) + '%';
-          document.getElementById('bar-gta6').style.width = gtaPct.toFixed(1) + '%';
+          var barTarget = document.getElementById('bar-gta6');
+          barTarget.style.width = targetPct.toFixed(1) + '%';
+          barTarget.title = hasTarget ? targetMeta.label : '';
           document.getElementById('bar-buffer').style.width = bufPct.toFixed(1) + '%';
 
           var verdictEl = document.getElementById('ps5-verdict');
@@ -2312,23 +2400,38 @@
           var stickyBadgeTxt = 'FITS';
           var stickyColor = '#10b981';
 
-          if (remainingAfterGta >= PATCH_BUFFER_GB) {
-            statusText = 'Fits comfortably (' + remainingAfterGta.toFixed(1) + ' GB spare)';
+          if (remainingAfterTarget >= PATCH_BUFFER_GB) {
+            if (hasTarget) {
+              statusText = 'Fits comfortably (' + remainingAfterTarget.toFixed(1) + ' GB spare)';
+              stickyBadgeTxt = 'FITS';
+            } else if (isQuick) {
+              statusText = Math.max(0, freeAfterBuffer).toFixed(1) + ' GB ready for games (after 30 GB buffer)';
+              stickyBadgeTxt = 'OPEN';
+            } else if (ssdGames.length === 0) {
+              statusText = remainingAfterTarget.toFixed(1) + ' GB available (Library empty)';
+              stickyBadgeTxt = 'FREE';
+            } else {
+              statusText = ssdGames.length + (ssdGames.length === 1 ? ' game fits (' : ' games fit (') + remainingAfterTarget.toFixed(1) + ' GB spare)';
+              stickyBadgeTxt = 'FITS';
+            }
             verdictEl.classList.add('text-emerald-600', 'dark:text-emerald-400');
             advisorBox.classList.add('hidden');
             stickyState = 'ok';
-            stickyBadgeTxt = 'FITS';
             stickyColor = '#10b981';
           } else {
-            var deficitWithBuffer = PATCH_BUFFER_GB - remainingAfterGta;
-            if (remainingAfterGta >= 0) {
-              statusText = 'Fits tightly (' + remainingAfterGta.toFixed(1) + ' GB left — low patch buffer)';
+            var deficitWithBuffer = PATCH_BUFFER_GB - remainingAfterTarget;
+            if (remainingAfterTarget >= 0) {
+              statusText = hasTarget
+                ? ('Fits tightly (' + remainingAfterTarget.toFixed(1) + ' GB left — low patch buffer)')
+                : ('Low patch buffer (' + remainingAfterTarget.toFixed(1) + ' GB left)');
               verdictEl.classList.add('text-amber-600', 'dark:text-amber-400');
               stickyState = 'tight';
               stickyBadgeTxt = 'TIGHT';
               stickyColor = '#f59e0b';
             } else {
-              statusText = 'Insufficient space (Need ' + Math.abs(remainingAfterGta).toFixed(1) + ' GB freed)';
+              statusText = hasTarget
+                ? ('Insufficient space (Need ' + Math.abs(remainingAfterTarget).toFixed(1) + ' GB freed)')
+                : ('Over capacity (Need ' + Math.abs(remainingAfterTarget).toFixed(1) + ' GB freed)');
               verdictEl.classList.add('text-red-600', 'dark:text-red-400');
               stickyState = 'over';
               stickyBadgeTxt = 'OVER';
@@ -2336,9 +2439,12 @@
             }
 
             if (isQuick) {
-              advisorBox.innerHTML =
-                '<strong>Make It Fit:</strong> Free about <strong>' + Math.ceil(deficitWithBuffer) +
-                ' GB</strong> on your PS5 (or move inactive PS5 games to USB cold storage) for GTA 6 + a 30 GB patch buffer.';
+              advisorBox.innerHTML = hasTarget
+                ? ('<strong>Make It Fit:</strong> Free about <strong>' + Math.ceil(deficitWithBuffer) +
+                    ' GB</strong> on your PS5 (or move inactive PS5 games to USB cold storage) for ' +
+                    escapeHtml(targetMeta.label) + ' + a 30 GB patch buffer.')
+                : ('<strong>Space Tip:</strong> Free about <strong>' + Math.ceil(deficitWithBuffer) +
+                    ' GB</strong> on your PS5 (or move inactive PS5 games to USB cold storage) to keep a safe 30 GB patch buffer.');
               advisorBox.classList.remove('hidden');
             } else {
               var sortedSsd = ssdGames.slice().sort(function (a, b) { return getGameGb(b) - getGameGb(a); });
@@ -2384,9 +2490,9 @@
             stickyBadge.setAttribute('data-state', stickyState);
             stickyBadge.textContent = stickyBadgeTxt;
             stickyUsage.textContent = Math.round(allocatedTotal) + ' / ' + Math.round(totalUsable) + ' GB';
-            stickyFree.textContent = remainingAfterGta >= 0
-              ? (Math.round(remainingAfterGta) + ' GB left')
-              : ('Need ' + Math.ceil(Math.abs(remainingAfterGta)) + ' GB');
+            stickyFree.textContent = remainingAfterTarget >= 0
+              ? (Math.round(remainingAfterTarget) + ' GB left')
+              : ('Need ' + Math.ceil(Math.abs(remainingAfterTarget)) + ' GB');
             stickyFill.style.width = pctUsed.toFixed(1) + '%';
             stickyFill.style.backgroundColor = stickyColor;
           }
@@ -2394,11 +2500,18 @@
           syncReferenceButtons();
 
           var modelLabel = isQuick ? 'Quick Free GB Mode' : modelSel.options[modelSel.selectedIndex].text.split('(')[0].trim();
+          var targetReportLine = hasTarget
+            ? ('- ' + targetMeta.label + ' (' + targetSize + ' GB)' + (isQuick ? '' : (' + ' + ssdGames.length + ' SSD games (' + installedGb.toFixed(1) + ' GB)' + (usbGb > 0 ? ', ' + usbGames.length + ' on USB (' + usbGb.toFixed(1) + ' GB)' : ''))))
+            : ('- Target Download: None (Library Only)' + (isQuick ? '' : (' | ' + ssdGames.length + ' SSD games (' + installedGb.toFixed(1) + ' GB)' + (usbGb > 0 ? ', ' + usbGames.length + ' on USB (' + usbGb.toFixed(1) + ' GB)' : ''))));
+          var dlReportPart = hasTarget
+            ? (' | ' + targetMeta.shortLabel + ' Download: ' + targetDlStr)
+            : (isQuick ? '' : (' | Queue Download: ' + totalDlStr));
+
           lastReportText =
             'PS5 Storage HUD Report (' + modelLabel + '):\n' +
             '- Available SSD: ' + totalUsable.toFixed(1) + ' GB | Allocated: ' + allocatedTotal.toFixed(1) + ' GB (' + pctUsed.toFixed(1) + '%)\n' +
-            '- GTA 6 (' + gtaSize + ' GB)' + (isQuick ? '' : (' + ' + ssdGames.length + ' SSD games (' + installedGb.toFixed(1) + ' GB)' + (usbGb > 0 ? ', ' + usbGames.length + ' on USB (' + usbGb.toFixed(1) + ' GB)' : ''))) + '\n' +
-            '- Verdict: ' + statusText + ' | GTA 6 Download: ' + gtaDlStr + '\n' +
+            targetReportLine + '\n' +
+            '- Verdict: ' + statusText + dlReportPart + '\n' +
             'Share Link: ' + buildShareUrl();
         }
 
@@ -2407,6 +2520,17 @@
         nvmeSel.addEventListener('change', updateStorage);
         netSel.addEventListener('change', updateStorage);
         gtaSlider.addEventListener('input', updateStorage);
+        gtaSlider.addEventListener('change', saveState);
+        if (targetSel) {
+          targetSel.addEventListener('change', function () {
+            var tk = getTargetKey();
+            if (tk !== 'none' && gtaSlider) {
+              gtaSlider.value = String(TARGET_PRESETS[tk].defaultGb);
+            }
+            saveState();
+            updateStorage();
+          });
+        }
         searchInput.addEventListener('input', renderGames);
 
         if (freeGbInput) {
