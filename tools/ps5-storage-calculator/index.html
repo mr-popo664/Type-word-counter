@@ -1294,6 +1294,62 @@
       }
       /* Force .hidden utility on flex legend items */
       body.ps5-page .ps5-legend-item.hidden { display: none !important; }
+      /* Patch & Update Buffer tooltip hint */
+      body.ps5-page .ps5-hint-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1rem;
+        height: 1rem;
+        margin-left: 0.28rem;
+        margin-right: 0.08rem;
+        padding: 0;
+        border-radius: 9999px;
+        border: 1px solid #94a3b8;
+        background: transparent;
+        color: #475569;
+        font-size: 0.65rem;
+        font-weight: 800;
+        line-height: 1;
+        vertical-align: middle;
+        cursor: pointer;
+        transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+      }
+      body.ps5-page .ps5-hint-btn:hover,
+      body.ps5-page .ps5-hint-btn:focus-visible,
+      body.ps5-page .ps5-hint-btn[aria-expanded="true"] {
+        border-color: #d97706;
+        color: #b45309;
+        background-color: rgba(245, 158, 11, 0.14);
+        outline: none;
+      }
+      html.dark body.ps5-page .ps5-hint-btn {
+        border-color: #64748b;
+        color: #cbd5e1;
+      }
+      html.dark body.ps5-page .ps5-hint-btn:hover,
+      html.dark body.ps5-page .ps5-hint-btn:focus-visible,
+      html.dark body.ps5-page .ps5-hint-btn[aria-expanded="true"] {
+        border-color: #fbbf24;
+        color: #fde68a;
+        background-color: rgba(245, 158, 11, 0.18);
+      }
+      body.ps5-page .ps5-buffer-note {
+        margin-top: 0.5rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.55rem;
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        background-color: #fffbeb;
+        color: #78350f;
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+      html.dark body.ps5-page .ps5-buffer-note {
+        border-color: rgba(245, 158, 11, 0.35);
+        background-color: rgba(245, 158, 11, 0.08);
+        color: #fde68a;
+      }
+      body.ps5-page #ps5-buffer-note.hidden { display: none !important; }
       @media print {
         #ps5-sticky-bar { display: none !important; }
       }
@@ -1484,17 +1540,18 @@
               <div class="ps5-bar-track">
                 <div id="bar-games" class="ps5-seg-games" style="width: 40%" title="Installed Games"></div>
                 <div id="bar-gta6" class="ps5-seg-gta6" style="width: 25%" title="GTA 6"></div>
-                <div id="bar-buffer" class="ps5-seg-buffer" style="width: 4%" title="30 GB OS Patch Buffer"></div>
+                <div id="bar-buffer" class="ps5-seg-buffer" style="width: 4%" title="30 GB Patch &amp; Update Buffer (game updates &amp; temp install space)"></div>
               </div>
 
               <!-- Legend Row (Pure CSS swatches) -->
               <div class="ps5-legend-grid">
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-games"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
                 <span id="legend-target-wrap" class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-gta6"></span><span><span id="legend-target-name">GTA 6 Target</span>:</span> <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
-                <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-buffer"></span>Patch Buffer: <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
+                <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-buffer"></span><span>Patch &amp; Update Buffer<button type="button" id="ps5-buffer-tip-btn" class="ps5-hint-btn" aria-expanded="false" aria-controls="ps5-buffer-note" aria-label="What is Patch and Update Buffer?" title="Reserved for game updates &amp; temp install space; separate from the PS5 OS reserve">?</button>:</span> <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
                 <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-free"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
                 <span id="legend-usb-wrap" class="ps5-legend-item hidden"><span class="ps5-swatch ps5-swatch-usb"></span>USB Cold Storage: <strong id="legend-usb" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
               </div>
+              <p id="ps5-buffer-note" class="hidden ps5-buffer-note"><strong>Patch &amp; Update Buffer (30 GB):</strong> Reserved for game updates, patches, and temporary unpacking space. This is separate from the PS5 OS reserve (already subtracted from 667.2 GB / 848.0 GB / 1.89 TB).</p>
 
               <!-- 4 Exclusive Mini HUD Telemetry Cards -->
               <div class="ps5-kpi-grid pt-1">
@@ -1854,7 +1911,7 @@
           { id: 'fortnite', name: 'Fortnite', gb: 82, checked: false, loc: 'ssd' },
           { id: 'eafc', name: 'EA Sports FC 27 (Est.)', gb: 100, checked: false, loc: 'ssd' },
           { id: 'elden', name: 'Elden Ring + Shadow of the Erdtree', gb: 60, checked: false, loc: 'ssd' },
-          { id: 'ff7rev', name: 'Final Fantasy VII Revelation (PC Est.)', gb: 250, checked: false, loc: 'ssd', is2027: true },
+          { id: 'ff7rev', name: 'Final Fantasy VII Revelation (Est.)', gb: 250, checked: false, loc: 'ssd', is2027: true },
           { id: 'fh6', name: 'Forza Horizon 6 (PS5 Est.)', gb: 135, checked: false, loc: 'ssd', is2027: true },
           { id: 'fable', name: 'Fable (PC Est.)', gb: 135, checked: false, loc: 'ssd', is2027: true },
           { id: 'ananta', name: 'Ananta (PC Est.)', gb: 100, checked: false, loc: 'ssd', is2027: true },
@@ -2534,6 +2591,15 @@
           });
         }
         searchInput.addEventListener('input', renderGames);
+
+        var bufferTipBtn = document.getElementById('ps5-buffer-tip-btn');
+        var bufferNote = document.getElementById('ps5-buffer-note');
+        if (bufferTipBtn && bufferNote) {
+          bufferTipBtn.addEventListener('click', function () {
+            var isOpen = bufferNote.classList.toggle('hidden') === false;
+            bufferTipBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+        }
 
         if (freeGbInput) {
           freeGbInput.addEventListener('input', function () {
