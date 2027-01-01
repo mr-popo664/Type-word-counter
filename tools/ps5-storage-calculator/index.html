@@ -510,12 +510,733 @@
       .mobile-table-box tbody tr:last-child {
         border-bottom: none;
       }
-      @media (max-width: 639px) {
-        .mobile-table-box > table { font-size: 0.76rem; }
-        .mobile-table-box th, .mobile-table-box td {
-          padding: 0.5rem 0.65rem;
-          white-space: nowrap;
+      /* --- Mobile UX, Card Tables, & Standout Features --- */
+      .ps5-mode-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+        padding: 0.3rem;
+        border-radius: 0.75rem;
+        background: rgba(148, 163, 184, 0.14);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+      }
+      html.dark .ps5-mode-bar {
+        background: rgba(15, 23, 42, 0.72);
+        border-color: rgba(148, 163, 184, 0.18);
+      }
+      .ps5-mode-btn {
+        min-height: 38px;
+        padding: 0.4rem 0.6rem;
+        border-radius: 0.55rem;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #475569;
+        background: transparent;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: background-color 150ms, color 150ms, border-color 150ms;
+      }
+      html.dark .ps5-mode-btn { color: #94a3b8; }
+      .ps5-mode-btn.is-active {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: rgba(14, 165, 233, 0.45);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+      }
+      html.dark .ps5-mode-btn.is-active {
+        background: #0ea5e9;
+        color: #04101a;
+        border-color: #38bdf8;
+      }
+      .ps5-quick-panel {
+        padding: 0.9rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(14, 165, 233, 0.35);
+        background: rgba(14, 165, 233, 0.06);
+      }
+      html.dark .ps5-quick-panel {
+        background: rgba(14, 165, 233, 0.1);
+        border-color: rgba(56, 189, 248, 0.32);
+      }
+      .ps5-actions-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        width: 100%;
+      }
+      @media (min-width: 640px) {
+        .ps5-actions-row {
+          width: auto;
+          display: inline-flex;
         }
+      }
+      .ps5-actions-row .ps5-btn-primary,
+      .ps5-btn-secondary {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.45rem 0.85rem;
+        border-radius: 0.6rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .ps5-btn-secondary {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+      }
+      .ps5-btn-secondary:hover { border-color: #0ea5e9; }
+      html.dark .ps5-btn-secondary {
+        background: rgba(15, 23, 42, 0.85);
+        color: #e2e8f0;
+        border-color: rgba(148, 163, 184, 0.35);
+      }
+      html.dark .ps5-btn-secondary:hover {
+        border-color: #38bdf8;
+        color: #ffffff;
+      }
+      /* Visible legend swatches (fixes missing Tailwind utility classes) */
+      .ps5-legend-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.9rem;
+        font-size: 0.75rem;
+        color: #475569;
+      }
+      html.dark .ps5-legend-grid { color: #cbd5e1; }
+      .ps5-legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .ps5-swatch {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+        flex-shrink: 0;
+        display: inline-block;
+      }
+      .ps5-swatch-games { background: #64748b; }
+      html.dark .ps5-swatch-games { background: #94a3b8; }
+      .ps5-swatch-gta6 { background: #0ea5e9; }
+      .ps5-swatch-buffer { background: #f59e0b; }
+      .ps5-swatch-free {
+        background: #e2e8f0;
+        border: 1px solid #94a3b8;
+      }
+      html.dark .ps5-swatch-free {
+        background: #1e293b;
+        border: 1px solid #64748b;
+      }
+      .ps5-swatch-usb { background: #8b5cf6; }
+      /* Compact KPI boxes */
+      .ps5-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+      @media (min-width: 1024px) {
+        .ps5-kpi-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.75rem;
+        }
+      }
+      .ps5-mini-stat {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.12rem;
+        padding: 0.65rem 0.75rem !important;
+        min-width: 0;
+      }
+      .ps5-kpi-label {
+        font-size: 0.66rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748b;
+        line-height: 1.2;
+      }
+      html.dark .ps5-kpi-label { color: #94a3b8; }
+      .ps5-kpi-sub {
+        font-size: 0.68rem;
+        color: #64748b;
+        line-height: 1.2;
+      }
+      html.dark .ps5-kpi-sub { color: #94a3b8; }
+      /* One-tap Advisor actions */
+      .ps5-advisor-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.65rem;
+      }
+      .ps5-advisor-btn {
+        min-height: 36px;
+        padding: 0.35rem 0.72rem;
+        border-radius: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: opacity 150ms;
+      }
+      .ps5-advisor-btn:hover { opacity: 0.9; }
+      .ps5-advisor-btn-usb {
+        background: #7c3aed;
+        color: #ffffff;
+      }
+      .ps5-advisor-btn-rm {
+        background: #ffffff;
+        color: #b91c1c;
+        border-color: rgba(220, 38, 38, 0.4);
+      }
+      html.dark .ps5-advisor-btn-rm {
+        background: rgba(15, 23, 42, 0.85);
+        color: #fca5a5;
+        border-color: rgba(248, 113, 113, 0.4);
+      }
+      /* Game selector toolbar + chips */
+      .ps5-lib-toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+      }
+      @media (min-width: 640px) {
+        .ps5-lib-toolbar {
+          flex-direction: row;
+          align-items: center;
+          width: auto;
+        }
+      }
+      .ps5-lib-btns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+      }
+      @media (min-width: 640px) {
+        .ps5-lib-btns { display: inline-flex; }
+      }
+      .ps5-chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .ps5-chip {
+        min-height: 32px;
+        padding: 0.25rem 0.65rem;
+        border-radius: 9999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #334155;
+        cursor: pointer;
+      }
+      html.dark .ps5-chip {
+        border-color: rgba(148, 163, 184, 0.28);
+        background: rgba(15, 23, 42, 0.7);
+        color: #cbd5e1;
+      }
+      .ps5-chip.is-active {
+        background: #0284c7;
+        border-color: #0284c7;
+        color: #ffffff;
+      }
+      html.dark .ps5-chip.is-active {
+        background: #0ea5e9;
+        border-color: #38bdf8;
+        color: #04101a;
+      }
+      /* Game cards (decoupled label + USB/SSD + CoD packs) */
+      .ps5-game-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        padding: 0.68rem 0.75rem;
+        border-radius: 0.7rem;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        transition: border-color 150ms, background-color 150ms;
+      }
+      html.dark .ps5-game-card {
+        border-color: rgba(148, 163, 184, 0.2);
+        background: rgba(15, 23, 42, 0.55);
+      }
+      .ps5-game-card.is-active {
+        border-color: #0ea5e9;
+        background: rgba(14, 165, 233, 0.08);
+      }
+      html.dark .ps5-game-card.is-active {
+        border-color: rgba(56, 189, 248, 0.7);
+        background: rgba(14, 165, 233, 0.14);
+      }
+      .ps5-game-card.is-usb {
+        border-color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.08);
+      }
+      html.dark .ps5-game-card.is-usb {
+        border-color: rgba(167, 139, 250, 0.72);
+        background: rgba(139, 92, 246, 0.14);
+      }
+      .ps5-game-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .ps5-game-main {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.55rem;
+        min-width: 0;
+        flex: 1 1 auto;
+        cursor: pointer;
+      }
+      .ps5-game-main input[type="checkbox"] {
+        margin-top: 0.15rem;
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        accent-color: #0ea5e9;
+      }
+      .ps5-game-title-text {
+        font-size: 0.82rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #0f172a;
+        overflow-wrap: anywhere;
+      }
+      html.dark .ps5-game-title-text { color: #f1f5f9; }
+      .ps5-game-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        flex-shrink: 0;
+      }
+      .ps5-game-gb {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: #334155;
+        white-space: nowrap;
+      }
+      html.dark .ps5-game-gb { color: #e2e8f0; }
+      .ps5-del-btn {
+        min-width: 24px;
+        min-height: 24px;
+        border-radius: 0.35rem;
+        color: #64748b;
+        background: transparent;
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .ps5-del-btn:hover { color: #dc2626; }
+      .ps5-game-subrow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-left: 1.6rem;
+      }
+      .ps5-loc-toggle {
+        display: inline-flex;
+        border-radius: 0.45rem;
+        overflow: hidden;
+        border: 1px solid #cbd5e1;
+      }
+      html.dark .ps5-loc-toggle { border-color: rgba(148, 163, 184, 0.3); }
+      .ps5-loc-btn {
+        padding: 0.16rem 0.5rem;
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: #475569;
+        background: #ffffff;
+        cursor: pointer;
+      }
+      html.dark .ps5-loc-btn {
+        background: rgba(15, 23, 42, 0.9);
+        color: #94a3b8;
+      }
+      .ps5-loc-btn.is-selected[data-loc="ssd"] {
+        background: #0284c7;
+        color: #ffffff;
+      }
+      .ps5-loc-btn.is-selected[data-loc="usb"] {
+        background: #7c3aed;
+        color: #ffffff;
+      }
+      .ps5-cod-link {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #0284c7;
+        background: transparent;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      html.dark .ps5-cod-link { color: #38bdf8; }
+      .ps5-cod-drawer {
+        margin-top: 0.15rem;
+        padding: 0.55rem 0.6rem;
+        border-radius: 0.5rem;
+        border: 1px dashed rgba(14, 165, 233, 0.45);
+        background: rgba(255, 255, 255, 0.7);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+      html.dark .ps5-cod-drawer {
+        background: rgba(2, 6, 23, 0.55);
+        border-color: rgba(56, 189, 248, 0.4);
+      }
+      .ps5-cod-pack-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.72rem;
+        color: #334155;
+        cursor: pointer;
+      }
+      html.dark .ps5-cod-pack-row { color: #e2e8f0; }
+      .ps5-cod-pack-row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        cursor: pointer;
+        min-width: 0;
+      }
+      .ps5-cod-pack-row input {
+        width: 14px;
+        height: 14px;
+        accent-color: #0ea5e9;
+      }
+      .ps5-show-more-btn {
+        width: 100%;
+        min-height: 40px;
+        border-radius: 0.6rem;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      html.dark .ps5-show-more-btn {
+        border-color: rgba(148, 163, 184, 0.3);
+        background: rgba(15, 23, 42, 0.75);
+        color: #e2e8f0;
+      }
+      @media (min-width: 640px) {
+        #ps5-show-more-wrap { display: none !important; }
+      }
+      @media (max-width: 639px) {
+        #ps5-games-grid:not(.is-expanded) .ps5-extra-game {
+          display: none;
+        }
+      }
+      /* Quick action button styling in Game Sizes reference table */
+      .ps5-table-games button[data-quick-id] {
+        min-height: 32px;
+        padding: 0.25rem 0.65rem;
+        border-radius: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        white-space: nowrap;
+        border: 1px solid #0284c7;
+        background: rgba(14, 165, 233, 0.1);
+        color: #0369a1;
+        cursor: pointer;
+      }
+      html.dark .ps5-table-games button[data-quick-id] {
+        border-color: #38bdf8;
+        background: rgba(14, 165, 233, 0.14);
+        color: #7dd3fc;
+      }
+      .ps5-table-games button[data-quick-id].is-in-hud {
+        background: #059669;
+        border-color: #059669;
+        color: #ffffff;
+      }
+      .ps5-table-games button[data-quick-id].is-on-usb {
+        background: #7c3aed;
+        border-color: #7c3aed;
+        color: #ffffff;
+      }
+      /* Zero-overflow mobile card layout for BOTH reference tables (<640px) */
+      @media (max-width: 639px) {
+        .ps5-table-models,
+        .ps5-table-games {
+          overflow-x: hidden !important;
+        }
+        .ps5-table-models > table,
+        .ps5-table-models > table > tbody,
+        .ps5-table-games > table,
+        .ps5-table-games > table > tbody {
+          display: block;
+          width: 100% !important;
+        }
+        .ps5-table-models thead,
+        .ps5-table-games thead {
+          display: none;
+        }
+        .ps5-table-models tbody tr {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.45rem 0.5rem;
+          padding: 0.75rem 0.85rem;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+        }
+        .ps5-table-models tbody td {
+          display: block;
+          padding: 0 !important;
+          white-space: normal !important;
+          min-width: 0;
+          font-size: 0.76rem;
+          line-height: 1.3;
+        }
+        .ps5-table-models tbody td:nth-child(1) {
+          grid-column: 1 / -1;
+          grid-row: 1;
+          font-size: 0.86rem;
+          font-weight: 700;
+        }
+        .ps5-table-models tbody td:nth-child(4) {
+          grid-column: 1 / -1;
+          grid-row: 2;
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 0.5rem;
+          padding: 0.35rem 0.55rem !important;
+          border-radius: 0.45rem;
+          background: rgba(14, 165, 233, 0.1);
+          font-size: 0.82rem;
+        }
+        html.dark .ps5-table-models tbody td:nth-child(4) {
+          background: rgba(14, 165, 233, 0.14);
+        }
+        .ps5-table-models tbody td:nth-child(4)::before {
+          content: attr(data-label);
+          font-family: inherit;
+          font-size: 0.64rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: #64748b;
+          flex-shrink: 0;
+        }
+        html.dark .ps5-table-models tbody td:nth-child(4)::before { color: #cbd5e1; }
+        .ps5-table-models tbody td:nth-child(2) { grid-column: 1; grid-row: 3; }
+        .ps5-table-models tbody td:nth-child(3) { grid-column: 2; grid-row: 3; }
+        .ps5-table-models tbody td:nth-child(5) { grid-column: 3; grid-row: 3; }
+        .ps5-table-models tbody td:nth-child(2)::before,
+        .ps5-table-models tbody td:nth-child(3)::before,
+        .ps5-table-models tbody td:nth-child(5)::before {
+          content: attr(data-label);
+          display: block;
+          font-family: inherit;
+          font-size: 0.6rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.03em;
+          color: #64748b;
+          margin-bottom: 0.1rem;
+        }
+        html.dark .ps5-table-models tbody td:nth-child(2)::before,
+        html.dark .ps5-table-models tbody td:nth-child(3)::before,
+        html.dark .ps5-table-models tbody td:nth-child(5)::before {
+          color: #94a3b8;
+        }
+
+        .ps5-table-games tbody tr {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 0.4rem 0.65rem;
+          align-items: center;
+          padding: 0.72rem 0.85rem;
+          border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+        }
+        .ps5-table-games tbody td {
+          display: block;
+          padding: 0 !important;
+          white-space: normal !important;
+          min-width: 0;
+        }
+        .ps5-table-games tbody td:nth-child(1) {
+          grid-column: 1;
+          grid-row: 1;
+          font-size: 0.84rem;
+          font-weight: 700;
+          line-height: 1.25;
+        }
+        .ps5-table-games tbody td:nth-child(2) {
+          grid-column: 2;
+          grid-row: 1;
+          justify-self: end;
+          align-self: start;
+          font-size: 0.76rem;
+          padding: 0.16rem 0.48rem !important;
+          border-radius: 0.4rem;
+          background: rgba(148, 163, 184, 0.16);
+          white-space: nowrap !important;
+        }
+        .ps5-table-games tbody td:nth-child(3) {
+          grid-column: 1;
+          grid-row: 2;
+          font-size: 0.72rem;
+          color: #64748b;
+        }
+        html.dark .ps5-table-games tbody td:nth-child(3) { color: #94a3b8; }
+        .ps5-table-games tbody td:nth-child(3)::after {
+          content: " of PS5 Slim";
+        }
+        .ps5-table-games tbody td:nth-child(4) {
+          grid-column: 2;
+          grid-row: 2;
+          justify-self: end;
+        }
+      }
+      /* Sticky bottom mobile verdict bar (<1024px) */
+      #ps5-sticky-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        padding: 0.5rem 0.75rem max(0.55rem, env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.96);
+        border-top: 1px solid #cbd5e1;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(8px);
+        transform: translateY(110%);
+        transition: transform 200ms ease;
+      }
+      html.dark #ps5-sticky-bar {
+        background: rgba(9, 13, 22, 0.96);
+        border-top-color: rgba(148, 163, 184, 0.25);
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+      }
+      #ps5-sticky-bar.is-visible { transform: translateY(0); }
+      @media (min-width: 1024px) {
+        #ps5-sticky-bar { display: none !important; }
+      }
+      .ps5-sticky-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .ps5-sticky-info { min-width: 0; flex: 1 1 auto; }
+      .ps5-sticky-top {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.76rem;
+      }
+      .ps5-sticky-badge {
+        padding: 0.1rem 0.42rem;
+        border-radius: 9999px;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        flex-shrink: 0;
+      }
+      .ps5-sticky-badge[data-state="ok"] { background: #d1fae5; color: #065f46; }
+      .ps5-sticky-badge[data-state="tight"] { background: #fef3c7; color: #92400e; }
+      .ps5-sticky-badge[data-state="over"] { background: #fee2e2; color: #991b1b; }
+      html.dark .ps5-sticky-badge[data-state="ok"] { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+      html.dark .ps5-sticky-badge[data-state="tight"] { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+      html.dark .ps5-sticky-badge[data-state="over"] { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
+      .ps5-sticky-meta {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        color: #0f172a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      html.dark .ps5-sticky-meta { color: #f8fafc; }
+      .ps5-sticky-track {
+        height: 4px;
+        margin-top: 0.3rem;
+        border-radius: 9999px;
+        background: rgba(148, 163, 184, 0.25);
+        overflow: hidden;
+      }
+      .ps5-sticky-fill {
+        height: 100%;
+        width: 0%;
+        background: #0ea5e9;
+        transition: width 180ms ease, background-color 180ms ease;
+      }
+      .ps5-sticky-top-btn {
+        min-height: 36px;
+        padding: 0.3rem 0.7rem;
+        border-radius: 0.5rem;
+        font-size: 0.74rem;
+        font-weight: 700;
+        border: 1px solid #0284c7;
+        background: #0284c7;
+        color: #ffffff;
+        white-space: nowrap;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      /* Fallbacks for missing Tailwind utilities + mobile safeguards */
+      .ps5-free-field { min-width: 170px; }
+      html.dark #ps5-quick-panel label { color: #e2e8f0; }
+      @media (min-width: 640px) {
+        #ps5-game-search { width: 11rem; }
+      }
+      @media (max-width: 639px) {
+        .ps5-table-models > table,
+        .ps5-table-games > table {
+          min-width: 0 !important;
+        }
+      }
+      @media (max-width: 1023px) {
+        body.ps5-page footer#site-footer {
+          padding-bottom: 5rem !important;
+        }
+      }
+      /* Confirmed missing Tailwind fallbacks */
+      body.ps5-page .text-sky-600 { color: #0284c7; }
+      html.dark body.ps5-page .dark\:text-sky-400 { color: #38bdf8; }
+      html.dark body.ps5-page .dark\:text-red-400 { color: #f87171; }
+      html.dark body.ps5-page .dark\:text-slate-300 { color: #cbd5e1; }
+      html.dark body.ps5-page .dark\:text-slate-400 { color: #94a3b8; }
+      @media (min-width: 640px) { body.ps5-page .sm\:text-right { text-align: right; } }
+      /* Remaining missing Tailwind fallbacks */
+      body.ps5-page .accent-sky-500 { accent-color: #0ea5e9; }
+      html.dark body.ps5-page .dark\:bg-slate-800:not(.ps5-control) { background-color: #1e293b; }
+      html.dark body.ps5-page .dark\:border-slate-800:not(.ps5-control) { border-color: #1e293b; }
+      body.ps5-page .h-11 { height: 2.75rem; }
+      body.ps5-page .h-2 { height: 0.5rem; }
+      body.ps5-page .list-decimal { list-style-type: decimal; }
+      body.ps5-page .list-inside { list-style-position: inside; }
+      body.ps5-page .min-w-\[180px\] { min-width: 180px; }
+      body.ps5-page .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+      body.ps5-page .py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      @media (min-width: 640px) { body.ps5-page .sm\:py-16 { padding-top: 4rem; padding-bottom: 4rem; } }
+      body.ps5-page .space-y-7 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.75rem; }
+      body.ps5-page .underline-offset-2 { text-underline-offset: 2px; }
+      body.ps5-page .w-32 { width: 8rem; }
+      /* Header/hero missing Tailwind fallbacks */
+      body.ps5-page .hover\:text-sky-600:hover { color: #0284c7; }
+      html.dark body.ps5-page .dark\:hover\:text-sky-400:hover { color: #38bdf8; }
+      body.ps5-page .pb-12 { padding-bottom: 3rem; }
+      @media print {
+        #ps5-sticky-bar { display: none !important; }
       }
     </style>
   </head>
@@ -634,10 +1355,35 @@
               </div>
             </div>
 
+            <!-- Mode Toggle: Full Loadout vs. Quick Free GB Check -->
+            <div class="ps5-mode-bar" role="tablist" aria-label="Calculator mode">
+              <button id="ps5-mode-loadout" type="button" role="tab" aria-selected="true" class="ps5-mode-btn is-active">
+                Plan Full Loadout
+              </button>
+              <button id="ps5-mode-quick" type="button" role="tab" aria-selected="false" class="ps5-mode-btn">
+                I Know My Free GB
+              </button>
+            </div>
+
+            <!-- Quick Free GB Input (shown only in Quick Mode) -->
+            <div id="ps5-quick-panel" class="ps5-quick-panel hidden space-y-2">
+              <div class="flex flex-wrap items-end gap-3">
+                <div class="flex-1 ps5-free-field space-y-1">
+                  <label for="ps5-free-gb-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                    Free Space Shown in Settings &rarr; Storage (GB)
+                  </label>
+                  <input id="ps5-free-gb-input" type="number" min="0" max="10000" step="0.1" value="240" class="ps5-control w-full h-10 px-3 rounded-lg font-mono text-sm" />
+                </div>
+              </div>
+              <p id="ps5-free-gb-note" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Uses your exact free space directly (ignores console model &amp; game checkboxes). Select an M.2 SSD above only if you plan to add one.
+              </p>
+            </div>
+
             <!-- Row 2: Live Disk Space Analyzer Telemetry Panel -->
-            <div class="ps5-telemetry-panel space-y-5">
-              <div class="flex flex-wrap items-start justify-between gap-4">
-                <div class="space-y-1">
+            <div class="ps5-telemetry-panel space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-1 min-w-0 flex-1">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Console Storage Telemetry Verdict
                   </p>
@@ -645,14 +1391,19 @@
                   <p id="ps5-math-breakdown" class="font-mono text-xs text-slate-600 dark:text-slate-300"></p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3">
+                <div class="flex flex-col items-start sm:items-end gap-2.5 w-full sm:w-auto">
                   <div class="text-left sm:text-right font-mono tabular-nums">
                     <p id="ps5-capacity-summary" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white"></p>
                     <p id="ps5-percent-used" class="text-xs text-slate-500 dark:text-slate-400"></p>
                   </div>
-                  <button id="ps5-copy-report" type="button" class="ps5-btn-primary">
-                    <span id="ps5-copy-label">Copy HUD Report</span>
-                  </button>
+                  <div class="ps5-actions-row">
+                    <button id="ps5-copy-report" type="button" class="ps5-btn-primary">
+                      <span id="ps5-copy-label">Copy HUD Report</span>
+                    </button>
+                    <button id="ps5-share-btn" type="button" class="ps5-btn-secondary">
+                      <span id="ps5-share-label">Share Link</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -663,65 +1414,80 @@
                 <div id="bar-buffer" class="ps5-seg-buffer" style="width: 4%" title="30 GB OS Patch Buffer"></div>
               </div>
 
-              <!-- Legend Row -->
-              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-500"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-sky-500"></span>GTA 6 Target: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-amber-500"></span>Patch Buffer: <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
-                <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-slate-400"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
+              <!-- Legend Row (Pure CSS swatches) -->
+              <div class="ps5-legend-grid">
+                <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-games"></span>Installed Games: <strong id="legend-games" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
+                <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-gta6"></span>GTA 6 Target: <strong id="legend-gta6" class="font-mono text-slate-900 dark:text-white">212 GB</strong></span>
+                <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-buffer"></span>Patch Buffer: <strong id="legend-buffer" class="font-mono text-slate-900 dark:text-white">30 GB</strong></span>
+                <span class="ps5-legend-item"><span class="ps5-swatch ps5-swatch-free"></span>Unallocated Free: <strong id="legend-free" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
+                <span id="legend-usb-wrap" class="ps5-legend-item hidden"><span class="ps5-swatch ps5-swatch-usb"></span>USB Cold Storage: <strong id="legend-usb" class="font-mono text-slate-900 dark:text-white">0 GB</strong></span>
               </div>
 
               <!-- 4 Exclusive Mini HUD Telemetry Cards -->
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              <div class="ps5-kpi-grid pt-1">
                 <div class="ps5-mini-stat">
-                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">GTA 6 Download Time</span>
+                  <span class="ps5-kpi-label">GTA 6 DL</span>
                   <span id="hud-gta-dl" class="font-mono text-sm sm:text-base font-extrabold text-sky-600 dark:text-sky-400">~1h 34m</span>
-                  <span id="hud-dl-note" class="block text-[11px] text-slate-500 dark:text-slate-400">at 300 Mbps</span>
+                  <span id="hud-dl-note" class="ps5-kpi-sub">at 300 Mbps</span>
                 </div>
                 <div class="ps5-mini-stat">
-                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Full Queue Download</span>
+                  <span class="ps5-kpi-label">Queue DL</span>
                   <span id="hud-total-dl" class="font-mono text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">~4h 43m</span>
-                  <span class="block text-[11px] text-slate-500 dark:text-slate-400">GTA 6 + selected games</span>
+                  <span id="hud-total-dl-note" class="ps5-kpi-sub">GTA 6 + SSD games</span>
                 </div>
                 <div class="ps5-mini-stat">
-                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">Extra AAA Games Fit</span>
+                  <span class="ps5-kpi-label">Extra AAA Fit</span>
                   <span id="hud-extra-games" class="font-mono text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">+2 games</span>
-                  <span class="block text-[11px] text-slate-500 dark:text-slate-400">at ~95 GB average</span>
+                  <span class="ps5-kpi-sub">at ~95 GB avg</span>
                 </div>
                 <div class="ps5-mini-stat">
-                  <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400">4K 60fps Capture Room</span>
+                  <span class="ps5-kpi-label">4K60 Capture</span>
                   <span id="hud-capture-hrs" class="font-mono text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">5.0 hrs</span>
-                  <span class="block text-[11px] text-slate-500 dark:text-slate-400">WebM clips (~36 GB/hr)</span>
+                  <span class="ps5-kpi-sub">~36 GB/hr WebM</span>
                 </div>
               </div>
 
-              <!-- Smart Uninstall / Cold Storage Advisor -->
+              <!-- Smart Uninstall / Cold Storage Advisor (with one-tap Make It Fit actions) -->
               <div id="ps5-advisor-box" class="ps5-advisor hidden text-xs sm:text-sm"></div>
             </div>
 
             <!-- Row 3: Installed Game Library Selector + Search + Custom Game -->
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="ps5-library-section" class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                     Select Installed PS5 Games (<span id="selected-game-count" class="font-mono text-sky-600 dark:text-sky-400">3</span> selected)
                   </h2>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Your checked loadout auto-saves locally in this browser.</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Auto-saves locally. Switch checked titles between Internal <strong>SSD</strong> and <strong>USB</strong> cold storage.</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="ps5-lib-toolbar">
                   <input
                     id="ps5-game-search"
                     type="search"
                     placeholder="Filter games..."
                     aria-label="Filter PS5 games"
-                    class="ps5-control h-9 px-3 rounded-lg text-xs"
+                    class="ps5-control w-full h-9 px-3 rounded-lg text-xs"
                   />
-                  <button id="ps5-select-default" type="button" class="ps5-control h-9 px-3 rounded-lg text-xs font-semibold cursor-pointer">Typical Loadout</button>
-                  <button id="ps5-select-none" type="button" class="ps5-control h-9 px-3 rounded-lg text-xs font-semibold cursor-pointer">Uncheck All</button>
+                  <div class="ps5-lib-btns">
+                    <button id="ps5-select-default" type="button" class="ps5-control h-9 px-3 rounded-lg text-xs font-semibold cursor-pointer">Typical Loadout</button>
+                    <button id="ps5-select-none" type="button" class="ps5-control h-9 px-3 rounded-lg text-xs font-semibold cursor-pointer">Uncheck All</button>
+                  </div>
                 </div>
               </div>
 
-              <div id="ps5-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+              <!-- Filter Chips -->
+              <div id="ps5-filter-chips" class="ps5-chip-row" role="group" aria-label="Filter game list">
+                <button type="button" data-chip="all" class="ps5-chip is-active">All</button>
+                <button type="button" data-chip="selected" class="ps5-chip">Selected</button>
+                <button type="button" data-chip="usb" class="ps5-chip">USB Cold</button>
+                <button type="button" data-chip="big" class="ps5-chip">100 GB+</button>
+              </div>
+
+              <div id="ps5-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3"></div>
+
+              <div id="ps5-show-more-wrap" class="hidden">
+                <button id="ps5-show-more-btn" type="button" class="ps5-show-more-btn"></button>
+              </div>
 
               <!-- Add Custom Game -->
               <form id="custom-game-form" class="pt-4 flex flex-wrap items-end gap-3 border-t border-slate-200 dark:border-slate-800">
@@ -731,7 +1497,7 @@
                 </div>
                 <div class="w-32 space-y-1">
                   <label for="custom-game-gb" class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Size (GB)</label>
-                  <input id="custom-game-gb" type="number" min="1" max="1000" placeholder="90" class="ps5-control w-full h-10 px-3 rounded-lg font-mono text-sm" />
+                  <input id="custom-game-gb" type="number" min="1" max="1000" step="0.1" placeholder="90" class="ps5-control w-full h-10 px-3 rounded-lg font-mono text-sm" />
                 </div>
                 <button type="submit" class="ps5-btn-primary h-10 px-5">
                   + Add Title
@@ -753,7 +1519,7 @@
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Every PlayStation 5 console reports less usable game storage than the box label due to decimal-to-binary conversion (<span class="font-mono text-xs">1 GB = 0.931 GiB</span>) and Sony’s operating system + 60-minute capture buffer reservation. Use this reference table to compare internal storage and M.2 NVMe expansion combinations:
             </p>
-            <div class="mobile-table-box">
+            <div class="mobile-table-box ps5-table-models">
               <table class="text-left text-xs sm:text-sm">
                 <thead>
                   <tr>
@@ -765,13 +1531,13 @@
                   </tr>
                 </thead>
                 <tbody class="font-mono">
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Launch / Digital (2020)</td><td class="py-2.5 px-4">825 GB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td class="py-2.5 px-4">455.2 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Disc / 1 TB Digital</td><td class="py-2.5 px-4">1 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">848.0 GB</td><td class="py-2.5 px-4">636.0 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Digital (825 GB CFI-2100/2116)</td><td class="py-2.5 px-4">825 GB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td class="py-2.5 px-4">455.2 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Pro</td><td class="py-2.5 px-4">2 TB</td><td class="py-2.5 px-4">~110 GB*</td><td class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">1,890.0 GB (1.89 TB)*</td><td class="py-2.5 px-4">1,678.0 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Standard + 1 TB M.2 SSD</td><td class="py-2.5 px-4">1.825 TB</td><td class="py-2.5 px-4">~101.1 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">1,598.2 GB</td><td class="py-2.5 px-4">1,386.2 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim 1 TB + 1 TB M.2 SSD</td><td class="py-2.5 px-4">2 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">1,779.0 GB</td><td class="py-2.5 px-4">1,567.0 GB left</td></tr>
-                  <tr><td class="py-2.5 px-4 font-sans font-semibold">PS5 Slim 1 TB + 2 TB M.2 SSD</td><td class="py-2.5 px-4">3 TB</td><td class="py-2.5 px-4">~83.3 GB</td><td class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">2,710.0 GB</td><td class="py-2.5 px-4">2,498.0 GB left</td></tr>
+                  <tr><td data-label="Model" class="py-2.5 px-4 font-sans font-semibold">PS5 Launch / Digital (2020)</td><td data-label="Box" class="py-2.5 px-4">825 GB</td><td data-label="OS Reserve" class="py-2.5 px-4">~101.1 GB</td><td data-label="Usable Space" class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td data-label="After GTA 6" class="py-2.5 px-4">455.2 GB left</td></tr>
+                  <tr><td data-label="Model" class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Disc / 1 TB Digital</td><td data-label="Box" class="py-2.5 px-4">1 TB</td><td data-label="OS Reserve" class="py-2.5 px-4">~83.3 GB</td><td data-label="Usable Space" class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">848.0 GB</td><td data-label="After GTA 6" class="py-2.5 px-4">636.0 GB left</td></tr>
+                  <tr><td data-label="Model" class="py-2.5 px-4 font-sans font-semibold">PS5 Slim Digital (825 GB CFI-2100/2116)</td><td data-label="Box" class="py-2.5 px-4">825 GB</td><td data-label="OS Reserve" class="py-2.5 px-4">~101.1 GB</td><td data-label="Usable Space" class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">667.2 GB</td><td data-label="After GTA 6" class="py-2.5 px-4">455.2 GB left</td></tr>
+                  <tr><td data-label="Model" class="py-2.5 px-4 font-sans font-semibold">PS5 Pro</td><td data-label="Box" class="py-2.5 px-4">2 TB</td><td data-label="OS Reserve" class="py-2.5 px-4">~110 GB*</td><td data-label="Usable Space" class="py-2.5 px-4 font-bold text-sky-600 dark:text-sky-400">1,890.0 GB (1.89 TB)*</td><td data-label="After GTA 6" class="py-2.5 px-4">1,678.0 GB left</td></tr>
+                  <tr><td data-label="Model" class="py-2.5 px-4 font-sans font-semibold">PS5 Standard + 1 TB M.2 SSD</td><td data-label="Box" class="py-2.5 px-4">1.825 TB</td><td data-label="OS Reserve" class="py-2.5 px-4">~101.1 GB</td><td data-label="Usable Space" class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">1,598.2 GB</td><td data-label="After GTA 6" class="py-2.5 px-4">1,386.2 GB left</td></tr>
+                  <tr><td data-label="Model" class="py-2.5 px-4 font-sans font-semibold">PS5 Slim 1 TB + 1 TB M.2 SSD</td><td data-label="Box" class="py-2.5 px-4">2 TB</td><td data-label="OS Reserve" class="py-2.5 px-4">~83.3 GB</td><td data-label="Usable Space" class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">1,779.0 GB</td><td data-label="After GTA 6" class="py-2.5 px-4">1,567.0 GB left</td></tr>
+                  <tr><td data-label="Model" class="py-2.5 px-4 font-sans font-semibold">PS5 Slim 1 TB + 2 TB M.2 SSD</td><td data-label="Box" class="py-2.5 px-4">3 TB</td><td data-label="OS Reserve" class="py-2.5 px-4">~83.3 GB</td><td data-label="Usable Space" class="py-2.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">2,710.0 GB</td><td data-label="After GTA 6" class="py-2.5 px-4">2,498.0 GB left</td></tr>
                 </tbody>
               </table>
             </div>
@@ -786,6 +1552,9 @@
                 <li>Select <strong>Console Storage</strong> to view free internal space, plus any installed <strong>M.2 SSD</strong> or USB drive.</li>
                 <li>Plug your free GB (or console model) into the calculator above to see which games fit before downloading.</li>
               </ol>
+              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                <strong>Away from your PS5?</strong> Check free space remotely in the PlayStation App: <strong>Settings</strong> &rarr; <strong>PS5 Storage</strong>.
+              </p>
               <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="mt-1 inline-flex items-center text-xs font-semibold text-slate-900 dark:text-white underline underline-offset-2 hover:opacity-80 cursor-pointer">
                 Back to PS5 Storage Calculator &uarr;
               </button>
@@ -800,7 +1569,7 @@
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Planning which games to keep on your internal SSD versus moving to an external USB cold-storage drive? Click <strong>Toggle in HUD</strong> on any title below to test it in your live storage bar above:
             </p>
-            <div class="mobile-table-box">
+            <div class="mobile-table-box ps5-table-games">
               <table class="text-left text-xs sm:text-sm">
                 <thead>
                   <tr>
@@ -811,18 +1580,18 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td class="py-2.5 px-4 font-semibold">Grand Theft Auto VI</td><td class="py-2.5 px-4 font-mono font-bold">~212 GB</td><td class="py-2.5 px-4 font-mono">25.0%</td><td class="py-2.5 px-4 text-xs font-mono text-sky-600 dark:text-sky-400">Included in Target Bar</td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Call of Duty: MW4 + Warzone</td><td class="py-2.5 px-4 font-mono font-bold">~160 GB</td><td class="py-2.5 px-4 font-mono">18.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cod" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">NBA 2K27 (Approx.)</td><td class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td class="py-2.5 px-4 font-mono">14.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="nba2k" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Gran Turismo 7</td><td class="py-2.5 px-4 font-mono font-bold">~132 GB</td><td class="py-2.5 px-4 font-mono">15.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="gt7" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Baldur’s Gate 3</td><td class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td class="py-2.5 px-4 font-mono">14.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="bg3" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Red Dead Redemption 2</td><td class="py-2.5 px-4 font-mono font-bold">~118 GB</td><td class="py-2.5 px-4 font-mono">13.9%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="rdr2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Horizon Forbidden West Complete</td><td class="py-2.5 px-4 font-mono font-bold">~115 GB</td><td class="py-2.5 px-4 font-mono">13.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="horizon" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Death Stranding 2: On the Beach</td><td class="py-2.5 px-4 font-mono font-bold">~108 GB</td><td class="py-2.5 px-4 font-mono">12.7%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="ds2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Monster Hunter Wilds</td><td class="py-2.5 px-4 font-mono font-bold">~104 GB</td><td class="py-2.5 px-4 font-mono">12.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="mhwilds" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Ghost of Y&#333;tei</td><td class="py-2.5 px-4 font-mono font-bold">~102 GB</td><td class="py-2.5 px-4 font-mono">12.0%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="yotei" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Marvel’s Spider-Man 2</td><td class="py-2.5 px-4 font-mono font-bold">~98 GB</td><td class="py-2.5 px-4 font-mono">11.6%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="spiderman2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
-                  <tr><td class="py-2.5 px-4 font-semibold">Cyberpunk 2077 + Phantom Liberty</td><td class="py-2.5 px-4 font-mono font-bold">~96 GB</td><td class="py-2.5 px-4 font-mono">11.3%</td><td class="py-2.5 px-4"><button type="button" data-quick-id="cp2077" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Grand Theft Auto VI</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~212 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">25.0%</td><td data-label="Action" class="py-2.5 px-4 text-xs font-mono text-sky-600 dark:text-sky-400">Included in Target Bar</td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Call of Duty: MW4 + Warzone</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~160 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">18.9%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="cod" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">NBA 2K27 (Approx.)</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">14.7%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="nba2k" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Gran Turismo 7</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~132 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">15.6%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="gt7" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Baldur’s Gate 3</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~125 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">14.7%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="bg3" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Red Dead Redemption 2</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~118 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">13.9%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="rdr2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Horizon Forbidden West Complete</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~115 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">13.6%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="horizon" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Death Stranding 2: On the Beach</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~108 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">12.7%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="ds2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Monster Hunter Wilds</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~104 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">12.3%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="mhwilds" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Ghost of Y&#333;tei</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~102 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">12.0%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="yotei" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Marvel’s Spider-Man 2</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~98 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">11.6%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="spiderman2" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
+                  <tr><td data-label="Game" class="py-2.5 px-4 font-semibold">Cyberpunk 2077 + Phantom Liberty</td><td data-label="Size" class="py-2.5 px-4 font-mono font-bold">~96 GB</td><td data-label="Slim Share" class="py-2.5 px-4 font-mono">11.3%</td><td data-label="Action" class="py-2.5 px-4"><button type="button" data-quick-id="cp2077" class="ps5-quick-btn">Toggle in HUD</button></td></tr>
                 </tbody>
               </table>
             </div>
@@ -940,54 +1709,258 @@
 
         var STORAGE_KEY = 'mt_ps5_loadout_v1';
         var DEFAULT_CHECKED = { cod: true, rdr2: true, spiderman2: true };
+        var PATCH_BUFFER_GB = 30;
+
+        var COD_PACKS = [
+          { id: 'hq', name: 'CoD HQ (Base Core)', gb: 28.7, required: true },
+          { id: 'wz', name: 'Warzone', gb: 42.0 },
+          { id: 'camp', name: 'MW4 Campaign', gb: 42.2 },
+          { id: 'mp', name: 'Multiplayer', gb: 20.8 },
+          { id: 'dmz', name: 'DMZ Pack 1', gb: 5.8 },
+          { id: 'shared', name: 'Shared Content', gb: 19.6 }
+        ];
+        var codPacks = { hq: true, wz: true, camp: true, mp: true, dmz: true, shared: true };
+        var codDrawerOpen = false;
+        var activeChip = 'all';
+        var showAllGames = false;
+        var calcMode = 'loadout';
 
         var games = [
-          { id: 'cod', name: 'Call of Duty: MW4 + Warzone', gb: 160, checked: true },
-          { id: 'nba2k', name: 'NBA 2K27 (Approx.)', gb: 125, checked: false },
-          { id: 'gt7', name: 'Gran Turismo 7', gb: 132, checked: false },
-          { id: 'bg3', name: 'Baldur’s Gate 3', gb: 125, checked: false },
-          { id: 'rdr2', name: 'Red Dead Redemption 2', gb: 118, checked: true },
-          { id: 'horizon', name: 'Horizon Forbidden West Complete', gb: 115, checked: false },
-          { id: 'ds2', name: 'Death Stranding 2: On the Beach', gb: 108, checked: false },
-          { id: 'mhwilds', name: 'Monster Hunter Wilds', gb: 104, checked: false },
-          { id: 'yotei', name: 'Ghost of Yōtei', gb: 102, checked: false },
-          { id: 'spiderman2', name: 'Marvel’s Spider-Man 2', gb: 98, checked: true },
-          { id: 'cp2077', name: 'Cyberpunk 2077 + Phantom Liberty', gb: 96, checked: false },
-          { id: 'helldivers2', name: 'Helldivers 2', gb: 88, checked: false },
-          { id: 'fortnite', name: 'Fortnite', gb: 82, checked: false },
-          { id: 'eafc', name: 'EA Sports FC 27 (Est.)', gb: 100, checked: false },
-          { id: 'elden', name: 'Elden Ring + Shadow of the Erdtree', gb: 60, checked: false }
+          { id: 'cod', name: 'Call of Duty: MW4 + Warzone', gb: 159.1, checked: true, loc: 'ssd' },
+          { id: 'nba2k', name: 'NBA 2K27 (Approx.)', gb: 125, checked: false, loc: 'ssd' },
+          { id: 'gt7', name: 'Gran Turismo 7', gb: 132, checked: false, loc: 'ssd' },
+          { id: 'bg3', name: 'Baldur’s Gate 3', gb: 125, checked: false, loc: 'ssd' },
+          { id: 'rdr2', name: 'Red Dead Redemption 2', gb: 118, checked: true, loc: 'ssd' },
+          { id: 'horizon', name: 'Horizon Forbidden West Complete', gb: 115, checked: false, loc: 'ssd' },
+          { id: 'ds2', name: 'Death Stranding 2: On the Beach', gb: 108, checked: false, loc: 'ssd' },
+          { id: 'mhwilds', name: 'Monster Hunter Wilds', gb: 104, checked: false, loc: 'ssd' },
+          { id: 'yotei', name: 'Ghost of Yōtei', gb: 102, checked: false, loc: 'ssd' },
+          { id: 'spiderman2', name: 'Marvel’s Spider-Man 2', gb: 98, checked: true, loc: 'ssd' },
+          { id: 'cp2077', name: 'Cyberpunk 2077 + Phantom Liberty', gb: 96, checked: false, loc: 'ssd' },
+          { id: 'helldivers2', name: 'Helldivers 2', gb: 88, checked: false, loc: 'ssd' },
+          { id: 'fortnite', name: 'Fortnite', gb: 82, checked: false, loc: 'ssd' },
+          { id: 'eafc', name: 'EA Sports FC 27 (Est.)', gb: 100, checked: false, loc: 'ssd' },
+          { id: 'elden', name: 'Elden Ring + Shadow of the Erdtree', gb: 60, checked: false, loc: 'ssd' }
         ];
 
-        try {
-          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-          if (saved && Array.isArray(saved.checkedIds)) {
-            var set = {};
-            saved.checkedIds.forEach(function (id) { set[id] = true; });
-            games.forEach(function (g) { g.checked = !!set[g.id]; });
-          }
-        } catch (e) {}
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
 
-        var PATCH_BUFFER_GB = 30;
+        function getGameGb(g) {
+          if (g.id === 'cod') {
+            var sum = 0;
+            for (var i = 0; i < COD_PACKS.length; i++) {
+              var pk = COD_PACKS[i];
+              if (pk.required || codPacks[pk.id]) sum += pk.gb;
+            }
+            return Math.round(sum * 10) / 10;
+          }
+          return g.gb;
+        }
+
+        function formatGbShort(val) {
+          return (Math.round(val * 10) / 10).toString() + ' GB';
+        }
+
+        function allCodPacksOn() {
+          return COD_PACKS.every(function (pk) { return pk.required || !!codPacks[pk.id]; });
+        }
+
         var modelSel = document.getElementById('ps5-model');
         var nvmeSel = document.getElementById('ps5-nvme');
         var netSel = document.getElementById('ps5-net-speed');
         var gtaSlider = document.getElementById('gta6-size-slider');
         var gtaLabel = document.getElementById('gta6-size-label');
+        var modeLoadoutBtn = document.getElementById('ps5-mode-loadout');
+        var modeQuickBtn = document.getElementById('ps5-mode-quick');
+        var quickPanel = document.getElementById('ps5-quick-panel');
+        var freeGbInput = document.getElementById('ps5-free-gb-input');
+        var libSection = document.getElementById('ps5-library-section');
         var gamesGrid = document.getElementById('ps5-games-grid');
+        var showMoreWrap = document.getElementById('ps5-show-more-wrap');
+        var showMoreBtn = document.getElementById('ps5-show-more-btn');
         var searchInput = document.getElementById('ps5-game-search');
+        var chipRow = document.getElementById('ps5-filter-chips');
         var defaultBtn = document.getElementById('ps5-select-default');
         var uncheckBtn = document.getElementById('ps5-select-none');
         var customForm = document.getElementById('custom-game-form');
         var advisorBox = document.getElementById('ps5-advisor-box');
         var copyBtn = document.getElementById('ps5-copy-report');
+        var shareBtn = document.getElementById('ps5-share-btn');
+        var stickyBar = document.getElementById('ps5-sticky-bar');
+        var stickyBadge = document.getElementById('ps5-sticky-badge');
+        var stickyUsage = document.getElementById('ps5-sticky-usage');
+        var stickyFree = document.getElementById('ps5-sticky-free');
+        var stickyFill = document.getElementById('ps5-sticky-fill');
+        var stickyTopBtn = document.getElementById('ps5-sticky-top');
+        var telemetryPanel = document.querySelector('.ps5-telemetry-panel');
         var lastReportText = '';
+        var panelInView = true;
+
+        function setSelectIfValid(sel, val) {
+          if (!sel || val === null || val === undefined) return;
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === String(val)) {
+              sel.value = String(val);
+              return;
+            }
+          }
+        }
+
+        // Load saved localStorage (backward compatible with old { checkedIds } shape)
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.customGames)) {
+              saved.customGames.slice(0, 20).reverse().forEach(function (cg) {
+                if (!cg || !cg.name || !(parseFloat(cg.gb) > 0)) return;
+                games.unshift({
+                  id: typeof cg.id === 'string' ? cg.id : ('custom-' + Date.now()),
+                  name: String(cg.name).slice(0, 60),
+                  gb: Math.min(1000, Math.round(parseFloat(cg.gb) * 10) / 10),
+                  checked: !!cg.checked,
+                  loc: cg.loc === 'usb' ? 'usb' : 'ssd',
+                  custom: true
+                });
+              });
+            }
+            if (Array.isArray(saved.checkedIds)) {
+              var cset = {};
+              saved.checkedIds.forEach(function (id) { cset[id] = true; });
+              games.forEach(function (g) { g.checked = !!cset[g.id]; });
+            }
+            if (Array.isArray(saved.usbIds)) {
+              var uset = {};
+              saved.usbIds.forEach(function (id) { uset[id] = true; });
+              games.forEach(function (g) { g.loc = uset[g.id] ? 'usb' : 'ssd'; });
+            }
+            if (saved.codPacks && typeof saved.codPacks === 'object') {
+              COD_PACKS.forEach(function (pk) {
+                if (!pk.required && typeof saved.codPacks[pk.id] === 'boolean') {
+                  codPacks[pk.id] = saved.codPacks[pk.id];
+                }
+              });
+            }
+            if (saved.mode === 'quick' || saved.mode === 'loadout') calcMode = saved.mode;
+            if (saved.freeGb !== undefined && freeGbInput) {
+              var fgb = parseFloat(saved.freeGb);
+              if (!isNaN(fgb) && fgb >= 0 && fgb <= 10000) freeGbInput.value = String(fgb);
+            }
+          }
+        } catch (e) {}
+
+        // URL query params override saved state when opening a shared link
+        (function loadFromUrl() {
+          try {
+            var sp = new URLSearchParams(window.location.search);
+            if (!sp.toString()) return;
+            if (sp.has('m')) setSelectIfValid(modelSel, sp.get('m'));
+            if (sp.has('n')) setSelectIfValid(nvmeSel, sp.get('n'));
+            if (sp.has('s')) setSelectIfValid(netSel, sp.get('s'));
+            if (sp.has('g')) {
+              var gv = Math.max(140, Math.min(320, parseFloat(sp.get('g')) || 212));
+              if (gtaSlider) gtaSlider.value = String(gv);
+            }
+            if (sp.get('mode') === 'quick' || sp.get('mode') === 'loadout') {
+              calcMode = sp.get('mode');
+            }
+            if (sp.has('fg') && freeGbInput) {
+              var fg = Math.max(0, Math.min(10000, parseFloat(sp.get('fg')) || 0));
+              freeGbInput.value = String(fg);
+            }
+            if (sp.has('games')) {
+              var gids = {};
+              sp.get('games').split(',').filter(Boolean).forEach(function (id) { gids[id] = true; });
+              games.forEach(function (g) { g.checked = !!gids[g.id]; });
+            }
+            if (sp.has('usb')) {
+              var uids = {};
+              sp.get('usb').split(',').filter(Boolean).forEach(function (id) { uids[id] = true; });
+              games.forEach(function (g) { g.loc = uids[g.id] ? 'usb' : 'ssd'; });
+            }
+            if (sp.has('cod')) {
+              var cp = {};
+              sp.get('cod').split(',').filter(Boolean).forEach(function (id) { cp[id] = true; });
+              COD_PACKS.forEach(function (pk) {
+                codPacks[pk.id] = pk.required ? true : !!cp[pk.id];
+              });
+            }
+          } catch (e) {}
+        })();
 
         function saveState() {
           try {
             var checkedIds = games.filter(function (g) { return g.checked; }).map(function (g) { return g.id; });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ checkedIds: checkedIds }));
+            var usbIds = games.filter(function (g) { return g.checked && g.loc === 'usb'; }).map(function (g) { return g.id; });
+            var customGames = games.filter(function (g) { return g.custom; }).slice(0, 20).map(function (g) {
+              return { id: g.id, name: g.name, gb: g.gb, checked: g.checked, loc: g.loc };
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              checkedIds: checkedIds,
+              usbIds: usbIds,
+              codPacks: codPacks,
+              customGames: customGames,
+              mode: calcMode,
+              freeGb: parseFloat(freeGbInput ? freeGbInput.value : 240) || 0
+            }));
           } catch (e) {}
+        }
+
+        function buildShareUrl() {
+          var base = (location.protocol === 'http:' || location.protocol === 'https:')
+            ? (location.origin + location.pathname)
+            : 'https://mohit-tools.com/tools/ps5-storage-calculator/';
+          var sp = new URLSearchParams();
+          sp.set('m', modelSel.value);
+          sp.set('n', nvmeSel.value);
+          sp.set('s', netSel.value);
+          sp.set('g', gtaSlider.value);
+          sp.set('mode', calcMode);
+          if (calcMode === 'quick') {
+            sp.set('fg', String(Math.max(0, parseFloat(freeGbInput.value) || 0)));
+          } else {
+            sp.set('games', games.filter(function (g) { return g.checked && !g.custom; }).map(function (g) { return g.id; }).join(','));
+            var usb = games.filter(function (g) { return g.checked && g.loc === 'usb' && !g.custom; }).map(function (g) { return g.id; });
+            if (usb.length) sp.set('usb', usb.join(','));
+            if (!allCodPacksOn()) {
+              sp.set('cod', COD_PACKS.filter(function (pk) { return pk.required || codPacks[pk.id]; }).map(function (pk) { return pk.id; }).join(','));
+            }
+          }
+          return base + '?' + sp.toString();
+        }
+
+        function copyWithFallback(text, labelEl, origText, doneText) {
+          function done() {
+            if (!labelEl) return;
+            labelEl.textContent = doneText;
+            setTimeout(function () { labelEl.textContent = origText; }, 1900);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {
+              fallbackCopy(text, done);
+            });
+          } else {
+            fallbackCopy(text, done);
+          }
+        }
+
+        function fallbackCopy(text, cb) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          cb();
         }
 
         function formatDownloadTime(gb, mbps) {
@@ -1000,65 +1973,206 @@
           return '~' + hrs + 'h ' + (mins < 10 ? '0' : '') + mins + 'm';
         }
 
-        function renderGames() {
-          var q = (searchInput.value || '').trim().toLowerCase();
-          var filtered = q
-            ? games.filter(function (g) { return g.name.toLowerCase().indexOf(q) !== -1; })
-            : games;
+        function syncModeUi() {
+          var isQuick = calcMode === 'quick';
+          if (modeLoadoutBtn) {
+            modeLoadoutBtn.classList.toggle('is-active', !isQuick);
+            modeLoadoutBtn.setAttribute('aria-selected', isQuick ? 'false' : 'true');
+          }
+          if (modeQuickBtn) {
+            modeQuickBtn.classList.toggle('is-active', isQuick);
+            modeQuickBtn.setAttribute('aria-selected', isQuick ? 'true' : 'false');
+          }
+          if (quickPanel) quickPanel.classList.toggle('hidden', !isQuick);
+          if (libSection) libSection.classList.toggle('hidden', isQuick);
+        }
 
-          gamesGrid.innerHTML = filtered.map(function (g) {
-            return (
-              '<label class="ps5-game-tile' + (g.checked ? ' is-active' : '') + '">' +
-              '  <span class="flex items-center gap-2.5 min-w-0">' +
-              '    <input type="checkbox" data-game-id="' + g.id + '"' + (g.checked ? ' checked' : '') + ' class="w-4 h-4 rounded accent-sky-500 shrink-0" />' +
-              '    <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">' + g.name + '</span>' +
-              '  </span>' +
-              '  <span class="font-mono text-xs font-bold tabular-nums text-slate-600 dark:text-slate-300 shrink-0">' + g.gb + ' GB</span>' +
-              '</label>'
-            );
-          }).join('');
-
-          gamesGrid.querySelectorAll('input[data-game-id]').forEach(function (cb) {
-            cb.addEventListener('change', function () {
-              var id = cb.getAttribute('data-game-id');
-              var target = games.find(function (x) { return x.id === id; });
-              if (target) target.checked = cb.checked;
-              saveState();
-              renderGames();
-              updateStorage();
-            });
+        function renderChips() {
+          if (!chipRow) return;
+          var selCount = games.filter(function (g) { return g.checked; }).length;
+          var usbCount = games.filter(function (g) { return g.checked && g.loc === 'usb'; }).length;
+          var bigCount = games.filter(function (g) { return getGameGb(g) >= 100; }).length;
+          var labels = {
+            all: 'All (' + games.length + ')',
+            selected: 'Selected (' + selCount + ')',
+            usb: 'USB Cold (' + usbCount + ')',
+            big: '100 GB+ (' + bigCount + ')'
+          };
+          chipRow.querySelectorAll('[data-chip]').forEach(function (btn) {
+            var key = btn.getAttribute('data-chip');
+            btn.classList.toggle('is-active', key === activeChip);
+            if (labels[key]) btn.textContent = labels[key];
           });
         }
 
+        function renderGames() {
+          renderChips();
+          var q = (searchInput.value || '').trim().toLowerCase();
+          var filtered = games.filter(function (g) {
+            if (q && g.name.toLowerCase().indexOf(q) === -1) return false;
+            if (activeChip === 'selected') return g.checked;
+            if (activeChip === 'usb') return g.checked && g.loc === 'usb';
+            if (activeChip === 'big') return getGameGb(g) >= 100;
+            return true;
+          });
+
+          var canFold = !q && activeChip === 'all';
+          var hiddenCount = 0;
+          gamesGrid.classList.toggle('is-expanded', showAllGames || !canFold);
+
+          if (filtered.length === 0) {
+            gamesGrid.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400 py-3">No matching games in this filter.</p>';
+            if (showMoreWrap) showMoreWrap.classList.add('hidden');
+            return;
+          }
+
+          gamesGrid.innerHTML = filtered.map(function (g, idx) {
+            var gbVal = getGameGb(g);
+            var isExtra = canFold && idx >= 8 && !g.checked && !g.custom;
+            if (isExtra) hiddenCount++;
+            var cardCls = 'ps5-game-card' +
+              (g.checked ? (g.loc === 'usb' ? ' is-usb' : ' is-active') : '') +
+              (isExtra ? ' ps5-extra-game' : '');
+            var codDrawer = '';
+            if (g.id === 'cod' && g.checked && codDrawerOpen) {
+              codDrawer = '<div class="ps5-cod-drawer">' + COD_PACKS.map(function (pk) {
+                var isOn = pk.required || !!codPacks[pk.id];
+                return (
+                  '<div class="ps5-cod-pack-row">' +
+                  '  <label>' +
+                  '    <input type="checkbox" data-cod-pack="' + pk.id + '"' + (isOn ? ' checked' : '') + (pk.required ? ' disabled' : '') + ' />' +
+                  '    <span>' + escapeHtml(pk.name) + '</span>' +
+                  '  </label>' +
+                  '  <span class="font-mono font-bold">' + pk.gb.toFixed(1) + ' GB</span>' +
+                  '</div>'
+                );
+              }).join('') + '</div>';
+            }
+            return (
+              '<div class="' + cardCls + '">' +
+              '  <div class="ps5-game-row">' +
+              '    <label class="ps5-game-main">' +
+              '      <input type="checkbox" data-game-id="' + escapeHtml(g.id) + '"' + (g.checked ? ' checked' : '') + ' />' +
+              '      <span class="ps5-game-title-text">' + escapeHtml(g.name) + '</span>' +
+              '    </label>' +
+              '    <div class="ps5-game-right">' +
+              '      <span class="ps5-game-gb">' + formatGbShort(gbVal) + '</span>' +
+              (g.custom ? '<button type="button" class="ps5-del-btn" data-del-id="' + escapeHtml(g.id) + '" aria-label="Remove ' + escapeHtml(g.name) + '">&times;</button>' : '') +
+              '    </div>' +
+              '  </div>' +
+              (g.checked
+                ? '<div class="ps5-game-subrow">' +
+                  '  <div class="ps5-loc-toggle" role="group" aria-label="Drive location for ' + escapeHtml(g.name) + '">' +
+                  '    <button type="button" data-loc-id="' + escapeHtml(g.id) + '" data-loc="ssd" class="ps5-loc-btn' + (g.loc !== 'usb' ? ' is-selected' : '') + '">SSD</button>' +
+                  '    <button type="button" data-loc-id="' + escapeHtml(g.id) + '" data-loc="usb" class="ps5-loc-btn' + (g.loc === 'usb' ? ' is-selected' : '') + '">USB</button>' +
+                  '  </div>' +
+                  (g.id === 'cod'
+                    ? '<button type="button" data-cod-toggle="1" class="ps5-cod-link">' + (codDrawerOpen ? 'Hide packs ▴' : 'Customize packs ▾') + '</button>'
+                    : '') +
+                  '</div>'
+                : '') +
+              codDrawer +
+              '</div>'
+            );
+          }).join('');
+
+          if (showMoreWrap && showMoreBtn) {
+            if (canFold && hiddenCount > 0) {
+              showMoreWrap.classList.remove('hidden');
+              showMoreBtn.textContent = showAllGames
+                ? 'Show fewer games'
+                : 'Show ' + hiddenCount + ' more games';
+            } else {
+              showMoreWrap.classList.add('hidden');
+            }
+          }
+        }
+
+        function syncReferenceButtons() {
+          document.querySelectorAll('[data-quick-id]').forEach(function (btn) {
+            var qid = btn.getAttribute('data-quick-id');
+            var g = games.find(function (x) { return x.id === qid; });
+            btn.classList.remove('is-in-hud', 'is-on-usb');
+            if (!g) return;
+            if (g.checked && g.loc === 'usb') {
+              btn.textContent = 'On USB';
+              btn.classList.add('is-on-usb');
+            } else if (g.checked) {
+              btn.textContent = 'In HUD ✓';
+              btn.classList.add('is-in-hud');
+            } else {
+              btn.textContent = '+ Add to HUD';
+            }
+            if (qid === 'cod') {
+              var tr = btn.closest('tr');
+              var sizeTd = tr && tr.children[1];
+              if (sizeTd) {
+                sizeTd.textContent = allCodPacksOn() ? '~160 GB' : (getGameGb(g).toFixed(1) + ' GB*');
+              }
+            }
+          });
+        }
+
+        function updateStickyBarVisibility() {
+          if (!stickyBar) return;
+          var cookie = document.getElementById('cookie-banner') || document.getElementById('mt-cookie-banner') || document.querySelector('[data-cookie-banner]');
+          var cookieOpen = !!(cookie && cookie.offsetParent !== null && !cookie.classList.contains('hidden'));
+          stickyBar.classList.toggle('is-visible', !panelInView && !cookieOpen);
+        }
+
         function updateStorage() {
+          syncModeUi();
           var internalUsable = parseFloat(modelSel.value) || 848.0;
           var nvmeUsable = parseFloat(nvmeSel.value) || 0;
-          var totalUsable = internalUsable + nvmeUsable;
           var gtaSize = parseFloat(gtaSlider.value) || 212;
           var netMbps = parseFloat(netSel.value) || 300;
+          var isQuick = calcMode === 'quick';
 
           var checkedGames = games.filter(function (g) { return g.checked; });
-          var installedGb = checkedGames.reduce(function (sum, g) { return sum + g.gb; }, 0);
+          var ssdGames = checkedGames.filter(function (g) { return g.loc !== 'usb'; });
+          var usbGames = checkedGames.filter(function (g) { return g.loc === 'usb'; });
+          var installedGb = isQuick ? 0 : ssdGames.reduce(function (sum, g) { return sum + getGameGb(g); }, 0);
+          var usbGb = isQuick ? 0 : usbGames.reduce(function (sum, g) { return sum + getGameGb(g); }, 0);
+
+          var totalUsable = isQuick
+            ? Math.max(0, (parseFloat(freeGbInput.value) || 0) + nvmeUsable)
+            : (internalUsable + nvmeUsable);
+
           var allocatedTotal = installedGb + gtaSize;
           var remainingAfterGta = totalUsable - allocatedTotal;
           var freeAfterBuffer = remainingAfterGta - PATCH_BUFFER_GB;
-          var pctUsed = Math.min(100, (allocatedTotal / totalUsable) * 100);
+          var pctUsed = totalUsable > 0 ? Math.min(100, (allocatedTotal / totalUsable) * 100) : 100;
 
-          document.getElementById('selected-game-count').textContent = checkedGames.length;
+          document.getElementById('selected-game-count').textContent = String(checkedGames.length);
           gtaLabel.textContent = gtaSize + ' GB';
 
-          document.getElementById('ps5-math-breakdown').textContent = nvmeUsable > 0
-            ? internalUsable.toFixed(1) + ' GB Internal + ' + nvmeUsable.toFixed(1) + ' GB M.2 = ' + totalUsable.toFixed(1) + ' GB Total Usable'
-            : internalUsable.toFixed(1) + ' GB Internal Usable + 0 GB M.2 Expansion';
+          if (isQuick) {
+            document.getElementById('ps5-math-breakdown').textContent = nvmeUsable > 0
+              ? (Math.max(0, parseFloat(freeGbInput.value) || 0).toFixed(1) + ' GB Free Now + ' + nvmeUsable.toFixed(1) + ' GB M.2 = ' + totalUsable.toFixed(1) + ' GB Available')
+              : (totalUsable.toFixed(1) + ' GB Free Space entered directly');
+          } else {
+            var usbPart = usbGb > 0
+              ? (' · ' + usbGb.toFixed(1) + ' GB USB Cold (~' + Math.max(1, Math.round(usbGb * 0.12)) + 'm copy back)')
+              : '';
+            document.getElementById('ps5-math-breakdown').textContent = (nvmeUsable > 0
+              ? internalUsable.toFixed(1) + ' GB Internal + ' + nvmeUsable.toFixed(1) + ' GB M.2 = ' + totalUsable.toFixed(1) + ' GB Usable'
+              : internalUsable.toFixed(1) + ' GB Internal Usable + 0 GB M.2') + usbPart;
+          }
 
           document.getElementById('ps5-capacity-summary').textContent =
             allocatedTotal.toFixed(1) + ' / ' + totalUsable.toFixed(1) + ' GB';
-          document.getElementById('ps5-percent-used').textContent =
-            pctUsed.toFixed(1) + '% of usable SSD capacity allocated';
+          document.getElementById('ps5-percent-used').textContent = isQuick
+            ? (pctUsed.toFixed(1) + '% of entered free space needed by GTA 6')
+            : (pctUsed.toFixed(1) + '% of usable SSD capacity allocated');
 
           document.getElementById('legend-games').textContent = installedGb.toFixed(1) + ' GB';
           document.getElementById('legend-gta6').textContent = gtaSize + ' GB';
           document.getElementById('legend-free').textContent = Math.max(0, freeAfterBuffer).toFixed(1) + ' GB';
+          var usbWrap = document.getElementById('legend-usb-wrap');
+          if (usbWrap) {
+            usbWrap.classList.toggle('hidden', usbGb <= 0);
+            document.getElementById('legend-usb').textContent = usbGb.toFixed(1) + ' GB';
+          }
 
           var gtaDlStr = formatDownloadTime(gtaSize, netMbps);
           var totalDlStr = formatDownloadTime(allocatedTotal, netMbps);
@@ -1068,12 +2182,15 @@
           document.getElementById('hud-gta-dl').textContent = gtaDlStr;
           document.getElementById('hud-dl-note').textContent = 'at ' + (netMbps >= 1000 ? '1 Gbps' : netMbps + ' Mbps');
           document.getElementById('hud-total-dl').textContent = totalDlStr;
+          var totalDlNote = document.getElementById('hud-total-dl-note');
+          if (totalDlNote) totalDlNote.textContent = isQuick ? 'GTA 6 only' : 'GTA 6 + SSD games';
           document.getElementById('hud-extra-games').textContent = '+' + extraGames + (extraGames === 1 ? ' game' : ' games');
           document.getElementById('hud-capture-hrs').textContent = captureHrs + ' hrs';
 
-          var gamesPct = Math.min(100, (installedGb / totalUsable) * 100);
-          var gtaPct = Math.min(100 - gamesPct, (gtaSize / totalUsable) * 100);
-          var bufPct = Math.min(100 - gamesPct - gtaPct, (PATCH_BUFFER_GB / totalUsable) * 100);
+          var denom = Math.max(totalUsable, 1);
+          var gamesPct = Math.min(100, (installedGb / denom) * 100);
+          var gtaPct = Math.min(100 - gamesPct, (gtaSize / denom) * 100);
+          var bufPct = Math.min(100 - gamesPct - gtaPct, (PATCH_BUFFER_GB / denom) * 100);
           document.getElementById('bar-games').style.width = gamesPct.toFixed(1) + '%';
           document.getElementById('bar-gta6').style.width = gtaPct.toFixed(1) + '%';
           document.getElementById('bar-buffer').style.width = bufPct.toFixed(1) + '%';
@@ -1082,66 +2199,212 @@
           verdictEl.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'text-amber-600', 'dark:text-amber-400', 'text-red-600', 'dark:text-red-400');
 
           var statusText = '';
+          var stickyState = 'ok';
+          var stickyBadgeTxt = 'FITS';
+          var stickyColor = '#10b981';
+
           if (remainingAfterGta >= PATCH_BUFFER_GB) {
             statusText = 'Fits comfortably (' + remainingAfterGta.toFixed(1) + ' GB spare)';
-            verdictEl.textContent = statusText;
             verdictEl.classList.add('text-emerald-600', 'dark:text-emerald-400');
             advisorBox.classList.add('hidden');
+            stickyState = 'ok';
+            stickyBadgeTxt = 'FITS';
+            stickyColor = '#10b981';
           } else {
             var deficitWithBuffer = PATCH_BUFFER_GB - remainingAfterGta;
             if (remainingAfterGta >= 0) {
               statusText = 'Fits tightly (' + remainingAfterGta.toFixed(1) + ' GB left — low patch buffer)';
-              verdictEl.textContent = statusText;
               verdictEl.classList.add('text-amber-600', 'dark:text-amber-400');
+              stickyState = 'tight';
+              stickyBadgeTxt = 'TIGHT';
+              stickyColor = '#f59e0b';
             } else {
               statusText = 'Insufficient space (Need ' + Math.abs(remainingAfterGta).toFixed(1) + ' GB freed)';
-              verdictEl.textContent = statusText;
               verdictEl.classList.add('text-red-600', 'dark:text-red-400');
+              stickyState = 'over';
+              stickyBadgeTxt = 'OVER';
+              stickyColor = '#ef4444';
             }
 
-            var sortedChecked = checkedGames.slice().sort(function (a, b) { return b.gb - a.gb; });
-            var freed = 0;
-            var picks = [];
-            for (var i = 0; i < sortedChecked.length; i++) {
-              if (freed >= deficitWithBuffer) break;
-              freed += sortedChecked[i].gb;
-              picks.push(sortedChecked[i].name + ' (' + sortedChecked[i].gb + ' GB)');
-            }
-            if (picks.length > 0) {
+            if (isQuick) {
               advisorBox.innerHTML =
-                '<strong>Smart Storage Advisor:</strong> Move or uninstall <strong>' +
-                picks.join(' + ') +
-                '</strong> to free <strong>' + freed.toFixed(0) + ' GB</strong> and keep a safe 30 GB patch buffer.';
+                '<strong>Make It Fit:</strong> Free about <strong>' + Math.ceil(deficitWithBuffer) +
+                ' GB</strong> on your PS5 (or move inactive PS5 games to USB cold storage) for GTA 6 + a 30 GB patch buffer.';
               advisorBox.classList.remove('hidden');
             } else {
-              advisorBox.classList.add('hidden');
+              var sortedSsd = ssdGames.slice().sort(function (a, b) { return getGameGb(b) - getGameGb(a); });
+              var freed = 0;
+              var picks = [];
+              for (var i = 0; i < sortedSsd.length; i++) {
+                if (freed >= deficitWithBuffer) break;
+                freed += getGameGb(sortedSsd[i]);
+                picks.push(sortedSsd[i]);
+              }
+              if (picks.length > 0) {
+                var namesHtml = picks.map(function (pk) {
+                  return escapeHtml(pk.name) + ' (' + formatGbShort(getGameGb(pk)) + ')';
+                }).join(' + ');
+                advisorBox.innerHTML =
+                  '<strong>Make It Fit:</strong> Move or remove <strong>' + namesHtml +
+                  '</strong> to free <strong>' + freed.toFixed(1) + ' GB</strong> and keep a safe 30 GB patch buffer.' +
+                  '<div class="ps5-advisor-actions">' +
+                  '  <button type="button" data-fit-action="usb" class="ps5-advisor-btn ps5-advisor-btn-usb">Move to USB Cold Storage</button>' +
+                  '  <button type="button" data-fit-action="rm" class="ps5-advisor-btn ps5-advisor-btn-rm">Uncheck Recommended</button>' +
+                  '</div>';
+                advisorBox.querySelectorAll('[data-fit-action]').forEach(function (btn) {
+                  btn.addEventListener('click', function () {
+                    var act = btn.getAttribute('data-fit-action');
+                    picks.forEach(function (pk) {
+                      if (act === 'usb') { pk.loc = 'usb'; }
+                      else { pk.checked = false; }
+                    });
+                    saveState();
+                    renderGames();
+                    updateStorage();
+                  });
+                });
+                advisorBox.classList.remove('hidden');
+              } else {
+                advisorBox.classList.add('hidden');
+              }
             }
           }
+          verdictEl.textContent = statusText;
 
-          var modelLabel = modelSel.options[modelSel.selectedIndex].text.split('(')[0].trim();
+          if (stickyBadge && stickyUsage && stickyFree && stickyFill) {
+            stickyBadge.setAttribute('data-state', stickyState);
+            stickyBadge.textContent = stickyBadgeTxt;
+            stickyUsage.textContent = Math.round(allocatedTotal) + ' / ' + Math.round(totalUsable) + ' GB';
+            stickyFree.textContent = remainingAfterGta >= 0
+              ? (Math.round(remainingAfterGta) + ' GB left')
+              : ('Need ' + Math.ceil(Math.abs(remainingAfterGta)) + ' GB');
+            stickyFill.style.width = pctUsed.toFixed(1) + '%';
+            stickyFill.style.backgroundColor = stickyColor;
+          }
+
+          syncReferenceButtons();
+
+          var modelLabel = isQuick ? 'Quick Free GB Mode' : modelSel.options[modelSel.selectedIndex].text.split('(')[0].trim();
           lastReportText =
             'PS5 Storage HUD Report (' + modelLabel + '):\n' +
-            '- Usable SSD: ' + totalUsable.toFixed(1) + ' GB | Allocated: ' + allocatedTotal.toFixed(1) + ' GB (' + pctUsed.toFixed(1) + '%)\n' +
-            '- GTA 6 (' + gtaSize + ' GB) + ' + checkedGames.length + ' games (' + installedGb.toFixed(0) + ' GB)\n' +
+            '- Available SSD: ' + totalUsable.toFixed(1) + ' GB | Allocated: ' + allocatedTotal.toFixed(1) + ' GB (' + pctUsed.toFixed(1) + '%)\n' +
+            '- GTA 6 (' + gtaSize + ' GB)' + (isQuick ? '' : (' + ' + ssdGames.length + ' SSD games (' + installedGb.toFixed(1) + ' GB)' + (usbGb > 0 ? ', ' + usbGames.length + ' on USB (' + usbGb.toFixed(1) + ' GB)' : ''))) + '\n' +
             '- Verdict: ' + statusText + ' | GTA 6 Download: ' + gtaDlStr + '\n' +
-            'Checked at https://mohit-tools.com/tools/ps5-storage-calculator/';
+            'Share Link: ' + buildShareUrl();
         }
 
+        // Event bindings
         modelSel.addEventListener('change', updateStorage);
         nvmeSel.addEventListener('change', updateStorage);
         netSel.addEventListener('change', updateStorage);
         gtaSlider.addEventListener('input', updateStorage);
         searchInput.addEventListener('input', renderGames);
 
+        if (freeGbInput) {
+          freeGbInput.addEventListener('input', function () {
+            saveState();
+            updateStorage();
+          });
+        }
+        if (modeLoadoutBtn) {
+          modeLoadoutBtn.addEventListener('click', function () {
+            calcMode = 'loadout';
+            saveState();
+            updateStorage();
+          });
+        }
+        if (modeQuickBtn) {
+          modeQuickBtn.addEventListener('click', function () {
+            calcMode = 'quick';
+            saveState();
+            updateStorage();
+          });
+        }
+        if (chipRow) {
+          chipRow.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-chip]');
+            if (!btn) return;
+            activeChip = btn.getAttribute('data-chip');
+            renderGames();
+          });
+        }
+        if (showMoreBtn) {
+          showMoreBtn.addEventListener('click', function () {
+            showAllGames = !showAllGames;
+            renderGames();
+          });
+        }
+
+        // Single delegated listeners on games grid
+        gamesGrid.addEventListener('change', function (e) {
+          var cb = e.target;
+          if (cb.hasAttribute('data-game-id')) {
+            var id = cb.getAttribute('data-game-id');
+            var target = games.find(function (x) { return x.id === id; });
+            if (target) {
+              target.checked = cb.checked;
+              if (!cb.checked) target.loc = 'ssd';
+            }
+            saveState();
+            renderGames();
+            updateStorage();
+          } else if (cb.hasAttribute('data-cod-pack')) {
+            var pid = cb.getAttribute('data-cod-pack');
+            var pk = COD_PACKS.find(function (x) { return x.id === pid; });
+            if (pk && !pk.required) {
+              codPacks[pid] = cb.checked;
+              saveState();
+              renderGames();
+              updateStorage();
+            }
+          }
+        });
+
+        gamesGrid.addEventListener('click', function (e) {
+          var locBtn = e.target.closest('[data-loc-id]');
+          if (locBtn) {
+            var lid = locBtn.getAttribute('data-loc-id');
+            var loc = locBtn.getAttribute('data-loc') === 'usb' ? 'usb' : 'ssd';
+            var lt = games.find(function (x) { return x.id === lid; });
+            if (lt) {
+              lt.loc = loc;
+              saveState();
+              renderGames();
+              updateStorage();
+            }
+            return;
+          }
+          var delBtn = e.target.closest('[data-del-id]');
+          if (delBtn) {
+            var did = delBtn.getAttribute('data-del-id');
+            games = games.filter(function (x) { return x.id !== did; });
+            saveState();
+            renderGames();
+            updateStorage();
+            return;
+          }
+          if (e.target.closest('[data-cod-toggle]')) {
+            codDrawerOpen = !codDrawerOpen;
+            renderGames();
+          }
+        });
+
         defaultBtn.addEventListener('click', function () {
-          games.forEach(function (g) { g.checked = !!DEFAULT_CHECKED[g.id]; });
+          games.forEach(function (g) {
+            g.checked = !!DEFAULT_CHECKED[g.id];
+            g.loc = 'ssd';
+          });
+          COD_PACKS.forEach(function (pk) { codPacks[pk.id] = true; });
           saveState();
           renderGames();
           updateStorage();
         });
 
         uncheckBtn.addEventListener('click', function () {
-          games.forEach(function (g) { g.checked = false; });
+          games.forEach(function (g) {
+            g.checked = false;
+            g.loc = 'ssd';
+          });
           saveState();
           renderGames();
           updateStorage();
@@ -1151,15 +2414,17 @@
           e.preventDefault();
           var nameInput = document.getElementById('custom-game-name');
           var gbInput = document.getElementById('custom-game-gb');
-          var name = (nameInput.value || '').trim();
+          var name = (nameInput.value || '').trim().slice(0, 60);
           var gb = parseFloat(gbInput.value);
           if (!name || isNaN(gb) || gb <= 0) return;
 
           games.unshift({
             id: 'custom-' + Date.now(),
             name: name,
-            gb: gb,
-            checked: true
+            gb: Math.min(1000, Math.round(gb * 10) / 10),
+            checked: true,
+            loc: 'ssd',
+            custom: true
           });
           nameInput.value = '';
           gbInput.value = '';
@@ -1173,7 +2438,9 @@
             var qid = btn.getAttribute('data-quick-id');
             var target = games.find(function (g) { return g.id === qid; });
             if (target) {
+              calcMode = 'loadout';
               target.checked = !target.checked;
+              if (!target.checked) target.loc = 'ssd';
               saveState();
               renderGames();
               updateStorage();
@@ -1183,18 +2450,49 @@
         });
 
         copyBtn.addEventListener('click', function () {
-          var lbl = document.getElementById('ps5-copy-label');
-          if (navigator.clipboard && lastReportText) {
-            navigator.clipboard.writeText(lastReportText).then(function () {
-              lbl.textContent = 'Copied HUD Report!';
-              setTimeout(function () { lbl.textContent = 'Copy HUD Report'; }, 2000);
-            });
-          }
+          copyWithFallback(lastReportText, document.getElementById('ps5-copy-label'), 'Copy HUD Report', 'Copied Report!');
         });
+
+        if (shareBtn) {
+          shareBtn.addEventListener('click', function () {
+            copyWithFallback(buildShareUrl(), document.getElementById('ps5-share-label'), 'Share Link', 'Link Copied!');
+          });
+        }
+
+        if (stickyTopBtn) {
+          stickyTopBtn.addEventListener('click', function () {
+            var ws = document.getElementById('tool-workspace');
+            if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if (telemetryPanel && 'IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            panelInView = entries[0].isIntersecting;
+            updateStickyBarVisibility();
+          }, { threshold: 0.1 });
+          io.observe(telemetryPanel);
+        }
 
         renderGames();
         updateStorage();
       })();
     </script>
+    <div id="ps5-sticky-bar" aria-live="polite">
+      <div class="ps5-sticky-inner">
+        <div class="ps5-sticky-info">
+          <div class="ps5-sticky-top">
+            <span id="ps5-sticky-badge" class="ps5-sticky-badge" data-state="ok">FITS</span>
+            <span id="ps5-sticky-usage" class="ps5-sticky-meta">632 / 848 GB</span>
+            <span id="ps5-sticky-free" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">216 GB spare</span>
+          </div>
+          <div class="ps5-sticky-track">
+            <div id="ps5-sticky-fill" class="ps5-sticky-fill"></div>
+          </div>
+        </div>
+        <button id="ps5-sticky-top" type="button" class="ps5-sticky-top-btn">Top &uarr;</button>
+      </div>
+    </div>
   </body>
 </html>
