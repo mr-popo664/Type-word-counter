@@ -1350,6 +1350,353 @@
         color: #fde68a;
       }
       body.ps5-page #ps5-buffer-note.hidden { display: none !important; }
+      /* --- Upgraded Dual-Mode PS5 SSD Telemetry Loadbar --- */
+      @keyframes ps5-stripe-flow {
+        0% { background-position: 0 0; }
+        100% { background-position: 28px 0; }
+      }
+      @keyframes ps5-target-shimmer {
+        0% { transform: translateX(-120%); }
+        100% { transform: translateX(220%); }
+      }
+      @keyframes ps5-dot-pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(0.9); }
+      }
+
+      body.ps5-page .ps5-bar-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      body.ps5-page .ps5-bar-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.75rem;
+        font-size: 0.72rem;
+        line-height: 1.3;
+      }
+      body.ps5-page .ps5-bar-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 700;
+        color: #1e293b;
+        min-width: 0;
+      }
+      html.dark body.ps5-page .ps5-bar-status {
+        color: #e2e8f0;
+      }
+      body.ps5-page .ps5-bar-dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        flex-shrink: 0;
+        background-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        animation: ps5-dot-pulse 2.2s ease-in-out infinite;
+      }
+      body.ps5-page .ps5-bar-dot[data-state="tight"] {
+        background-color: #f59e0b;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24);
+      }
+      body.ps5-page .ps5-bar-dot[data-state="over"] {
+        background-color: #ef4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.26);
+      }
+      body.ps5-page .ps5-bar-hint {
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: #64748b;
+        letter-spacing: 0.01em;
+      }
+      html.dark body.ps5-page .ps5-bar-hint {
+        color: #94a3b8;
+      }
+
+      /* Recessed Console Bezel */
+      body.ps5-page .ps5-bar-frame {
+        padding: 4px;
+        border-radius: 0.9rem;
+        background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+        border: 1px solid #cbd5e1;
+        box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08), 0 6px 18px -12px rgba(0, 67, 156, 0.22);
+        transition: border-color 220ms ease, box-shadow 220ms ease;
+      }
+      html.dark body.ps5-page .ps5-bar-frame {
+        background: linear-gradient(180deg, #040812 0%, #091122 100%);
+        border: 1px solid rgba(56, 189, 248, 0.24);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7), 0 8px 24px -14px rgba(0, 112, 209, 0.45);
+      }
+      body.ps5-page .ps5-bar-frame[data-state="tight"] {
+        border-color: rgba(217, 119, 6, 0.55);
+        box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08), 0 6px 18px -10px rgba(245, 158, 11, 0.3);
+      }
+      html.dark body.ps5-page .ps5-bar-frame[data-state="tight"] {
+        border-color: rgba(251, 191, 36, 0.5);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 18px -6px rgba(245, 158, 11, 0.42);
+      }
+      body.ps5-page .ps5-bar-frame[data-state="over"] {
+        border-color: rgba(220, 38, 38, 0.65);
+        box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08), 0 6px 18px -10px rgba(239, 68, 68, 0.35);
+      }
+      html.dark body.ps5-page .ps5-bar-frame[data-state="over"] {
+        border-color: rgba(248, 113, 113, 0.6);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7), 0 0 20px -6px rgba(239, 68, 68, 0.5);
+      }
+
+      /* Track with blueprint micro-grid */
+      body.ps5-page .ps5-bar-track {
+        position: relative;
+        display: flex;
+        height: 2.25rem;
+        width: 100%;
+        border-radius: 0.62rem;
+        overflow: hidden;
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            rgba(100, 116, 139, 0.06) 0,
+            rgba(100, 116, 139, 0.06) 5px,
+            transparent 5px,
+            transparent 10px
+          ),
+          linear-gradient(180deg, #dde6f2 0%, #e8eef6 100%);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+      }
+      html.dark body.ps5-page .ps5-bar-track {
+        background:
+          repeating-linear-gradient(
+            -45deg,
+            rgba(56, 189, 248, 0.04) 0,
+            rgba(56, 189, 248, 0.04) 5px,
+            transparent 5px,
+            transparent 10px
+          ),
+          linear-gradient(180deg, #070d1a 0%, #0d1527 100%);
+        border-color: rgba(30, 41, 59, 0.9);
+      }
+      @media (min-width: 640px) {
+        body.ps5-page .ps5-bar-track { height: 2.5rem; }
+      }
+
+      body.ps5-page .ps5-seg {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        cursor: pointer;
+        user-select: none;
+        transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease, opacity 0.2s ease;
+      }
+      body.ps5-page .ps5-seg:focus-visible {
+        outline: 2px solid #38bdf8;
+        outline-offset: -2px;
+        z-index: 4;
+      }
+      body.ps5-page .ps5-seg.is-hovered,
+      body.ps5-page .ps5-seg:hover {
+        filter: brightness(1.12) saturate(1.08);
+      }
+      body.ps5-page .ps5-seg.is-empty {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Installed Games: Anodized Steel-Cobalt */
+      body.ps5-page .ps5-seg-games {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 46%),
+          linear-gradient(90deg, #2d3e5e 0%, #445d88 55%, #5b78a8 100%);
+        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.52), inset 0 -1px 0 rgba(15, 23, 42, 0.28);
+      }
+      html.dark body.ps5-page .ps5-seg-games {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 48%),
+          linear-gradient(90deg, #2b3f66 0%, #405e94 55%, #5c82c2 100%);
+        box-shadow: inset -1px 0 0 rgba(226, 232, 240, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      }
+
+      /* Target Download: Electric PlayStation Blue-Cyan with traveling sheen */
+      body.ps5-page .ps5-seg-gta6 {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 48%),
+          linear-gradient(90deg, #003b8e 0%, #0070d1 52%, #0ea5e9 100%);
+        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.5), 0 0 16px rgba(14, 165, 233, 0.35);
+      }
+      html.dark body.ps5-page .ps5-seg-gta6 {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 48%),
+          linear-gradient(90deg, #00439c 0%, #0284c7 52%, #38bdf8 100%);
+        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.38), 0 0 20px rgba(56, 189, 248, 0.5);
+      }
+      body.ps5-page .ps5-seg-gta6::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+        pointer-events: none;
+        animation: ps5-target-shimmer 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      /* Patch & Update Buffer: Smooth animated amber stripes */
+      body.ps5-page .ps5-seg-buffer {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 50%),
+          repeating-linear-gradient(
+            -45deg,
+            #f59e0b 0px,
+            #f59e0b 7px,
+            #d97706 7px,
+            #d97706 14px
+          );
+        background-size: 28px 28px;
+        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.45), inset 1px 0 0 rgba(120, 53, 15, 0.22);
+        animation: ps5-stripe-flow 2.8s linear infinite;
+      }
+      html.dark body.ps5-page .ps5-seg-buffer {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 50%),
+          repeating-linear-gradient(
+            -45deg,
+            #fbbf24 0px,
+            #fbbf24 7px,
+            #d97706 7px,
+            #d97706 14px
+          );
+        background-size: 28px 28px;
+        box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.3), 0 0 12px rgba(245, 158, 11, 0.3);
+      }
+
+      /* Unallocated Free interactive region */
+      body.ps5-page .ps5-seg-free {
+        flex: 1 1 0%;
+        min-width: 0;
+        background: transparent;
+      }
+      body.ps5-page .ps5-seg-free:hover,
+      body.ps5-page .ps5-seg-free.is-hovered {
+        background: rgba(16, 185, 129, 0.1);
+        filter: none;
+      }
+      html.dark body.ps5-page .ps5-seg-free:hover,
+      html.dark body.ps5-page .ps5-seg-free.is-hovered {
+        background: rgba(56, 189, 248, 0.08);
+      }
+
+      /* Inline segment capacity labels */
+      body.ps5-page .ps5-seg-lbl {
+        position: relative;
+        z-index: 2;
+        padding: 0 0.4rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-shadow: 0 1px 2px rgba(15, 23, 42, 0.55);
+        pointer-events: none;
+      }
+      body.ps5-page .ps5-seg-lbl-free {
+        color: #334155;
+        text-shadow: none;
+        font-weight: 700;
+      }
+      html.dark body.ps5-page .ps5-seg-lbl-free {
+        color: #94a3b8;
+        text-shadow: none;
+      }
+      @media (min-width: 640px) {
+        body.ps5-page .ps5-seg-lbl { font-size: 0.74rem; }
+      }
+
+      /* 25 / 50 / 75% hairline groove ticks */
+      body.ps5-page .ps5-bar-ticks {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+      }
+      body.ps5-page .ps5-bar-ticks > i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.07) 100%);
+      }
+      html.dark body.ps5-page .ps5-bar-ticks > i {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 100%);
+      }
+
+      /* Capacity scale ruler */
+      body.ps5-page .ps5-bar-ruler {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 0.2rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.65rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #64748b;
+      }
+      html.dark body.ps5-page .ps5-bar-ruler {
+        color: #94a3b8;
+      }
+      @media (max-width: 479px) {
+        body.ps5-page .ps5-bar-ruler .ps5-ruler-q { display: none; }
+      }
+
+      /* Sync legend swatches to upgraded gradients */
+      body.ps5-page .ps5-swatch-games {
+        background: linear-gradient(135deg, #2d3e5e 0%, #5b78a8 100%) !important;
+      }
+      html.dark body.ps5-page .ps5-swatch-games {
+        background: linear-gradient(135deg, #324a78 0%, #6991cf 100%) !important;
+      }
+      body.ps5-page .ps5-swatch-gta6 {
+        background: linear-gradient(135deg, #00439c 0%, #38bdf8 100%) !important;
+        box-shadow: 0 0 6px rgba(14, 165, 233, 0.45);
+      }
+      body.ps5-page .ps5-swatch-buffer {
+        background: repeating-linear-gradient(-45deg, #fbbf24 0px, #fbbf24 3px, #d97706 3px, #d97706 6px) !important;
+      }
+      body.ps5-page .ps5-swatch-free {
+        background: linear-gradient(135deg, #dce6f2 0%, #edf2f8 100%) !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      html.dark body.ps5-page .ps5-swatch-free {
+        background: linear-gradient(135deg, #0b1222 0%, #162038 100%) !important;
+        border: 1px solid #475569 !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body.ps5-page .ps5-seg-gta6::after,
+        body.ps5-page .ps5-seg-buffer,
+        body.ps5-page .ps5-bar-dot {
+          animation: none !important;
+        }
+        body.ps5-page .ps5-seg {
+          transition: none !important;
+        }
+      }
+      @media print {
+        body.ps5-page .ps5-seg-gta6::after,
+        body.ps5-page .ps5-seg-buffer,
+        body.ps5-page .ps5-bar-dot {
+          animation: none !important;
+        }
+      }
       @media print {
         #ps5-sticky-bar { display: none !important; }
       }
@@ -1537,10 +1884,40 @@
               </div>
 
               <!-- Segmented Storage Bar -->
-              <div class="ps5-bar-track">
-                <div id="bar-games" class="ps5-seg-games" style="width: 40%" title="Installed Games"></div>
-                <div id="bar-gta6" class="ps5-seg-gta6" style="width: 25%" title="GTA 6"></div>
-                <div id="bar-buffer" class="ps5-seg-buffer" style="width: 4%" title="30 GB Patch &amp; Update Buffer (game updates &amp; temp install space)"></div>
+              <div class="ps5-bar-shell">
+                <div class="ps5-bar-meta">
+                  <span class="ps5-bar-status">
+                    <span id="ps5-bar-dot" class="ps5-bar-dot" data-state="ok" aria-hidden="true"></span>
+                    <span id="ps5-bar-readout">37.5% allocated &middot; 59.0% open</span>
+                  </span>
+                  <span id="ps5-bar-hint" class="ps5-bar-hint">Hover or tap segments</span>
+                </div>
+                <div id="ps5-bar-frame" class="ps5-bar-frame" data-state="ok">
+                  <div id="ps5-bar-track" class="ps5-bar-track" role="img" aria-label="PS5 storage allocation bar">
+                    <div id="bar-games" class="ps5-seg ps5-seg-games" style="width: 40%" tabindex="0" role="button" aria-label="Installed games usage" title="Installed Games">
+                      <span id="bar-games-lbl" class="ps5-seg-lbl"></span>
+                    </div>
+                    <div id="bar-gta6" class="ps5-seg ps5-seg-gta6" style="width: 25%" tabindex="0" role="button" aria-label="Target download usage" title="GTA 6">
+                      <span id="bar-gta6-lbl" class="ps5-seg-lbl"></span>
+                    </div>
+                    <div id="bar-buffer" class="ps5-seg ps5-seg-buffer" style="width: 4%" tabindex="0" role="button" aria-label="Patch and update buffer" title="30 GB Patch &amp; Update Buffer (game updates &amp; temp install space)"></div>
+                    <div id="bar-free" class="ps5-seg ps5-seg-free" tabindex="0" role="button" aria-label="Unallocated free space" title="Unallocated Free Space">
+                      <span id="bar-free-lbl" class="ps5-seg-lbl ps5-seg-lbl-free"></span>
+                    </div>
+                    <div class="ps5-bar-ticks" aria-hidden="true">
+                      <i style="left: 25%"></i>
+                      <i style="left: 50%"></i>
+                      <i style="left: 75%"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="ps5-bar-ruler" aria-hidden="true">
+                  <span id="ps5-ruler-0">0 GB</span>
+                  <span id="ps5-ruler-25" class="ps5-ruler-q">212 GB</span>
+                  <span id="ps5-ruler-50">424 GB</span>
+                  <span id="ps5-ruler-75" class="ps5-ruler-q">636 GB</span>
+                  <span id="ps5-ruler-100">848 GB</span>
+                </div>
               </div>
 
               <!-- Legend Row (Pure CSS swatches) -->
@@ -1998,6 +2375,43 @@
         var stickyTopBtn = document.getElementById('ps5-sticky-top');
         var telemetryPanel = document.querySelector('.ps5-telemetry-panel');
         var lastReportText = '';
+        var barFrame = document.getElementById('ps5-bar-frame');
+        var barDot = document.getElementById('ps5-bar-dot');
+        var barReadout = document.getElementById('ps5-bar-readout');
+        var barHint = document.getElementById('ps5-bar-hint');
+        var barGamesEl = document.getElementById('bar-games');
+        var barGamesLbl = document.getElementById('bar-games-lbl');
+        var barGtaLbl = document.getElementById('bar-gta6-lbl');
+        var barFreeEl = document.getElementById('bar-free');
+        var barFreeLbl = document.getElementById('bar-free-lbl');
+        var activeBarSeg = null;
+        var lastBarInfo = {
+          summary: '',
+          games: '',
+          target: '',
+          buffer: '',
+          free: ''
+        };
+        function fmtRulerCap(gb) {
+          if (gb >= 1000) return (gb / 1000).toFixed(2).replace(/\.00$/, '') + ' TB';
+          return Math.round(gb) + ' GB';
+        }
+        function renderBarReadout() {
+          if (!barReadout) return;
+          if (activeBarSeg && lastBarInfo[activeBarSeg]) {
+            barReadout.textContent = lastBarInfo[activeBarSeg];
+            if (barHint) barHint.textContent = 'Tap again or leave to reset';
+          } else {
+            barReadout.textContent = lastBarInfo.summary;
+            if (barHint) barHint.textContent = 'Hover or tap segments';
+          }
+        }
+        function segInlineText(gb, pct, isCompact) {
+          if (isCompact) return pct >= 22 ? (Math.round(gb) + ' GB') : '';
+          if (pct >= 20) return Math.round(gb) + ' GB · ' + Math.round(pct) + '%';
+          if (pct >= 12) return Math.round(gb) + ' GB';
+          return '';
+        }
         var panelInView = true;
 
         function setSelectIfValid(sel, val) {
@@ -2445,11 +2859,60 @@
           var gamesPct = Math.min(100, (installedGb / denom) * 100);
           var targetPct = hasTarget ? Math.min(100 - gamesPct, (targetSize / denom) * 100) : 0;
           var bufPct = Math.min(100 - gamesPct - targetPct, (PATCH_BUFFER_GB / denom) * 100);
-          document.getElementById('bar-games').style.width = gamesPct.toFixed(1) + '%';
+          var barBufferEl = document.getElementById('bar-buffer');
           var barTarget = document.getElementById('bar-gta6');
+          var isNarrowBar = (window.innerWidth || 1024) < 640;
+          var freeGbClamped = Math.max(0, freeAfterBuffer);
+          var freePctDisplay = totalUsable > 0 ? Math.max(0, Math.min(100, (freeGbClamped / totalUsable) * 100)) : 0;
+          var gamesPctDisplay = totalUsable > 0 ? Math.min(100, (installedGb / totalUsable) * 100) : 0;
+          var targetPctDisplay = (hasTarget && totalUsable > 0) ? Math.min(100, (targetSize / totalUsable) * 100) : 0;
+          var bufPctDisplay = totalUsable > 0 ? Math.min(100, (PATCH_BUFFER_GB / totalUsable) * 100) : 0;
+
+          barGamesEl.style.width = gamesPct.toFixed(1) + '%';
+          barGamesEl.classList.toggle('is-empty', gamesPct <= 0.05);
+          barGamesEl.title = 'Installed Games: ' + installedGb.toFixed(1) + ' GB (' + gamesPctDisplay.toFixed(1) + '%)';
+
           barTarget.style.width = targetPct.toFixed(1) + '%';
-          barTarget.title = hasTarget ? targetMeta.label : '';
-          document.getElementById('bar-buffer').style.width = bufPct.toFixed(1) + '%';
+          barTarget.classList.toggle('is-empty', !hasTarget || targetPct <= 0.05);
+          barTarget.title = hasTarget ? (targetMeta.label + ': ' + targetSize + ' GB (' + targetPctDisplay.toFixed(1) + '%)') : '';
+
+          barBufferEl.style.width = bufPct.toFixed(1) + '%';
+          barBufferEl.classList.toggle('is-empty', bufPct <= 0.05);
+
+          if (barFreeEl) {
+            var freeVisualPct = Math.max(0, 100 - gamesPct - targetPct - bufPct);
+            barFreeEl.classList.toggle('is-empty', freeVisualPct <= 0.5);
+            barFreeEl.title = 'Unallocated Free: ' + freeGbClamped.toFixed(1) + ' GB (' + freePctDisplay.toFixed(1) + '%)';
+          }
+          if (barGamesLbl) barGamesLbl.textContent = segInlineText(installedGb, gamesPct, isNarrowBar);
+          if (barGtaLbl) barGtaLbl.textContent = hasTarget ? segInlineText(targetSize, targetPct, isNarrowBar) : '';
+          if (barFreeLbl) {
+            var fVis = Math.max(0, 100 - gamesPct - targetPct - bufPct);
+            barFreeLbl.textContent = (fVis >= (isNarrowBar ? 26 : 16) && freeGbClamped > 0)
+              ? (Math.round(freeGbClamped) + ' GB free')
+              : '';
+          }
+
+          var r0 = document.getElementById('ps5-ruler-0');
+          var r25 = document.getElementById('ps5-ruler-25');
+          var r50 = document.getElementById('ps5-ruler-50');
+          var r75 = document.getElementById('ps5-ruler-75');
+          var r100 = document.getElementById('ps5-ruler-100');
+          if (r0 && r25 && r50 && r75 && r100) {
+            r0.textContent = '0 GB';
+            r25.textContent = fmtRulerCap(totalUsable * 0.25);
+            r50.textContent = fmtRulerCap(totalUsable * 0.5);
+            r75.textContent = fmtRulerCap(totalUsable * 0.75);
+            r100.textContent = fmtRulerCap(totalUsable);
+          }
+
+          lastBarInfo.summary = pctUsed.toFixed(1) + '% games allocated · ' + freePctDisplay.toFixed(1) + '% free after buffer';
+          lastBarInfo.games = 'Installed Games: ' + installedGb.toFixed(1) + ' GB (' + gamesPctDisplay.toFixed(1) + '%) · ' + (isQuick ? 'Quick mode' : (ssdGames.length + (ssdGames.length === 1 ? ' SSD game' : ' SSD games')));
+          lastBarInfo.target = hasTarget ? (targetMeta.label + ': ' + targetSize + ' GB (' + targetPctDisplay.toFixed(1) + '%) · ~' + formatDownloadTime(targetSize, netMbps)) : '';
+          lastBarInfo.buffer = 'Patch & Update Buffer: 30 GB (' + bufPctDisplay.toFixed(1) + '%) · game updates & unpacking';
+          lastBarInfo.free = 'Unallocated Free: ' + freeGbClamped.toFixed(1) + ' GB (' + freePctDisplay.toFixed(1) + '%) · ~+' + Math.floor(freeGbClamped / 95) + ' AAA titles';
+          if (activeBarSeg === 'target' && !hasTarget) activeBarSeg = null;
+          renderBarReadout();
 
           var verdictEl = document.getElementById('ps5-verdict');
           verdictEl.classList.remove('text-emerald-600', 'dark:text-emerald-400', 'text-amber-600', 'dark:text-amber-400', 'text-red-600', 'dark:text-red-400');
@@ -2544,6 +3007,8 @@
             }
           }
           verdictEl.textContent = statusText;
+          if (barFrame) barFrame.setAttribute('data-state', stickyState);
+          if (barDot) barDot.setAttribute('data-state', stickyState);
 
           if (stickyBadge && stickyUsage && stickyFree && stickyFill) {
             stickyBadge.setAttribute('data-state', stickyState);
@@ -2591,6 +3056,59 @@
           });
         }
         searchInput.addEventListener('input', renderGames);
+
+        [
+          { id: 'bar-games', key: 'games' },
+          { id: 'bar-gta6', key: 'target' },
+          { id: 'bar-buffer', key: 'buffer' },
+          { id: 'bar-free', key: 'free' }
+        ].forEach(function (item) {
+          var el = document.getElementById(item.id);
+          if (!el) return;
+          el.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'touch') return;
+            activeBarSeg = item.key;
+            el.classList.add('is-hovered');
+            renderBarReadout();
+          });
+          el.addEventListener('pointerleave', function () {
+            el.classList.remove('is-hovered');
+            if (activeBarSeg === item.key) {
+              activeBarSeg = null;
+              renderBarReadout();
+            }
+          });
+          el.addEventListener('focus', function () {
+            activeBarSeg = item.key;
+            renderBarReadout();
+          });
+          el.addEventListener('blur', function () {
+            if (activeBarSeg === item.key) {
+              activeBarSeg = null;
+              renderBarReadout();
+            }
+          });
+          el.addEventListener('click', function () {
+            document.querySelectorAll('#ps5-bar-track .ps5-seg').forEach(function (s) { s.classList.remove('is-hovered'); });
+            if (activeBarSeg === item.key) {
+              activeBarSeg = null;
+            } else {
+              activeBarSeg = item.key;
+              el.classList.add('is-hovered');
+            }
+            renderBarReadout();
+          });
+        });
+        var barTrackEl = document.getElementById('ps5-bar-track');
+        if (barTrackEl) {
+          var lastBarResize = 0;
+          window.addEventListener('resize', function () {
+            var now = Date.now();
+            if (now - lastBarResize < 150) return;
+            lastBarResize = now;
+            updateStorage();
+          });
+        }
 
         var bufferTipBtn = document.getElementById('ps5-buffer-tip-btn');
         var bufferNote = document.getElementById('ps5-buffer-note');
